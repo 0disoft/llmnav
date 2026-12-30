@@ -11,10 +11,13 @@ rel=workflow>llmnav.index.transaction
 stability=architecture
 */
 
+export { renderCompactCard, renderSemanticCard } from "./card-render.js";
+
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import { assertAbortSignal, throwIfAborted } from "./abort.js";
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
+import { renderSemanticCard } from "./card-render.js";
 import { cardToCanonicalObject } from "./parser.js";
 import { scanProject } from "./project.js";
 import { mergeActiveIds, renderRegistryRecords } from "./registry.js";
@@ -519,28 +522,6 @@ function renderCatalog(repositoryId, catalogId, cards) {
   ];
   for (const card of cards) lines.push(renderSemanticCard(card), "");
   return `${lines.join("\n").trimEnd()}\n`;
-}
-
-export function renderSemanticCard(card) {
-  const lines = [`@${card.id}`, `role ${card.role}`];
-  if (card.owns?.length) lines.push(`owns ${card.owns.join(", ")}`);
-  if (card.excludes?.length) lines.push(`excludes ${card.excludes.join(", ")}`);
-  if (card.invariant?.length) lines.push(`invariant ${card.invariant.join(" ")}`);
-  if (card.effect?.length) lines.push(`effect ${card.effect.join(", ")}`);
-  if (card.risk?.length) lines.push(`risk ${card.risk.join(", ")}`);
-  if (card.rel?.length) lines.push(`rel ${card.rel.join(", ")}`);
-  return lines.join("\n");
-}
-
-export function renderCompactCard(card) {
-  const lines = renderSemanticCard(card).split("\n");
-  const location = card.location;
-  if (location) {
-    const symbol = location.symbol ? `#${location.symbol}` : "";
-    lines.push(`loc ${location.path}${symbol}:${location.declarationLine ?? location.startLine}`);
-    if (location.signature) lines.push(`sig ${location.signature}`);
-  }
-  return lines.join("\n");
 }
 
 function renderAgentContext(repositoryId, modules) {

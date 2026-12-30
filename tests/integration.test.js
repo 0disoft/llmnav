@@ -1,3 +1,4 @@
+import { renderCompactCard, renderSemanticCard } from "../src/index.js";
 import { resolveProjectRef } from "../src/search.js";
 import assert from "node:assert/strict";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -230,4 +231,17 @@ test("rejects unknown agent adapters and incomplete managed blocks", async (cont
   await mkdir(path.join(root, ".llmnav"), { recursive: true });
   await writeFile(path.join(root, "AGENTS.md"), "# Instructions\n\n<!-- llmnav:start -->\n");
   await assert.rejects(() => installAgentInstructions(root, ["agents"]), /incomplete LLMNav managed block/u);
+});
+
+test("public compact cards preserve catalog text and append only the available location details", () => {
+  const card = { id: "auth.rotate", role: "Rotate credentials.", owns: ["tokens", "sessions"],
+    invariant: ["Check identity.", "Reject replay."], rel: ["workflow>auth.check"] };
+  const semantic = "@auth.rotate\nrole Rotate credentials.\nowns tokens, sessions\ninvariant Check identity. Reject replay.\nrel workflow>auth.check";
+  assert.equal(renderSemanticCard(card), semantic);
+  assert.equal(renderCompactCard(card), semantic);
+  const location = { path: "src/auth.js", startLine: 3 };
+  assert.equal(renderCompactCard({ ...card, location }), semantic + "\nloc src/auth.js:3");
+  const symbol = { ...card, location: { ...location, symbol: "rotate", declarationLine: 8, signature: "function rotate()" } };
+  assert.equal(renderSemanticCard(symbol), semantic);
+  assert.equal(renderCompactCard(symbol), semantic + "\nloc src/auth.js#rotate:8\nsig function rotate()");
 });

@@ -394,15 +394,16 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "d03ada1c2d2057680bad4d66688672a1ff2f32d8219d79e321017b3803ad159b",
+        "body": "742e00ec9ccf27f3963928c91e3629b774b9805138b5d016e3c0d13ad16aa625",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "6915960b189ba7453c971a1f80f2369f5a38767c1a52d58b7b0edaf5665af3f7"
+        "structure": "a4a45488e075a4554f251254eb739c8d2978183118f5d5d9513919b957c309bc"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
         "./agent-protocol.js",
         "./analysis.js",
         "./audit.js",
+        "./card-render.js",
         "./check.js",
         "./combination.js",
         "./decision-cache.js",
@@ -525,9 +526,9 @@
         "agent search decisions"
       ],
       "hashes": {
-        "body": "cf5f12ce662b44a4dc5bf13645fa5db2c42026fcfc54b181eee438a687e8c09f",
+        "body": "20533c2d189fa3b39a4c74dde3c37587d1bc6ef41a1f2e4a1b45b60d11d802dc",
         "semantic": "7052622c9732ab29e37c3ab87f848188e931f601684e811e7bb8adef31fbfe85",
-        "structure": "f53d78ed9683c6119f09a833ed08b61c414f523430291ce471d9d2aca09ba7d1"
+        "structure": "1be1e102cef6e49e14ce5461f0d0e5e7a265e9c4324f81f41115111ff24278bb"
       },
       "id": "llmnav.index.generate",
       "imports": [
@@ -535,6 +536,7 @@
         "./agent-tools.js",
         "./agents.js",
         "./boundaries.js",
+        "./card-render.js",
         "./changes.js",
         "./concurrency.js",
         "./config.js",
@@ -702,17 +704,17 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "bea9064cf9b1f9c4a1bbda8409df58264fd7443113ace5ee60d419b5ce5eee1b",
+        "body": "593ff887ed5e478381db217b6abf99a065ced01676da0445a0d728aae24b8881",
         "semantic": "945f325a2ad2abfa71212b02dd952c071d47ed6d3848a16d247afd48dbe5ced6",
-        "structure": "7c503e1c00170df9ab2823cb53bad0659e110dcd8c93b069b8e7d45af71f2500"
+        "structure": "c9206acd2d32b7da14a60cd4e74cf18e8b8f17c1acdee2887855495f3e89b833"
       },
       "id": "llmnav.search.query",
       "imports": [
         "./abort.js",
         "./bounded-selection.js",
+        "./card-render.js",
         "./code-metadata.js",
         "./config.js",
-        "./generator.js",
         "./graph.js",
         "./inverted-index.js",
         "./navigation-ref.js",
@@ -4984,6 +4986,47 @@
         "card validation"
       ],
       "stability": "architecture"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "cache generation",
+        "source parsing",
+        "query ranking"
+      ],
+      "hashes": {
+        "body": "98dd342970d8635bfbcbbfec7330c3404af2a0ac97caf6b333bef3144c8f18e5",
+        "semantic": "f82038d93307cce3539ee3990c1d01e30851f2f9ddbf01f00773a56c04a08cbd",
+        "structure": "caedad2e750002accba8bed77463af8400c90c8f7a3c1588e0e88f611bb6d171"
+      },
+      "id": "llmnav.index.render",
+      "imports": [],
+      "location": {
+        "declarationLine": null,
+        "endLine": 8,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/card-render.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "semantic card lines",
+        "compact card locations",
+        "signature display"
+      ],
+      "role": "Render semantic card text for catalogs and compact source locations for navigation.",
+      "scope": "module",
+      "search": [
+        "render semantic card",
+        "compact card text",
+        "location display"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
@@ -4999,6 +5042,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "f0751cba0ac9ddeb949d49293065a3c075169b56fa42fc2eccea48174ead9db8",
+  "sourceHash": "90413318b11b934014763da89955efe4797fb1dc04f135efbc172d990b12bb12",
   "specVersion": "1"
 }

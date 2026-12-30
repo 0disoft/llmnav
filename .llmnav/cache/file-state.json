@@ -4795,6 +4795,97 @@
           "card": {
             "effect": [],
             "excludes": [
+              "cache generation",
+              "source parsing",
+              "query ranking"
+            ],
+            "id": "llmnav.index.render",
+            "invariant": [],
+            "owns": [
+              "semantic card lines",
+              "compact card locations",
+              "signature display"
+            ],
+            "rel": [],
+            "risk": [],
+            "role": "Render semantic card text for catalogs and compact source locations for navigation.",
+            "scope": "module",
+            "search": [
+              "render semantic card",
+              "compact card text",
+              "location display"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 336,
+          "endLine": 8,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.index.render"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Render semantic card text for catalogs and compact source locations for navigation."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "semantic card lines|compact card locations|signature display"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "cache generation|source parsing|query ranking"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "render semantic card|compact card text|location display"
+            },
+            {
+              "key": "stability",
+              "line": 7,
+              "order": 5,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/card-render.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.index.render\nrole=Render semantic card text for catalogs and compact source locations for navigation.\nowns=semantic card lines|compact card locations|signature display\nexcludes=cache generation|source parsing|query ranking\nsearch=render semantic card|compact card text|location display\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "98dd342970d8635bfbcbbfec7330c3404af2a0ac97caf6b333bef3144c8f18e5",
+      "declarations": [
+        null
+      ],
+      "imports": [],
+      "path": "src/card-render.js",
+      "semanticBytes": 336,
+      "sourceBytes": 1322
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "source mutation",
               "cache commit"
             ],
@@ -5125,7 +5216,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d03ada1c2d2057680bad4d66688672a1ff2f32d8219d79e321017b3803ad159b",
+      "contentHash": "742e00ec9ccf27f3963928c91e3629b774b9805138b5d016e3c0d13ad16aa625",
       "declarations": [
         null
       ],
@@ -5133,6 +5224,7 @@
         "./agent-protocol.js",
         "./analysis.js",
         "./audit.js",
+        "./card-render.js",
         "./check.js",
         "./combination.js",
         "./decision-cache.js",
@@ -5168,7 +5260,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 44723
+      "sourceBytes": 44758
     },
     {
       "blocks": [
@@ -7444,7 +7536,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "cf5f12ce662b44a4dc5bf13645fa5db2c42026fcfc54b181eee438a687e8c09f",
+      "contentHash": "20533c2d189fa3b39a4c74dde3c37587d1bc6ef41a1f2e4a1b45b60d11d802dc",
       "declarations": [
         null
       ],
@@ -7453,6 +7545,7 @@
         "./agent-tools.js",
         "./agents.js",
         "./boundaries.js",
+        "./card-render.js",
         "./changes.js",
         "./concurrency.js",
         "./config.js",
@@ -7476,7 +7569,7 @@
       ],
       "path": "src/generator.js",
       "semanticBytes": 476,
-      "sourceBytes": 24372
+      "sourceBytes": 23517
     },
     {
       "blocks": [
@@ -10405,16 +10498,16 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "bea9064cf9b1f9c4a1bbda8409df58264fd7443113ace5ee60d419b5ce5eee1b",
+      "contentHash": "593ff887ed5e478381db217b6abf99a065ced01676da0445a0d728aae24b8881",
       "declarations": [
         null
       ],
       "imports": [
         "./abort.js",
         "./bounded-selection.js",
+        "./card-render.js",
         "./code-metadata.js",
         "./config.js",
-        "./generator.js",
         "./graph.js",
         "./inverted-index.js",
         "./navigation-ref.js",
@@ -10428,7 +10521,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 42992
+      "sourceBytes": 42994
     },
     {
       "blocks": [
@@ -11964,7 +12057,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "6a8a8f30376504bac13b988ab4351a06ebd4664592d97e4b70b234d98b39f77d",
+      "contentHash": "4f9d5fbc3b830b0315298145d8ca60dc47cc62e199b30f6ddfdf2aa38a2943e1",
       "declarations": [],
       "imports": [
         "../src/agents.js",
@@ -11972,6 +12065,7 @@
         "../src/evaluation.js",
         "../src/files.js",
         "../src/generator.js",
+        "../src/index.js",
         "../src/initializer.js",
         "../src/project.js",
         "../src/search.js",
@@ -11983,7 +12077,7 @@
       ],
       "path": "tests/integration.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 13611
+      "sourceBytes": 14668
     },
     {
       "blocks": [],

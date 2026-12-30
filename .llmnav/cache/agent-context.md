@@ -27,7 +27,7 @@ Keep semantic IDs stable across moves and renames.
 * llmnav.failure: .llmnav/cache/modules/llmnav.failure.txt (1 cards)
 * llmnav.graph: .llmnav/cache/modules/llmnav.graph.txt (2 cards)
 * llmnav.handoff: .llmnav/cache/modules/llmnav.handoff.txt (1 cards)
-* llmnav.index: .llmnav/cache/modules/llmnav.index.txt (6 cards)
+* llmnav.index: .llmnav/cache/modules/llmnav.index.txt (7 cards)
 * llmnav.merge: .llmnav/cache/modules/llmnav.merge.txt (1 cards)
 * llmnav.project: .llmnav/cache/modules/llmnav.project.txt (4 cards)
 * llmnav.registry: .llmnav/cache/modules/llmnav.registry.txt (1 cards)

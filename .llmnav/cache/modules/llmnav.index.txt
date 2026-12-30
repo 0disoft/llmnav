@@ -36,3 +36,8 @@ role Split a compact search index into deterministic card-range artifacts withou
 owns search shard schema, card range partitioning, shard manifest
 excludes query ranking, source parsing
 rel workflow>llmnav.index.inverted, workflow>llmnav.index.generate
+
+@llmnav.index.render
+role Render semantic card text for catalogs and compact source locations for navigation.
+owns semantic card lines, compact card locations, signature display
+excludes cache generation, source parsing, query ranking

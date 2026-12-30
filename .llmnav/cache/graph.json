@@ -1151,6 +1151,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "1f08c67e1a38484de79dad452c83b728e9d556ed5bd2a6b8c0494a2572197c57",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.index.render"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "1e907c237195c33c5f014cb8deb65a221e312820f0e8f85e648ef30d034e7000",
       "kind": "imports",
       "provenance": {
@@ -3615,6 +3629,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.index.generate",
+      "id": "67b8195e53d20435cf9c7f9b3850b5aacedb242fd2060c72f0fd23a07b8806a4",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/generator.js",
+        "source": "src/generator.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.index.render"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.index.generate",
       "id": "8c0581d3571c70e09f471be4ff55e9a2532ac83046096c9909db384428b76c2d",
       "kind": "imports",
       "provenance": {
@@ -5069,20 +5097,6 @@
       "to": "llmnav/llmnav.graph.generate"
     },
     {
-      "confidence": 0.85,
-      "from": "llmnav/llmnav.search.query",
-      "id": "a50320bd2e4a0d9a70fca3d05c907b2c9ceaa0c76c576284952f7cc3cff00362",
-      "kind": "imports",
-      "provenance": {
-        "generator": "llmnav",
-        "line": null,
-        "path": "src/search.js",
-        "source": "src/search.js",
-        "type": "local-import"
-      },
-      "to": "llmnav/llmnav.index.generate"
-    },
-    {
       "confidence": 1,
       "from": "llmnav/llmnav.search.query",
       "id": "c8e1405432d844b5b38ade2b170ebe2cfef38997cfffe2979b8d1c539b0aee55",
@@ -5123,6 +5137,20 @@
         "type": "source-card"
       },
       "to": "llmnav/llmnav.index.inverted"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.search.query",
+      "id": "d36b3c0a376c0a381f4d3e70d5d52c119623d44f08b1816be6c847e2c4930d9f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/search.js",
+        "source": "src/search.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.index.render"
     },
     {
       "confidence": 0.85,
@@ -7561,6 +7589,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.index.render",
+      "location": {
+        "declarationLine": null,
+        "endLine": 8,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/card-render.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Render semantic card text for catalogs and compact source locations for navigation.",
+      "semanticId": "llmnav.index.render",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.index.search-shards",
       "location": {
         "declarationLine": null,
@@ -8441,11 +8491,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "db558bb9608221383968fcf1ed76b4c30e741df25874935d1fa361ac03e058e4",
+  "sourceHash": "960c89d46e43177b59e0645cdd610479ad9c041c432e44dcc79aed7118628601",
   "stats": {
-    "edgeCount": 449,
+    "edgeCount": 451,
     "importedIndexCount": 0,
-    "nodeCount": 95,
+    "nodeCount": 96,
     "unresolvedNodeCount": 0
   }
 }

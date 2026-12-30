@@ -18,7 +18,7 @@ import { throwIfAborted } from "./abort.js";
 import { loadConfig } from "./config.js";
 import { ID_MATCH_POLICY, SEARCH_LIMITS, SEARCH_RANK } from "./policy.js";
 import { resolveRegistryId, loadRegistry } from "./registry.js";
-import { renderCompactCard } from "./generator.js";
+import { renderCompactCard } from "./card-render.js";
 import { assertNoSymlinkTraversal, compareText, createTokenBudget, readText, sha256, stableJson, toPosix, truncateToTokenBudget } from "./util.js";
 import {
   buildInvertedIndex,
