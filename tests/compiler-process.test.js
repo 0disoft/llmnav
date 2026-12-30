@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { channel } from "node:diagnostics_channel";
 import { getEventListeners } from "node:events";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -34,6 +35,31 @@ test("supported signals without listener removal cannot crash subprocess consume
   });
   assert.equal(result.status, 0, result.stderr || result.error?.message);
   assert.equal(result.stdout, "completed");
+});
+
+test("output pipe failures stop the compiler and reject with the original I/O error", async () => {
+  const children = channel("child_process");
+  for (const stream of ["stdout", "stderr"]) {
+    const failure = Object.assign(new Error("pipe read failed"), { code: "EIO" });
+    const controller = new AbortController();
+    let child;
+    const inject = event => {
+      child = event.process;
+      child.once("spawn", () => child[stream].destroy(failure));
+    };
+    children.subscribe(inject);
+    try {
+      const pending = runCompiler(process.execPath, ["-e", "setTimeout(() => {}, 10000)"], {
+        signal: controller.signal, timeoutMs: 3000,
+      });
+      await assert.rejects(pending, error => error === failure);
+      assert.ok(child.signalCode !== null || child.exitCode !== null);
+      assert.equal(child.killed, true);
+      assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+    } finally {
+      children.unsubscribe(inject);
+    }
+  }
 });
 
 test("compiler diagnostics retain the same UTF-16 prefix at and beyond the cap", async () => {

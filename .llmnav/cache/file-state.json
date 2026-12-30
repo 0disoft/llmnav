@@ -3456,7 +3456,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "46841c47ec5289c817fb94f79b5c003e21282cdc3116b3c047fea8b8b2dcb291",
+      "contentHash": "6ac4487f44de8f2edcde8f3f278ff9afc553b76ac8bf56a250c8d911e744cd64",
       "declarations": [
         null
       ],
@@ -3466,7 +3466,7 @@
       ],
       "path": "src/adapters/process.js",
       "semanticBytes": 521,
-      "sourceBytes": 3813
+      "sourceBytes": 3885
     },
     {
       "blocks": [
@@ -12197,12 +12197,13 @@
     },
     {
       "blocks": [],
-      "contentHash": "afeed13e8ce85f72366c5d413b4ce2ceb20565858e659a07073ac69bd9ad8c60",
+      "contentHash": "2f95eb2ef4ab9bdda12dd737e9c00ed6850c4fdcb143a6c1b92211b6e097658b",
       "declarations": [],
       "imports": [
         "../src/adapters/process.js",
         "node:assert/strict",
         "node:child_process",
+        "node:diagnostics_channel",
         "node:events",
         "node:fs/promises",
         "node:os",
@@ -12211,7 +12212,7 @@
       ],
       "path": "tests/compiler-process.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 8321
+      "sourceBytes": 9357
     },
     {
       "blocks": [],

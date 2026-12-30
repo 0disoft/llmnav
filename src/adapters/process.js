@@ -49,6 +49,8 @@ export async function runCompiler(command, args, options = {}) {
     options.signal?.addEventListener("abort", onAbort, { once: true });
     child.on("error", error => { failure ??= error; });
     child.stdin.on("error", error => { if (error.code !== "EPIPE") failure ??= error; });
+    child.stdout.on("error", stop);
+    child.stderr.on("error", stop);
     child.stdout.setEncoding("utf8");
     child.stderr.setEncoding("utf8");
     child.stdout.on("data", chunk => {
