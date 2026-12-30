@@ -313,13 +313,18 @@ function idCandidatePositions(prepared, normalizedQuery) {
 }
 
 async function loadProjectSnapshot(root, options = {}) {
+  return withProjectSnapshot(root, options, snapshot => snapshot);
+}
+
+// Keep generated inputs and lifecycle records pinned until an explicit selection is saved.
+export async function withProjectSnapshot(root, options, operation) {
   return withGenerationLock(root, async (lock) => {
     const data = await loadSearchDataLocked(root, lock, options);
     const registry = await loadRegistry(root, options);
     const prompt = options.withPromptBundle ? await loadPromptPrefixBundleLocked(root, lock) : null;
     const view = data.identity && !registry.errors.length ? sha256(stableJson([data.identity, registry.records])) : null;
-    return { ...data, view, root: path.resolve(root), cardsById: indexCardLookup(data.index),
-      registry, promptBundle: prompt?.bundle, generationHash: prompt?.generationHash };
+    return operation({ ...data, view, root: path.resolve(root), cardsById: indexCardLookup(data.index),
+      registry, promptBundle: prompt?.bundle, generationHash: prompt?.generationHash });
   }, options);
 }
 

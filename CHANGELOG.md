@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.1.0-alpha.1] — Unreleased
+
+* Add opt-in local selection receipts and explicit review of renamed, split, merged and retired modules. CLI and ESM can record a reviewed choice. MCP and provider-neutral hosts gain a read-only reselect tool. Existing schema 9 inputs and the operation envelope remain unchanged.
+
 ## [1.0.0-alpha.1] — Unreleased
 
 * Require a repository-qualified selection and view for CLI, ESM and agent show/context calls. Query results include refs. Resolve explicitly selects a current ID. Tool schema 9 keeps operation envelope 1. Regenerate navigation evidence before using the preview. See [migration](docs/migration.md).

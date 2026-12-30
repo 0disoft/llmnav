@@ -143,7 +143,7 @@ export function resolveRegistryId(registry, id) {
   }
 }
 
-function registryTargets(record) {
+export function registryTargets(record) {
   if (record?.state === "redirect" && record.to) return [record.to];
   return record?.state === "replaced" && Array.isArray(record.by) ? record.by : [];
 }

@@ -48,3 +48,24 @@ export async function fingerprintFile(root, file, options = {}) {
     return hash.digest("hex");
   } finally { await handle.close(); }
 }
+
+export async function readReceiptText(root, file, options, label = "Verification") {
+  throwIfAborted(options.signal);
+  const { absolute } = await evidencePath(root, file);
+  let handle;
+  try { handle = await open(absolute, "r"); }
+  catch (error) { if (error.code === "ENOENT") return null; throw error; }
+  try {
+    const chunks = []; let size = 0;
+    for (;;) {
+      throwIfAborted(options.signal);
+      const chunk = Buffer.alloc(16 * 1024);
+      const { bytesRead } = await handle.read(chunk, 0, chunk.length, null);
+      if (!bytesRead) break;
+      size += bytesRead;
+      if (size > 1024 * 1024) throw new RangeError(label + " receipt exceeds 1 MiB.");
+      chunks.push(chunk.subarray(0, bytesRead));
+    }
+    return Buffer.concat(chunks).toString("utf8");
+  } finally { await handle.close(); }
+}

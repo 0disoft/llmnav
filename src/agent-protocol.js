@@ -10,6 +10,7 @@ rel=workflow>llmnav.audit.coverage
 stability=contract
 */
 
+import { reviewSelection, validatePrevious } from "./selection.js";
 import { discoverProject } from "./discovery.js";
 import { loadProjectGraphInputs } from "./graph-input.js";
 import { scanProject } from "./project.js";
@@ -47,6 +48,7 @@ const OPERATIONS = new Map([
   ["llmnav_history", "history"],
   ["llmnav_query", "query"],
   ["llmnav_discover", "discover"],
+  ["llmnav_reselect", "reselect"],
   ["llmnav_resolve", "resolve"],
   ["llmnav_show", "show"],
   ["llmnav_context", "context"],
@@ -66,6 +68,7 @@ const OPERATION_HANDLERS = new Map([
     if (options.session) await verifySessionRef(root, options.session, ref, options);
     return { data: ref };
   }],
+  ["reselect", async (input, root, options) => ({ data: await reviewSelection(root, input.receipt ?? input.ref, options) })],
   ["show", handleShow],
   ["context", handleContext],
   ["check", handleCheck],
@@ -119,6 +122,15 @@ function resolveRequest(name, input) {
   const validationError = validateInput(definition.inputSchema, input);
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
+  }
+  if (operation === "reselect") {
+    try {
+      if (Object.hasOwn(input, "ref") === Object.hasOwn(input, "receipt")) throw new TypeError();
+      if (Object.hasOwn(input, "ref")) validateRef(input.ref);
+      else validatePrevious(input.receipt);
+    } catch {
+      return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, "Supply exactly one selection receipt or previous ref.") };
+    }
   }
   if (operation === "show" || operation === "context") {
     try { validateRef(input.ref); }

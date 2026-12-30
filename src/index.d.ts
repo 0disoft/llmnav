@@ -261,6 +261,38 @@ export class NavigationRefError extends Error {
   readonly reason: "invalid" | "unknown" | "stale";
   readonly exitCode: 1 | 2;
 }
+export interface SelectionEvidence {
+  ref: NavigationRef;
+  contract: Pick<LlmnavCard, "role" | "scope" | "stability" | "owns" | "excludes" | "invariant" | "effect" | "risk" | "rel">;
+  path: string;
+  bodyHash: string;
+}
+export interface SelectionReceipt {
+  receipt: string;
+  record: SelectionEvidence & { schemaVersion: 1; parentRef: NavigationRef | null; parentReceipt: string | null };
+}
+export interface SelectionReview {
+  previous: {
+    ref: NavigationRef;
+    receipt: string | null;
+    contract: SelectionEvidence["contract"] | null;
+    path: string | null;
+    bodyHash: string | null;
+  };
+  status: "review" | "cycle" | "unavailable";
+  split: boolean;
+  unavailable: { id: string; reason: "missing" | "retired" }[];
+  candidates: (SelectionEvidence & {
+    predecessors: string[];
+    changedFields: (keyof SelectionEvidence["contract"])[] | null;
+    moved: boolean | null;
+    bodyChanged: boolean | null;
+  })[];
+}
+export function rememberSelection(root: string, ref: NavigationRef, options?: GenerationLockOptions): Promise<SelectionReceipt>;
+export function reviewSelection(root: string, previous: NavigationRef | string, options?: GenerationLockOptions): Promise<SelectionReview>;
+export function reselectProjectRef(root: string, previous: NavigationRef | string, choice: NavigationRef, options?: GenerationLockOptions): Promise<SelectionReceipt>;
+
 export interface ProjectSearchResult extends SearchResult {
   ref: NavigationRef | null;
 }
@@ -347,7 +379,7 @@ export interface LlmnavConfig {
 
 export interface AgentToolDefinition {
   schemaVersion: 9;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover";
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect";
   description: string;
   inputSchema: {
     type: "object";
@@ -359,7 +391,7 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "resolve" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
   error: { code: string; message: string; data?: unknown } | null;

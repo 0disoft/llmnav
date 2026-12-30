@@ -1924,7 +1924,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "1c67b16a5624ccb31b71587fb4ffaab9f5cbb13a13a91ab41d27de16186a2cea",
+      "contentHash": "4233fadcd81ee6c8e03f4989584e903204c54776dd04ab78a5bcb816ac0186df",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -1935,7 +1935,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 11045
+      "sourceBytes": 11359
     },
     {
       "blocks": [],
@@ -3298,7 +3298,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ae2ffbf35f91dc750c6c1fe10689244220695d9a89626142c709a1a705bad389",
+      "contentHash": "7d8dfbed389318683c8193c7915e3d9c66690b3cd7aa33ade721a3d0a725f037",
       "declarations": [
         null
       ],
@@ -3316,12 +3316,13 @@
         "./project.js",
         "./query-source.js",
         "./search.js",
+        "./selection.js",
         "./validator.js",
         "./verification.js"
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 12919
+      "sourceBytes": 13566
     },
     {
       "blocks": [
@@ -3414,7 +3415,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "cd61df3288c9838589e9794576134a52ba7eb8176138c74e5f401e0e67be66b7",
+      "contentHash": "614ad9c42d5b7b8cd257cc0653d496aa1a980237d06ee03b153b36260366c871",
       "declarations": [
         null
       ],
@@ -3423,7 +3424,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 7233
+      "sourceBytes": 7504
     },
     {
       "blocks": [
@@ -3513,7 +3514,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7c3a4b7497e4f42d031fb0598ad310b640e82cf3eae49adcce9bb117f022c11d",
+      "contentHash": "be481f3f84ec197b9a9d798ad250488187880e3bd72f13a566db91bc92b1167f",
       "declarations": [
         null
       ],
@@ -3523,7 +3524,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 7400
+      "sourceBytes": 7660
     },
     {
       "blocks": [],
@@ -4110,7 +4111,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b3caa84896b3ef1777545b40a03a45eac90b3aa88e9af4ed5970415b88a537c3",
+      "contentHash": "939c4fc261319256abc61b6edea96dcf864f6f40cbc7a8c9dd156ea1dd805471",
       "declarations": [
         null
       ],
@@ -4138,6 +4139,7 @@
         "./prompt-bundle.js",
         "./sarif.js",
         "./search.js",
+        "./selection.js",
         "./spec.js",
         "./util.js",
         "./validator.js",
@@ -4146,7 +4148,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 30452
+      "sourceBytes": 33027
     },
     {
       "blocks": [
@@ -5319,7 +5321,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f0053b8fb83e3877814f3a320ad1f27f03411b86acc1274786e7e7430cc1ee93",
+      "contentHash": "ee178c035043c7527a2ee5ff9a8b0dd1410f77b83718095a0fdb93fd046e8dc6",
       "declarations": [
         null
       ],
@@ -5332,7 +5334,7 @@
       ],
       "path": "src/evidence-files.js",
       "semanticBytes": 472,
-      "sourceBytes": 2580
+      "sourceBytes": 3397
     },
     {
       "blocks": [
@@ -6157,18 +6159,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "958cbde23ba5cdbf144ba0ef786fab9d5b2b90086717da8534f22e3a0521cd10",
+      "contentHash": "bb86299ce68f66f76ee49cf8bea793b09b52104051c3dbc3fcd22653979da737",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 41691
+      "sourceBytes": 43098
     },
     {
       "blocks": [],
-      "contentHash": "38b105286a8dfa9cec7e95c7b555afad7bf33354b76b5ba308c1a686a444ffd3",
+      "contentHash": "c89ddb652723d6f2457e7cd2956e6364aae718f6ba48ef590580ac72c132c030",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -6206,6 +6208,7 @@
         "./sarif.js",
         "./search-shards.js",
         "./search.js",
+        "./selection.js",
         "./spec.js",
         "./tokenizer.js",
         "./transaction.js",
@@ -6214,7 +6217,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4447
+      "sourceBytes": 4536
     },
     {
       "blocks": [
@@ -6672,7 +6675,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "54b90f7b9ddb91c6f25e49465618b860addc8f07e686f07672ee4ac562f66dcf",
+      "contentHash": "aa1f2345db455e2ccd60302269c6dd42b473edefe41544eb963d4306186ab698",
       "declarations": [
         null
       ],
@@ -6694,7 +6697,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17589
+      "sourceBytes": 17630
     },
     {
       "blocks": [
@@ -7813,7 +7816,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "56f1dc8c89617e74abaca4924d28e3fc91ea4c488063adc11cc940519b4a497b",
+      "contentHash": "e92b9a2181dba2a86eae5a0443df6de106906d287e594be281b719ac71187e6e",
       "declarations": [
         null
       ],
@@ -7825,7 +7828,7 @@
       ],
       "path": "src/registry.js",
       "semanticBytes": 462,
-      "sourceBytes": 9524
+      "sourceBytes": 9531
     },
     {
       "blocks": [
@@ -8236,7 +8239,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "c0c06e7bf67c89f25bc840af8dd0776c6239cd6e8cbccbdfef95eea922d072a4",
+      "contentHash": "81367c4319d3e8cf05fc8d6cc857694296b68df1b5f2c6698d358cf143c64328",
       "declarations": [
         null
       ],
@@ -8259,7 +8262,127 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 41903
+      "sourceBytes": 42146
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "automatic replacement",
+              "editing registry records",
+              "source edits"
+            ],
+            "id": "llmnav.selection.review",
+            "invariant": [
+              "Only a caller-selected current candidate can become a child of a previous selection."
+            ],
+            "owns": [
+              "selection receipts",
+              "successor review",
+              "selection lineage"
+            ],
+            "rel": [
+              "workflow>llmnav.registry.ids",
+              "workflow>llmnav.search.reference"
+            ],
+            "risk": [],
+            "role": "Compare a saved selection with current replacement candidates before an explicit reselection.",
+            "scope": "module",
+            "search": [
+              "review replacement candidates",
+              "reselect a split module",
+              "remember selection"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 539,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.selection.review"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Compare a saved selection with current replacement candidates before an explicit reselection."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "selection receipts|successor review|selection lineage"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic replacement|editing registry records|source edits"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "review replacement candidates|reselect a split module|remember selection"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Only a caller-selected current candidate can become a child of a previous selection."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.registry.ids"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.search.reference"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/selection.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.selection.review\nrole=Compare a saved selection with current replacement candidates before an explicit reselection.\nowns=selection receipts|successor review|selection lineage\nexcludes=automatic replacement|editing registry records|source edits\nsearch=review replacement candidates|reselect a split module|remember selection\ninvariant=Only a caller-selected current candidate can become a child of a previous selection.\nrel=workflow>llmnav.registry.ids\nrel=workflow>llmnav.search.reference\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "f9a19b2f1e3486b8cfd0a828d150a81df1fb843ffb243eb58caf9b688aaf560a",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./registry.js",
+        "./search.js",
+        "./util.js"
+      ],
+      "path": "src/selection.js",
+      "semanticBytes": 539,
+      "sourceBytes": 6872
     },
     {
       "blocks": [],
@@ -8376,7 +8499,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "efe75b5d89fc2b93897edbdd2735d74e3ca316270312d05a4a0cb25ece61e6ec",
+      "contentHash": "cc94245d6bd181dfba96cf11a15d1e0f4a6bb29d01b048d621f59cbb589fdbe0",
       "declarations": [
         null
       ],
@@ -8812,12 +8935,11 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "69cdf6c15f32fcd300249ecdecac1c5e5e6abfadf8112615a19c22cb53e2fecc",
+      "contentHash": "7e2a60e848538f4bfd091b6d2a36720d00498c114148186a00ec6415d3fd6642",
       "declarations": [
         null
       ],
       "imports": [
-        "./abort.js",
         "./concurrency.js",
         "./evidence-files.js",
         "./util.js",
@@ -8826,7 +8948,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 9974
+      "sourceBytes": 9150
     },
     {
       "blocks": [],
@@ -8910,7 +9032,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "3332775e29af48ddd94bd64952e65b781691ff2f32e81d3cc1d2fcb0072e9705",
+      "contentHash": "b51933af62deca7795fc50f76ce769463132c326ddd184758e314e8a55661d74",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -8925,7 +9047,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12839
+      "sourceBytes": 12862
     },
     {
       "blocks": [],
@@ -9018,7 +9140,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "372c70afdfffac18c75628e878b9f0a8b21d9cb1440af5d3326243c150f42395",
+      "contentHash": "557bb43a8aa006287aa068e404592b7708596dd6b9a84b01457a53076a3f6046",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -9033,7 +9155,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5590
+      "sourceBytes": 5613
     },
     {
       "blocks": [],
@@ -9609,7 +9731,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "7c40302458497049a445d9b451bf815205523fb8efc76a7d34c06c720d8f108d",
+      "contentHash": "75eb146c684ca64fb2f52538407a8eea9717527fbea7aaabbecd9fe54f5d1e78",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9632,7 +9754,7 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39429
+      "sourceBytes": 39448
     },
     {
       "blocks": [],
@@ -9802,7 +9924,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "6f33b19f5ccbf0190a1d73448590dcb400f05f1cea44b09a1b05783570f30707",
+      "contentHash": "069ff56d8147ff3fe0ba5b41c9627a36c444ec44e465bac7b2a378e2fe5c037d",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -9818,7 +9940,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4809
+      "sourceBytes": 4832
     },
     {
       "blocks": [],
@@ -9996,6 +10118,25 @@
       "path": "tests/search.test.js",
       "semanticBytes": 0,
       "sourceBytes": 13268
+    },
+    {
+      "blocks": [],
+      "contentHash": "2af8fb87d20a8fb7961ee3a668e8e147e7a884ba384be94813e9c37ec9a8ef6a",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "../src/mcp.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/selection.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 9830
     },
     {
       "blocks": [],

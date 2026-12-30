@@ -71,6 +71,10 @@ const DEFINITIONS = [
     sourceBudget: integerProperty("Total UTF-8 source bytes across results; excludes JSON metadata.", DISCOVERY_SOURCE_LIMITS.minimum, DISCOVERY_SOURCE_LIMITS.maximum, DISCOVERY_SOURCE_LIMITS.default),
     top: integerProperty("Maximum results.", SEARCH_LIMITS.top.minimum, SEARCH_LIMITS.top.maximum, SEARCH_LIMITS.top.default),
   }, ["task"]),
+  tool("llmnav_reselect", "Review current successors without choosing or saving. Supply a saved selection receipt or a previous ref, never both.", {
+    receipt: stringProperty("Local selection receipt ID from remember or reselect."),
+    ref: referenceProperty(),
+  }),
 ];
 
 export function getAgentToolDefinitions() {

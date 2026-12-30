@@ -1,5 +1,13 @@
 # Gradual migration
 
+## 1.1 selection history preview
+
+Regenerate the cache after upgrading. Keep `.llmnav/ids.jsonl` and the existing source cards intact. The selection commands only read lifecycle records. Existing 1.0 refs work as review inputs. A ref alone cannot restore an earlier role or constraint. To retain that evidence for future work, use `remember` while the ref still matches the current card.
+
+Keep `.llmnav/local/` out of version control. Save the returned receipt ID in the local handoff. Only explicitly saved selections persist under `.llmnav/local/selections/`. The records contain project details, have no automatic expiry, and are separate from generated caches. A local digest detects changes to stored bytes, not the identity of their author.
+
+To roll back, stop calling the selection commands and disable the optional review tool. Preserve or move the local selections directory for later use. Restore the 1.0 preview and regenerate its cache. No source, registry or verification receipt rewrite is necessary. The original ref still fails when stale. Removing a selection record prevents further comparison using that receipt.
+
 ## 1.0.0-alpha.1 selection preview
 
 The local preview enforces the proposed 1.0 lookup contract. Keep production hosts on the supported 0.x line until replacement calls have shipped there and both compatibility windows have elapsed (one subsequent minor release and 90 days). Do not promote this preview to latest. See [compatibility](compatibility.md) for the additional release gates.

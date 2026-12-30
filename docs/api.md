@@ -390,9 +390,30 @@ import { KEY_ORDER, EFFECT_KINDS, RISK_KINDS } from "llmnav/spec";
 
 Each query record requires a non-empty `query`. A positive case supplies at least one non-empty ID in `expected`; multiple IDs mean **any one** is an acceptable answer. A no-result case supplies `"expectNoResults": true` and omits `expected`. Recall@1, Recall@5, and MRR use only positive cases, while every no-result case must return zero cards for `status: "passed"`. At least one positive case is needed to pass. The current format does not require every listed ID to be found.
 
+## Selection history
+
+```js
+import { rememberSelection, reviewSelection, reselectProjectRef } from "llmnav";
+
+// At the time of selection, with a ref obtained from a project query.
+const saved = await rememberSelection(root, ref);
+
+// In a later session, pass the stored receipt ID.
+const report = await reviewSelection(root, saved.receipt);
+// The caller presents report.previous and report.candidates for review.
+// Only after explicit selection, pass the exact candidate ref the reviewer saw.
+const child = await reselectProjectRef(root, saved.receipt, reviewedCandidate.ref);
+```
+
+Only local cards with active registry records can be saved. A receipt includes the qualified ref, role, scope, stability, ownership, exclusions, invariants, effects, risks, semantic relations, relative path and body hash. Records are content-addressed. A new record preserves parentRef and parentReceipt. A raw previous ref carries no trusted historical contract. In that case contract, changedFields, moved and bodyChanged comparisons are null. These receipts describe a selection, never proof of reuse or a passing test.
+
+Review uses the latest generated snapshot and checks live inputs. It traverses registry redirects and replacements, deduplicates active terminal IDs and sorts them by ID. The report lists retired or missing terminals separately. A reachable cycle blocks the entire review. More than 64 distinct terminals stops review without returning a partial list. A candidate's predecessors are immediate incoming registry IDs. Multiple incoming IDs can indicate a merge or aliases. No inference authorizes an automatic handoff. A name reused in place is still reviewed against the old contract. Body hashes can cover a whole file.
+
+The additive schema 9 tool `llmnav_reselect` accepts exactly one of `{receipt}` or `{ref}`. It always previews and never writes receipts. Only the CLI and trusted ESM caller can save and confirm. All existing show/context checks remain in force.
+
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of ten schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of eleven schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";

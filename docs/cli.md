@@ -181,6 +181,26 @@ Before reading the cache, `query` waits for an active generation lock and then r
 
 Run `llmnav resolve <semantic-id> [--json]` to explicitly select a current local or qualified ID. For an existing search result use its selection directly. Text output supplies the qualified ID and the `--view` argument. JSON exposes `{repo,id,view}` on resolve and `ref` on each query hit. A null ref requires regeneration. For show and context, missing or malformed selection arguments exit 2. Stale or unverifiable selections exit 1. See [migration](migration.md).
 
+## `llmnav remember`
+
+Save the local card selected by query or resolve before switching tasks. Copy its qualified ID and view. The command checks the live source and prints a receipt ID. Saving identical evidence again returns the same receipt. Normal queries never save history.
+
+```sh
+llmnav remember <repo/id> --view <view> --json
+```
+
+## `llmnav reselect`
+
+```sh
+llmnav reselect <receipt> --json
+llmnav reselect <receipt> --choose <repo/id> --candidate-view <reviewed-view> --json
+llmnav reselect <repo/id> --view <old-view> --json
+```
+
+The first form only compares. Inspect the previous contract, changed fields, file move, body change and direct predecessors. A split can converge back to one candidate. Even a single redirect needs explicit confirmation. Copy both choice arguments from the same reviewed candidate. The second form records a new selection with its parent. If the candidate changed, inspect the new report before deciding. Use the last form for an older reference without a receipt. Historical details remain unknown, and an explicit choice can record only the parent ref.
+
+Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
+
 ## `llmnav show`
 
 ```sh
@@ -263,7 +283,7 @@ Prints the active source specification version, canonical key order, stability v
 llmnav tools [--json]
 ```
 
-Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history` and `verification`. Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
+Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history`, `verification` and `reselect`. Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
 
 ## `llmnav mcp`
 

@@ -39,6 +39,7 @@ test("publishes stable provider-neutral tool definitions", () => {
     "llmnav_explain",
     "llmnav_audit",
     "llmnav_discover",
+    "llmnav_reselect",
   ]);
   assert.ok(definitions.every((item) => item.schemaVersion === 9));
   const auditTool = definitions.find((item) => item.name === "llmnav_audit");

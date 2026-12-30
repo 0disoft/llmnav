@@ -24,6 +24,7 @@ import { scanProject } from "./project.js";
 import { countDiagnostics, validateProject } from "./validator.js";
 import { formatProject } from "./formatter.js";
 import { generateProject, renderCompactCard } from "./generator.js";
+import { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, resolveProjectRef, showProjectCard } from "./search.js";
 import { evaluateProject } from "./evaluation.js";
@@ -49,7 +50,7 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
   snapshot: new Set(["--root", "--json", "--output", "--complete-inputs"]),
@@ -64,6 +65,8 @@ const COMMAND_OPTIONS = Object.freeze({
   analyze: new Set(["--language", "--project", "--typescript", "--python", "--allow-errors", "--metadata", "--output", "--root", "--json"]),
   discover: new Set(["--precise", "--top", "--root", "--json", "--include-source", "--source-budget"]),
   query: new Set(["--top", "--root", "--json"]),
+  remember: new Set(["--view", "--root", "--json"]),
+  reselect: new Set(["--view", "--choose", "--candidate-view", "--root", "--json"]),
   resolve: new Set(["--root", "--json"]),
   show: new Set(["--view", "--root", "--json", "--metadata", "--members", "--top", "--offset", "--metadata-budget"]),
   context: new Set(["--view", "--depth", "--budget", "--max-edges", "--root", "--json"]),
@@ -142,6 +145,8 @@ export async function runCli(argv) {
       return runDiscover(root, args, json);
     case "query":
       return runQuery(root, args, json);
+    case "remember":
+    case "reselect":
     case "resolve":
     case "show":
     case "context":
@@ -326,6 +331,44 @@ function formatRef(ref) {
   return ref.repo + "/" + ref.id + " --view " + ref.view;
 }
 
+function parseSelection(qualified, view) {
+  const [repo, ...parts] = (qualified ?? "").split("/");
+  return validateRef({ repo, id: parts.join("/"), view });
+}
+
+function printReceipt(saved, json) {
+  if (json) console.log(JSON.stringify(saved, null, 2));
+  else console.log("receipt " + saved.receipt + "\n" + formatRef(saved.record.ref));
+  return 0;
+}
+
+async function runReselect(root, previous, args, json) {
+  const choose = getOption(args, "--choose");
+  const view = getOption(args, "--candidate-view");
+  if (choose !== undefined || view !== undefined) {
+    const choice = parseSelection(choose, view);
+    return printReceipt(await reselectProjectRef(root, previous, choice), json);
+  }
+  const report = await reviewSelection(root, previous);
+  if (json) console.log(JSON.stringify(report, null, 2));
+  else {
+    console.log(report.status + (report.split ? " (split)" : "") + " — no selection recorded");
+    console.log("previous " + formatRef(report.previous.ref));
+    if (report.previous.path) console.log(report.previous.path);
+    console.log(report.previous.contract ? JSON.stringify(report.previous.contract) : "Previous contract unknown.");
+    for (const item of report.unavailable) console.log(item.reason + " " + item.id);
+    for (const candidate of report.candidates) {
+      const { ref, path, changedFields } = candidate;
+      console.log(path + " " + JSON.stringify(candidate.contract));
+      if (candidate.predecessors.length) console.log("predecessors: " + candidate.predecessors.join(", "));
+      console.log("changed fields: " + (changedFields === null ? "unknown" : changedFields.join(", ") || "none"));
+      console.log("moved: " + candidate.moved + " body changed: " + candidate.bodyChanged);
+      console.log("--choose " + ref.repo + "/" + ref.id + " --candidate-view " + ref.view);
+    }
+  }
+  return report.status === "review" ? 0 : 1;
+}
+
 async function runSelection(command, root, args, json) {
   const ids = getPositionals(args);
   try {
@@ -335,8 +378,11 @@ async function runSelection(command, root, args, json) {
       console.log(json ? JSON.stringify(ref) : formatRef(ref));
       return 0;
     }
-    const [repo, ...parts] = ids[0].split("/");
-    const ref = validateRef({ repo, id: parts.join("/"), view: getOption(args, "--view") });
+    const view = getOption(args, "--view");
+    if (command === "reselect" && view === undefined) return await runReselect(root, ids[0], args, json);
+    const ref = parseSelection(ids[0], view);
+    if (command === "remember") return printReceipt(await rememberSelection(root, ref), json);
+    if (command === "reselect") return await runReselect(root, ref, args, json);
     return await (command === "show" ? runShow : runContext)(root, args, json, ref);
   } catch (error) {
     if (!(error instanceof NavigationRefError)) throw error;
@@ -361,7 +407,7 @@ async function runShow(root, args, json, ref) {
   if (json) console.log(JSON.stringify(result, null, 2));
   else {
     const resolvedId = result.card?.id ?? result.node?.key;
-    if (result.resolvedFrom) console.log(`resolved ${id} -> ${resolvedId}\n`);
+    if (result.resolvedFrom) console.log(`resolved ${ref.id} -> ${resolvedId}\n`);
     console.log(result.card ? renderCompactCard(result.card) : renderGraphNode(result.node));
     if (result.metadata) console.log(JSON.stringify(result.metadata));
   }
@@ -672,6 +718,8 @@ Usage
     TypeScript/JavaScript: [--project tsconfig.json] [--typescript path]; Python: [--python python3]
   llmnav discover "<text>" [--top <n>] [--include-source] [--source-budget <bytes>] [--root <path>] [--json]
   llmnav query "<task>" [--top ${SEARCH_LIMITS.top.default}]
+  llmnav remember <repo/id> --view <view> [--json]
+  llmnav reselect <receipt | repo/id --view view> [--choose <repo/id> --candidate-view <view>] [--json]
   llmnav resolve <semantic-id>
   llmnav show <repo/id> --view <view> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000]
   llmnav history <file> [--json]

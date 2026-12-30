@@ -38,8 +38,8 @@ const INTERNAL_ERROR = -32603;
 // The registry is included because active-ID merges rewrite it without a generation.
 const SESSION_CACHE_FILES = ["manifest.json", "index.json", "search-index.json", "graph.json"];
 
-// Live discovery and local evidence do not consume a navigation snapshot.
-const SESSION_INDEPENDENT_TOOLS = new Set(["llmnav_discover", "llmnav_history", "llmnav_verification"]);
+// Review reloads current registry and source under its own lock, without auto-generation.
+const SESSION_INDEPENDENT_TOOLS = new Set(["llmnav_discover", "llmnav_history", "llmnav_verification", "llmnav_reselect"]);
 
 export function createMcpServer(options = {}) {
   const root = options.root;
@@ -290,7 +290,7 @@ function toMcpTool(definition, autoGenerate) {
     name: definition.name,
     description: definition.description,
     inputSchema: definition.inputSchema,
-    // Session-independent reads never prepare an index. Other operations can write generated
+    // Session-independent reads never auto-generate an index. Other operations can write generated
     // cache files only when the host explicitly opts into automatic generation.
     annotations: {
       readOnlyHint: !autoGenerate || SESSION_INDEPENDENT_TOOLS.has(definition.name),

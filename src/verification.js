@@ -10,11 +10,10 @@ stability=contract
 */
 
 import path from "node:path";
-import { mkdir, open } from "node:fs/promises";
-import { evidencePath, fingerprintFile } from "./evidence-files.js";
+import { mkdir } from "node:fs/promises";
+import { evidencePath, fingerprintFile, readReceiptText } from "./evidence-files.js";
 import { atomicWrite, sha256, stableStringify } from "./util.js";
 import { mapWithConcurrency } from "./concurrency.js";
-import { throwIfAborted } from "./abort.js";
 
 const DIRECTORY = ".llmnav/local/verifications";
 const HASH = /^[a-f0-9]{64}$/u;
@@ -106,27 +105,6 @@ function context(value) {
   if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length > 32 || Object.entries(value).some(([key, item]) => !/^[a-zA-Z][a-zA-Z0-9_.-]{0,63}$/u.test(key) || typeof item !== "string" || item.length > 4000)) throw new TypeError("Verification context requires at most 32 short string fields.");
   return { ...value };
 }
-async function readReceiptText(root, file, options) {
-  throwIfAborted(options.signal);
-  const { absolute } = await evidencePath(root, file);
-  let handle;
-  try { handle = await open(absolute, "r"); }
-  catch (error) { if (error.code === "ENOENT") return null; throw error; }
-  try {
-    const chunks = []; let size = 0;
-    for (;;) {
-      throwIfAborted(options.signal);
-      const chunk = Buffer.alloc(16 * 1024);
-      const { bytesRead } = await handle.read(chunk, 0, chunk.length, null);
-      if (!bytesRead) break;
-      size += bytesRead;
-      if (size > 1024 * 1024) throw new RangeError("Verification receipt exceeds 1 MiB.");
-      chunks.push(chunk.subarray(0, bytesRead));
-    }
-    return Buffer.concat(chunks).toString("utf8");
-  } finally { await handle.close(); }
-}
-
 export async function readVerificationManifest(root, file, options = {}) {
   const text = await readReceiptText(root, file, options);
   if (text === null) throw new Error("Verification manifest is missing.");

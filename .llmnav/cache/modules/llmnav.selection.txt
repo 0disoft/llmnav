@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.selection
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.selection.review
+role Compare a saved selection with current replacement candidates before an explicit reselection.
+owns selection receipts, successor review, selection lineage
+excludes automatic replacement, editing registry records, source edits
+invariant Only a caller-selected current candidate can become a child of a previous selection.
+rel workflow>llmnav.registry.ids, workflow>llmnav.search.reference

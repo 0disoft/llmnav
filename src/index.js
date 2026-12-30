@@ -113,6 +113,7 @@ export {
   parseLlmnavBlocks,
 } from "./parser.js";
 export { scanProject } from "./project.js";
+export { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 export { NavigationRefError } from "./navigation-ref.js";
 export { ensureActiveIds, loadRegistry, mergeActiveIds, renderRegistryRecords, resolveRegistryId } from "./registry.js";
 export {

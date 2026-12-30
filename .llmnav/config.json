@@ -10,6 +10,12 @@
   },
   "coverageRules": [
     {
+      "match": ["src/selection.js"],
+      "name": "explicit selection history and replacement review",
+      "requiredFields": ["owns", "invariant"],
+      "scope": "module"
+    },
+    {
       "match": ["src/navigation-ref.js"],
       "name": "selection identity and source freshness",
       "requiredFields": ["owns", "invariant"],
