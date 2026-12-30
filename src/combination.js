@@ -19,7 +19,7 @@ import { checkLiveSources, selectedId, validateRef } from "./navigation-ref.js";
 import { readCombinationSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { compareText, sha256, stableJson } from "./util.js";
-import { captureVerificationSnapshot, getVerification } from "./verification.js";
+import { captureVerificationSnapshot, inspectVerification } from "./verification.js";
 
 const directory = ".llmnav/local/combinations/";
 const digest = value => sha256(stableJson(value));
@@ -129,8 +129,8 @@ async function verify(root, combination, verification, options) {
     ({ role, ref, files: Object.keys(sourceHashes) })) });
   const expected = stableJson(record);
   if (stableJson(await observe(root, rows, options)) !== expected) return null;
-  const test = await getVerification(root, verification, { signal: options.signal,
-    context: { combination }, details: true, metadataBudget: 64000 });
+  const test = await inspectVerification(root, verification, { signal: options.signal,
+    context: { combination } });
   if (test.applicability !== "matches" || test.outcome !== "passed" || !test.receipt ||
     stableJson(test.receipt.snapshot.sourceHashes) !== stableJson(consumer(record).sourceHashes)) return null;
   if (stableJson(await observe(root, rows, options)) !== expected) return null;

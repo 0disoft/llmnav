@@ -43,6 +43,16 @@ async function fixture(t) {
   return { root, write, git, cli, selection, ref, verify, before };
 }
 
+test("handoff coverage survives a verification larger than the public detail budget", async t => {
+  const { root, write, selection, ref, verify } = await fixture(t);
+  const verification = await verify("rate.txt", { command: Array(17).fill("x".repeat(3900)) });
+  const { receipt } = await recordHandoff(root, [{ title: "Fee", selection, ref, verification }]);
+  const step = async () => (await resumeHandoff(root, receipt)).steps[0];
+  assert.equal((await step()).status, "complete");
+  await write("rate.txt", "3");
+  assert.equal((await step()).status, "review");
+});
+
 test("a new process preserves verified steps, detects partial rollback and rechecks a different branch without edits", async t => {
   const { root, write, git, cli, selection, ref, verify, before } = await fixture(t);
   const steps = [

@@ -17,7 +17,7 @@ import { checkTest, loadPlan } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe, readPrevious } from "./selection.js";
 import { sha256, stableJson } from "./util.js";
-import { getVerification } from "./verification.js";
+import { inspectVerification } from "./verification.js";
 
 const directory = ".llmnav/local/handoffs";
 const hash = /^[a-f0-9]{64}$/u;
@@ -97,7 +97,7 @@ async function fromSelection(root, snapshot, step, options) {
   const previous = await readPrevious(root, selection, options);
   const target = describe(snapshot, selectedId(snapshot, ref));
   if (previous.ref.repo !== ref.repo || previous.ref.id !== ref.id) return { reason: "selection-mismatch" };
-  const test = await getVerification(root, verification, { signal: options.signal, details: true, metadataBudget: 64000,
+  const test = await inspectVerification(root, verification, { signal: options.signal,
     context: { selection, targetView: ref.view } });
   const sources = test.receipt?.snapshot.sourceHashes;
   const covered = sources && Object.hasOwn(sources, target.path);

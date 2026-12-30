@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "25d7d43449cd156b5feb07cb190edd6d20d27b8eb6d38e8b5c1bed959b701a5f",
-    ".llmnav/cache/cards.jsonl": "9580c7dff72282ee89f256b840d5beaede9c32cebed9b828de77e0d588510f2d",
-    ".llmnav/cache/file-state.json": "b5483baef1f249dfa680b3a88eec3fb6705e0bbeabbff754085bc67aa3774162",
+    ".llmnav/cache/cards.jsonl": "5370a1bf08b780cbdb910e07928fdceac97a94fc179bd98f78e46dfb834020f0",
+    ".llmnav/cache/file-state.json": "1b55d863f61c1ea63a41632b0782b035d847f2d7c8c16474824d8ceac619a72c",
     ".llmnav/cache/graph-state.json": "856dbeb495fb3fd77012cf34f4e60515b2c7f1efec92ec7442da7b0e4133561d",
     ".llmnav/cache/graph.json": "362cded30eb3ada3a37a198895c017918be28c5f432974ce3c49cc596d796fb5",
-    ".llmnav/cache/index.json": "127b13614a5501fa9425b9bd4dc4b8631a67f2eb4dee30d7e632fd2435ebfc6f",
+    ".llmnav/cache/index.json": "73bd379e51978a24228703d399bdd3a70cabd1bd84db5ebc1fd3271d2e699352",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -292,7 +292,7 @@
       ],
       [
         "src/combination.js",
-        "09b96cae45a829a351b8aa76434baaee1afbef57e5819e1989f16bbd16d92de9"
+        "39e4c30b2fdd76bfab97de5ccc5b3d9062bfa1476c169e892737176a7ae36470"
       ],
       [
         "src/concurrency.js",
@@ -380,7 +380,7 @@
       ],
       [
         "src/handoff.js",
-        "3e0ed6e4b90022dac869ed5e81b24b552b28388ceccabf116efdbdb04955fa6c"
+        "e41165f49c43307471f2a9062680ceeabdeaaf4af812312d9d66702ee9e9f4da"
       ],
       [
         "src/incremental.js",
@@ -456,7 +456,7 @@
       ],
       [
         "src/reuse.js",
-        "4075a62d58aafa5c946c74441b0c3aa327c5dd86ae1fafd62f803ab85a69c677"
+        "2475cd8210b27c8d314e21fceae5c193340aa9d636c6a55afefbd55cfa23b0f5"
       ],
       [
         "src/runtime.js",
@@ -504,7 +504,7 @@
       ],
       [
         "src/verification.js",
-        "a3f37f64d0140a0a423ed651e133b19ebf64cabd8ec30bb6a91c0cdba652d774"
+        "09bdf9a3d94ccd5133cea971bceffad94884c3f2dffdf3727366ab0e2d3e3e35"
       ],
       [
         "tests/abort-signal.test.js",
@@ -560,7 +560,7 @@
       ],
       [
         "tests/combination.test.js",
-        "32acb811f2c95bd24d2e1c235680ff898f14649f0f9b1e0ce3918ec80d97b959"
+        "51d604eeda0eeddd73b02a093079f90123d1dac36c26776bbe1b25e626ddc442"
       ],
       [
         "tests/compiler-process.test.js",
@@ -668,7 +668,7 @@
       ],
       [
         "tests/handoff.test.js",
-        "7e1281536c00b811bc14abe758d4faae029cd77466f721eb0158ff910c3adb6b"
+        "8caff834476bf60e5664d42b4bd10047e659f4814d451910f50dc91300c27754"
       ],
       [
         "tests/helpers/query-benchmark-worker.js",
@@ -796,7 +796,7 @@
       ],
       [
         "tests/reuse.test.js",
-        "c67ffce51570760e2e733fa630a33b287fc8863e2467e9da3c86050bda69f404"
+        "36f09ef7fa60878af09af8d889d0879a789992a4eff6ddd27d4981fcf7f308f4"
       ],
       [
         "tests/rust-isolation.test.js",
@@ -870,6 +870,6 @@
   "searchCardSetHash": "b96282a6093218b28c85c3c51d0d407b8f3785838122e45cfdd85b45b7e0e60f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "01928bfcec2604f817977eeba38b1d193b70105814aec0628b7fa191c6e6a0d8",
+  "sourceHash": "03030ec690fed94a3b394edc21853fcbcea1dfd9cd430d77eb4c8d23e17acbe3",
   "specVersion": "1"
 }

@@ -19,7 +19,7 @@ import { withProjectSnapshot } from "./search.js";
 import { describe, readPrevious } from "./selection.js";
 import { ID_PATTERN } from "./spec.js";
 import { normalizeNewlines, readSourceText, sha256, stableJson } from "./util.js";
-import { getVerification } from "./verification.js";
+import { inspectVerification } from "./verification.js";
 
 const HASH = /^[0-9a-f]{64}$/u;
 const DIRECTORY = ".llmnav/local/reuse/";
@@ -140,7 +140,7 @@ export async function loadPlan(root, id, options) {
 
 export async function checkTest(root, id, plan, after, options) {
   if (!id) return { id: null, status: "missing" };
-  const status = await getVerification(root, id, { signal: options.signal, details: true, metadataBudget: 64000,
+  const status = await inspectVerification(root, id, { signal: options.signal,
     context: { reusePlan: plan } });
   const sources = status.receipt?.snapshot.sourceHashes;
   const covered = sources && after.provider && [after.provider.path, after.target.path].every(file => Object.hasOwn(sources, file));

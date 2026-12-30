@@ -66,10 +66,21 @@ export async function recordVerification(root, input, options = {}) {
 }
 
 export async function getVerification(root, id, options = {}) {
-  if (typeof id !== "string" || !HASH.test(id)) throw new TypeError("Verification ID must be a SHA-256 hash.");
   const budget = options.metadataBudget ?? 4000;
   if (!Number.isSafeInteger(budget) || budget < 512 || budget > 64000) throw new RangeError("Verification metadataBudget must be 512 to 64000 bytes.");
   if (options.details !== undefined && typeof options.details !== "boolean") throw new TypeError("details must be a boolean.");
+  const { receipt, ...result } = await inspectVerification(root, id, options);
+  if (options.details && receipt) {
+    const requiredBytes = Buffer.byteLength(JSON.stringify({ ...result, receipt }));
+    if (requiredBytes <= budget) result.receipt = receipt;
+    else { result.detailsOmitted = true; result.requiredBytes = requiredBytes; }
+  }
+  return result;
+}
+
+// Internal decisions need verified input coverage even when the public details exceed the output budget.
+export async function inspectVerification(root, id, options) {
+  if (typeof id !== "string" || !HASH.test(id)) throw new TypeError("Verification ID must be a SHA-256 hash.");
   const text = await readReceiptText(root, `${DIRECTORY}/${id}.json`, options);
   if (text === null) return { schemaVersion: 1, id, status: "unknown", reason: "receipt-not-found", applicability: "unknown" };
   if (sha256(text) !== id) throw new Error("Verification receipt integrity mismatch.");
@@ -87,12 +98,7 @@ export async function getVerification(root, id, options = {}) {
     startedAt: receipt.startedAt, finishedAt: receipt.finishedAt, scope: receipt.snapshot.scope, sourceCount: Object.keys(receipt.snapshot.sourceHashes).length,
     sourceMatch: sources, environmentMatch, evidenceMatch,
     applicability: stale ? "stale" : receipt.snapshot.completeInputs && environmentMatch === "matches" && evidenceMatch === "matches" ? "matches" : "unknown" };
-  if (options.details) {
-    const requiredBytes = Buffer.byteLength(JSON.stringify({ ...result, receipt }));
-    if (requiredBytes <= budget) result.receipt = receipt;
-    else { result.detailsOmitted = true; result.requiredBytes = requiredBytes; }
-  }
-  return result;
+  return { ...result, receipt };
 }
 
 async function sourceMatch(root, hashes, options) {

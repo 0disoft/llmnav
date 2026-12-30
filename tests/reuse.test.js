@@ -57,6 +57,20 @@ async function fixture(t) {
   return { root, selection, plan, verify, original, cli, write, rebuild };
 }
 
+test("large verification records still require both provider and target coverage", async t => {
+  const { root, plan, write } = await fixture(t);
+  const reusePlan = await plan();
+  const ref = await resolveProjectRef(root, targetId);
+  await write("result.log", "pass");
+  for (const files of [["lib.js"], ["lib.js", "checkout.js"]]) {
+    const snapshot = await captureVerificationSnapshot(root, files, { completeInputs: true, context: { reusePlan } });
+    const { id } = await recordVerification(root, { snapshot, command: Array(17).fill("x".repeat(3900)),
+      outcome: "passed", evidence: ["result.log"] });
+    const report = await reviewReuse(root, { ref, plan: reusePlan, verification: id });
+    assert.equal(report.test.status, files.length === 2 ? "passed" : "unknown");
+  }
+});
+
 test("a real aliased compiler call needs a matching behavior test and binds both views", async t => {
   const { root, selection, verify, original, cli, write, rebuild } = await fixture(t);
   const { receipt: plan } = cli("reuse-plan", targetId, "--selection", selection, "--decision", "reuse",

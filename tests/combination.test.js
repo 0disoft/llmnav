@@ -45,6 +45,22 @@ async function fixture(t) {
   return { at, root, input, options, cli, verify };
 }
 
+test("joint verification uses complete source coverage without exposing oversized details", async t => {
+  const { at, root, input, options } = await fixture(t);
+  const { combination, snapshot } = await captureCombination(root, input, options);
+  await writeFile(at("shop", "large.log"), "pass");
+  const { id } = await recordVerification(root, { snapshot, command: Array(17).fill("x".repeat(3900)),
+    outcome: "passed", evidence: ["large.log"] });
+  const summary = await getVerification(root, id, { context: { combination }, details: true, metadataBudget: 64000 });
+  assert.equal(summary.applicability, "matches");
+  assert.equal(summary.detailsOmitted, true);
+  assert.equal(summary.receipt, undefined);
+  const { receipt } = await recordCombination(root, { combination, verification: id }, options);
+  assert.equal((await reviewCombination(root, receipt, options)).applicable, true);
+  await writeFile(at("shop", "large.log"), "changed");
+  assert.equal((await reviewCombination(root, receipt, options)).applicable, false);
+});
+
 test("sorted contract combination requires live inputs in all three repositories across CLI, ESM and MCP", async t => {
   const { at, root, input, options, cli, verify } = await fixture(t);
   await writeFile(at("host.json"), JSON.stringify(options.repositories));
