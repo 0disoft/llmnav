@@ -858,7 +858,7 @@
         "cache directory commit"
       ],
       "hashes": {
-        "body": "a9afe4f0254d53699482f83743ca29f0477e0a99f9793eea95e794816a010f89",
+        "body": "32c4ba7ddbba1275fc136f3587dd9533accf3e6d9256608f2c6b0a595f98e0fc",
         "semantic": "26e0abf92c39ff07a7eb622d795d5ecbc83c7704b7c1ed09cd3ad339e3c04865",
         "structure": "4533f320f5c701808b979357ece450b56bdbc35f1117a5d53a2556e684a33657"
       },
@@ -4953,6 +4953,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "92efad9ec1d2e4b79b8cb9827b3573e8a77edb0dbb386f0f386de937ecb7b17d",
+  "sourceHash": "5f90b082e3ddc2110bf28144f50ff235db2d3465eceb92201d4c64a4ec838c97",
   "specVersion": "1"
 }

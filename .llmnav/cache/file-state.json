@@ -7920,7 +7920,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a9afe4f0254d53699482f83743ca29f0477e0a99f9793eea95e794816a010f89",
+      "contentHash": "32c4ba7ddbba1275fc136f3587dd9533accf3e6d9256608f2c6b0a595f98e0fc",
       "declarations": [
         null
       ],
@@ -7939,7 +7939,7 @@
       ],
       "path": "src/incremental.js",
       "semanticBytes": 381,
-      "sourceBytes": 13427
+      "sourceBytes": 13596
     },
     {
       "blocks": [],
@@ -11791,11 +11791,12 @@
     },
     {
       "blocks": [],
-      "contentHash": "82e6bc35cf775d5ef78ecdf826a94a6f32aa1332dc37fe0e3fbba2d7306e0467",
+      "contentHash": "4f9887c63194604c719fa61ea6f18d7537fbae4f146c7121eedb059ca0656fc4",
       "declarations": [],
       "imports": [
         "../src/generator.js",
         "../src/incremental.js",
+        "../src/project.js",
         "../src/util.js",
         "./helpers/synthetic.js",
         "node:assert/strict",
@@ -11806,7 +11807,7 @@
       ],
       "path": "tests/incremental.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 10318
+      "sourceBytes": 11935
     },
     {
       "blocks": [],

@@ -4,7 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { generateProject } from "../src/generator.js";
-import { scanProjectIncremental, SOURCE_INDEXER_VERSION } from "../src/incremental.js";
+import { scanProject } from "../src/project.js";
+import { buildFileStateFromProject, scanProjectIncremental, SOURCE_INDEXER_VERSION } from "../src/incremental.js";
 import { sha256, stableStringify } from "../src/util.js";
 import { changeSyntheticCard, createSyntheticProject } from "./helpers/synthetic.js";
 
@@ -183,5 +184,38 @@ test("incremental generation serializes file state once and binds hints to the p
     assert.equal(stableStringify(scan.fileState), state);
     assert.deepEqual(scan.statHints, hints);
     assert.equal(scan.stats.reusedFilesByStat, 3);
+  }
+});
+
+test("incremental scans avoid copying private arrays but keep caller-owned records isolated", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-scan-ownership-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createSyntheticProject(root, { fileCount: 3, cardsPerFile: 5 });
+  const project = await scanProject(root);
+  const previousState = buildFileStateFromProject(project);
+  const original = stableStringify(previousState);
+  project.fileRecords[0].blocks[0].card.role = "Changed by caller.";
+  assert.equal(stableStringify(previousState), original);
+
+  const clone = globalThis.structuredClone;
+  for (const options of [{}, { previousState, useStatHints: false }]) {
+    let copies = 0;
+    let result;
+    try {
+      globalThis.structuredClone = (value, ...args) => {
+        if (Array.isArray(value) && (value[0]?.card?.id || value[0]?.bodyHash)) copies++;
+        return clone(value, ...args);
+      };
+      result = await scanProjectIncremental(root, options);
+    } finally {
+      globalThis.structuredClone = clone;
+    }
+    assert.equal(result.stats.parsedFiles, options.previousState ? 0 : 3);
+    assert.equal(result.stats.reusedFilesByHash, options.previousState ? 3 : 0);
+    assert.equal(copies, 0);
+    assert.equal(stableStringify(result.fileState), original);
+    result.fileState.files[0].blocks[0].card.role = "Changed after scan.";
+    result.fileState.files[0].declarations[0].symbol = "changed";
+    assert.equal(stableStringify(previousState), original);
   }
 });

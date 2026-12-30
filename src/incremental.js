@@ -216,7 +216,8 @@ export function buildFileStateFromProject(project) {
         sourceBytes: Buffer.byteLength(source),
         semanticBytes: fileRecord.blocks.reduce((sum, block) => sum + Buffer.byteLength(block.raw), 0),
         imports: fileRecord.imports,
-        blocks: fileRecord.blocks,
+        // This public conversion borrows blocks from the caller, unlike an incremental scan.
+        blocks: structuredClone(fileRecord.blocks),
         declarations,
       },
       fileRecord.relativePath,
@@ -279,8 +280,9 @@ function normalizeStateFile(file, relativePath) {
     sourceBytes: Number(file.sourceBytes),
     semanticBytes: Number(file.semanticBytes),
     imports: [...(file.imports ?? [])],
-    blocks: structuredClone(file.blocks ?? []),
-    declarations: structuredClone(file.declarations ?? []),
+    // Both the source parser and JSON.parse (including explicit previousState) produce private arrays.
+    blocks: file.blocks,
+    declarations: file.declarations,
   };
 }
 
