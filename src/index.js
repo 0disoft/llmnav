@@ -157,5 +157,6 @@ export { buildDecisionIndex, revalidateDecisions } from "./decisions.js";
 export { captureCombination, recordCombination, reviewCombination } from "./combination.js";
 export { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
 export { approveException, reviewException, revokeException } from "./exception.js";
+export { summarizeHandoff, findHandoffSummaries } from "./resume-summary.js";
 export { recordHandoff, importHandoff, resumeHandoff } from "./handoff.js";
 export { recordFailure, reviewFailure } from "./failure.js";

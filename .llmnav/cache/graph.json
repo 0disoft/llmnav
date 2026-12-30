@@ -1137,6 +1137,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "eac52552f6ca04ce595af11fc46151091ca4c06939535f4be46fbffce6f9421c",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.handoff.summary"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "4dedc2e12cc6a87d569763e42d1a938866f5719759306f2f16dcab0ff15014e5",
       "kind": "imports",
       "provenance": {
@@ -3524,6 +3538,188 @@
         "line": null,
         "path": "src/handoff.js",
         "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "001905399b19ac8ae8a8ca48ac838b07634462077539202ea2bdeb1e223362d4",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "421c9522b15493e1feda2f9b6971cbce5ae3ef836c839b0b5279e5aa8fd476dd",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "3123e26200965af3146466bf292e32a48043b6f14ad773ac2378fcf85a823cbd",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.revalidate"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "7125c6f0a7d5f0942b0a914e3074bd787ebd58d8544ff28198fbf3cd500600c4",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.decisions.revalidate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "54f426021fb29cd91d7db83983e0c928af71c92863e293e8bb8e1a716cb20d80",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.exception.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "2a6b934c3f2f10c8257e3e81f856d679533020d49734b6b75847477e3d272f83",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.failure.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "edaa630b1150fcdc4b74487de6da56b8df0db2d288b037d2ebce46896a7e9254",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "1cdac16a2814a9a8d6dfb7db1d1ab71a45f5a36934d2f439aedc2d7004a35c4b",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "85bcf245f8adc88da958d92dd3df0b26d01542a94a70f167739a1999e2df289a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.history.recall"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "b10b177b939e9496100a30a3e7d37e99f3c7675b6bd15fee45b4a44215a88e32",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.merge.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "176afbb18a0ce0dac5da649eaaeb5f9806ab3bd08b542ff20e15ea8be2813554",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "1f8c51b57ccd08a95348b220a0a2b75e52b59f91ba76eae731b57e0466a0cce7",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.summary",
+      "id": "666ae207cfc666cfc0d046ab737649996a0b5005b0c77e527d0c56270fec5cc0",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/resume-summary.js",
+        "source": "src/resume-summary.js",
         "type": "local-import"
       },
       "to": "llmnav/llmnav.support.abort"
@@ -8083,6 +8279,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.handoff.summary",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/resume-summary.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Group verified work and next actions for a new session with explicit supporting evidence.",
+      "semanticId": "llmnav.handoff.summary",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.history.recall",
       "location": {
         "declarationLine": null,
@@ -9139,11 +9357,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "a60499c311bf4ae3c7a47a2992eb3843dfc88c578954572cc42395276e902bf7",
+  "sourceHash": "f78af9bd7c658f5cf24ea72404e4bb215ffdbf1d3f6b29203dda5ec73c551436",
   "stats": {
-    "edgeCount": 491,
+    "edgeCount": 505,
     "importedIndexCount": 0,
-    "nodeCount": 100,
+    "nodeCount": 101,
     "unresolvedNodeCount": 0
   }
 }

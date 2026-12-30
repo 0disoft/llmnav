@@ -499,6 +499,8 @@ Pass `{decisionCache: createDecisionCache(), cacheScope: {principal, authority, 
 
 `recordHandoff(root, steps)` and `importHandoff(root, markdownPath)` return `{receipt, record}`. Pass the local receipt ID to `resumeHandoff(root, receipt)` for an ordered list in `steps`. Each item has `status` and `reason`. For ordinary steps, pass `{completeInputs: true, context: {selection, targetView: ref.view}}` when capturing all test inputs. See [handoff examples and limits](handoff.md).
 
+Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps into `complete`, `review` and `next`. Optional evidence is checked against the target. `findHandoffSummaries(root, ref)` returns a read-only `lookup` and up to three independently rechecked `summaries`. See [evidence fields](handoff.md).
+
 ## Failure review
 
 `recordFailure(root, {ref, plan, verification, approach, conditions, kind})` returns `{receipt, record}` for a reviewed failure. `reviewFailure(root, {ref, approach, conditions})` returns `{schemaVersion, advisory, retryAllowed, status, warnings}`. Each applicable warning includes the decision, selection and target refs, plan and verification IDs, kind and provenance. See [retry conditions](failure.md). These APIs never invoke commands from receipts.

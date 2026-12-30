@@ -1,4 +1,4 @@
-import { createDecisionCache, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
+import { summarizeHandoff, rememberSelection, recordHandoff, createDecisionCache, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
@@ -78,6 +78,15 @@ test("sorted contract combination requires live inputs in all three repositories
   const { receipt } = saved;
   const review = () => reviewCombination(root, receipt, options);
   const expected = await review();
+  const ref = input.members.find(member => member.role === "consumer").ref;
+  const { receipt: selection } = await rememberSelection(root, ref);
+  const handoff = await recordHandoff(root, [{ title: "Shop", ref, selection, verification }]);
+  const summary = repositories => summarizeHandoff(root, handoff.receipt, { evidence: { combination: receipt }, repositories });
+  assert.equal((await summary()).combination, null);
+  const linked = await summary(options.repositories);
+  assert.deepEqual(linked.combination, expected);
+  assert.deepEqual(linked.complete, []);
+  assert.ok(!JSON.stringify(linked).includes(root));
   const scope = await buildDecisionIndex(root, [{ kind: "combination", receipt }], options);
   assert.equal(scope.complete, true);
   assert.equal((await revalidateDecisions(root, scope.receipt, options)).checks.length, 0);
@@ -105,6 +114,7 @@ test("sorted contract combination requires live inputs in all three repositories
   assert.ok(!raw.includes("org/fees") && !raw.includes(root));
   for (const repo of ["fees", "tax"]) assert.ok(!(await readdir(at(repo, ".llmnav"))).includes("local"));
   await writeFile(at("fees", "version.txt"), "two");
+  assert.equal((await summary(options.repositories)).combination, null);
   const invalidated = await cached();
   assert.equal(invalidated.cache.reused, 0);
   assert.equal(invalidated.evidence[0].repo, "fees");

@@ -1,0 +1,137 @@
+/* llmnav/1 module
+id=llmnav.handoff.summary
+role=Group verified work and next actions for a new session with explicit supporting evidence.
+owns=handoff summaries|linked decision guidance|resume candidates
+excludes=automatic selection|task execution|approval renewal
+search=group verified work and next actions for a new session|remaining work summary
+invariant=Only live handoff checks can establish completion and secondary evidence never upgrades a step.
+rel=workflow>llmnav.handoff.resume
+rel=workflow>llmnav.decisions.revalidate
+stability=contract
+*/
+
+import { throwIfAborted } from "./abort.js";
+import { reviewCombination } from "./combination.js";
+import { readDecision } from "./decision-evidence.js";
+import { revalidateDecisions } from "./decisions.js";
+import { reviewException } from "./exception.js";
+import { reviewFailure } from "./failure.js";
+import { resumeHandoff } from "./handoff.js";
+import { reviewMerge } from "./merge.js";
+import { NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
+import { withProjectSnapshot } from "./search.js";
+import { recallRecords } from "./recall.js";
+
+const same = (a, b) => a && b && a.repo === b.repo && a.id === b.id && a.view === b.view;
+
+async function originalRefs(root, step, options) {
+  if (!step.report || step.targetRef) return step;
+  try {
+    const row = await readDecision(root, { kind: "reuse", receipt: step.report }, options);
+    return { ...step, targetRef: validateRef(row.after.target.ref), selectedRef: validateRef(row.selectedRef) };
+  } catch {
+    throwIfAborted(options.signal);
+    return step;
+  }
+}
+
+async function mergeEvidence(root, input, options) {
+  const report = await reviewMerge(root, input, options);
+  if (report.status !== "review") return null;
+  const exceptions = [];
+  for (const side of [report.left, report.right]) {
+    if (!side.exception) continue;
+    const { receipt, relation } = side.exception;
+    let status = "unknown";
+    if (side.state === "retained" && side.provider?.state === "retained") {
+      try {
+        const [consumer, provider] = await withProjectSnapshot(root, options, snapshot => {
+          selectedId(snapshot, report.ref);
+          return [side.ref, side.provider.ref].map(ref => selectionRef(snapshot, ref.repo, ref.id));
+        });
+        status = (await reviewException(root, { receipt, relation, consumer, provider }, options)).status;
+      } catch {
+        throwIfAborted(options.signal);
+      }
+    }
+    exceptions.push({ receipt, status, consumer: side.ref, provider: side.provider?.ref ?? null });
+  }
+  return { ref: report.ref, parents: report.parents, findings: report.findings, exceptions };
+}
+
+function reviewAction(step) {
+  if (step.reason === "duplicate-evidence") return "verify-separately";
+  if (step.reason === "selection-mismatch") return "reviewSelection";
+  if (step.reason === "failed" || (step.reason === "stale" && step.verification && step.targetRef)) return "rerun-tests";
+  if (step.reason === "stale") return "refresh-view";
+  return "review-evidence";
+}
+
+export async function summarizeHandoff(root, receipt, options = {}) {
+  const { evidence = {} } = options;
+  if (!evidence || typeof evidence !== "object" || Array.isArray(evidence) ||
+    Object.keys(evidence).some(key => !["scope", "failure", "merge", "combination"].includes(key))) {
+    throw new TypeError("Expected optional scope, failure, merge or combination evidence.");
+  }
+  const result = await resumeHandoff(root, receipt, options);
+  const steps = [];
+  for (const step of result.steps) steps.push(await originalRefs(root, step, options));
+  const targets = ref => steps.some(step => same(step.targetRef ?? step.ref, ref));
+  const summary = { schemaVersion: 1, advisory: true, receipt, complete: [], review: [], next: [],
+    guidance: [], warnings: [], merge: null, combination: null, unavailable: [] };
+  if (evidence.scope !== undefined) {
+    const checked = await revalidateDecisions(root, evidence.scope, { ...options, mode: "compare", explain: true, readOnly: true, decisionCache: undefined });
+    const key = "handoff:" + receipt;
+    if (![...checked.checks, ...checked.skipped].some(item => item.kind === "handoff" && item.receipt === receipt)) {
+      summary.unavailable.push("scope");
+    } else {
+      summary.guidance = checked.guidance.filter(row => row.decisions.includes(key))
+        .map(({ input, action }) => ({ scope: checked.receipt, input, action }));
+    }
+  }
+  if (evidence.failure !== undefined) {
+    const proposal = evidence.failure;
+    if (!proposal || Object.keys(proposal).some(key => !["ref", "approach", "conditions"].includes(key))) throw new TypeError("Invalid failure proposal.");
+    if (targets(validateRef(proposal.ref))) {
+      const checked = await reviewFailure(root, proposal, options);
+      if (checked.status === "warning") summary.warnings = checked.warnings;
+      if (["stale", "unknown"].includes(checked.status)) summary.unavailable.push("failure");
+    } else summary.unavailable.push("failure");
+  }
+  if (evidence.merge !== undefined) {
+    if (targets(validateRef(evidence.merge?.ref))) summary.merge = await mergeEvidence(root, evidence.merge, options);
+    if (!summary.merge) summary.unavailable.push("merge");
+  }
+  if (evidence.combination !== undefined) {
+    const checked = await reviewCombination(root, evidence.combination, options);
+    if (checked.applicable && checked.members.some(member => member.role === "consumer" && targets(member.ref))) {
+      summary.combination = checked;
+    } else summary.unavailable.push("combination");
+  }
+  for (const [index, step] of steps.entries()) {
+    const item = { position: index + 1, ...step };
+    const merge = summary.merge;
+    if (step.status === "pending") summary.next.push(item);
+    else if (merge && same(step.targetRef ?? step.ref, merge.ref) && merge.exceptions.some(entry => entry.status !== "applicable")) {
+      summary.review.push({ ...item, status: "review", reason: "exception-review", action: "human-review" });
+    } else if (step.status === "review") summary.review.push({ ...item, action: reviewAction(result.steps[index]) });
+    else summary.complete.push(item);
+  }
+  throwIfAborted(options.signal);
+  return summary;
+}
+
+export async function findHandoffSummaries(root, ref, options = {}) {
+  const lookup = await recallRecords(root, ref, { ...options, kind: "handoff", top: 3, rebuildIndex: false });
+  const summaries = [];
+  for (const candidate of lookup.candidates) {
+    try {
+      summaries.push(await summarizeHandoff(root, candidate.receipt, options));
+    } catch (error) {
+      throwIfAborted(options.signal);
+      if (!(error instanceof NavigationRefError)) throw error;
+      lookup.incomplete = true;
+    }
+  }
+  return { lookup, summaries };
+}

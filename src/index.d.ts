@@ -367,6 +367,30 @@ export function resumeHandoff(root: string, receipt: string, options?: Generatio
     selection?: string; ref?: NavigationRef; unverified?: true }>;
 }>;
 
+export interface HandoffEvidence {
+  scope?: string;
+  failure?: FailureProposal;
+  merge?: MergeInput;
+  combination?: string;
+}
+export type HandoffSummaryStep = Awaited<ReturnType<typeof resumeHandoff>>["steps"][number] & { position: number };
+export interface HandoffSummary {
+  schemaVersion: 1; advisory: true; receipt: string;
+  complete: HandoffSummaryStep[];
+  review: (HandoffSummaryStep & { action: string })[];
+  next: HandoffSummaryStep[];
+  guidance: { scope: string; input: string; action: string }[];
+  warnings: Awaited<ReturnType<typeof reviewFailure>>["warnings"];
+  merge: null | { ref: NavigationRef; parents: [string, string]; findings: MergeFinding[];
+    exceptions: { receipt: string; status: string; consumer: NavigationRef; provider: NavigationRef | null }[] };
+  combination: Extract<Awaited<ReturnType<typeof reviewCombination>>, { applicable: true }> | null;
+  unavailable: (keyof HandoffEvidence)[];
+}
+export function summarizeHandoff(root: string, receipt: string, options?: DecisionOptions & { evidence?: HandoffEvidence }): Promise<HandoffSummary>;
+export function findHandoffSummaries(root: string, ref: NavigationRef, options?: GenerationLockOptions): Promise<{
+  lookup: RecallResult; summaries: HandoffSummary[];
+}>;
+
 export interface FailureProposal { ref: NavigationRef; approach: string; conditions: string }
 export interface FailureRecord {
   schemaVersion: 1;

@@ -1,4 +1,4 @@
-import { buildDecisionIndex, revalidateDecisions } from "../src/index.js";
+import { recordHandoff, summarizeHandoff, rememberSelection, recordVerification, captureVerificationSnapshot, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -83,7 +83,24 @@ test("clean Git merge exposes parallel implementations, provider and exception d
   const scope = await buildDecisionIndex(root, [{ kind: "merge", receipt: saved.receipt }]);
   assert.equal(scope.complete, true);
   assert.equal((await revalidateDecisions(root, scope.receipt)).checks.length, 0);
+  const { receipt: selection } = await rememberSelection(root, input.ref);
+  const snapshot = await captureVerificationSnapshot(root, ["north.js"], { completeInputs: true,
+    context: { selection, targetView: input.ref.view } });
+  await write("branch.log", "test output");
+  const { id: verification } = await recordVerification(root, { snapshot, command: ["fixture"], outcome: "passed", evidence: ["branch.log"] });
+  const handoff = await recordHandoff(root, [{ title: "North", selection, ref: input.ref, verification }]);
+  const summary = now => summarizeHandoff(root, handoff.receipt, { evidence: { merge: input }, now });
+  assert.equal((await summarizeHandoff(root, handoff.receipt)).merge, null);
+  const current = await summary();
+  assert.deepEqual(current.merge.findings, report.findings);
+  assert.equal(current.merge.exceptions[0].status, "applicable");
+  assert.equal(current.complete.length, 1);
+  const expired = await summary(() => Date.parse("2100-01-01T00:00:00Z"));
+  assert.equal(expired.merge.exceptions[0].status, "expired");
+  assert.equal(expired.review[0].action, "human-review");
+  assert.deepEqual(expired.complete, []);
   await revokeException(root, report.left.exception.receipt);
+  assert.equal((await summary()).merge.exceptions[0].status, "revoked");
   const rechecked = await revalidateDecisions(root, scope.receipt);
   assert.equal(rechecked.mode, "compare");
   assert.equal(rechecked.checks[0].receipt, saved.receipt);

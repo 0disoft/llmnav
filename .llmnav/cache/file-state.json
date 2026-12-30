@@ -1039,7 +1039,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "73fa44072177e2794cfb3af57a88410eedb602a643227598eeb3f4214a8585ce",
+      "contentHash": "146fd00e1331ed64ad60df8e3ddc73b0921d3cb0d1b8ff60281d8b6337ca6d39",
       "declarations": [
         null
       ],
@@ -1050,7 +1050,7 @@
       ],
       "path": "benchmarks/handoff-evaluation.js",
       "semanticBytes": 481,
-      "sourceBytes": 2487
+      "sourceBytes": 3963
     },
     {
       "blocks": [
@@ -5392,7 +5392,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b702ac0d96d358d2589c6a135a27cd5581a32d4f5f501744643926df70792c13",
+      "contentHash": "e473b2fb597037ac2cb92a34eb874e92259e22cec965fc3be9bbb44388ada606",
       "declarations": [
         null
       ],
@@ -5427,6 +5427,7 @@
         "./policy.js",
         "./prompt-bundle.js",
         "./recall.js",
+        "./resume-summary.js",
         "./reuse-candidates.js",
         "./reuse.js",
         "./sarif.js",
@@ -5439,7 +5440,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 47664
+      "sourceBytes": 48637
     },
     {
       "blocks": [
@@ -8465,18 +8466,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "3597f9b0fc2eebf795694fbc6e48d5828b66a798fdd0a2d462a77b0baa020177",
+      "contentHash": "7350afdfbef7d068ed598c7b18945cdd97a68416a6b36076b854e8a9ee551019",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 56840
+      "sourceBytes": 58095
     },
     {
       "blocks": [],
-      "contentHash": "c43caa9f7891e4ee518478893c6a545385798425577d52f4c8d29ea5134369ea",
+      "contentHash": "2cc807cb4248d15ce9d9bd26fcbe68f7c422792bc6a60f307f9b540e9523b5e9",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -8519,6 +8520,7 @@
         "./read-operation.js",
         "./recall.js",
         "./registry.js",
+        "./resume-summary.js",
         "./reuse-candidates.js",
         "./reuse.js",
         "./runtime.js",
@@ -8534,7 +8536,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 5301
+      "sourceBytes": 5379
     },
     {
       "blocks": [
@@ -10420,6 +10422,131 @@
           "card": {
             "effect": [],
             "excludes": [
+              "automatic selection",
+              "task execution",
+              "approval renewal"
+            ],
+            "id": "llmnav.handoff.summary",
+            "invariant": [
+              "Only live handoff checks can establish completion and secondary evidence never upgrades a step."
+            ],
+            "owns": [
+              "handoff summaries",
+              "linked decision guidance",
+              "resume candidates"
+            ],
+            "rel": [
+              "workflow>llmnav.handoff.resume",
+              "workflow>llmnav.decisions.revalidate"
+            ],
+            "risk": [],
+            "role": "Group verified work and next actions for a new session with explicit supporting evidence.",
+            "scope": "module",
+            "search": [
+              "group verified work and next actions for a new session",
+              "remaining work summary"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 555,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.handoff.summary"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Group verified work and next actions for a new session with explicit supporting evidence."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "handoff summaries|linked decision guidance|resume candidates"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic selection|task execution|approval renewal"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "group verified work and next actions for a new session|remaining work summary"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Only live handoff checks can establish completion and secondary evidence never upgrades a step."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.handoff.resume"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.decisions.revalidate"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/resume-summary.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.handoff.summary\nrole=Group verified work and next actions for a new session with explicit supporting evidence.\nowns=handoff summaries|linked decision guidance|resume candidates\nexcludes=automatic selection|task execution|approval renewal\nsearch=group verified work and next actions for a new session|remaining work summary\ninvariant=Only live handoff checks can establish completion and secondary evidence never upgrades a step.\nrel=workflow>llmnav.handoff.resume\nrel=workflow>llmnav.decisions.revalidate\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "53919a526e6baea7ddfae180b370f976967efabbf0ddcb61f122ef36bb9acb7d",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./abort.js",
+        "./combination.js",
+        "./decision-evidence.js",
+        "./decisions.js",
+        "./exception.js",
+        "./failure.js",
+        "./handoff.js",
+        "./merge.js",
+        "./navigation-ref.js",
+        "./recall.js",
+        "./search.js"
+      ],
+      "path": "src/resume-summary.js",
+      "semanticBytes": 555,
+      "sourceBytes": 6786
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "automatic approval",
               "plan recording",
               "semantic equivalence proofs"
@@ -11346,7 +11473,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "8762cc474eb0cd6b1f0c0398a0e82b42dfdb8dac06ad1aa16fdc28d068f14107",
+      "contentHash": "8498c3f10d6d2aa9cf76529bba57f882b2859a20c3d0127dde8b580cfea9287f",
       "declarations": [
         null
       ],
@@ -12045,7 +12172,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b60154f5e3f949ab1e990db95deb7dd295677aeedcbf0b9b65468598379b10a1",
+      "contentHash": "529caba1a229893b67288b308f92c87c99b7ca5607de7dbc15597ed5d6940289",
       "declarations": [],
       "imports": [
         "../benchmarks/combination-evaluation.js",
@@ -12061,7 +12188,7 @@
       ],
       "path": "tests/combination.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 15287
+      "sourceBytes": 16033
     },
     {
       "blocks": [],
@@ -12554,7 +12681,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "eb031d0cd09d701c6c8ef9f2268fc5c1a6a20deeb64164f24d876c70d837116c",
+      "contentHash": "1f8bdf9c6e83c8557281d4c07adc1d98fe00d3d34cd4dc6d590d7ac05a56abb1",
       "declarations": [],
       "imports": [
         "../benchmarks/handoff-evaluation.js",
@@ -12563,11 +12690,11 @@
       ],
       "path": "tests/handoff-evaluation.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 1102
+      "sourceBytes": 2143
     },
     {
       "blocks": [],
-      "contentHash": "8caff834476bf60e5664d42b4bd10047e659f4814d451910f50dc91300c27754",
+      "contentHash": "d31e8605833828cb2cb3e6cf945041f9e44ea66c587a2fae82dd2d476b9b2e96",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12581,7 +12708,7 @@
       ],
       "path": "tests/handoff.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7874
+      "sourceBytes": 9240
     },
     {
       "blocks": [],
@@ -12782,7 +12909,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "13902d5926c54a0d999a0bf8181bff04180fecf3429bbe4148d4a0f8b9a60f94",
+      "contentHash": "1577f4552bdfef3305a03b69c75bcd12b631ee081a5c5e6ae7adf6263a5c0ffb",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12796,7 +12923,7 @@
       ],
       "path": "tests/merge.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 9415
+      "sourceBytes": 10740
     },
     {
       "blocks": [],
@@ -13132,9 +13259,10 @@
     },
     {
       "blocks": [],
-      "contentHash": "70b1e47b4f80ca6fe12f0fd4dcc172a83c49a47c6f70dc857c284f605de9b8b1",
+      "contentHash": "8ff36bc6b23ca7587c65c5e8c981c1825fa64b32cd2915b5e1ec352cb29669eb",
       "declarations": [],
       "imports": [
+        "../src/evidence-files.js",
         "../src/index.js",
         "node:assert/strict",
         "node:child_process",
@@ -13146,7 +13274,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 26650
+      "sourceBytes": 27850
     },
     {
       "blocks": [],

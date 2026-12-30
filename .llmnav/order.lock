@@ -98,3 +98,4 @@ llmnav.eval.pilot
 llmnav.history.recall
 llmnav.reuse.candidates
 llmnav.reuse.duplicates
+llmnav.handoff.summary

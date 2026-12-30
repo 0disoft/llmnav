@@ -47,7 +47,32 @@ export function evaluateHandoffs(rows) {
       candidate.falseComplete === 0 && candidate.reworked < baseline.reworked };
 }
 
+function median(rows, field) {
+  const values = rows.map(row => row[field].firstActionMs);
+  if (values.some(value => value !== null && (!Number.isFinite(value) || value < 0))) {
+    throw new TypeError("Supply non-negative firstActionMs or null when no valid action was observed.");
+  }
+  if (!values.length || values.includes(null)) return null;
+  values.sort((a, b) => a - b);
+  const middle = Math.floor(values.length / 2);
+  return values.length % 2 ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+}
+
+export function evaluateResumeStudy({ baselineVersion, candidateVersion, pairs }) {
+  if (![baselineVersion, candidateVersion].every(v => typeof v === "string" && v.trim()) || baselineVersion === candidateVersion) {
+    throw new TypeError("Supply distinct baseline and candidate versions.");
+  }
+  const report = evaluateHandoffs(pairs);
+  const before = median(pairs, "baseline"), after = median(pairs, "candidate");
+  const reworkReduction = report.baseline.reworked ? 1 - report.candidate.reworked / report.baseline.reworked : null;
+  const timeReduction = before > 0 && after !== null ? 1 - after / before : null;
+  return { ...report, baselineVersion, candidateVersion, pairs: pairs.length, medianFirstActionMs: { before, after },
+    reworkReduction, timeReduction, meetsPointTargets: report.meetsPointTargets &&
+      reworkReduction >= 0.30 && timeReduction >= 0.25 };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.length !== 3) throw new Error("Usage: node benchmarks/handoff-evaluation.js <paired-reviews.json>");
-  console.log(JSON.stringify(evaluateHandoffs(JSON.parse(await readFile(process.argv[2], "utf8"))), null, 2));
+  const input = JSON.parse(await readFile(process.argv[2], "utf8"));
+  console.log(JSON.stringify(Array.isArray(input) ? evaluateHandoffs(input) : evaluateResumeStudy(input), null, 2));
 }

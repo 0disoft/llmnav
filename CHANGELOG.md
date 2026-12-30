@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.19.0] — 2026-12-31
+
+* Add opt-in [handoff summaries](docs/handoff.md) with live checks, historical lookup and explicit evidence links. Original receipts, default resume output and MCP schema 9 are unchanged. The 1.18 optimization did not meet its performance gate.
+
 ## [1.17.0] — 2026-12-31
 
 * Request [revalidation guidance](docs/revalidation.md) with `revalidate --explain` or `explain: true` in ESM. Use `mcp --explain-revalidation` for MCP. Decision hashes and exit codes are unchanged.

@@ -74,3 +74,4 @@
 {"query":"recall previous decisions find receipt by semantic ID","expected":["llmnav.history.recall"]}
 {"query":"reuse candidates compare modules before coding","expected":["llmnav.reuse.candidates"]}
 {"query":"duplicate body scan copied function warnings","expected":["llmnav.reuse.duplicates"]}
+{"query":"group verified work and next actions for a new session","expected":["llmnav.handoff.summary"]}

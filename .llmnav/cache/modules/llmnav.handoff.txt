@@ -7,3 +7,10 @@ owns handoff receipts, unverified checklist import, remaining work
 excludes branch restoration, automatic edits, test execution
 invariant Only current selections with applicable positive evidence count as complete and imported claims always need review.
 rel workflow>llmnav.reuse.review, workflow>llmnav.evidence.verification
+
+@llmnav.handoff.summary
+role Group verified work and next actions for a new session with explicit supporting evidence.
+owns handoff summaries, linked decision guidance, resume candidates
+excludes automatic selection, task execution, approval renewal
+invariant Only live handoff checks can establish completion and secondary evidence never upgrades a step.
+rel workflow>llmnav.handoff.resume, workflow>llmnav.decisions.revalidate

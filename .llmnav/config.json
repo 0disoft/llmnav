@@ -48,7 +48,7 @@
       "scope": "module"
     },
     {
-      "match": ["src/handoff.js"],
+      "match": ["src/handoff.js", "src/resume-summary.js"],
       "name": "resume verified work across sessions",
       "requiredFields": ["owns", "invariant"],
       "scope": "module"

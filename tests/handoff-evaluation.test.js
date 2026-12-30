@@ -17,3 +17,23 @@ test("resume scoring requires all three cohorts, less rework, 90 percent success
   assert.throws(() => evaluateHandoffs([...rows, rows[1]]), TypeError);
   assert.throws(() => evaluateHandoffs([{ ...rows[0], candidate: {} }]), TypeError);
 });
+
+test("new-session comparisons require measurable rework and first action time", async () => {
+  const { evaluateResumeStudy } = await import("../benchmarks/handoff-evaluation.js");
+  const ok = { resumed: true, falseComplete: false, reworked: false };
+  const pairs = ["immediate", "partial", "branch", "branch"].map((scenario, i) => ({
+    caseId: String(i), scenario,
+    baseline: { ...ok, reworked: i === 0, firstActionMs: 40 },
+    candidate: { ...ok, firstActionMs: [10, 25, 35, 200][i] },
+  }));
+  const run = () => evaluateResumeStudy({ baselineVersion: "1.9.0", candidateVersion: "1.19.0", pairs });
+  assert.deepEqual(run().medianFirstActionMs, { before: 40, after: 30 });
+  assert.equal(run().meetsPointTargets, true);
+  pairs[1].candidate.firstActionMs = 26;
+  assert.equal(run().meetsPointTargets, false);
+  pairs[1].candidate.firstActionMs = null;
+  assert.equal(run().timeReduction, null);
+  assert.equal(run().meetsPointTargets, false);
+  pairs[0].baseline.reworked = false;
+  assert.equal(run().reworkReduction, null);
+});

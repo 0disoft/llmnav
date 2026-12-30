@@ -1,4 +1,4 @@
-import { recallRecords, findReuseCandidates, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
+import { summarizeHandoff, recallRecords, findReuseCandidates, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -117,6 +117,13 @@ test("a real aliased compiler call needs a matching behavior test and binds both
     { kind: "handoff", receipt: handoff.receipt }, { kind: "reuse", receipt: saved.receipt },
   ]);
   assert.equal(indexed.complete, true);
+  const { saveLocalRecord, receiptDirectories } = await import("../src/evidence-files.js");
+  const second = await saveLocalRecord(root, receiptDirectories.reuse, { ...saved.record, reason: "Same verification" }, {}, "Fixture");
+  const duplicate = await recordHandoff(root, [{ title: "First", report: saved.receipt }, { title: "Second", report: second.receipt }]);
+  const summary = await summarizeHandoff(root, duplicate.receipt);
+  assert.equal(summary.complete.length, 1);
+  assert.equal(summary.review[0].reason, "duplicate-evidence");
+  assert.equal(summary.review[0].action, "verify-separately");
   const resume = async () => (await resumeHandoff(root, handoff.receipt)).steps[0];
   assert.deepEqual((await resume()).selectedRef, original);
   assert.equal((await resume()).status, "complete");
@@ -244,6 +251,13 @@ test("failure warnings bind the exact proposal, pre/post refs and current caller
   assert.ok(!JSON.stringify(saved).includes(proposal.conditions));
   const expected = await review();
   assert.equal(expected.status, "warning");
+  const report = await recordReuse(root, { ref, plan, verification });
+  const handoff = await recordHandoff(root, [{ title: "Try fee", report: report.receipt }]);
+  const summary = failure => summarizeHandoff(root, handoff.receipt, { evidence: { failure } });
+  assert.deepEqual((await summary(proposal)).warnings, expected.warnings);
+  assert.deepEqual((await summary({ ...proposal, conditions: "amount-20.usd" })).warnings, []);
+  assert.deepEqual((await summary({ ...proposal, approach: "other" })).warnings, []);
+  assert.deepEqual((await summary(proposal)).complete, []);
   const task = "standard order charges";
   const { approach, conditions } = proposal;
   const preview = cli("reuse-candidates", targetId, task, "--approach", approach, "--conditions", conditions);

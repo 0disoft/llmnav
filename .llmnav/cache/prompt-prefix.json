@@ -41,7 +41,7 @@
     ],
     "volatileContextAfter": true
   },
-  "bundleHash": "bdbd42a5ca8ca20e2f2de0392005453b07a9be06109763b38cb2320e3ffce02f",
+  "bundleHash": "136136be469b50657c076ca0f7a3f4f29a36f3cbe8f8c1483a14422d60747c61",
   "partitions": [
     {
       "cacheBoundaryAfter": true,
@@ -226,10 +226,10 @@
     {
       "cacheBoundaryAfter": true,
       "cacheScope": "module",
-      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.handoff\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.handoff.resume\nrole Resume a local task list across sessions by checking each completed step against live files and verification evidence.\nowns handoff receipts, unverified checklist import, remaining work\nexcludes branch restoration, automatic edits, test execution\ninvariant Only current selections with applicable positive evidence count as complete and imported claims always need review.\nrel workflow>llmnav.reuse.review, workflow>llmnav.evidence.verification\n",
-      "contentHash": "1917bed4a5df64462d55861e120a7b18735d9b4be856438e21eb5c8528ae9be9",
+      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.handoff\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.handoff.resume\nrole Resume a local task list across sessions by checking each completed step against live files and verification evidence.\nowns handoff receipts, unverified checklist import, remaining work\nexcludes branch restoration, automatic edits, test execution\ninvariant Only current selections with applicable positive evidence count as complete and imported claims always need review.\nrel workflow>llmnav.reuse.review, workflow>llmnav.evidence.verification\n\n@llmnav.handoff.summary\nrole Group verified work and next actions for a new session with explicit supporting evidence.\nowns handoff summaries, linked decision guidance, resume candidates\nexcludes automatic selection, task execution, approval renewal\ninvariant Only live handoff checks can establish completion and secondary evidence never upgrades a step.\nrel workflow>llmnav.handoff.resume, workflow>llmnav.decisions.revalidate\n",
+      "contentHash": "1a85fdf1083d2779630e878258baeb8ccc32d2a70d979f6f77c93476146f808d",
       "contentType": "text/plain",
-      "estimatedTokens": 160,
+      "estimatedTokens": 268,
       "id": "module:llmnav.handoff"
     },
     {

@@ -20,6 +20,7 @@ import { buildDecisionIndex, revalidateDecisions } from "./decisions.js";
 import { captureCombination, recordCombination, reviewCombination } from "./combination.js";
 import { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
 import { approveException, reviewException, revokeException } from "./exception.js";
+import { summarizeHandoff, findHandoffSummaries } from "./resume-summary.js";
 import { recordHandoff, resumeHandoff, importHandoff, handoffId } from "./handoff.js";
 import { evidencePath, readReceiptText } from "./evidence-files.js";
 import { analyzeProject, writeAnalysis } from "./analysis.js";
@@ -83,7 +84,7 @@ const COMMAND_OPTIONS = Object.freeze({
   "exception-revoke": new Set(["--root", "--json"]),
   "exception-import": new Set(["--file", "--root", "--json"]),
   handoff: new Set(["--file", "--markdown", "--root", "--json"]),
-  resume: new Set(["--root", "--json"]),
+  resume: new Set(["--root", "--json", "--summary", "--view", "--file", "--repositories"]),
   snapshot: new Set(["--selection", "--view", "--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
   "record-verification": new Set(["--root", "--json", "--file"]),
   verification: new Set(["--root", "--json", "--details", "--metadata-budget"]),
@@ -246,7 +247,16 @@ export async function runCli(argv) {
     case "resume": {
       const ids = getPositionals(args);
       if (ids.length !== 1) throw usageError("resume requires one handoff receipt.");
-      console.log(JSON.stringify(await resumeHandoff(root, ids[0]), null, 2));
+      const summary = hasFlag(args, "--summary");
+      const view = getOption(args, "--view");
+      const file = getOption(args, "--file");
+      if (!summary && (file || view || hasFlag(args, "--repositories"))) throw usageError("Use --summary for lookup or additional evidence.");
+      if (view && (file || hasFlag(args, "--repositories"))) throw usageError("Select a handoff receipt before supplying evidence.");
+      const result = !summary ? await resumeHandoff(root, ids[0]) :
+        view ? await findHandoffSummaries(root, parseSelection(ids[0], view)) :
+          await summarizeHandoff(root, ids[0], { evidence: file ? await readCommandJson(root, file, "--file") : {},
+            repositories: await hostRepositories(args) });
+      console.log(JSON.stringify(result, null, 2));
       return 0;
     }
     case "snapshot": {
@@ -963,7 +973,8 @@ Usage
   llmnav exception-revoke <receipt>
   llmnav exception-import --file <list.md>
   llmnav handoff --file <steps.json|list.md> [--markdown] [--json]
-  llmnav resume <receipt> [--json]
+  llmnav resume <receipt> [--summary [--file <evidence.json>] [--repositories <absolute-file>]] [--json]
+  llmnav resume <repo/id> --view <view> --summary [--json]
   llmnav snapshot <file>... [--reuse-plan <id> | --selection <id> --view <view>] [--complete-inputs] [--output <snapshot.json>] [--json]
   llmnav record-verification --file <manifest.json> [--json]
   llmnav verification <receipt-id> [--details] [--metadata-budget 4000] [--json]

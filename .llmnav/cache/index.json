@@ -394,9 +394,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "b702ac0d96d358d2589c6a135a27cd5581a32d4f5f501744643926df70792c13",
+        "body": "e473b2fb597037ac2cb92a34eb874e92259e22cec965fc3be9bbb44388ada606",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "217489cb29490e695b72d380a3b02187d6daaa48d9fe90d8111dc443fe1b65f9"
+        "structure": "9b52218bad7a8c11b353ab4b155434ec9bb25435031b8733b2e899cfe3e7d3f9"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -430,6 +430,7 @@
         "./policy.js",
         "./prompt-bundle.js",
         "./recall.js",
+        "./resume-summary.js",
         "./reuse-candidates.js",
         "./reuse.js",
         "./sarif.js",
@@ -1946,7 +1947,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "8762cc474eb0cd6b1f0c0398a0e82b42dfdb8dac06ad1aa16fdc28d068f14107",
+        "body": "8498c3f10d6d2aa9cf76529bba57f882b2859a20c3d0127dde8b580cfea9287f",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -4246,7 +4247,7 @@
         "release approval"
       ],
       "hashes": {
-        "body": "73fa44072177e2794cfb3af57a88410eedb602a643227598eeb3f4214a8585ce",
+        "body": "146fd00e1331ed64ad60df8e3ddc73b0921d3cb0d1b8ff60281d8b6337ca6d39",
         "semantic": "d317823ace5426d305945aedbbe913288536e89ef4dd16d8f74efe9b3977958b",
         "structure": "b3fecda11644161be51af2fa2d64c19c057e4016d076c870aaca578dffe71137"
       },
@@ -5274,11 +5275,70 @@
         "changed implementation clones"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "automatic selection",
+        "task execution",
+        "approval renewal"
+      ],
+      "hashes": {
+        "body": "53919a526e6baea7ddfae180b370f976967efabbf0ddcb61f122ef36bb9acb7d",
+        "semantic": "db6233b1108d37770503f86c24758d51195a168431c8907b8cba21cab3767ce8",
+        "structure": "99ab8b8a5dc2c256f922e74286dd943dd280f5178b035a11a19198ed32339af2"
+      },
+      "id": "llmnav.handoff.summary",
+      "imports": [
+        "./abort.js",
+        "./combination.js",
+        "./decision-evidence.js",
+        "./decisions.js",
+        "./exception.js",
+        "./failure.js",
+        "./handoff.js",
+        "./merge.js",
+        "./navigation-ref.js",
+        "./recall.js",
+        "./search.js"
+      ],
+      "invariant": [
+        "Only live handoff checks can establish completion and secondary evidence never upgrades a step."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/resume-summary.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "handoff summaries",
+        "linked decision guidance",
+        "resume candidates"
+      ],
+      "rel": [
+        "workflow>llmnav.handoff.resume",
+        "workflow>llmnav.decisions.revalidate"
+      ],
+      "role": "Group verified work and next actions for a new session with explicit supporting evidence.",
+      "scope": "module",
+      "search": [
+        "group verified work and next actions for a new session",
+        "remaining work summary"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "dfa41bb32824c5ea0a386e5eb8c7aa021d4ed4640b21e5aca93ecf65a8f73a36"
+      "sha256": "b90a63318256413a478f100485fe41318a1ad6dfc3f4ba99f6aba4087b91bb95"
     },
     "exportedApi": {
       "count": 5,
@@ -5286,9 +5346,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.17.0",
+  "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "d5e0b518fddff0e35f07d06bdcf681005bd5d79ec7cd9b74f92cfecc9282885d",
+  "sourceHash": "2c3f33b2a368187f6eb778294cf9260b7b1ec1b01c779efb07d0d9b5c5ba30ff",
   "specVersion": "1"
 }

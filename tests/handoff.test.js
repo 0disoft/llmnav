@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { generateProject, resolveProjectRef, rememberSelection, recordVerification, recordHandoff,
-  importHandoff, resumeHandoff, executeAgentOperation } from "../src/index.js";
+  importHandoff, resumeHandoff, summarizeHandoff, findHandoffSummaries, buildDecisionIndex, executeAgentOperation } from "../src/index.js";
 
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-handoff-"));
@@ -73,7 +73,24 @@ test("a new process preserves verified steps, detects partial rollback and reche
   assert.deepEqual(initial, await resume());
   assert.deepEqual((await executeAgentOperation(root, "llmnav_resume", { receipt: saved.receipt })).data, initial);
   assert.deepEqual(await statuses(), ["complete", "complete", "review", "pending"]);
+  const summary = () => cli("resume", saved.receipt, "--summary");
+  const first = summary();
+  assert.deepEqual(first, await summarizeHandoff(root, saved.receipt));
+  assert.deepEqual(first.complete.map(step => step.position), [1, 2]);
+  assert.deepEqual(first.review.map(step => step.position), [3]);
+  assert.deepEqual(first.next.map(step => step.position), [4]);
+  assert.deepEqual(first.complete[0].selectedRef, before);
+  assert.deepEqual(first.complete[0].targetRef, ref);
+  const lookup = cli("resume", "shop/shop.fee", "--view", ref.view, "--summary");
+  assert.deepEqual(lookup, await findHandoffSummaries(root, ref));
+  assert.deepEqual(lookup.summaries, [first]);
+  const scope = await buildDecisionIndex(root, [{ kind: "handoff", receipt: saved.receipt }]);
+  await write("evidence.json", JSON.stringify({ scope: scope.receipt }));
   await write("rate.txt", "1");
+  const partial = cli("resume", saved.receipt, "--summary", "--file", "evidence.json");
+  assert.deepEqual(partial.complete.map(step => step.position), [2]);
+  assert.deepEqual(partial.guidance, [{ scope: scope.receipt, input: "file", action: "rerun-tests" }]);
+  assert.equal(partial.review[0].action, "rerun-tests");
   assert.deepEqual(await statuses(), ["review", "complete", "review", "pending"]);
   await write("rate.txt", "2");
   git("commit", "-qam", "fee update");
@@ -81,10 +98,13 @@ test("a new process preserves verified steps, detects partial rollback and reche
   assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
   await generateProject(root);
   assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
+  assert.deepEqual(summary().complete, []);
+  assert.equal(summary().review[0].action, "refresh-view");
   assert.equal(git("branch", "--show-current").trim(), "base");
   git("checkout", "-q", "work");
   await generateProject(root);
   assert.deepEqual(await statuses(), ["complete", "complete", "review", "pending"]);
+  assert.deepEqual(summary(), first);
   await write("fee.mjs", "export const fee = () => 3;\n");
   assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
   assert.equal(await readFile(path.join(root, "fee.mjs"), "utf8"), "export const fee = () => 3;\n");
