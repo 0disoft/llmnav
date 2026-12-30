@@ -184,6 +184,16 @@ test("forbidden calls, distinct implementations and extension have separate outc
   await rebuild();
   const review = async () => reviewReuse(root, { plan: id, ref: await resolveProjectRef(root, targetId), verification: await verify(id) });
   assert.equal((await review()).status, "forbidden-call");
+  await write("checkout.js", checkout("return typeof fee === 'function' ? Math.min(37, amount * 4) : 0;",
+    "import { fee } from './lib.js';\n"));
+  await rebuild();
+  const referenced = await review();
+  assert.equal(referenced.test.status, "passed");
+  assert.ok(referenced.after.graph.providerDefinitions > 0 && referenced.after.graph.targetDefinitions > 0);
+  assert.equal(referenced.after.graph.calls, 0);
+  assert.equal(referenced.after.graph.uncertainCalls, 0);
+  assert.ok(referenced.after.graph.references > 0);
+  assert.equal(referenced.status, "needs-review");
   await write("checkout.js", checkout("return Math.min(37, amount * 4);"));
   await rebuild();
   assert.equal((await review()).status, "separate-implementation");
