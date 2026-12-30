@@ -74,8 +74,9 @@ const targets = {
 };
 
 // Inspect bounded, known client entry points without copying command text or executing scripts.
-export async function clientWarnings(root) {
+export async function inspectClients(root) {
   const warnings = [];
+  let packageJson = null;
   const legacy = text => typeof text === "string" && text.split(/[&#|;\x60\r\n]/u).some(command =>
     /\bllmnav\s+(?:show|context)\s+\S/u.test(command) && !/--view(?:\s+|=)\S/u.test(command));
   for (const file of ["package.json", ".llmnav/AGENT_INSTRUCTIONS.md", ...Object.values(targets).map(([name]) => name)]) {
@@ -88,7 +89,8 @@ export async function clientWarnings(root) {
         continue;
       }
       const text = await readText(target);
-      const commands = file === "package.json" ? Object.values(JSON.parse(text)?.scripts ?? {}) :
+      if (file === "package.json") packageJson = JSON.parse(text);
+      const commands = file === "package.json" ? Object.values(packageJson?.scripts ?? {}) :
         text.split(START).slice(1).map(part => part.split(END)[0]);
       if (commands.some(legacy)) {
         warnings.push(file + " contains a possible ID-only lookup. Copy <repo/id> --view <view> from query or resolve. Update the client manually.");
@@ -97,7 +99,11 @@ export async function clientWarnings(root) {
       if (error.code !== "ENOENT") warnings.push(file + " could not be inspected. Check show/context clients manually.");
     }
   }
-  return warnings;
+  return { warnings, packageJson };
+}
+
+export async function clientWarnings(root) {
+  return (await inspectClients(root)).warnings;
 }
 
 async function planAgentInstructions(root, adapters) {

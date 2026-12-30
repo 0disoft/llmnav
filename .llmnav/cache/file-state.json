@@ -4586,7 +4586,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "60cdc0ed39f8094dd105c0090de22a09d0a8634a51377b5485362eaeb6b25dc3",
+      "contentHash": "239b3004d9c9c4e5c11051fcb46edf6b02ce398b5a1beb490f0e9fb60a510c99",
       "declarations": [
         null
       ],
@@ -4597,7 +4597,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 10694
+      "sourceBytes": 10895
     },
     {
       "blocks": [],
@@ -6699,7 +6699,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "53dbd17d748578ffe41508b01ad0bedfe3ff8106736c106b1421822046ea07be",
+      "contentHash": "161bc5e8340bd2a2edc24760d9b4bb7f9862f62eba99050c67e522d833e63b3a",
       "declarations": [
         null
       ],
@@ -6717,7 +6717,7 @@
       ],
       "path": "src/doctor.js",
       "semanticBytes": 485,
-      "sourceBytes": 6446
+      "sourceBytes": 6397
     },
     {
       "blocks": [
@@ -12930,7 +12930,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "0c33763fa454edcec680b97646e5abb0a307d40e4d14d204475a8797f18bbf0f",
+      "contentHash": "f1803dede261a4593819897612a180c87d341d69dd0119ed1598408b9dd3566b",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -12946,7 +12946,7 @@
       ],
       "path": "tests/migration.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7154
+      "sourceBytes": 8332
     },
     {
       "blocks": [],

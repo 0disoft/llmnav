@@ -9,7 +9,7 @@ rel=workflow>llmnav.index.generate
 stability=contract
 */
 
-import { clientWarnings } from "./agents.js";
+import { inspectClients } from "./agents.js";
 import { validNavigationInputs } from "./navigation-ref.js";
 import path from "node:path";
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
@@ -18,7 +18,7 @@ import { generateProject } from "./generator.js";
 import { usableFileState } from "./incremental.js";
 import { verifySearchIndex } from "./inverted-index.js";
 import { recoverGenerationTransaction } from "./transaction.js";
-import { readJson, readJsonSafe, readText, sha256 } from "./util.js";
+import { readJson, readText, sha256 } from "./util.js";
 
 export async function doctorProject(root, options = {}) {
   const checks = [];
@@ -114,8 +114,8 @@ export async function doctorProject(root, options = {}) {
       : fail("generated", `regenerate ${generated.changedFiles.join(", ") || "after fixing diagnostics"}`),
   );
 
-  for (const message of await clientWarnings(root)) checks.push(fail("navigation-client", message));
-  const packageJson = await readJsonSafe(path.join(root, "package.json"), null);
+  const { warnings, packageJson } = await inspectClients(root);
+  for (const message of warnings) checks.push(fail("navigation-client", message));
   if (packageJson?.name === "llmnav" && JSON.stringify(packageJson).includes("github.com/OWNER/")) {
     checks.push(fail("release", "replace OWNER in package.json before publishing"));
   }

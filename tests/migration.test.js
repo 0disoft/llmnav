@@ -35,6 +35,29 @@ test("client diagnostics isolate old commands and leave user files untouched", a
   assert.deepEqual((await migrateProject(root)).clientWarnings, []);
 });
 
+test("doctor only uses the manifest accepted by client inspection for release checks", async t => {
+  const root = await createProject(t, "manifest");
+  const manifest = path.join(root, "package.json");
+  const sample = JSON.stringify({ name: "llmnav", repository: "github.com/OWNER/example" });
+  await writeFile(manifest, sample);
+  const ordinary = await doctorProject(root);
+  assert.ok(ordinary.checks.some(check => check.name === "release" && !check.ok));
+  const assertRejected = async () => {
+    const { checks } = await doctorProject(root);
+    assert.ok(checks.some(check => check.name === "navigation-client" && !check.ok && check.message.includes("package.json")));
+    assert.equal(checks.some(check => check.name === "release"), false);
+  };
+  const external = await mkdtemp(path.join(os.tmpdir(), "llmnav-doctor-manifest-"));
+  t.after(() => rm(external, { recursive: true, force: true }));
+  const target = path.join(external, "example.json");
+  await rename(manifest, target);
+  await symlink(target, manifest, "file");
+  await assertRejected();
+  await rm(manifest);
+  await writeFile(manifest, sample.padEnd(1024 * 1024 + 1));
+  await assertRejected();
+});
+
 test("migration check reports incompatible generated formats without writing", async (context) => {
   const root = await createProject(context, "check");
   const statePath = path.join(root, ".llmnav", "cache", "file-state.json");

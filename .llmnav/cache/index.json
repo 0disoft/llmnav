@@ -348,7 +348,7 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "60cdc0ed39f8094dd105c0090de22a09d0a8634a51377b5485362eaeb6b25dc3",
+        "body": "239b3004d9c9c4e5c11051fcb46edf6b02ce398b5a1beb490f0e9fb60a510c99",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
         "structure": "62e268ed9d2dd21c68421c28b2731d9a84ff0f7a1b1bcd17b9bde4f90f1e7cc1"
       },
@@ -1679,7 +1679,7 @@
         "package publication"
       ],
       "hashes": {
-        "body": "53dbd17d748578ffe41508b01ad0bedfe3ff8106736c106b1421822046ea07be",
+        "body": "161bc5e8340bd2a2edc24760d9b4bb7f9862f62eba99050c67e522d833e63b3a",
         "semantic": "79dcec1cffe55f939095de489e1c4344383086fa5614b85991f7345f2a60ec90",
         "structure": "a92fb905478d24e43a9785449064901753ce97c843ee7b477e773f974cc3408d"
       },
@@ -5351,6 +5351,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "b4a0294ee7e689c85026e598ea560fe1d402d0fc27ddb1b5d7c562ce33f6a6dd",
+  "sourceHash": "48f2d73db71e1ad17f4ff22c18931004404dc93120d1463e45d39e270003fbba",
   "specVersion": "1"
 }

@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "cc0b25bc0b02b5c9ec06e736c70fa0b1c871b9d480a378680f3e7713c346ee23",
-    ".llmnav/cache/file-state.json": "70ea576eaf964dbfb2a5cb5f6123786b7a8eafa59f5fa4d958ffde4e375c8512",
+    ".llmnav/cache/cards.jsonl": "51c08f0e9f95ae75575fd19e9fcf0bc601ffd279a75970218eb7bf253d677a8d",
+    ".llmnav/cache/file-state.json": "073ea69f6afc73d35b2ba2d62a67f636f73a188ace7357760e9b7b97ef7198b4",
     ".llmnav/cache/graph-state.json": "bf72b9321f81a8da799a9c1400fcfd5962bb01a1c1fd0a67cea0a1f7ac82a86b",
     ".llmnav/cache/graph.json": "c01b59eaa401929b29502c30e0cb8b6cba9e6f4eff0464ffd4baed08da80dd9e",
-    ".llmnav/cache/index.json": "010ec750eeacf4ddb1229eb1452c791a4eec2f78cc62a43f19ca8db67f43c770",
+    ".llmnav/cache/index.json": "ce9d7dc997792d080ea14dde06ec44808c5135f4b3a8aba9b9c2a87a7481c6e8",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -273,7 +273,7 @@
       ],
       [
         "src/agents.js",
-        "60cdc0ed39f8094dd105c0090de22a09d0a8634a51377b5485362eaeb6b25dc3"
+        "239b3004d9c9c4e5c11051fcb46edf6b02ce398b5a1beb490f0e9fb60a510c99"
       ],
       [
         "src/analysis-languages.js",
@@ -353,7 +353,7 @@
       ],
       [
         "src/doctor.js",
-        "53dbd17d748578ffe41508b01ad0bedfe3ff8106736c106b1421822046ea07be"
+        "161bc5e8340bd2a2edc24760d9b4bb7f9862f62eba99050c67e522d833e63b3a"
       ],
       [
         "src/duplicates.js",
@@ -773,7 +773,7 @@
       ],
       [
         "tests/migration.test.js",
-        "0c33763fa454edcec680b97646e5abb0a307d40e4d14d204475a8797f18bbf0f"
+        "f1803dede261a4593819897612a180c87d341d69dd0119ed1598408b9dd3566b"
       ],
       [
         "tests/module-resolution.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "b4a0294ee7e689c85026e598ea560fe1d402d0fc27ddb1b5d7c562ce33f6a6dd",
+  "sourceHash": "48f2d73db71e1ad17f4ff22c18931004404dc93120d1463e45d39e270003fbba",
   "specVersion": "1"
 }
