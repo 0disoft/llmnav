@@ -94,3 +94,4 @@
 {"id":"llmnav.decisions.cache","state":"active"}
 {"id":"llmnav.project.check","state":"active"}
 {"id":"llmnav.index.render","state":"active"}
+{"id":"llmnav.eval.pilot","state":"active"}

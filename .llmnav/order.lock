@@ -94,3 +94,4 @@ llmnav.decisions.cache
 llmnav.eval.cache
 llmnav.project.check
 llmnav.index.render
+llmnav.eval.pilot

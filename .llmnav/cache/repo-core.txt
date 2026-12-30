@@ -331,3 +331,10 @@ role Check semantic cards and compiler graph inputs against the same project sca
 owns check diagnostics, check ordering, check counts
 excludes output formatting, session registry selection, cache generation
 rel workflow>llmnav.project.scan, workflow>llmnav.rules.validate, workflow>llmnav.graph.import
+
+@llmnav.eval.pilot
+role Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata.
+owns patch controls, blind review packets, pinned reference checkout
+excludes human adjudication, release approval
+invariant Each original must fail the new check and each reference patch must pass before trials start.
+rel workflow>llmnav.eval.reuse

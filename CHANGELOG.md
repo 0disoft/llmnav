@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.10.0] — 2026-12-31
+
+* Add a [paired reuse pilot](docs/reuse.md) for independent patch review, forbidden calls and repeated session work. Retain legacy 0.20.11 evaluation arrays. Runtime APIs and schemas are unchanged.
+
 ## [1.9.0] — 2026-12-30
 
 * Publish the 1.9.0-alpha.1 feature set on the default npm channel. No runtime API changes since that build.

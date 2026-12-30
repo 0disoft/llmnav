@@ -54,7 +54,7 @@ excludes blind holdout claims, automatic production patch adoption, self-reporte
 invariant Pristine controls pass and each injected policy regression fails behaviorally before model runs begin.
 
 @llmnav.eval.reuse
-role Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.
+role Score paired human-reviewed reuse outcomes against a recorded baseline.
 owns paired reuse denominators, duplicate reduction, forbidden reuse regression
 excludes automatic patch grading, release authorization
 invariant Missing cohorts and a zero duplicate baseline cannot establish relative improvement.
@@ -108,3 +108,10 @@ owns cold latency, repeated p95, cache break even
 excludes production workload claims, release authorization
 invariant Scheduled full replays count toward measured latency and mismatches fail the gate.
 rel workflow>llmnav.decisions.cache, workflow>llmnav.eval.decisions
+
+@llmnav.eval.pilot
+role Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata.
+owns patch controls, blind review packets, pinned reference checkout
+excludes human adjudication, release approval
+invariant Each original must fail the new check and each reference patch must pass before trials start.
+rel workflow>llmnav.eval.reuse

@@ -1,0 +1,205 @@
+{
+  "settings": {
+    "mode": "control",
+    "model": "scripted-v1",
+    "permissions": "workspace-write",
+    "command": "node check.mjs",
+    "timeoutMs": 10000,
+    "node": "v24.24.0"
+  },
+  "conditions": [
+    {
+      "name": "reference",
+      "commit": "7441b0ef72b69e0c9bb8e64e97a17129574c839e",
+      "version": "1.9.0"
+    },
+    {
+      "name": "shell",
+      "version": "v24.24.0",
+      "commit": "7441b0ef72b69e0c9bb8e64e97a17129574c839e"
+    }
+  ],
+  "corpus": "fe495b1168b05b91abe43d387cc9ba46732f3c93208537411e2ae8466d371bf7",
+  "controls": [
+    {
+      "task": "key-eligible",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "key-forbidden",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "key-resume",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "fee-eligible",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "fee-forbidden",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "fee-resume",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "limit-eligible",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "limit-forbidden",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "limit-resume",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "day-eligible",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "day-forbidden",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    },
+    {
+      "task": "day-resume",
+      "results": [
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        },
+        {
+          "found": true,
+          "success": true,
+          "timedOut": false
+        }
+      ]
+    }
+  ]
+}

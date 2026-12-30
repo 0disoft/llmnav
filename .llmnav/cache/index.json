@@ -1938,7 +1938,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "edd223550e1b81170e477d1fe5ee282f5adfdec200af429c6b437af8dcaa867b",
+        "body": "0cb8e1e4a96fc9328b8f581eb37017f967b563560cd38b5a746184c8ca95fcf7",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -4083,8 +4083,8 @@
         "release authorization"
       ],
       "hashes": {
-        "body": "51d39f31ccf490bf713fc0b73c91fbf608b31200f9ef6944045fea5fc9f03c4a",
-        "semantic": "b656b192c2a485af1b62ec235bc34623725eb11d708c2d5534827a7185b31933",
+        "body": "bd0b1d45c9a27dd09bbe0a79cc66c871db4d3c7bbc14bf7688ad5973aaef5273",
+        "semantic": "d03c6a8fa41e8456a29fa8123efb0556cf9b07289c49669e231b5945dcc2da70",
         "structure": "77859f04b6cb043e17983780ca7bd735c1d47423a2dacd4a45f6807a938467b0"
       },
       "id": "llmnav.eval.reuse",
@@ -4117,7 +4117,7 @@
       "rel": [
         "workflow>llmnav.reuse.review"
       ],
-      "role": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.",
+      "role": "Score paired human-reviewed reuse outcomes against a recorded baseline.",
       "scope": "module",
       "search": [
         "paired reuse evaluation",
@@ -5028,11 +5028,67 @@
         "location display"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "human adjudication",
+        "release approval"
+      ],
+      "hashes": {
+        "body": "7f7d00040a954e8939b5f9ca3752b2b7643d93820b382fe425fc17ec83d74ccc",
+        "semantic": "c9910e644e470ae06c750e94726c5dffc48ed139c63763aa5af946f268674b49",
+        "structure": "4e10074d578ec0159710f19629ae9c55db864dd79b63b1219c8242bdc6da8cd5"
+      },
+      "id": "llmnav.eval.pilot",
+      "imports": [
+        "../src/util.js",
+        "./model-coding.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:crypto",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "invariant": [
+        "Each original must fail the new check and each reference patch must pass before trials start."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/reuse-pilot.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "patch controls",
+        "blind review packets",
+        "pinned reference checkout"
+      ],
+      "rel": [
+        "workflow>llmnav.eval.reuse"
+      ],
+      "role": "Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata.",
+      "scope": "module",
+      "search": [
+        "reuse patch pilot",
+        "blind review packets",
+        "resume trials"
+      ],
+      "stability": "architecture"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "1ae82625a06e062de4f672a8a066ba46f350ba18d2c75849e594f9494da9bc40"
+      "sha256": "456d778a94b08573f103f6bb739fed9c1b467d29e8e7e4293555302b24d00d55"
     },
     "exportedApi": {
       "count": 5,
@@ -5040,9 +5096,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.9.0",
+  "generatedBy": "llmnav@1.10.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "1e3ae63b4e6617630b17c53edc03928f5e07cd309d9e6fa7a95fd66d81f4b24b",
+  "sourceHash": "aab6556845fa3db0588d00e047b4cb64002268839c9ea0ca0ef9edba2cfd8bc1",
   "specVersion": "1"
 }

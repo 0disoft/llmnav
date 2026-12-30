@@ -84,7 +84,7 @@
       "scope": "module"
     },
     {
-      "match": ["benchmarks/real-navigation.js", "benchmarks/serena-navigation.js", "benchmarks/model-coding.js", "benchmarks/code-metadata.js", "benchmarks/local-analysis.js", "benchmarks/policy-coding.js", "benchmarks/reuse-evaluation.js", "benchmarks/failure-evaluation.js", "benchmarks/handoff-evaluation.js", "benchmarks/exception-evaluation.js", "benchmarks/merge-evaluation.js", "benchmarks/combination-evaluation.js", "benchmarks/decision-revalidation.js", "benchmarks/decision-cache.js"],
+      "match": ["benchmarks/real-navigation.js", "benchmarks/serena-navigation.js", "benchmarks/model-coding.js", "benchmarks/code-metadata.js", "benchmarks/local-analysis.js", "benchmarks/policy-coding.js", "benchmarks/reuse-evaluation.js", "benchmarks/reuse-pilot.js", "benchmarks/failure-evaluation.js", "benchmarks/handoff-evaluation.js", "benchmarks/exception-evaluation.js", "benchmarks/merge-evaluation.js", "benchmarks/combination-evaluation.js", "benchmarks/decision-revalidation.js", "benchmarks/decision-cache.js"],
       "name": "real-source retrieval evaluation",
       "requiredFields": ["owns", "invariant"],
       "scope": "module"

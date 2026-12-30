@@ -2676,6 +2676,34 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.eval.pilot",
+      "id": "f5a13c0448af4cd3757d5e8d82fbc0eb12584502f00984f095a8dace74f21eac",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "benchmarks/reuse-pilot.js",
+        "source": "benchmarks/reuse-pilot.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.eval.model-coding"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.pilot",
+      "id": "55d70b0f839692c35c889895126ef399ffbfc15d5da184c0f55a618aae6fbf44",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/reuse-pilot.js",
+        "source": "benchmarks/reuse-pilot.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.eval.reuse"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.eval.policy-coding",
       "id": "17e3c439c635799224aee374e479bfda101b4a2a1965eac7cd8eeeafc02294cf",
       "kind": "imports",
@@ -7237,6 +7265,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.eval.pilot",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/reuse-pilot.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata.",
+      "semanticId": "llmnav.eval.pilot",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.eval.policy-coding",
       "location": {
         "declarationLine": null,
@@ -7296,7 +7346,7 @@
         "visibility": null
       },
       "repositoryId": "llmnav",
-      "role": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.",
+      "role": "Score paired human-reviewed reuse outcomes against a recorded baseline.",
       "semanticId": "llmnav.eval.reuse",
       "unresolved": false
     },
@@ -8491,11 +8541,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "960c89d46e43177b59e0645cdd610479ad9c041c432e44dcc79aed7118628601",
+  "sourceHash": "eae639631779d013f99fcd08237f83cc5c1a3499fb7837eefa1b9e986473f448",
   "stats": {
-    "edgeCount": 451,
+    "edgeCount": 453,
     "importedIndexCount": 0,
-    "nodeCount": 96,
+    "nodeCount": 97,
     "unresolvedNodeCount": 0
   }
 }

@@ -1690,7 +1690,7 @@
               "workflow>llmnav.reuse.review"
             ],
             "risk": [],
-            "role": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.",
+            "role": "Score paired human-reviewed reuse outcomes against a recorded baseline.",
             "scope": "module",
             "search": [
               "paired reuse evaluation",
@@ -1700,7 +1700,7 @@
             "stability": "contract",
             "unknown": []
           },
-          "end": 477,
+          "end": 476,
           "endLine": 10,
           "entries": [
             {
@@ -1713,7 +1713,7 @@
               "key": "role",
               "line": 3,
               "order": 1,
-              "value": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline."
+              "value": "Score paired human-reviewed reuse outcomes against a recorded baseline."
             },
             {
               "key": "owns",
@@ -1756,7 +1756,7 @@
           "indent": "",
           "newline": "\n",
           "prefix": null,
-          "raw": "/* llmnav/1 module\nid=llmnav.eval.reuse\nrole=Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.\nowns=paired reuse denominators|duplicate reduction|forbidden reuse regression\nexcludes=automatic patch grading|release authorization\nsearch=paired reuse evaluation|duplicate rate reduction|forbidden reuse rate\ninvariant=Missing cohorts and a zero duplicate baseline cannot establish relative improvement.\nrel=workflow>llmnav.reuse.review\nstability=contract\n*/",
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.reuse\nrole=Score paired human-reviewed reuse outcomes against a recorded baseline.\nowns=paired reuse denominators|duplicate reduction|forbidden reuse regression\nexcludes=automatic patch grading|release authorization\nsearch=paired reuse evaluation|duplicate rate reduction|forbidden reuse rate\ninvariant=Missing cohorts and a zero duplicate baseline cannot establish relative improvement.\nrel=workflow>llmnav.reuse.review\nstability=contract\n*/",
           "scope": "module",
           "specVersion": "1",
           "start": 0,
@@ -1765,7 +1765,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "51d39f31ccf490bf713fc0b73c91fbf608b31200f9ef6944045fea5fc9f03c4a",
+      "contentHash": "bd0b1d45c9a27dd09bbe0a79cc66c871db4d3c7bbc14bf7688ad5973aaef5273",
       "declarations": [
         null
       ],
@@ -1775,8 +1775,124 @@
         "node:url"
       ],
       "path": "benchmarks/reuse-evaluation.js",
-      "semanticBytes": 477,
-      "sourceBytes": 2914
+      "semanticBytes": 476,
+      "sourceBytes": 7608
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "human adjudication",
+              "release approval"
+            ],
+            "id": "llmnav.eval.pilot",
+            "invariant": [
+              "Each original must fail the new check and each reference patch must pass before trials start."
+            ],
+            "owns": [
+              "patch controls",
+              "blind review packets",
+              "pinned reference checkout"
+            ],
+            "rel": [
+              "workflow>llmnav.eval.reuse"
+            ],
+            "risk": [],
+            "role": "Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata.",
+            "scope": "module",
+            "search": [
+              "reuse patch pilot",
+              "blind review packets",
+              "resume trials"
+            ],
+            "stability": "architecture",
+            "unknown": []
+          },
+          "end": 480,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.pilot"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "patch controls|blind review packets|pinned reference checkout"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "human adjudication|release approval"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "reuse patch pilot|blind review packets|resume trials"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Each original must fail the new check and each reference patch must pass before trials start."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.eval.reuse"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "architecture"
+            }
+          ],
+          "filePath": "benchmarks/reuse-pilot.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.pilot\nrole=Run paired reuse and resume patch trials and isolate anonymous review packets from condition metadata.\nowns=patch controls|blind review packets|pinned reference checkout\nexcludes=human adjudication|release approval\nsearch=reuse patch pilot|blind review packets|resume trials\ninvariant=Each original must fail the new check and each reference patch must pass before trials start.\nrel=workflow>llmnav.eval.reuse\nstability=architecture\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "7f7d00040a954e8939b5f9ca3752b2b7643d93820b382fe425fc17ec83d74ccc",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "../src/util.js",
+        "./model-coding.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:crypto",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/reuse-pilot.js",
+      "semanticBytes": 480,
+      "sourceBytes": 10024
     },
     {
       "blocks": [],
@@ -10759,14 +10875,14 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "edd223550e1b81170e477d1fe5ee282f5adfdec200af429c6b437af8dcaa867b",
+      "contentHash": "0cb8e1e4a96fc9328b8f581eb37017f967b563560cd38b5a746184c8ca95fcf7",
       "declarations": [
         null
       ],
       "imports": [],
       "path": "src/spec.js",
       "semanticBytes": 507,
-      "sourceBytes": 5306
+      "sourceBytes": 5307
     },
     {
       "blocks": [
@@ -12469,16 +12585,19 @@
     },
     {
       "blocks": [],
-      "contentHash": "9bdef1fba3f7657b6357738f42c413bccfdc81013450260f4791d2feb98ede70",
+      "contentHash": "0b5cff3f1daa3a1d76800d7b4ed08ddf9ddf72b763a747d26311440110a2b501",
       "declarations": [],
       "imports": [
         "../benchmarks/reuse-evaluation.js",
+        "../benchmarks/reuse-pilot.js",
+        "../src/util.js",
         "node:assert/strict",
+        "node:fs/promises",
         "node:test"
       ],
       "path": "tests/reuse-evaluation.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 1488
+      "sourceBytes": 6276
     },
     {
       "blocks": [],
