@@ -384,6 +384,30 @@ export function reviewFailure(root: string, input: FailureProposal, options?: Ge
   warnings: (FailureRecord & { receipt: string; decision: ReuseIntent["decision"] })[];
 }>;
 
+export interface DuplicateLocation {
+  id: string | null;
+  path: string;
+  line: number;
+  symbol: string;
+  language: "javascript" | "typescript" | "go" | "rust" | "python";
+}
+export interface DuplicateReview {
+  schemaVersion: 1;
+  advisory: true;
+  repositoryId: string;
+  counts: { changed: number; compared: number; existing: number; unavailable: number };
+  excluded: { generated: number; testOrExample: number; delegation: number; short: number };
+  warnings: Array<{
+    target: DuplicateLocation & { id: string };
+    change: "added" | "modified";
+    matches: DuplicateLocation[];
+    total: number;
+  }>;
+}
+export function reviewDuplicates(root: string, options?: GenerationLockOptions & {
+  pythonCommand?: string;
+}): Promise<DuplicateReview>;
+
 export interface ReuseCandidate {
   ref: NavigationRef;
   path: string;

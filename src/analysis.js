@@ -60,7 +60,7 @@ export async function analyzeProject(root, options = {}) {
     counts: { definitions: graph.definitions.length, references: graph.references.length, cardBindings: graph.definitions.filter(item => cardIds.has(item.id)).length }, graph };
 }
 
-function createCardBindingLookup(records) {
+export function createCardBindingLookup(records) {
   const symbols = new Map(), modules = new Map();
   for (const record of records) {
     if (record.declaration) {

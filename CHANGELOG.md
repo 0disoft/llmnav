@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.15.0] — 2026-12-31
+
+* Add [duplicates](docs/cli.md#llmnav-duplicates) and `reviewDuplicates` for advisory change-scoped exact body comparisons. Python ranges require an explicit interpreter. Reuse decisions and MCP contracts are unchanged.
+
 ## [1.14.0] — 2026-12-31
 
 * Add `reuse-candidates` and `findReuseCandidates` to [review existing providers before editing](docs/reuse.md). Keep selection, plan recording and approval explicit.

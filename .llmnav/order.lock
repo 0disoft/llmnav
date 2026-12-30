@@ -97,3 +97,4 @@ llmnav.index.render
 llmnav.eval.pilot
 llmnav.history.recall
 llmnav.reuse.candidates
+llmnav.reuse.duplicates

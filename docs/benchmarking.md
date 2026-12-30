@@ -235,3 +235,9 @@ task legitimately requires broader structural analysis
 ```
 
 Only measured lexical failures justify adding a more complex retrieval layer.
+
+## Exact body controls
+
+With development dependencies installed, run `node benchmarks/duplicate-controls.js` from the repository checkout. The TypeScript parser selects 50 distinct JavaScript function bodies from this repository. For each, the benchmark creates a renamed exact copy and a similar variant with a changed literal, operator or call target. The originals form a generated baseline in an isolated directory. The functions are never executed.
+
+The result reports the corpus digest, number of comparisons, correct source matches, warnings on variants, precision and recall. These constructed controls test exact matching. They do not measure real-world duplicate intent. The release target of 90% precision and 70% recall on at least 50 independently reviewed copies and 50 independently reviewed near misses still requires a separate labeled sample.

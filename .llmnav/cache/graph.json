@@ -1263,6 +1263,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "f5f38a0efc5d01ae9a8e968f56eb0e02a04e253463e5cb6b86b81fdbffdbdfba",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.duplicates"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "863445c3def40b8e8ab29f98389b1b7af72f2b44f75cbebd3db5451c6ef45a2d",
       "kind": "imports",
       "provenance": {
@@ -5098,6 +5112,174 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "24bbea72311f253e684bd7857021314656dbc301794b3381eeda985546d48c8b",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.audit.coverage"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "682c0e028d1188bb58b22e6a59ce9e413f631b0c760c6330d074dc391c10d3d3",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.declaration.extract"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "938898cd78e1ef9ddc4a135d8ddb37dd9c01b9a0cd4c468e109d62c242f438e7",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.declaration.extract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "1e032d6cb29d0c55d975fb3d3a830672483011423560499ae4e42451fa166b53",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.index.changes"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "09e135cb617517356e18dae98bd40f6559fc69c07d2a1d47a5747ef85f8856d8",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.index.changes"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "01f0ae202492b2f3dbd68847163f2de4863f9547be26d667336d447e3671973a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.project.scan"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "f2aba92f3bcc76826871c1475dfc5372384994399a556df85794fff09ae6ad10",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.rules.validate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "0fd78b56f4f43bf32319f6a513243461b6ef53d69c7fc27ef411911920c5ea7d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "02bd0bf9efd61a77fe0537ad227a63ba2bb68c1cd2208e7f9756d2ea2a2f985a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.analyze"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "f2b69ffb1dc189b17f3e65aa44ae6ca6357a3a48ddc99cb9c2ead6401abb8b60",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.python"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "b334bde065ec05438fe6d43197da9ed61303c6546884edea3965148100231d52",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.structure.python"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "35bfade489f13722fd3575f1e3d4bef0bcb016718d2ec80857ebe33285fefa33",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.reuse.review",
       "id": "b0989bb799eb427284b5802a5ed15471b5aa08e8c0f3b732efdfb201467c9596",
       "kind": "imports",
@@ -8231,6 +8413,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.reuse.duplicates",
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/duplicates.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+      "semanticId": "llmnav.reuse.duplicates",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.reuse.review",
       "location": {
         "declarationLine": null,
@@ -8935,11 +9139,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "7d9850eb7dfdc5f168db0e708d6ef3f970b863e9f7e1896d02eb7288706492de",
+  "sourceHash": "a60499c311bf4ae3c7a47a2992eb3843dfc88c578954572cc42395276e902bf7",
   "stats": {
-    "edgeCount": 478,
+    "edgeCount": 491,
     "importedIndexCount": 0,
-    "nodeCount": 99,
+    "nodeCount": 100,
     "unresolvedNodeCount": 0
   }
 }

@@ -97,3 +97,4 @@
 {"id":"llmnav.eval.pilot","state":"active"}
 {"id":"llmnav.history.recall","state":"active"}
 {"id":"llmnav.reuse.candidates","state":"active"}
+{"id":"llmnav.reuse.duplicates","state":"active"}

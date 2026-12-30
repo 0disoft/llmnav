@@ -60,6 +60,10 @@ export function createDeclarationScanContext(source) {
 }
 
 export function findAttachedDeclaration(source, block, filePath, scanContext = createDeclarationScanContext(source)) {
+  return attach(source, block, filePath, scanContext);
+}
+
+function attach(source, block, filePath, scanContext, range) {
   if (block.scope !== "symbol") return null;
   const window = source.slice(block.end, block.end + DECLARATION_SCAN_POLICY.attachmentWindowCharacters);
   const skipped = skipTrivia(window);
@@ -77,7 +81,7 @@ export function findAttachedDeclaration(source, block, filePath, scanContext = c
     const declarationOffset = block.end + skipped;
     const signature = extractSignature(collapsed, language);
     const exported = isExportedDeclaration(language, match[1], signature);
-    const endOffset = findDeclarationEnd(source, declarationOffset, family, scanContext);
+    const endOffset = findDeclarationEnd(source, declarationOffset, family, scanContext, range);
     if (endOffset === null) return null;
     return {
       symbol: match[1],
@@ -98,7 +102,7 @@ export function findAttachedDeclaration(source, block, filePath, scanContext = c
 
 // Heuristic declaration discovery shares the same syntax, literal masking and
 // aggregate work budget as annotated declaration attachment. No source writes.
-export function extractSourceDeclarations(source, filePath) {
+export function extractSourceDeclarations(source, filePath, { bodyRanges = false } = {}) {
   const mask = buildLiteralMask(source, filePath);
   const extension = path.extname(filePath).toLowerCase();
   const patterns = DECLARATION_PATTERNS[languageFamily(extension)] ?? DECLARATION_PATTERNS.generic;
@@ -109,12 +113,13 @@ export function extractSourceDeclarations(source, filePath) {
     if (mask[offset] === 1) continue;
     const candidate = source.slice(offset, offset + DECLARATION_SCAN_POLICY.attachmentWindowCharacters);
     if (!patterns.some(definition => definition.pattern.test(candidate))) continue;
-    const declaration = findAttachedDeclaration(source, { scope: "symbol", end: offset }, filePath, scanContext);
+    const range = bodyRanges ? {} : undefined;
+    const declaration = attach(source, { scope: "symbol", end: offset }, filePath, scanContext, range);
     if (declaration) {
       const header = normalizeNewlines(source.slice(declaration.offset,
         Math.min(declaration.endOffset, declaration.offset + DECLARATION_SCAN_POLICY.attachmentWindowCharacters)))
         .split("\n").slice(0, DECLARATION_SCAN_POLICY.signatureLines).join(" ").replace(/\s+/gu, " ").trim();
-      declarations.push({ ...declaration, signature: extractSignature(header, declaration.language) });
+      declarations.push({ ...declaration, ...range, signature: extractSignature(header, declaration.language) });
     }
     if (scanContext.remainingScanUnits === 0) break;
   }
@@ -300,7 +305,7 @@ function extractGoReceiver(candidate) {
   return (parts.at(-1) ?? "").replace(/^\*+/u, "") || null;
 }
 
-function findDeclarationEnd(source, start, family, scanContext) {
+function findDeclarationEnd(source, start, family, scanContext, range) {
   if (family === "python") return findPythonDeclarationEnd(source, start, scanContext);
   let state = "normal";
   let escaped = false;
@@ -309,6 +314,7 @@ function findDeclarationEnd(source, start, family, scanContext) {
   let parentheses = 0;
   let brackets = 0;
   let openedBody = false;
+  let bodyStart = null;
 
   for (let index = start; index < source.length; index += 1) {
     if (!consumeDeclarationScan(scanContext)) return null;
@@ -369,13 +375,17 @@ function findDeclarationEnd(source, start, family, scanContext) {
     if (character === "]") brackets = Math.max(0, brackets - 1);
     if (character === "{") {
       braces += 1;
+      if (range && braces === 1 && parentheses === 0 && brackets === 0) bodyStart = index + 1;
       if (!openedBody && parentheses === 0 && brackets === 0) openedBody = true;
     } else if (character === "}" && braces > 0) {
       braces -= 1;
       if (!openedBody || braces !== 0) continue;
       const next = nextSignificantCharacter(source, index + 1, scanContext);
       if (next.exhausted) return null;
-      if (!DECLARATION_CONTINUATION_CHARACTERS.has(next.character)) return index + 1;
+      if (!DECLARATION_CONTINUATION_CHARACTERS.has(next.character)) {
+        if (range && bodyStart !== null) { range.bodyStart = bodyStart; range.bodyEnd = index; }
+        return index + 1;
+      }
       // This brace group closed a type annotation or an initializer, not the declaration body.
       index = next.offset - 1;
     } else if (character === ";" && braces === 0 && parentheses === 0 && brackets === 0) {

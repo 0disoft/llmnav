@@ -390,6 +390,19 @@ import { KEY_ORDER, EFFECT_KINDS, RISK_KINDS } from "llmnav/spec";
 
 Each query record requires a non-empty `query`. A positive case supplies at least one non-empty ID in `expected`; multiple IDs mean **any one** is an acceptable answer. A no-result case supplies `"expectNoResults": true` and omits `expected`. Recall@1, Recall@5, and MRR use only positive cases, while every no-result case must return zero cards for `status: "passed"`. At least one positive case is needed to pass. The current format does not require every listed ID to be found.
 
+## Review exact implementation copies
+
+```js
+import { reviewDuplicates } from "llmnav";
+
+const report = await reviewDuplicates(root);
+for (const { target, matches, total } of report.warnings) {
+  console.log(target.id, matches, total);
+}
+```
+
+The last generated index is the baseline. Run before the next generation. Pass `{ pythonCommand: "python3" }` to enable Python AST ranges. Check `counts.unavailable` for unsupported targets and `excluded` for filtered declarations. The comparison never writes reuse receipts or establishes a call. See [CLI behavior](cli.md#llmnav-duplicates).
+
 ## Compare reuse candidates
 
 ```js

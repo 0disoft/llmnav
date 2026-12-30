@@ -28,7 +28,7 @@ const SOURCE_EXTENSIONS = Object.freeze([
   ".ts", ".tsx", ".vue",
 ]);
 const UTILITY_NAME_PATTERN = /^(?:common|helpers?|shared|utils?)$/u;
-const NON_PRODUCTION_PATH_PATTERN = /(?:^|\/)(?:__tests__|benchmarks?|fixtures?|testdata|tests?)(?:\/|$)|\.(?:spec|test)\.[^/]+$|_test\.go$/u;
+export const NON_PRODUCTION_PATH_PATTERN = /(?:^|\/)(?:__tests__|benchmarks?|fixtures?|testdata|tests?)(?:\/|$)|\.(?:spec|test)\.[^/]+$|_test\.go$/u;
 const LARGE_SOURCE_BYTES = 12_000;
 
 export async function auditProject(root, options = {}) {

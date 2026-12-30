@@ -31,6 +31,7 @@ import { formatProject } from "./formatter.js";
 import { generateProject } from "./generator.js";
 import { renderCompactCard } from "./card-render.js";
 import { recordFailure, reviewFailure } from "./failure.js";
+import { reviewDuplicates } from "./duplicates.js";
 import { findReuseCandidates } from "./reuse-candidates.js";
 import { planReuse, reviewReuse, recordReuse, validateReuseInput } from "./reuse.js";
 import { recallRecords } from "./recall.js";
@@ -64,6 +65,7 @@ const VALUE_OPTIONS = new Set(["--limit", "--mode", "--repositories", "--combina
 const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
+  duplicates: new Set(["--root", "--json", "--python"]),
   "reuse-candidates": new Set(["--root", "--json", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
@@ -143,6 +145,12 @@ export async function runCli(argv) {
       const result = command === "failure-record" ? await recordFailure(root, { ...proposal,
         plan: getOption(args, "--reuse-plan"), verification: getOption(args, "--verification"), kind: getOption(args, "--kind") })
         : await reviewFailure(root, proposal);
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
+    case "duplicates": {
+      if (getPositionals(args).length) throw usageError("Use duplicates [--python <executable>] [--json].");
+      const result = await reviewDuplicates(root, { pythonCommand: getOption(args, "--python") });
       console.log(JSON.stringify(result, null, 2));
       return 0;
     }
@@ -937,6 +945,7 @@ Usage
   llmnav history <file> [--json]
   llmnav failure-record <repo/id> --view <view> --approach <key> --conditions <key> --kind <functional|environment> --reuse-plan <id> --verification <id>
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
+  llmnav duplicates [--python <executable>] [--json]
   llmnav reuse-candidates <target-id> "<task>" [--approach <key> --conditions <key>] [--json]
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]

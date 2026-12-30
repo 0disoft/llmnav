@@ -13,7 +13,7 @@ import { runCompiler } from "./process.js";
 
 export async function analyzePython(root, files, options = {}) {
   return JSON.parse(await runCompiler(options.pythonCommand ?? "python", ["-I", "-B", "-c", EXTRACTOR], {
-    ...options, cwd: root, input: JSON.stringify({ root, files, allowErrors: options.allowErrors === true }),
+    ...options, cwd: root, input: JSON.stringify({ root, files, bodyRanges: options.bodyRanges === true, allowErrors: options.allowErrors === true }),
   }));
 }
 
@@ -57,8 +57,8 @@ for filename in request["files"]:
         offset += len(line.encode("utf-16-le")) // 2
     corrections = {}
 
-    def source_position(node):
-        index, column = node.lineno - 1, node.col_offset
+    def source_position(node, end=False):
+        index, column = (node.end_lineno - 1, node.end_col_offset) if end else (node.lineno - 1, node.col_offset)
         line = lines[index]
         if line.isascii(): return starts[index] + column
         if index not in corrections:
@@ -108,6 +108,11 @@ for filename in request["files"]:
             signature = ("async " if isinstance(node, ast.AsyncFunctionDef) else "") + "def " + node.name + "(" + ast.unparse(args) + ")"
             if node.returns: signature += " -> " + annotation(node.returns)
             item = add(node.name, node, "method" if owner["kind"] == "type" else "function", owner, annotation(node.returns), [signature], parameters)
+            if request["bodyRanges"] and node.end_lineno is not None:
+                first = node.body[0]
+                decorators = getattr(first, "decorator_list", [])
+                item["bodyStart"] = source_position(decorators[0]) - 1 if decorators else source_position(first)
+                item["bodyEnd"] = source_position(node, end=True)
             if owner["kind"] == "type": item["display"] = owner["symbol"] + "." + node.name
             all_args = positional + ([args.vararg] if args.vararg else []) + args.kwonlyargs + ([args.kwarg] if args.kwarg else [])
             for arg in all_args: add(arg.arg, arg, "parameter", item, annotation(arg.annotation))

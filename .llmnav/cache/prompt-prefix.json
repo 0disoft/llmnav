@@ -41,7 +41,7 @@
     ],
     "volatileContextAfter": true
   },
-  "bundleHash": "5b2006a2a41af4b6fce231007a75717a35618a9bdc00c99913e62de1b764d229",
+  "bundleHash": "bdbd42a5ca8ca20e2f2de0392005453b07a9be06109763b38cb2320e3ffce02f",
   "partitions": [
     {
       "cacheBoundaryAfter": true,
@@ -280,10 +280,10 @@
     {
       "cacheBoundaryAfter": true,
       "cacheScope": "module",
-      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.reuse\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.reuse.review\nrole Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.\nowns reuse plans, patch evidence, duplicate implementation review\nexcludes automatic patch enforcement, test execution, semantic equivalence proofs\ninvariant Imports and caller claims alone never establish a new call to the selected implementation.\nrel workflow>llmnav.selection.review, workflow>llmnav.evidence.verification, workflow>llmnav.graph.generate\n\n@llmnav.reuse.candidates\nrole Compare current module responsibilities and call evidence with prior reuse choices before editing a target.\nowns pre-edit candidate ranking, historical reasons, missing reuse evidence\nexcludes automatic approval, plan recording, semantic equivalence proofs\ninvariant Historical choices and heuristic declarations cannot establish permission or a current call.\nrel workflow>llmnav.history.recall, workflow>llmnav.reuse.review, workflow>llmnav.failure.review\n",
-      "contentHash": "d3d629af957e086b3ed65038e3713aeefd4eadf971b1e5950afdfa9e11729bdf",
+      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.reuse\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.reuse.review\nrole Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.\nowns reuse plans, patch evidence, duplicate implementation review\nexcludes automatic patch enforcement, test execution, semantic equivalence proofs\ninvariant Imports and caller claims alone never establish a new call to the selected implementation.\nrel workflow>llmnav.selection.review, workflow>llmnav.evidence.verification, workflow>llmnav.graph.generate\n\n@llmnav.reuse.candidates\nrole Compare current module responsibilities and call evidence with prior reuse choices before editing a target.\nowns pre-edit candidate ranking, historical reasons, missing reuse evidence\nexcludes automatic approval, plan recording, semantic equivalence proofs\ninvariant Historical choices and heuristic declarations cannot establish permission or a current call.\nrel workflow>llmnav.history.recall, workflow>llmnav.reuse.review, workflow>llmnav.failure.review\n\n@llmnav.reuse.duplicates\nrole Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.\nowns change-scoped duplicate warnings, body range checks, non-production exclusions\nexcludes call evidence, reuse approval, source mutation\ninvariant Only current source ranges can produce warnings and a body match never proves a call.\nrel workflow>llmnav.index.changes, workflow>llmnav.declaration.extract, workflow>llmnav.structure.python\n",
+      "contentHash": "4623576eb3d4c4b80a053fd8ddd184114aa8d98b4d65f57214af4dca08c48add",
       "contentType": "text/plain",
-      "estimatedTokens": 286,
+      "estimatedTokens": 410,
       "id": "module:llmnav.reuse"
     },
     {

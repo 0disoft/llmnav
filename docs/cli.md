@@ -282,6 +282,14 @@ llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key
 
 Both commands print JSON. A warning exits zero. See [recording and reviewing failures](failure.md).
 
+## `llmnav duplicates`
+
+```sh
+llmnav duplicates [--python <executable>] [--json]
+```
+
+Run after editing and **before regenerating** the baseline index. This optional JSON report looks for exact function bodies copied into added or modified symbol cards. Use a trusted Python 3.9+ executable to include Python AST ranges. Warnings are advisory and exit successfully. A missing or incompatible baseline, invalid cards or failed Python analysis stops the check. See [scope and exclusions](reuse.md).
+
 ## `llmnav reuse-candidates`
 
 ```sh

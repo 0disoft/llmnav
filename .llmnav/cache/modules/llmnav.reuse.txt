@@ -14,3 +14,10 @@ owns pre-edit candidate ranking, historical reasons, missing reuse evidence
 excludes automatic approval, plan recording, semantic equivalence proofs
 invariant Historical choices and heuristic declarations cannot establish permission or a current call.
 rel workflow>llmnav.history.recall, workflow>llmnav.reuse.review, workflow>llmnav.failure.review
+
+@llmnav.reuse.duplicates
+role Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.
+owns change-scoped duplicate warnings, body range checks, non-production exclusions
+excludes call evidence, reuse approval, source mutation
+invariant Only current source ranges can produce warnings and a body match never proves a call.
+rel workflow>llmnav.index.changes, workflow>llmnav.declaration.extract, workflow>llmnav.structure.python

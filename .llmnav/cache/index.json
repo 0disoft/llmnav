@@ -394,9 +394,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "28fa0f43d040d605746825e528b9ba0eeb93cd284654dc00e31c285e740b4dbb",
+        "body": "e92e2345ec68c0d7e9fe4c9eb94e84f483ed0bca49ecc9b93785fdc6c3cc4526",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "d56575d791e53d7f7e31512f8db07140dee9148a1dcc5637d871c7abd4bc4a8d"
+        "structure": "217489cb29490e695b72d380a3b02187d6daaa48d9fe90d8111dc443fe1b65f9"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -410,6 +410,7 @@
         "./decisions.js",
         "./discovery.js",
         "./doctor.js",
+        "./duplicates.js",
         "./editor.js",
         "./evaluation.js",
         "./evidence-files.js",
@@ -1623,7 +1624,7 @@
         "type-system resolution"
       ],
       "hashes": {
-        "body": "8b39f3e53829096c10f931b2815e67e94c0ac9d1514a93db7328d3222cb866ae",
+        "body": "daed0dfc708f8dd6ecee65cb0a435b2b6d72a31b8697af13c796df122bbfd0b9",
         "semantic": "7030b7ad2203425883d7d7fb0110b74e4994d2f821b457eaabb59bdc49c6a4ea",
         "structure": "2aebd4bc4c948f540c790d4ab8b02cbb87ce123eaab8fdf344ae0ac1cad9e32d"
       },
@@ -1944,7 +1945,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "e7f70b6d45e988241eb017b7bbb4bce3dc4e5c1d22994f15f92a030be2df8f8a",
+        "body": "dc84869671327bcf0450f15df79053bda4a1c56622e63adf700b0dc6d5db8fc0",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2040,7 +2041,7 @@
         "semantic role generation"
       ],
       "hashes": {
-        "body": "3cb98421bef868c458e21cdf0a44cc7edb9115f597db5dd3ef0feaed4387022c",
+        "body": "64b2fd147b745e10fe46a01098dffeaface55d029ba5b6bf40bce05f6dbf43d1",
         "semantic": "47c79f36d71a39ad0b795700686fce0f12733568534f1a69dca05cc3cc8348c7",
         "structure": "dadebd4777277877a18dfc53ddf5c741022f38159a84c18b7a153dadfe9b5e77"
       },
@@ -2730,7 +2731,7 @@
         "runtime dispatch inference"
       ],
       "hashes": {
-        "body": "641137db838637d10fa4c81c097d5976c094eb22e6afc6f2217eb67937977b1d",
+        "body": "32a716e447bb0b52a647b7f0c27feddccd1886336c60179e8f65fbcf97d4f1f2",
         "semantic": "ce76a06283424c975a5df061ca3b0b998fa5a9527818092f05a83e2473cb6917",
         "structure": "8f2b8ca3e85e3fbfa558624d5daee026ab94d308acbdacec969ca11f12c6af00"
       },
@@ -3626,7 +3627,7 @@
         "application execution"
       ],
       "hashes": {
-        "body": "ea8c604d050499322ae1104ba03cfe7c11f5c6c2b5ea3f80add1135d098a627e",
+        "body": "d8805c9c9c5d405cbd394c8952e0a9583ec4dedc5ac957d934389f5321ae4a75",
         "semantic": "3bb28c26adc34ed8483a1d114dd92f4c67f009c6ef787f7bb5958971112aefb4",
         "structure": "a6be5595a1965d7bbc7b7bc7c61ed44e7253b91237c25331b1e2d91edb3dcbdb"
       },
@@ -5209,11 +5210,73 @@
         "previous implementation choices"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "call evidence",
+        "reuse approval",
+        "source mutation"
+      ],
+      "hashes": {
+        "body": "d9745c495d1012a8c5d95f2262bb8471bc562263786da65df59e76a395303d44",
+        "semantic": "f6f29eef39c0f2da0e5534a93a2abb7801c0535fcbfea40d40ffb4951b48fc1e",
+        "structure": "24e2d46ee31be6e701ab1ecacc4ddd2a130acda70c13d8458499fff3c8e3bdfd"
+      },
+      "id": "llmnav.reuse.duplicates",
+      "imports": [
+        "./abort.js",
+        "./adapters/python.js",
+        "./analysis-languages.js",
+        "./analysis.js",
+        "./audit.js",
+        "./changes.js",
+        "./declaration.js",
+        "./project.js",
+        "./search.js",
+        "./util.js",
+        "./validator.js",
+        "node:path"
+      ],
+      "invariant": [
+        "Only current source ranges can produce warnings and a body match never proves a call."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/duplicates.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "change-scoped duplicate warnings",
+        "body range checks",
+        "non-production exclusions"
+      ],
+      "rel": [
+        "workflow>llmnav.index.changes",
+        "workflow>llmnav.declaration.extract",
+        "workflow>llmnav.structure.python"
+      ],
+      "role": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+      "scope": "module",
+      "search": [
+        "duplicate body scan",
+        "copied function warnings",
+        "changed implementation clones"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "f6bd3a2812424706351607a1da743c7f4cee46d166aceaf9486404df7041ef93"
+      "sha256": "dfa41bb32824c5ea0a386e5eb8c7aa021d4ed4640b21e5aca93ecf65a8f73a36"
     },
     "exportedApi": {
       "count": 5,
@@ -5221,9 +5284,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.14.0",
+  "generatedBy": "llmnav@1.15.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "125cb18bb6c948a4d04857342fa6b821c8b234d7fd786410fa4f4d3185bc0ff3",
+  "sourceHash": "1cfbbd90dcd2f72b4522019e1e39e5d6dac989ba55d89cb1721b23e48eae075b",
   "specVersion": "1"
 }
