@@ -66,3 +66,10 @@ owns repeat rate denominators, blocked retry counts
 excludes automatic failure classification, release approval
 invariant A zero baseline cannot establish relative improvement and changed implementations are scored separately.
 rel workflow>llmnav.failure.review
+
+@llmnav.eval.handoff
+role Compare reviewed session recovery outcomes across interruptions, branch changes and partial reversions.
+owns resume success rate, false completion counts, unnecessary rework counts
+excludes automatic patch review, release approval
+invariant Missing scenarios or false completions cannot meet the point targets.
+rel workflow>llmnav.handoff.resume

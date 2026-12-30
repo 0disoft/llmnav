@@ -12,13 +12,13 @@ stability=contract
 */
 
 import { findAttachedDeclaration } from "./declaration.js";
-import { evidencePath, readReceiptText } from "./evidence-files.js";
+import { evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { parseLlmnavBlocks } from "./parser.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe, readPrevious } from "./selection.js";
 import { ID_PATTERN } from "./spec.js";
-import { atomicWrite, normalizeNewlines, readSourceText, sha256, stableJson, stableStringify } from "./util.js";
+import { normalizeNewlines, readSourceText, sha256, stableJson } from "./util.js";
 import { getVerification } from "./verification.js";
 
 const HASH = /^[0-9a-f]{64}$/u;
@@ -30,16 +30,8 @@ function receiptId(value) {
   return value;
 }
 
-export async function persist(root, kind, record, options) {
-  const text = stableStringify(record);
-  if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Reuse record exceeds 1 MiB.");
-  const receipt = sha256(text);
-  const file = DIRECTORY + kind + "/" + receipt + ".json";
-  const { absolute } = await evidencePath(root, file);
-  const prior = await readReceiptText(root, file, options, "Reuse");
-  if (prior === null) await atomicWrite(root, absolute, text, { ...options, expectedContent: null });
-  else if (prior !== text) throw new NavigationRefError("unknown");
-  return { receipt, record };
+export function persist(root, kind, record, options) {
+  return saveLocalRecord(root, DIRECTORY + kind, record, options, "Reuse");
 }
 
 function intent(input) {

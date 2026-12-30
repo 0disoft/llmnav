@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.4.0-alpha.1] — Unreleased
+
+* Save local handoff lists, import unverified Markdown items and resume with live verification checks. Add the optional read-only llmnav_resume tool. No branch or source restoration.
+* Evaluate paired session recovery, false completions and unnecessary rework across interruptions, branch changes and partial reversions.
+
 ## [1.3.0-alpha.1] — Unreleased
 
 * Link reviewed functional and environment failures to reuse plans, target views and caller-reported test results. Add local failure-record, failure-review and the optional read-only llmnav_failure tool. Retries remain allowed.

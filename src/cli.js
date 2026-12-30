@@ -15,7 +15,8 @@ stability=architecture
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
-import { evidencePath } from "./evidence-files.js";
+import { recordHandoff, resumeHandoff, importHandoff, handoffId } from "./handoff.js";
+import { evidencePath, readReceiptText } from "./evidence-files.js";
 import { analyzeProject, writeAnalysis } from "./analysis.js";
 import { discoverProject } from "./discovery.js";
 import { findProjectRoot } from "./files.js";
@@ -59,7 +60,9 @@ const COMMAND_OPTIONS = Object.freeze({
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
-  snapshot: new Set(["--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
+  handoff: new Set(["--file", "--markdown", "--root", "--json"]),
+  resume: new Set(["--root", "--json"]),
+  snapshot: new Set(["--selection", "--view", "--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
   "record-verification": new Set(["--root", "--json", "--file"]),
   verification: new Set(["--root", "--json", "--details", "--metadata-budget"]),
   history: new Set(["--root", "--json"]),
@@ -125,11 +128,32 @@ export async function runCli(argv) {
     case "reuse-plan":
     case "reuse-review":
       return runReuse(command, root, args);
+    case "handoff": {
+      const file = getOption(args, "--file");
+      if (!file || getPositionals(args).length) throw usageError("handoff requires --file <steps.json> or --file <list.md> --markdown.");
+      const result = hasFlag(args, "--markdown") ? await importHandoff(root, file) :
+        await recordHandoff(root, JSON.parse(await readReceiptText(root, file, {}, "Handoff")));
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
+    case "resume": {
+      const ids = getPositionals(args);
+      if (ids.length !== 1) throw usageError("resume requires one handoff receipt.");
+      console.log(JSON.stringify(await resumeHandoff(root, ids[0]), null, 2));
+      return 0;
+    }
     case "snapshot": {
+      const selection = getOption(args, "--selection");
+      const targetView = getOption(args, "--view");
       const reusePlan = getOption(args, "--reuse-plan");
       if (reusePlan && !/^[0-9a-f]{64}$/u.test(reusePlan)) throw usageError("Expected a reuse plan receipt.");
+      if (selection || targetView) {
+        if (reusePlan || !selection || !targetView) throw usageError("Use --selection and --view together without --reuse-plan.");
+        handoffId(selection);
+        handoffId(targetView);
+      }
       const snapshot = await captureVerificationSnapshot(root, getPositionals(args), {
-        completeInputs: hasFlag(args, "--complete-inputs"), context: reusePlan ? { reusePlan } : {},
+        completeInputs: hasFlag(args, "--complete-inputs"), context: reusePlan ? { reusePlan } : selection ? { selection, targetView } : {},
       });
       const output = getOption(args, "--output");
       if (output) await atomicWrite(root, (await evidencePath(root, output)).absolute, `${JSON.stringify(snapshot, null, 2)}\n`);
@@ -769,7 +793,9 @@ Usage
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
-  llmnav snapshot <file>... [--reuse-plan <id>] [--complete-inputs] [--output <snapshot.json>] [--json]
+  llmnav handoff --file <steps.json|list.md> [--markdown] [--json]
+  llmnav resume <receipt> [--json]
+  llmnav snapshot <file>... [--reuse-plan <id> | --selection <id> --view <view>] [--complete-inputs] [--output <snapshot.json>] [--json]
   llmnav record-verification --file <manifest.json> [--json]
   llmnav verification <receipt-id> [--details] [--metadata-budget 4000] [--json]
   llmnav context <repo/id> --view <view> [--depth ${SEARCH_LIMITS.depth.default}] [--budget ${SEARCH_LIMITS.budget.default}] [--max-edges ${SEARCH_LIMITS.maxEdges.default}]

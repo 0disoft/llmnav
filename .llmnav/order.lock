@@ -79,3 +79,5 @@ llmnav.reuse.review
 llmnav.eval.reuse
 llmnav.eval.failure
 llmnav.failure.review
+llmnav.eval.handoff
+llmnav.handoff.resume

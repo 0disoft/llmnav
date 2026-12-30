@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.handoff
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.handoff.resume
+role Resume a local task list across sessions by checking each completed step against live files and verification evidence.
+owns handoff receipts, unverified checklist import, remaining work
+excludes branch restoration, automatic edits, test execution
+invariant Only current selections with applicable positive evidence count as complete and imported claims always need review.
+rel workflow>llmnav.reuse.review, workflow>llmnav.evidence.verification

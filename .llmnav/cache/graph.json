@@ -465,6 +465,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "5030d3d2ff358563dfef6dc1df44607dc5d5df0cb76bc5c3b71a6f4babcc54e4",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "0f0689f85bfb4ae80173657fc6748904e749a3cf223195b39fa0600953961c24",
       "kind": "imports",
       "provenance": {
@@ -1021,6 +1035,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.graph.import"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
+      "id": "84cbf46c863560550975502c06021c5d56a0ae9244551cad379211f8acaf3967",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
     },
     {
       "confidence": 0.85,
@@ -1625,6 +1653,20 @@
       "to": "llmnav/llmnav.failure.review"
     },
     {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.handoff",
+      "id": "6fe6a79c391cb5819e678d415c45f2ecc3f8a4fa46570d4f16c2e49f4029f1a4",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/handoff-evaluation.js",
+        "source": "benchmarks/handoff-evaluation.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
       "confidence": 0.85,
       "from": "llmnav/llmnav.eval.local-analysis",
       "id": "a49c79299b550a0b978a6317d4abf62b775de34276b7d883ddfd254271b6ab38",
@@ -2075,6 +2117,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.evidence.files",
+      "id": "7d2dbe6e8b609a328d3e9dad7f8fb1fb6a2e3207af875568dda274bb323649db",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/evidence-files.js",
+        "source": "src/evidence-files.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.evidence.files",
       "id": "5b5585288a2550cc7d2819881057f3e80a8f80b669303828ac700a68c0e5db28",
       "kind": "imports",
       "provenance": {
@@ -2421,6 +2477,132 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.support.concurrency"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "f9ad0a0b7c9cfba266c5ec60f97811fefd1dd675ddd9ec6408059fe5d12b15c0",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "f293b3d365afaa1a26b10b8e7d92bfb288e853e98f98dfad9eee893a0eb7bccb",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "bda7036f05c4cf3967dc30437980b2ba58b8c894eea7be0d49a20f5054c54203",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "ebc26060b47c8363d1a9bb4c53514b65e3c5f2ffb72f5e1e8d28ec85ebcbbd16",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "2443c365c1765b7cbf03a2d96f2661144f635a4e17b045a85230118416e0542f",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "fe807c1b5c9dca9dfbcaf970862d78c0b073ed7ad0ebd1d6f43f84e62fa46a00",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "9bdc76b2d092a3c87ec1175a83765c9e0015b739f9aadc3ce192ada4e185fc64",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "d4b3989494ee599f66ee716b0647e4cd5203e1e48f4875c345c02fed78bb2d37",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.handoff.resume",
+      "id": "e45a038aa9357fdeb4c2acdd209117a2c9e9f4f742e61eb8f2f243ea6e30002e",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/handoff.js",
+        "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
     },
     {
       "confidence": 1,
@@ -5669,6 +5851,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.eval.handoff",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/handoff-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Compare reviewed session recovery outcomes across interruptions, branch changes and partial reversions.",
+      "semanticId": "llmnav.eval.handoff",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.eval.local-analysis",
       "location": {
         "declarationLine": null,
@@ -5972,6 +6176,28 @@
       "repositoryId": "llmnav",
       "role": "Load and validate optional generated definition and reference indexes without executing repository code.",
       "semanticId": "llmnav.graph.import",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.handoff.resume",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/handoff.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Resume a local task list across sessions by checking each completed step against live files and verification evidence.",
+      "semanticId": "llmnav.handoff.resume",
       "unresolved": false
     },
     {
@@ -6901,11 +7127,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "5aee856d77136b7785be9b9e46963ff70a8561224acbb62151eeb419aca8020e",
+  "sourceHash": "f8e73e0e8e9b486e170560cd3688c7a0d02bf68d51ca7702b7da6fdcf2276832",
   "stats": {
-    "edgeCount": 361,
+    "edgeCount": 374,
     "importedIndexCount": 0,
-    "nodeCount": 81,
+    "nodeCount": 83,
     "unresolvedNodeCount": 0
   }
 }

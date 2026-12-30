@@ -49,3 +49,5 @@
 {"query":"paired reuse evaluation duplicate rate reduction","expected":["llmnav.eval.reuse"]}
 {"query":"repeat failure warning retry previous approach","expected":["llmnav.failure.review"]}
 {"query":"paired failure evaluation relative repeat reduction","expected":["llmnav.eval.failure"]}
+{"query":"resume unfinished work from a session handoff","expected":["llmnav.handoff.resume"]}
+{"query":"paired handoff evaluation resume success rate","expected":["llmnav.eval.handoff"]}

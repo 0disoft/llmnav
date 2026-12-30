@@ -39,7 +39,7 @@ const INTERNAL_ERROR = -32603;
 const SESSION_CACHE_FILES = ["manifest.json", "index.json", "search-index.json", "graph.json"];
 
 // Review reloads current registry and source under its own lock, without auto-generation.
-const SESSION_INDEPENDENT_TOOLS = new Set(["llmnav_discover", "llmnav_history", "llmnav_verification", "llmnav_reselect", "llmnav_reuse", "llmnav_failure"]);
+const SESSION_INDEPENDENT_TOOLS = new Set(["llmnav_discover", "llmnav_history", "llmnav_verification", "llmnav_reselect", "llmnav_reuse", "llmnav_failure", "llmnav_resume"]);
 
 export function createMcpServer(options = {}) {
   const root = options.root;

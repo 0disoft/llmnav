@@ -103,12 +103,15 @@ if (PACKAGE_VERSION !== ${JSON.stringify(installedPackage.version)} || SEARCH_IN
       "--input-type=module",
       "--eval",
       `import { createLlmnavHost } from "llmnav/examples/provider-neutral-host.mjs";
-import { planReuse, rememberSelection } from "llmnav";
+import { planReuse, rememberSelection, recordHandoff } from "llmnav";
 const host = await createLlmnavHost(process.cwd());
 const result = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 const { receipt } = await rememberSelection(process.cwd(), result.data[0].ref);
 const { receipt: plan } = await planReuse(process.cwd(), { selection: receipt, targetId: "auth.session.rotate", decision: "extend", reason: "Review rotation." });
 const reuse = await host.execute({ name: "llmnav_reuse", input: { plan, ref: result.data[0].ref } });
+const handoff = await recordHandoff(process.cwd(), [{ title: "Review session expiry" }]);
+const resumed = await host.execute({ name: "llmnav_resume", input: { receipt: handoff.receipt } });
+if (!resumed.ok || resumed.data.steps[0]?.status !== "pending") process.exit(1);
 const retry = await host.execute({ name: "llmnav_failure", input: { ref: result.data[0].ref, approach: "rotate", conditions: "expired" } });
 if (!retry.ok || retry.data.status !== "no-match") process.exit(1);
 if (!reuse.ok || reuse.data.status !== "no-change") process.exit(1);

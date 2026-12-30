@@ -170,3 +170,7 @@ Never assign a retired ID to unrelated new code.
 ## 1.2 to 1.3
 
 Failure links are opt-in and local. Never infer a rule from earlier receipts. Check for `llmnav_failure` in the schema 9 tool list before use. To roll back, stop recording and reviewing failure links. Keep original selections, plans and verification receipts intact. See [failure review](failure.md).
+
+## 1.3 to 1.4
+
+Local handoffs are optional. Import a Markdown task list as unverified items and check for `llmnav_resume` in the schema 9 tool list before use. Previous clients can ignore handoffs. Retain the readable list and original verification evidence when rolling back. See [session recovery](handoff.md).

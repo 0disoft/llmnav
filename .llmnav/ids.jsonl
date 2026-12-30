@@ -79,3 +79,5 @@
 {"id":"llmnav.eval.reuse","state":"active"}
 {"id":"llmnav.eval.failure","state":"active"}
 {"id":"llmnav.failure.review","state":"active"}
+{"id":"llmnav.eval.handoff","state":"active"}
+{"id":"llmnav.handoff.resume","state":"active"}

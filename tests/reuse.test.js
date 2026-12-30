@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { analyzeProject, writeAnalysis, generateProject, resolveProjectRef, rememberSelection,
-  captureVerificationSnapshot, recordVerification, planReuse, reviewReuse, recordReuse, recordFailure, reviewFailure, executeAgentOperation } from "../src/index.js";
+  captureVerificationSnapshot, recordVerification, planReuse, reviewReuse, recordReuse, recordFailure, reviewFailure, recordHandoff, resumeHandoff, executeAgentOperation } from "../src/index.js";
 
 const provider = "fees.shared";
 const targetId = "fees.checkout";
@@ -90,7 +90,12 @@ test("a real aliased compiler call needs a matching behavior test and binds both
   assert.deepEqual(saved.record, report);
   assert.deepEqual(await recordReuse(root, { plan, ref, verification }), saved);
   assert.deepEqual(await readdir(reports), [saved.receipt + ".json"]);
+  const handoff = await recordHandoff(root, [{ title: "Apply fee", report: saved.receipt }]);
+  const resume = async () => (await resumeHandoff(root, handoff.receipt)).steps[0];
+  assert.deepEqual((await resume()).selectedRef, original);
+  assert.equal((await resume()).status, "complete");
   await write(plan + "-37.log", "invalidated\n");
+  assert.equal((await resume()).status, "review");
   assert.equal((await review(verification)).test.status, "stale");
   assert.equal((await review(verification)).status, "needs-review");
   assert.equal((await reviewReuse(root, { selection, ref })).status, "historical");

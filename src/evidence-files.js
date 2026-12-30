@@ -12,7 +12,8 @@ import path from "node:path";
 import { open } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { throwIfAborted } from "./abort.js";
-import { assertNoSymlinkTraversal } from "./util.js";
+import { NavigationRefError } from "./navigation-ref.js";
+import { assertNoSymlinkTraversal, atomicWrite, sha256, stableStringify } from "./util.js";
 
 export async function evidencePath(root, file) {
   if (typeof file !== "string" || !file || /[\x00-\x1f]/u.test(file) || file.includes("\\") || path.isAbsolute(file) || /^[A-Za-z]:/u.test(file) || file.split("/").includes("..")) throw new TypeError("Evidence requires a safe repository-relative file path.");
@@ -47,6 +48,18 @@ export async function fingerprintFile(root, file, options = {}) {
     throwIfAborted(options.signal);
     return hash.digest("hex");
   } finally { await handle.close(); }
+}
+
+export async function saveLocalRecord(root, directory, record, options, label) {
+  const text = stableStringify(record);
+  if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError(label + " record exceeds 1 MiB.");
+  const receipt = sha256(text);
+  const file = directory + "/" + receipt + ".json";
+  const { absolute } = await evidencePath(root, file);
+  const prior = await readReceiptText(root, file, options, label);
+  if (prior === null) await atomicWrite(root, absolute, text, { ...options, expectedContent: null });
+  else if (prior !== text) throw new NavigationRefError("unknown");
+  return { receipt, record };
 }
 
 export async function readReceiptText(root, file, options, label = "Verification") {

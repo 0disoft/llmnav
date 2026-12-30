@@ -455,6 +455,116 @@
           "card": {
             "effect": [],
             "excludes": [
+              "automatic patch review",
+              "release approval"
+            ],
+            "id": "llmnav.eval.handoff",
+            "invariant": [
+              "Missing scenarios or false completions cannot meet the point targets."
+            ],
+            "owns": [
+              "resume success rate",
+              "false completion counts",
+              "unnecessary rework counts"
+            ],
+            "rel": [
+              "workflow>llmnav.handoff.resume"
+            ],
+            "risk": [],
+            "role": "Compare reviewed session recovery outcomes across interruptions, branch changes and partial reversions.",
+            "scope": "module",
+            "search": [
+              "paired handoff evaluation",
+              "resume success rate",
+              "false completion"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 481,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.handoff"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Compare reviewed session recovery outcomes across interruptions, branch changes and partial reversions."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "resume success rate|false completion counts|unnecessary rework counts"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic patch review|release approval"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "paired handoff evaluation|resume success rate|false completion"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Missing scenarios or false completions cannot meet the point targets."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.handoff.resume"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/handoff-evaluation.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.handoff\nrole=Compare reviewed session recovery outcomes across interruptions, branch changes and partial reversions.\nowns=resume success rate|false completion counts|unnecessary rework counts\nexcludes=automatic patch review|release approval\nsearch=paired handoff evaluation|resume success rate|false completion\ninvariant=Missing scenarios or false completions cannot meet the point targets.\nrel=workflow>llmnav.handoff.resume\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "73fa44072177e2794cfb3af57a88410eedb602a643227598eeb3f4214a8585ce",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/handoff-evaluation.js",
+      "semanticBytes": 481,
+      "sourceBytes": 2487
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "model token accounting",
               "application execution",
               "dependency installation"
@@ -2142,7 +2252,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "189cd0870ef8d764b179e0b15c0c7dc19b64b877c2f9a82017b9d10832a200c4",
+      "contentHash": "6cb9325fcef29058ecea5c845a1dda7a7b83126aa210050ff85eb1c3f040af8c",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2153,7 +2263,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 11913
+      "sourceBytes": 12199
     },
     {
       "blocks": [],
@@ -3516,7 +3626,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a14edd5c4ee84fe56ac926ded76ccaa07f5ecb4367374b82770111f243363d01",
+      "contentHash": "721160282eb1703db1d1890487bbcf6e85928f924e9a7e636cf7e36f8ef43a91",
       "declarations": [
         null
       ],
@@ -3530,6 +3640,7 @@
         "./failure.js",
         "./git-history.js",
         "./graph-input.js",
+        "./handoff.js",
         "./navigation-ref.js",
         "./policy.js",
         "./project.js",
@@ -3542,7 +3653,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 14219
+      "sourceBytes": 14609
     },
     {
       "blocks": [
@@ -3635,7 +3746,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "9e9617c36a7d81ccb6d8fce1d873e585b734c389c6a574c7440317d689746b7b",
+      "contentHash": "10202e7609eac67559b3c0cdd5a61a41b8a0de0297c365e6a078e2056dbcb724",
       "declarations": [
         null
       ],
@@ -3644,7 +3755,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 8275
+      "sourceBytes": 8498
     },
     {
       "blocks": [
@@ -3734,7 +3845,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "72211e9806b8fddfef508f512abd42010afbe518a7704461f83043ae2d70e371",
+      "contentHash": "4885a93300a98a2b07869d96543d11a534673fbfb9492f0b53a03acfbba1056e",
       "declarations": [
         null
       ],
@@ -3744,7 +3855,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 8124
+      "sourceBytes": 8344
     },
     {
       "blocks": [],
@@ -4331,7 +4442,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "9edbec3b3bbffc7ccab2e6f47bd69eb188a2168c5dde3fe3e796ea0f14dbfd28",
+      "contentHash": "1058901efabcd3bf0364c028721777fb8ec42cbd8118ef5ff38bab3bfb2003cc",
       "declarations": [
         null
       ],
@@ -4351,6 +4462,7 @@
         "./git-history.js",
         "./graph-input.js",
         "./graph.js",
+        "./handoff.js",
         "./initializer.js",
         "./mcp.js",
         "./migration.js",
@@ -4370,7 +4482,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 36160
+      "sourceBytes": 37626
     },
     {
       "blocks": [
@@ -5543,12 +5655,13 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ee178c035043c7527a2ee5ff9a8b0dd1410f77b83718095a0fdb93fd046e8dc6",
+      "contentHash": "969e3a6c1194ac1bc7f0ea2b1af733fc8a6d74239e6a0e45e993a051c2108fd7",
       "declarations": [
         null
       ],
       "imports": [
         "./abort.js",
+        "./navigation-ref.js",
         "./util.js",
         "node:crypto",
         "node:fs/promises",
@@ -5556,7 +5669,7 @@
       ],
       "path": "src/evidence-files.js",
       "semanticBytes": 472,
-      "sourceBytes": 3397
+      "sourceBytes": 4124
     },
     {
       "blocks": [
@@ -6398,6 +6511,129 @@
           "card": {
             "effect": [],
             "excludes": [
+              "branch restoration",
+              "automatic edits",
+              "test execution"
+            ],
+            "id": "llmnav.handoff.resume",
+            "invariant": [
+              "Only current selections with applicable positive evidence count as complete and imported claims always need review."
+            ],
+            "owns": [
+              "handoff receipts",
+              "unverified checklist import",
+              "remaining work"
+            ],
+            "rel": [
+              "workflow>llmnav.reuse.review",
+              "workflow>llmnav.evidence.verification"
+            ],
+            "risk": [],
+            "role": "Resume a local task list across sessions by checking each completed step against live files and verification evidence.",
+            "scope": "module",
+            "search": [
+              "resume unfinished work",
+              "session handoff",
+              "recheck completed steps"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 584,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.handoff.resume"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Resume a local task list across sessions by checking each completed step against live files and verification evidence."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "handoff receipts|unverified checklist import|remaining work"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "branch restoration|automatic edits|test execution"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "resume unfinished work|session handoff|recheck completed steps"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Only current selections with applicable positive evidence count as complete and imported claims always need review."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.reuse.review"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.evidence.verification"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/handoff.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.handoff.resume\nrole=Resume a local task list across sessions by checking each completed step against live files and verification evidence.\nowns=handoff receipts|unverified checklist import|remaining work\nexcludes=branch restoration|automatic edits|test execution\nsearch=resume unfinished work|session handoff|recheck completed steps\ninvariant=Only current selections with applicable positive evidence count as complete and imported claims always need review.\nrel=workflow>llmnav.reuse.review\nrel=workflow>llmnav.evidence.verification\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "3e0ed6e4b90022dac869ed5e81b24b552b28388ceccabf116efdbdb04955fa6c",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./abort.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js",
+        "./verification.js"
+      ],
+      "path": "src/handoff.js",
+      "semanticBytes": 584,
+      "sourceBytes": 7376
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "source comment mutation",
               "cache directory commit"
             ],
@@ -6504,18 +6740,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "cb647c5ef07a1b4d96d9e493485300308d88bc28431e97fc8254bed980e13529",
+      "contentHash": "3b92737c00a7efe8073e546b51b8002218b6e10535540a7453b28f803ea1970e",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 46034
+      "sourceBytes": 47214
     },
     {
       "blocks": [],
-      "contentHash": "5469b0f3c81c4d0a11e083d06716e24c05694b6749c47a0b55371eb9e692c3d7",
+      "contentHash": "e05d5d9b2146d57935a26c007500ae92d5870c9673d8fd3e719443447d265bdd",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -6540,6 +6776,7 @@
         "./git-history.js",
         "./graph-input.js",
         "./graph.js",
+        "./handoff.js",
         "./incremental.js",
         "./initializer.js",
         "./inverted-index.js",
@@ -6564,7 +6801,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4663
+      "sourceBytes": 4739
     },
     {
       "blocks": [
@@ -7022,7 +7259,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "32b0b3d2b43c1886cfa55ddba94aa3875025840029601b4b350c21a9f63a03de",
+      "contentHash": "a957573ffd840843b0e6ba440faf7de5a2fa36bad4f772d8221799706763b8ab",
       "declarations": [
         null
       ],
@@ -7044,7 +7281,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17664
+      "sourceBytes": 17681
     },
     {
       "blocks": [
@@ -8289,7 +8526,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f1feba841a9c1bbb5fa495f9d9c89fd9dfb93d5e433d0bc617d6ea694c49c322",
+      "contentHash": "d2cffb5302957d41a09307421829a17d7643533e52154c0e963bb84818b60064",
       "declarations": [
         null
       ],
@@ -8306,7 +8543,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 12531
+      "sourceBytes": 12035
     },
     {
       "blocks": [
@@ -8977,7 +9214,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "219f5308d660e7327a4dba0e7063b77a723a0a0816dacc4842692c9252bd9789",
+      "contentHash": "31c2e92453954ce56d195a453cbf2830f6d605129516946f59d4e3cb8b9d0c5e",
       "declarations": [
         null
       ],
@@ -9510,7 +9747,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "2afb148893ba9e44622192ea68fa002b87811f0788c82111478d067690854544",
+      "contentHash": "88720f999ec9e19f6ed5f4ff0af38b47fb79abf93585e5952f7b88f426de2c73",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9525,7 +9762,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12904
+      "sourceBytes": 12925
     },
     {
       "blocks": [],
@@ -9618,7 +9855,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "52df4eee0b6bb28f784597b686867f22b8c436e04e720b86fce47214c4429b68",
+      "contentHash": "52108366fe916bdf4ceaf91a575a224bf9f4138d3c3e2474f53b793b426d50bd",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -9633,7 +9870,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5655
+      "sourceBytes": 5676
     },
     {
       "blocks": [],
@@ -10067,6 +10304,37 @@
     },
     {
       "blocks": [],
+      "contentHash": "eb031d0cd09d701c6c8ef9f2268fc5c1a6a20deeb64164f24d876c70d837116c",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/handoff-evaluation.js",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "path": "tests/handoff-evaluation.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 1102
+    },
+    {
+      "blocks": [],
+      "contentHash": "7e1281536c00b811bc14abe758d4faae029cd77466f721eb0158ff910c3adb6b",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/handoff.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 7301
+    },
+    {
+      "blocks": [],
       "contentHash": "2718f75d17123850a8d6d0601a046fe6c7be52aaf24cb425bcce9d252af336e1",
       "declarations": [],
       "imports": [
@@ -10222,7 +10490,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "a9fd6522c44b4b7b6c51647a0213a8fdd3226741b49eeb0aaea71fe4b9b8e2d9",
+      "contentHash": "c96d4e779203dc5e1179add30b7ce35be2495fe12adfef5eb20573b7eaa5277d",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -10245,7 +10513,7 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39482
+      "sourceBytes": 39499
     },
     {
       "blocks": [],
@@ -10415,7 +10683,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c80d32273fce7919413e530957736301e85171c4fe9398f7c109a51b2ec2cc5e",
+      "contentHash": "82706cdb8c04db6345592c40a02cb9c81331722dfbaa4399a04f1879e02d6c7f",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -10431,7 +10699,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4874
+      "sourceBytes": 4895
     },
     {
       "blocks": [],
@@ -10558,7 +10826,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "566a4e61352b70012846c98c6c120e4651ce33b78c35273abbe5e8004b6be74a",
+      "contentHash": "57cf8c11270ce5d93222743e32d68382d90e00d6754454656da86433e5a90da2",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -10572,7 +10840,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 15101
+      "sourceBytes": 15473
     },
     {
       "blocks": [],

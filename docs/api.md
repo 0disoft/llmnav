@@ -429,13 +429,17 @@ const recorded = await recordReuse(root, input);
 
 Recording rechecks the inputs. Keep the returned receipt and record. For an older patch use `{selection: saved.receipt, ref: targetRef}` without a plan or verification. See [evidence limits and rollback](reuse.md).
 
+## Session handoff
+
+`recordHandoff(root, steps)` and `importHandoff(root, markdownPath)` return `{receipt, record}`. Pass the local receipt ID to `resumeHandoff(root, receipt)` for an ordered list in `steps`. Each item has `status` and `reason`. For ordinary steps, pass `{completeInputs: true, context: {selection, targetView: ref.view}}` when capturing all test inputs. See [handoff examples and limits](handoff.md).
+
 ## Failure review
 
 `recordFailure(root, {ref, plan, verification, approach, conditions, kind})` returns `{receipt, record}` for a reviewed failure. `reviewFailure(root, {ref, approach, conditions})` returns `{schemaVersion, advisory, retryAllowed, status, warnings}`. Each applicable warning includes the decision, selection and target refs, plan and verification IDs, kind and provenance. See [retry conditions](failure.md). These APIs never invoke commands from receipts.
 
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of thirteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of fourteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";

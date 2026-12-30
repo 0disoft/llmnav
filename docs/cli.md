@@ -201,6 +201,17 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+## `llmnav handoff` and `llmnav resume`
+
+```sh
+llmnav snapshot <files...> --selection <receipt> --view <post-edit-view> --complete-inputs --output <file>
+llmnav handoff --file <steps.json>
+llmnav handoff --file <list.md> --markdown
+llmnav resume <handoff-receipt>
+```
+
+Save a local list and recheck each step against current files. Markdown imports start unverified. See [step formats and examples](handoff.md).
+
 ## `llmnav failure-record` and `llmnav failure-review`
 
 ```sh

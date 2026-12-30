@@ -1,0 +1,114 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { generateProject, resolveProjectRef, rememberSelection, recordVerification, recordHandoff,
+  importHandoff, resumeHandoff, executeAgentOperation } from "../src/index.js";
+
+async function fixture(t) {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-handoff-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFile(path.join(root, file), text);
+  const git = (...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+    "-c", "commit.gpgSign=false", "-c", "core.autocrlf=false", ...args], { cwd: root, encoding: "utf8" });
+  const cli = (...args) => JSON.parse(execFileSync(process.execPath,
+    [fileURLToPath(new URL("../bin/llmnav.js", import.meta.url)), ...args, "--json"], { cwd: root, encoding: "utf8" }));
+  await mkdir(path.join(root, ".llmnav"));
+  await write(".llmnav/config.json", '{"repositoryId":"shop"}');
+  const code = n => "/* llmnav/1 symbol\nid=shop.fee\nrole=Calculate charges.\nstability=contract\n*/\nexport function fee() { return " + n + "; }\n";
+  await write("fee.mjs", code(1));
+  await write("rate.txt", "1");
+  git("init", "-q", "-b", "base");
+  git("add", "rate.txt", "fee.mjs");
+  git("commit", "-qm", "base");
+  git("checkout", "-qb", "work");
+  await generateProject(root);
+  const before = await resolveProjectRef(root, "shop.fee");
+  const { receipt: selection } = await rememberSelection(root, before);
+  await write("fee.mjs", code(2));
+  await write("rate.txt", "2");
+  await generateProject(root);
+  const ref = await resolveProjectRef(root, "shop.fee");
+  const verify = async (file, patch = {}) => {
+    const snapshot = cli("snapshot", "fee.mjs", file, "--selection", selection, "--view", ref.view, "--complete-inputs");
+    assert.deepEqual(snapshot.context, { selection, targetView: ref.view });
+    const command = [process.execPath, "--input-type=module", "-e",
+      "import {fee} from './fee.mjs'; if (fee() !== 2) process.exit(1); console.log(fee());"];
+    await write(file + ".log", execFileSync(command[0], command.slice(1), { cwd: root, encoding: "utf8" }));
+    return (await recordVerification(root, { snapshot, command, evidence: [file + ".log"], outcome: "passed", ...patch })).id;
+  };
+  return { root, write, git, cli, selection, ref, verify, before };
+}
+
+test("a new process preserves verified steps, detects partial rollback and rechecks a different branch without edits", async t => {
+  const { root, write, git, cli, selection, ref, verify, before } = await fixture(t);
+  const steps = [
+    { title: "Update rate", selection, ref, verification: await verify("rate.txt") },
+    { title: "Check fee", selection, ref, verification: await verify("fee.mjs") },
+    { title: "Review limits", unverified: true }, { title: "Add documentation" },
+  ];
+  await write("steps.json", JSON.stringify(steps));
+  const saved = cli("handoff", "--file", "steps.json");
+  assert.deepEqual(await recordHandoff(root, steps), saved);
+  const resume = () => resumeHandoff(root, saved.receipt);
+  const statuses = async () => (await resume()).steps.map(step => step.status);
+  const initial = cli("resume", saved.receipt);
+  assert.equal(initial.steps[0].provenance, "caller-reported");
+  assert.deepEqual(initial.steps[0].selectedRef, before);
+  assert.deepEqual(initial.steps[0].targetRef, ref);
+  assert.notEqual(before.view, ref.view);
+  assert.deepEqual(initial, await resume());
+  assert.deepEqual((await executeAgentOperation(root, "llmnav_resume", { receipt: saved.receipt })).data, initial);
+  assert.deepEqual(await statuses(), ["complete", "complete", "review", "pending"]);
+  await write("rate.txt", "1");
+  assert.deepEqual(await statuses(), ["review", "complete", "review", "pending"]);
+  await write("rate.txt", "2");
+  git("commit", "-qam", "fee update");
+  git("checkout", "-q", "base");
+  assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
+  await generateProject(root);
+  assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
+  assert.equal(git("branch", "--show-current").trim(), "base");
+  git("checkout", "-q", "work");
+  await generateProject(root);
+  assert.deepEqual(await statuses(), ["complete", "complete", "review", "pending"]);
+  await write("fee.mjs", "export const fee = () => 3;\n");
+  assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
+  assert.equal(await readFile(path.join(root, "fee.mjs"), "utf8"), "export const fee = () => 3;\n");
+});
+
+test("untrusted lists, tampering, failed checks and missing receipts never claim completion", async t => {
+  const { root, write, cli, selection, ref, verify } = await fixture(t);
+  await write("legacy.md", "# Done\r\n- [X] Fee\r\n- [ ] Review\r\n1. Report\r\n");
+  const legacy = cli("handoff", "--markdown", "--file", "legacy.md");
+  assert.deepEqual(legacy, await importHandoff(root, "legacy.md"));
+  assert.deepEqual((await resumeHandoff(root, legacy.receipt)).steps.map(step => [step.title, step.status]),
+    [["Fee", "review"], ["Review", "review"], ["Report", "review"]]);
+  const snapshot = cli("snapshot", "rate.txt", "--selection", selection, "--view", ref.view, "--complete-inputs");
+  await write("result.log", "fixture");
+  const put = async patch => (await recordVerification(root, { command: ["fixture"], outcome: "passed",
+    evidence: ["result.log"], snapshot: { ...snapshot, ...patch } })).id;
+  const unchecked = await recordHandoff(root, [
+    { title: "Missing source", selection, ref, verification: await put({}) },
+    { title: "Unbound", selection, ref, verification: await put({ context: {} }) },
+    { title: "Partial", selection, ref, verification: await put({ completeInputs: false }) },
+  ]);
+  assert.deepEqual((await resumeHandoff(root, unchecked.receipt)).steps.map(step => step.reason), ["incomplete", "stale", "unknown"]);
+  const claim = { title: "Claim", selection, ref, verification: await verify("fee.mjs", { outcome: "failed" }) };
+  const { receipt } = await recordHandoff(root, [claim, { title: "Missing", report: "a".repeat(64) }]);
+  assert.deepEqual((await resumeHandoff(root, receipt)).steps.map(step => step.reason), ["failed", "unknown"]);
+  await write(".llmnav/local/verifications/" + claim.verification + ".json", "{}");
+  assert.equal((await resumeHandoff(root, receipt)).steps[0].status, "review");
+  await write(".llmnav/local/handoffs/" + receipt + ".json", "{}");
+  await assert.rejects(resumeHandoff(root, receipt), { reason: "unknown" });
+  await assert.rejects(importHandoff(root, "../legacy.md"), TypeError);
+  for (const steps of [[claim, claim], [{ title: "Done", done: true }], [{ title: "Incomplete", selection }], [], Array(33).fill({ title: "test" })]) {
+    await assert.rejects(async () => recordHandoff(root, steps), TypeError);
+  }
+  for (const input of [{ receipt: "../legacy.md" }, { receipt, restore: true }]) {
+    assert.equal((await executeAgentOperation(root, "llmnav_resume", input)).error.code, "LNVAP002");
+  }
+});
