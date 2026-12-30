@@ -278,6 +278,10 @@ function indexCardLookup(index) {
   return lookup;
 }
 
+function prepareAliases(lexicon) {
+  return Object.entries(lexicon.aliases ?? {}).map(([alias, targets]) => [alias, targets, normalizeSearchText(alias)]);
+}
+
 function prepareSearchMetadata(index, lexicon, graph, forSession = false, graphCompatible = isCompatibleRepositoryGraph(graph, index.repositoryId)) {
   const normalizedIds = index.cards.map((card) => normalizeSearchText(card.id));
   return {
@@ -285,7 +289,7 @@ function prepareSearchMetadata(index, lexicon, graph, forSession = false, graphC
     cardOrder: new Map(index.cards.map((card, position) => [card.id, position])),
     normalizedIds,
     idCandidates: forSession ? buildIdCandidates(normalizedIds) : null,
-    aliases: Object.entries(lexicon.aliases ?? {}).map(([alias, targets]) => [alias, targets, normalizeSearchText(alias)]),
+    aliases: prepareAliases(lexicon),
     graphCompatible,
   };
 }
@@ -424,8 +428,15 @@ function matchesAlias(query, alias) {
   return false;
 }
 
+const EXCLUDED_SCOPE = /^\s*excludes:\s*(.*)$/isu;
+
+export function evaluationAliasTargets(lexicon, query) {
+  if (EXCLUDED_SCOPE.test(query)) return null;
+  return [...matchingAliasReasons(prepareAliases(lexicon), normalizeSearchText(query)).keys()];
+}
+
 function queryExcludedScope(index, query, top) {
-  const match = String(query).match(/^\s*excludes:\s*(.*)$/isu);
+  const match = String(query).match(EXCLUDED_SCOPE);
   if (!match) return null;
   const term = normalizeSearchText(match[1]);
   const results = new Map();

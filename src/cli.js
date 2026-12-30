@@ -96,7 +96,7 @@ const COMMAND_OPTIONS = Object.freeze({
   resolve: new Set(["--root", "--json"]),
   show: new Set(["--view", "--root", "--json", "--metadata", "--members", "--top", "--offset", "--metadata-budget"]),
   context: new Set(["--view", "--depth", "--budget", "--max-edges", "--root", "--json"]),
-  eval: new Set(["--file", "--top", "--root", "--json"]),
+  eval: new Set(["--diagnose", "--file", "--top", "--root", "--json"]),
   doctor: new Set(["--root", "--json"]),
   migrate: new Set(["--check", "--write", "--root", "--json"]),
   audit: new Set(["--root", "--json", "--summary", "--fail-on", "--output"]),
@@ -582,6 +582,7 @@ async function runContext(root, args, json, ref) {
 
 async function runEval(root, args, json) {
   const result = await evaluateProject(root, {
+    diagnose: hasFlag(args, "--diagnose"),
     top: parseCliIntegerOption(args, "--top", SEARCH_LIMITS.top.default),
     file: getOption(args, "--file"),
   });
@@ -589,8 +590,11 @@ async function runEval(root, args, json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
     for (const error of result.errors) console.error(error);
-    for (const item of result.cases.filter((testCase) => !testCase.passAt5)) {
-      console.error(`miss ${JSON.stringify(item.query)} expected=${item.expected.join(",")} actual=${item.actual.join(",")}`);
+    for (const item of result.cases) {
+      if (item.passAt5 && !item.diagnostic) continue;
+      const label = item.passAt5 ? "rank" : "miss";
+      const detail = item.diagnostic ? " diagnostic=" + JSON.stringify(item.diagnostic) : "";
+      console.error(`${label} ${JSON.stringify(item.query)} expected=${item.expected.join(",")} actual=${item.actual.join(",")}${detail}`);
     }
     console.log(`cases ${result.metrics.total}`);
     console.log(`recall@1 ${(result.metrics.recallAt1 * 100).toFixed(1)}%`);
@@ -924,7 +928,7 @@ Usage
   llmnav record-verification --file <manifest.json> [--json]
   llmnav verification <receipt-id> [--details] [--metadata-budget 4000] [--json]
   llmnav context <repo/id> --view <view> [--depth ${SEARCH_LIMITS.depth.default}] [--budget ${SEARCH_LIMITS.budget.default}] [--max-edges ${SEARCH_LIMITS.maxEdges.default}]
-  llmnav eval [--file path] [--top ${SEARCH_LIMITS.top.default}]
+  llmnav eval [--diagnose] [--file path] [--top ${SEARCH_LIMITS.top.default}]
   llmnav doctor
   llmnav migrate [--check|--write]
   llmnav audit [--summary] [--output path] [--fail-on none|high|medium|low]

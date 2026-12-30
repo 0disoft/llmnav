@@ -3,7 +3,7 @@ Read semantic cards before opening source. Resolve current paths and signatures 
 
 @llmnav.eval.measure
 role Measure whether repository task queries retrieve expected semantic IDs within configured rank gates.
-owns search regression tests, recall metrics, evaluation gates
+owns search regression tests, recall metrics, evaluation gates, query miss diagnostics
 excludes benchmark task execution, model quality scoring
 rel workflow>llmnav.search.query
 

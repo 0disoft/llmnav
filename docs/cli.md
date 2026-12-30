@@ -298,7 +298,7 @@ Depth defaults to 1 and is bounded from 0 to 8. Budget defaults to 2,500 approxi
 ## `llmnav eval`
 
 ```sh
-llmnav eval [--file <queries.jsonl>] [--top <n>] [--json]
+llmnav eval [--diagnose] [--file <queries.jsonl>] [--top <n>] [--json]
 ```
 
 Runs records in this format:
@@ -310,6 +310,33 @@ Runs records in this format:
 Reports Recall@1, Recall@5, and mean reciprocal rank. Gates come from `.llmnav/config.json`. The selected query file must remain inside the repository and cannot traverse a symbolic link.
 
 An empty query file succeeds with zero metrics. It is not evidence of search quality.
+
+### Diagnosing misses
+
+Use `llmnav eval --diagnose --json` or `evaluateProject(root, { diagnose: true })`. Cases that miss first place include a `diagnostic` with a reason and the matching local alias targets. Default output, recall, MRR and exit status stay the same.
+
+| Reason | What to check |
+|---|---|
+| `unknown-expected-id` | None of the accepted IDs exist in the current index. Check the query file and generated index. |
+| `alias-target-mismatch` | A matching alias points only to other IDs. Check for retired IDs or ambiguous wording. |
+| `rank-displaced` | The accepted card ranked below first place. The diagnostic checks up to 100 results and reports its rank separately. |
+| `no-alias-match` | No results and no matching alias. Review the terminology before adding a phrase. |
+| `excluded-scope-miss` | An explicit `excludes:` query searches only exclusion text and bypasses aliases. |
+| `unexpected-result` | A case marked `expectNoResults` returned a candidate. Inspect the actual IDs. |
+| `expected-not-found` | Other evidence was insufficient to identify the cause within the search limit. |
+
+For example, if your project has a reviewed card named `orders.refund.check`, add a phrase to the existing `aliases` object in `.llmnav/lexicon.json` as shown below. Use your own ID. A Korean phrase can match inside a sentence, so avoid ambiguous single words. The evaluator never writes aliases.
+
+```json
+{"version":1,"aliases":{"환불 자격":"orders.refund.check"}}
+```
+
+Include unrelated queries alongside positive cases in your local evaluation file. All no-result checks must pass and the evaluation needs at least one positive case.
+
+```jsonl
+{"query":"반품한 주문의 환불 자격을 판단해 줘","expected":["orders.refund.check"]}
+{"query":"수영장 입장 자격","expectNoResults":true}
+```
 
 ## `llmnav doctor`
 

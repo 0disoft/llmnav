@@ -5334,7 +5334,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "742e00ec9ccf27f3963928c91e3629b774b9805138b5d016e3c0d13ad16aa625",
+      "contentHash": "dee172d3eb4fb37903de324b1688cf1de5f0397a628e4859d3de710ee6ad244c",
       "declarations": [
         null
       ],
@@ -5378,7 +5378,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 44758
+      "sourceBytes": 45001
     },
     {
       "blocks": [
@@ -6875,7 +6875,8 @@
             "owns": [
               "search regression tests",
               "recall metrics",
-              "evaluation gates"
+              "evaluation gates",
+              "query miss diagnostics"
             ],
             "rel": [
               "workflow>llmnav.search.query"
@@ -6891,7 +6892,7 @@
             "stability": "architecture",
             "unknown": []
           },
-          "end": 382,
+          "end": 405,
           "endLine": 9,
           "entries": [
             {
@@ -6910,7 +6911,7 @@
               "key": "owns",
               "line": 4,
               "order": 2,
-              "value": "search regression tests|recall metrics|evaluation gates"
+              "value": "search regression tests|recall metrics|evaluation gates|query miss diagnostics"
             },
             {
               "key": "excludes",
@@ -6941,7 +6942,7 @@
           "indent": "",
           "newline": "\n",
           "prefix": null,
-          "raw": "/* llmnav/1 module\nid=llmnav.eval.measure\nrole=Measure whether repository task queries retrieve expected semantic IDs within configured rank gates.\nowns=search regression tests|recall metrics|evaluation gates\nexcludes=benchmark task execution|model quality scoring\nsearch=search recall|navigation benchmark|query regression\nrel=workflow>llmnav.search.query\nstability=architecture\n*/",
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.measure\nrole=Measure whether repository task queries retrieve expected semantic IDs within configured rank gates.\nowns=search regression tests|recall metrics|evaluation gates|query miss diagnostics\nexcludes=benchmark task execution|model quality scoring\nsearch=search recall|navigation benchmark|query regression\nrel=workflow>llmnav.search.query\nstability=architecture\n*/",
           "scope": "module",
           "specVersion": "1",
           "start": 0,
@@ -6950,19 +6951,20 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "40b2bda5e0de9f21a5f7feba5059a326ed8be2e5303ce0ba7cfd68132501a3b3",
+      "contentHash": "63eb938cb5ee7ffce7586a4d072b67c9c17900cdf9a3699a0a8ac14c33bfbe68",
       "declarations": [
         null
       ],
       "imports": [
         "./config.js",
+        "./policy.js",
         "./search.js",
         "./util.js",
         "node:path"
       ],
       "path": "src/evaluation.js",
-      "semanticBytes": 382,
-      "sourceBytes": 4306
+      "semanticBytes": 405,
+      "sourceBytes": 5916
     },
     {
       "blocks": [
@@ -8268,14 +8270,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "d0d5155812819fc291c540f48d309b5f945cb6e509386855eb3343e974b0ba86",
+      "contentHash": "2522c5a214559da66a989a819b8a056600f86e81f35e2b4ddee0bf3265ae082d",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 53718
+      "sourceBytes": 53993
     },
     {
       "blocks": [],
@@ -10617,7 +10619,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "593ff887ed5e478381db217b6abf99a065ced01676da0445a0d728aae24b8881",
+      "contentHash": "9dbe5907c51ba83fc32f03aa80cc99fb043bcfec6ca7585ccc9745f6b04e69aa",
       "declarations": [
         null
       ],
@@ -10640,7 +10642,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 42994
+      "sourceBytes": 43309
     },
     {
       "blocks": [
@@ -10877,7 +10879,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ea4f50e9da15eda0943e4b2b4185d1c8dee9358c710d22bb13229f3ae7795cf6",
+      "contentHash": "07cc459e33254e354c01917cffbd66e924bf26ed2f33d8617cd84ad56af23f3e",
       "declarations": [
         null
       ],
@@ -11807,6 +11809,26 @@
       "path": "tests/errors.test.js",
       "semanticBytes": 0,
       "sourceBytes": 6448
+    },
+    {
+      "blocks": [],
+      "contentHash": "b6b413804f279ff1f31e913373166076c320d1c809f43729212f553a1719ca42",
+      "declarations": [],
+      "imports": [
+        "../src/evaluation.js",
+        "../src/initializer.js",
+        "../src/search.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/evaluation-diagnostics.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 4510
     },
     {
       "blocks": [],

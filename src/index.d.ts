@@ -1010,6 +1010,12 @@ export interface EvaluationResult {
     rank: number | null;
     passAt1: boolean;
     passAt5: boolean;
+    diagnostic?: {
+      reason: "unexpected-result" | "unknown-expected-id" | "rank-displaced" | "excluded-scope-miss" |
+        "alias-target-mismatch" | "no-alias-match" | "expected-not-found";
+      aliasTargets: string[];
+      rank?: number;
+    };
   }>;
   metrics: {
     total: number;
@@ -1110,7 +1116,7 @@ export function findAttachedDeclaration(source: string, block: LlmnavBlock, file
 export function extractImports(source: string, filePath: string): string[];
 export function doctorProject(root: string, options?: { ioConcurrency?: number }): Promise<{ ok: boolean; checks: Array<{ name: string; ok: boolean; message: string }> }>;
 export function migrateProject(root: string, options?: { write?: boolean; failpoint?: string; renameOptions?: Record<string, unknown>; lockOptions?: GenerationLockOptions; runtime?: Runtime; signal?: AbortSignalLike; onTransactionPhase?: (phase: string) => void | Promise<void> }): Promise<MigrationResult>;
-export function evaluateProject(root: string, options?: { top?: number; file?: string; minimumCases?: number }): Promise<EvaluationResult>;
+export function evaluateProject(root: string, options?: { top?: number; file?: string; minimumCases?: number; diagnose?: boolean }): Promise<EvaluationResult>;
 export function collectSourceFiles(root: string, config: LlmnavConfig, requestedPaths?: string[], options?: ReadOptions & { ioConcurrency?: number }): Promise<string[]>;
 export function findProjectRoot(start?: string): Promise<string>;
 export function formatProject(root: string, options?: { check?: boolean; paths?: string[]; lockOptions?: GenerationLockOptions }): Promise<{ ok: boolean; changedFiles: string[]; errors: Array<{ file: string; line: number; message: string }> }>;

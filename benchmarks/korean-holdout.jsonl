@@ -1,0 +1,50 @@
+{"query":"결제 계산을 또 만들었는데 중복 코드인지 봐줘","expected":["llmnav.reuse.review"]}
+{"query":"기존 모듈 재사용이 실제 호출로 이어졌는지 확인","expected":["llmnav.reuse.review"]}
+{"query":"수정 전에 세운 재사용 계획과 패치가 일치할까","expected":["llmnav.reuse.review"]}
+{"query":"어제 끝낸 걸 빼고 남은 작업부터 보여 줘","expected":["llmnav.handoff.resume"]}
+{"query":"새 창에서 이어서 작업하려면 어디를 봐야 해","expected":["llmnav.handoff.resume"]}
+{"query":"완료한 단계가 지금도 유효한지 다시 확인하자","expected":["llmnav.handoff.resume"]}
+{"query":"앞 세션에서 막힌 데부터 계속해 줘","expected":["llmnav.handoff.resume"]}
+{"query":"이 조건에선 이전 실패를 경고해야 해","expected":["llmnav.failure.review"]}
+{"query":"이미 실패한 접근을 똑같이 시도하는 건 아닌가","expected":["llmnav.failure.review"]}
+{"query":"함수가 둘로 나뉘었을 때 후속 후보를 비교해 줘","expected":["llmnav.selection.review"]}
+{"query":"이름 바꾸기 전 선택 기록을 다시 볼 수 있나","expected":["llmnav.selection.review"]}
+{"query":"내부 호출을 허용한 설계 예외가 아직 적용되나","expected":["llmnav.exception.review"]}
+{"query":"승인 만료 뒤에도 같은 의존 관계를 허용해도 돼","expected":["llmnav.exception.review"]}
+{"query":"브랜치 병합 후 양쪽이 다른 구현을 골랐는지 비교","expected":["llmnav.merge.review"]}
+{"query":"함께 테스트했던 저장소 조합이 그대로인지 점검","expected":["llmnav.combination.review"]}
+{"query":"바뀐 파일만 보고 선별 재검증을 해도 될까","expected":["llmnav.decisions.revalidate"]}
+{"query":"원본 테스트가 달라져서 영향받은 결정들을 찾아줘","expected":["llmnav.decisions.evidence"]}
+{"query":"호스트 권한이 바뀌면 결정 캐시를 분리해 줘","expected":["llmnav.decisions.cache"]}
+{"query":"이 소스에서 통과했다는 검증 영수증을 열어줘","expected":["llmnav.evidence.verification"]}
+{"query":"커밋 전 수정도 파일 이력에 나오게 해 줘","expected":["llmnav.evidence.history"]}
+{"query":"주석 없는 코드에서 함수 선언을 찾아줘","expected":["llmnav.search.discover"]}
+{"query":"검색 결과에 붙는 소스 발췌 길이를 제한하고 싶어","expected":["llmnav.search.source-pack"]}
+{"query":"도구 스키마에 저장소 위치가 들어가는지 확인","expected":["llmnav.agent.tool-schema"]}
+{"query":"작업별 재사용 실험의 판정 자료를 분리해 줘","expected":["llmnav.eval.pilot"]}
+{"query":"토큰 수를 넘지 않게 문맥 확장을 제한하자","expected":["llmnav.search.query"]}
+{"query":"폴더를 나눈 뒤 검색 샤드의 순서가 달라졌어","expected":["llmnav.index.search-shards"]}
+{"query":"주석 파서가 인용문 속 예제를 읽어 버려","expected":["llmnav.syntax.parse"]}
+{"query":"색인을 다시 만들다 멈췄을 때 롤백이 가능한가","expected":["llmnav.index.transaction"]}
+{"query":"정확도가 떨어졌는지 검색 회귀 평가를 실행해 봐","expected":["llmnav.eval.measure"]}
+{"query":"복붙한 함수를 원래 것과 대조해 줘","expected":["llmnav.reuse.review"]}
+{"query":"휴면 계좌에 대한 이체를 금지해 줘","expectNoResults":true}
+{"query":"알레르기 식재료가 들어간 메뉴는 주문 불가","expectNoResults":true}
+{"query":"결제 취소 후 포인트 적립 막기","expectNoResults":true}
+{"query":"어린이 보호구역 주차 금지 안내","expectNoResults":true}
+{"query":"개인정보를 광고 업체에 넘기지 마","expectNoResults":true}
+{"query":"전시회 오전 세션 입장권을 환불하려고 해","expectNoResults":true}
+{"query":"재개발 구역의 입주 일정 알려줘","expectNoResults":true}
+{"query":"주석 합금의 녹는점 계산","expectNoResults":true}
+{"query":"법원 결정문 발급 수수료가 얼마야","expectNoResults":true}
+{"query":"기타 연주에 필요한 코드 운지법","expectNoResults":true}
+{"query":"은행 지점 통폐합에 따른 계좌 변경","expectNoResults":true}
+{"query":"새 학기 모듈형 수업 시간표","expectNoResults":true}
+{"query":"결혼식 초대장 중복 발송을 막아 줘","expectNoResults":true}
+{"query":"분리수거한 용기의 재사용 기준","expectNoResults":true}
+{"query":"축구 경기 연장전 남은 시간","expectNoResults":true}
+{"query":"태풍으로 항공편 운항 재개가 늦어지나","expectNoResults":true}
+{"query":"대출 승인 한도를 다시 계산해 줘","expectNoResults":true}
+{"query":"택배 배송 경로가 어디까지 왔어","expectNoResults":true}
+{"query":"전기차 충전 요금 정산","expectNoResults":true}
+{"query":"도서관 연체 도서 목록 출력","expectNoResults":true}

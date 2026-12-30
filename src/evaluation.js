@@ -1,7 +1,7 @@
 /* llmnav/1 module
 id=llmnav.eval.measure
 role=Measure whether repository task queries retrieve expected semantic IDs within configured rank gates.
-owns=search regression tests|recall metrics|evaluation gates
+owns=search regression tests|recall metrics|evaluation gates|query miss diagnostics
 excludes=benchmark task execution|model quality scoring
 search=search recall|navigation benchmark|query regression
 rel=workflow>llmnav.search.query
@@ -10,7 +10,8 @@ stability=architecture
 
 import path from "node:path";
 import { loadConfig } from "./config.js";
-import { loadSearchData, queryPreparedIndex } from "./search.js";
+import { SEARCH_LIMITS } from "./policy.js";
+import { evaluationAliasTargets, loadSearchData, queryPreparedIndex } from "./search.js";
 import { assertNoSymlinkTraversal, parseJsonLines, readText } from "./util.js";
 
 export async function evaluateProject(root, options = {}) {
@@ -28,6 +29,7 @@ export async function evaluateProject(root, options = {}) {
   }
 
   const cases = [];
+  const known = options.diagnose ? new Set(index.cards.map(card => card.id)) : null;
   for (const record of parsed.records) {
     const expectNoResults = record?.expectNoResults === true;
     const expected = expectNoResults ? [] : record?.expected;
@@ -49,7 +51,7 @@ export async function evaluateProject(root, options = {}) {
     const ids = results.map((result) => result.id);
     const firstRank = expectNoResults ? -1 : ids.findIndex((id) => expected.includes(id));
     const noResultPass = expectNoResults && ids.length === 0;
-    cases.push({
+    const item = {
       query: record.query,
       expected,
       expectNoResults,
@@ -57,7 +59,11 @@ export async function evaluateProject(root, options = {}) {
       rank: firstRank < 0 ? null : firstRank + 1,
       passAt1: noResultPass || firstRank === 0,
       passAt5: noResultPass || (firstRank >= 0 && firstRank < 5),
-    });
+    };
+    if (known && !item.passAt1) {
+      item.diagnostic = diagnose(item, known, index, searchIndex, lexicon, graph);
+    }
+    cases.push(item);
   }
 
   const total = cases.length;
@@ -84,6 +90,28 @@ export async function evaluateProject(root, options = {}) {
     total < minimumCases ? "insufficient" : thresholdsPassed ? "passed" : "failed";
   const ok = status === "passed" || (status === "unmeasured" && minimumCases === 0);
   return { ok, status, minimumCases, errors: [], cases, metrics, thresholds: config.evaluation };
+}
+
+function diagnose(item, known, index, searchIndex, lexicon, graph) {
+  const { expected, query, expectNoResults } = item;
+  const targets = evaluationAliasTargets(lexicon, query);
+  const aliasTargets = targets ?? [];
+  if (expectNoResults) return { reason: "unexpected-result", aliasTargets };
+  if (!expected.some(id => known.has(id))) return { reason: "unknown-expected-id", aliasTargets };
+
+  // A wider diagnostic search must not change the requested result window or MRR.
+  let rank = item.rank;
+  const limit = SEARCH_LIMITS.top.maximum;
+  if (rank === null && item.actual.length >= 5 && item.actual.length < limit) {
+    const results = queryPreparedIndex(index, searchIndex, query, { top: limit, lexicon, graph });
+    const position = results.findIndex(hit => expected.includes(hit.id));
+    if (position >= 0) rank = position + 1;
+  }
+  if (rank !== null) return { reason: "rank-displaced", rank, aliasTargets };
+  if (targets === null) return { reason: "excluded-scope-miss", aliasTargets };
+  if (targets.length && !targets.some(id => expected.includes(id))) return { reason: "alias-target-mismatch", aliasTargets };
+  if (!targets.length && !item.actual.length) return { reason: "no-alias-match", aliasTargets };
+  return { reason: "expected-not-found", aliasTargets };
 }
 
 function emptyMetrics() {
