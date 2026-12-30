@@ -73,14 +73,13 @@ async function readSearchData(root, lock, options = {}) {
   const lexicon = parsedLexicon ?? { version: 1, aliases: {} };
   const cacheRelative = toPosix(config.generation.cacheDirectory).replace(/\/+$/u, "");
   const manifestText = await readText(manifestPath, null, options);
-  const manifest = parseSearchManifest(manifestText, config.repositoryId, cacheRelative, indexText);
+  const indexHash = manifestText === null ? null : sha256(indexText);
+  const manifest = parseSearchManifest(manifestText, config.repositoryId, cacheRelative, indexHash);
   const graphRelative = `${cacheRelative}/graph.json`;
   const graphText = await readText(graphPath, null, options);
   let graph = parseOptionalArtifact(graphText);
-  const graphMatches = Boolean(
-    graphText !== null &&
-      manifest?.files?.[graphRelative] === sha256(graphText),
-  );
+  const graphHash = graphText === null ? null : sha256(graphText);
+  const graphMatches = graphHash !== null && manifest?.files?.[graphRelative] === graphHash;
   const graphResolver = createGraphResolver(graphMatches ? graph : null, index.repositoryId);
   if (!graphResolver.compatible) graph = null;
   const searchRelative = `${cacheRelative}/search-index.json`;
@@ -100,7 +99,7 @@ async function readSearchData(root, lock, options = {}) {
   const navigation = manifest?.navigation;
   const identity = (lexiconText === null || parsedLexicon !== null) &&
     validNavigationInputs(navigation) && navigation.configHash === sha256(stableJson(config))
-    ? sha256(stableJson([sha256(indexText), navigation, parsedLexicon, graph ? sha256(graphText) : null]))
+    ? sha256(stableJson([indexHash, navigation, parsedLexicon, graph ? graphHash : null]))
     : null;
   return { index, lexicon, searchIndex, graph, graphResolver, config, identity, navigation };
 }
@@ -121,7 +120,7 @@ function parsePrimaryIndex(indexText, repositoryId) {
   return index;
 }
 
-function parseSearchManifest(manifestText, repositoryId, cacheRelative, indexText) {
+function parseSearchManifest(manifestText, repositoryId, cacheRelative, indexHash) {
   if (manifestText === null) return null;
   let manifest;
   try {
@@ -130,7 +129,7 @@ function parseSearchManifest(manifestText, repositoryId, cacheRelative, indexTex
     throw new Error("Malformed generated manifest.json. Run `llmnav generate` to rebuild it.", { cause: error });
   }
   if (manifest?.repositoryId !== repositoryId ||
-    manifest.files?.[`${cacheRelative}/index.json`] !== sha256(indexText)) {
+    manifest.files?.[`${cacheRelative}/index.json`] !== indexHash) {
     throw new Error("Primary index.json hash does not match manifest.json. Run `llmnav generate` to rebuild it.");
   }
   return manifest;

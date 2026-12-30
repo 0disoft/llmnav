@@ -1,6 +1,7 @@
 import { resolveProjectRef } from "../src/search.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -295,6 +296,27 @@ test("legacy context respects edge limits when the graph is missing or malformed
     assert.deepEqual((await buildContext(root, await resolveProjectRef(root, "auth.session.revoke"), { depth: 8, maxEdges: 0 })).included, ["auth.session.revoke"]);
     assert.equal((await buildContext(root, await resolveProjectRef(root, "auth.session.revoke"), { depth: 8, maxEdges: 1 })).included.length, 2);
   }
+});
+
+test("each query hashes the index and graph once and rechecks both on the next request", async context => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-query-digests-"));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, "src"));
+  await writeFile(path.join(root, "package.json"), '{"name":"query-digests"}');
+  await writeFile(path.join(root, "src/auth.ts"), sourceCard("auth.session.rotate", "rotateSession"));
+  assert.equal((await initializeProject(root, { agents: ["none"] })).ok, true);
+  const files = await Promise.all(["index.json", "graph.json"].map(file =>
+    readFile(path.join(root, ".llmnav/cache", file), "utf8")));
+  const update = context.mock.method(Object.getPrototypeOf(createHash("sha256")), "update");
+  try {
+    for (const count of [1, 2]) {
+      const [hit] = await queryProject(root, "rotate");
+      assert.equal(hit.ref.id, "auth.session.rotate");
+      for (const text of files) {
+        assert.equal(update.mock.calls.filter(call => call.arguments[0] === text).length, count);
+      }
+    }
+  } finally { update.mock.restore(); }
 });
 
 test("hash-matched graphs with invalid nodes fall back without breaking navigation or rewriting artifacts", async context => {

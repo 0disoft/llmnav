@@ -11217,7 +11217,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4e139d18fc99de6bc334992b26b746636ed3fa93fc148036a015338abeb3ba3b",
+      "contentHash": "ec4c87816e0e9341b6ca93bb237e00d05d2adbe7c01331a96dec0c5a51a9ffcd",
       "declarations": [
         null
       ],
@@ -11241,7 +11241,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 44399
+      "sourceBytes": 44480
     },
     {
       "blocks": [
@@ -12633,7 +12633,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "51ef3973f980eefaf57fe4d9131cc8f9602c56b83efe6c3d6b19741021527358",
+      "contentHash": "74e0c23b4219ab9ba473b54a23fdc5a21066537810583d2018d5826b983b85f1",
       "declarations": [],
       "imports": [
         "../src/evaluation.js",
@@ -12644,6 +12644,7 @@
         "../src/search.js",
         "../src/util.js",
         "node:assert/strict",
+        "node:crypto",
         "node:fs/promises",
         "node:os",
         "node:path",
@@ -12651,7 +12652,7 @@
       ],
       "path": "tests/graph-search.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 20974
+      "sourceBytes": 22147
     },
     {
       "blocks": [],
