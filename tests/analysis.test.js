@@ -95,6 +95,11 @@ test("TypeScript invalidates compiler graphs when an extended configuration chan
   });
   const options = { language: "typescript", project: "tsconfig.json" };
   const result = await analyzeProject(root, options);
+  for (const input of ["tsconfig.json", "config/base.json", ".llmnav/config.json"]) {
+    const before = await readFile(path.join(root, input));
+    await assert.rejects(writeAnalysis(root, "./" + input, result), /Analysis output must differ/u);
+    assert.deepEqual(await readFile(path.join(root, input)), before);
+  }
   const caller = result.graph.definitions.find(item => item.symbol === "invoke");
   assert.ok(result.graph.references.some(edge => edge.from === caller.id && edge.to === "auth.session.rotate" && edge.kind === "calls"));
   await writeAnalysis(root, ".llmnav/imports/code.json", result);

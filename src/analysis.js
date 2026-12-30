@@ -21,7 +21,7 @@ import { normalizeGraphInput, assertCompilerInputFresh } from "./graph-input.js"
 import { validateProject } from "./validator.js";
 import { loadConfig } from "./config.js";
 import { scanProject } from "./project.js";
-import { assertNoSymlinkTraversal, atomicWrite, compareText, readBytes, sha256, stableStringify } from "./util.js";
+import { assertNoSymlinkTraversal, atomicWrite, compareText, outputMatchesInput, readBytes, sha256, stableStringify } from "./util.js";
 
 export async function analyzeProject(root, options = {}) {
   root = path.resolve(root);
@@ -153,7 +153,10 @@ export async function writeAnalysis(root, relativeOutput, result, options = {}) 
   const target = path.resolve(root, relativeOutput);
   await assertNoSymlinkTraversal(root, target, relativeOutput);
   normalizeGraphInput(result.graph);
-  const { config } = await loadConfig(root, options);
+  const { config, configPath } = await loadConfig(root, options);
+  if (await outputMatchesInput(root, target, [path.resolve(configPath), ...Object.keys(result.graph.sourceHashes)])) {
+    throw new TypeError("Analysis output must differ from the project configuration and compiler inputs.");
+  }
   await assertCompilerInputFresh(root, result.graph, config, options);
   await atomicWrite(root, target, stableStringify(result.graph), {
     ...options, beforeCommit: () => assertCompilerInputFresh(root, result.graph, config, options),

@@ -281,6 +281,23 @@ async function parentHasIdentity(root, parent, expected) {
   }
 }
 
+export async function outputMatchesInput(root, target, inputs) {
+  const name = path.resolve(target);
+  const folded = name.normalize().toLowerCase();
+  for (const file of inputs) {
+    const source = path.resolve(root, file);
+    if (source === name) return true;
+    if (source.normalize().toLowerCase() !== folded) continue;
+    try {
+      const [a, b] = await Promise.all([lstat(name, { bigint: true }), lstat(source, { bigint: true })]);
+      if (a.dev === b.dev && a.ino === b.ino) return true;
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+  return false;
+}
+
 export async function assertNoSymlinkTraversal(root, targetPath, label = targetPath) {
   const rootPath = path.resolve(root);
   const target = path.resolve(targetPath);

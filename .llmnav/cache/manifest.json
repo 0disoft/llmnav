@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "854487076fee53729eb8714c9300a59e52333d61176b99fa0998a27b0cbbf774",
-    ".llmnav/cache/file-state.json": "92b13cb8c6ff3767ba3368110426bd989fb41efe18a766d49583c693866dbec4",
+    ".llmnav/cache/cards.jsonl": "c12cae824df2ff985a89b5dd8fbef891d4293cd27178b37ec64ef38066c7c1a3",
+    ".llmnav/cache/file-state.json": "cff6ed851958142f65f0ab950c10eb05248ddf827267a50f7a826a1150add6f1",
     ".llmnav/cache/graph-state.json": "986bb40a8fbb0660a4d6cff5257c2d204d78601660a939de1e75705e565dd7a2",
     ".llmnav/cache/graph.json": "c01b59eaa401929b29502c30e0cb8b6cba9e6f4eff0464ffd4baed08da80dd9e",
-    ".llmnav/cache/index.json": "7315006524708213091beca29b12f5e8db87e47aaf93ef7ab3f93b129c680398",
+    ".llmnav/cache/index.json": "8fc742de72245091134c7e194f986fd39a5b0d0019ad75fdba69a7e422ccadbf",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -281,7 +281,7 @@
       ],
       [
         "src/analysis.js",
-        "32a716e447bb0b52a647b7f0c27feddccd1886336c60179e8f65fbcf97d4f1f2"
+        "cf5c000faae52d62903ab8ba7eed54183846e1d9fb94444591bfeda885a7132f"
       ],
       [
         "src/audit.js",
@@ -541,7 +541,7 @@
       ],
       [
         "src/util.js",
-        "49bc19e2ca63ecc207e78f089d0c6cc25e6eb6c925e1c1ebac370d86895c34a9"
+        "825568a3d0926da21e49664bd9eb4da9af5c6672aec57f92815f74ba89182e62"
       ],
       [
         "src/validator.js",
@@ -577,7 +577,7 @@
       ],
       [
         "tests/analysis.test.js",
-        "44b3fb477b283ff1875c930a88231c3b76381d7dd9045dddfc1613abfd763179"
+        "01bec22a6e293c7957bf6aaec34eada9cd342f9ffe70cc04ac6f6209462bed6e"
       ],
       [
         "tests/audit.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "ac14a105ca4147b9605fd77e7f9661b09374e83ef5fc26bccee2bded2491abc6",
+  "sourceHash": "28153fc5a9933ff25f109ddb1e7ccf6f64640892235565c721d19a89930ec9e8",
   "specVersion": "1"
 }
