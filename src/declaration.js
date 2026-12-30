@@ -163,41 +163,11 @@ function skipTrivia(value) {
 
 function extractSignature(collapsed, language) {
   if (!collapsed) return "";
-  const end = language === "python" ? findPythonHeaderEnd(collapsed) : findSignatureEnd(collapsed);
+  const end = findSignatureEnd(collapsed, language);
   return collapsed.slice(0, end).trim().replace(/[;:]$/u, "");
 }
 
-function findPythonHeaderEnd(value) {
-  let state = "normal";
-  let escaped = false;
-  let parentheses = 0;
-  let brackets = 0;
-  for (let index = 0; index < value.length; index += 1) {
-    const character = value[index];
-    if (state !== "normal") {
-      if (escaped) escaped = false;
-      else if (character === "\\") escaped = true;
-      else if (character === state) state = "normal";
-      continue;
-    }
-    if (character === '"' || character === "'" || character === "`") {
-      state = character;
-    } else if (character === "(") {
-      parentheses += 1;
-    } else if (character === ")") {
-      parentheses = Math.max(0, parentheses - 1);
-    } else if (character === "[") {
-      brackets += 1;
-    } else if (character === "]") {
-      brackets = Math.max(0, brackets - 1);
-    } else if (character === ":" && parentheses === 0 && brackets === 0) {
-      return index;
-    }
-  }
-  return Math.min(value.length, 500);
-}
-
-function findSignatureEnd(value) {
+function findSignatureEnd(value, language) {
   let state = "normal";
   let escaped = false;
   let parentheses = 0;
@@ -231,6 +201,10 @@ function findSignatureEnd(value) {
       continue;
     }
     if (parentheses !== 0 || brackets !== 0) continue;
+    if (language === "python") {
+      if (character === ":") return index;
+      continue;
+    }
     if (character === "=" && value[index + 1] === ">") return index;
     if (character !== "{") continue;
     const close = findSignatureBraceEnd(value, index);

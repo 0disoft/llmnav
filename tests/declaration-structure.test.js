@@ -128,6 +128,13 @@ test("Python signatures end at the header colon instead of a brace inside a lite
   assert.equal(declaration.endOffset, source.length);
 });
 
+test("Python return annotations keep quoted delimiters inside the signature", () => {
+  const header = 'def label(value: str = "):") -> Literal["]:", "=>", "{"]';
+  const source = `${card("python.label")}${header}:\n    return value\n`;
+  const [block] = parseLlmnavBlocks(source, "label.py");
+  assert.equal(findAttachedDeclaration(source, block, "label.py").signature, header);
+});
+
 test("JavaScript import extraction ignores unrelated string literals and comments", () => {
   const source = `import value from "./value.js";\nimport {\n  multiline,\n} from "./multiline.js";\nexport { other } from "./other.js";\nconst lazy = import("./lazy.js");\nconst required = require("./required.cjs");\nconst label = "LLMNav";\n// require("./comment.js")\nconst url = "https://example.test";\n`;
   assert.deepEqual(extractImports(source, "source.js"), [
