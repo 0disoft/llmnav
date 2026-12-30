@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
-## [1.9.0-alpha.1] — Unreleased
+## [1.9.0-alpha.1] — 2026-12-30
 
 * Check live session views before async follow-ups and source excerpts. Diagnose ID-only script and managed instruction calls during migration and doctor checks.
 * Align the typed host with repository and cache options, identify invalid CLI files and isolate preview releases on the next tag.
