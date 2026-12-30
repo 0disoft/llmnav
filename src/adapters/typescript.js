@@ -25,8 +25,10 @@ export async function analyzeTypeScript(root, files, options = {}) {
       catch { throw new Error("TypeScript Compiler API is unavailable. Supply --typescript <path-to-typescript.js> (supported major versions: 5 and 6).", { cause }); }
     }
   }
+  // The worker expands Windows short names in the root. Resolve the project against that same root.
+  const project = options.project ? path.relative(root, path.resolve(root, options.project)) || "." : options.project;
   const output = await runCompiler(process.execPath, [fileURLToPath(new URL("./typescript-worker.js", import.meta.url))], {
-    ...options, cwd: root, input: JSON.stringify({ root, files, compiler, project: options.project, language: options.language, allowErrors: options.allowErrors === true, metadata: options.metadata === true }),
+    ...options, cwd: root, input: JSON.stringify({ root, files, compiler, project, language: options.language, allowErrors: options.allowErrors === true, metadata: options.metadata === true }),
   });
   return JSON.parse(output);
 }

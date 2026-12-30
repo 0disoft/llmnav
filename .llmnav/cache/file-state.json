@@ -4242,7 +4242,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "695326d690777ef2f30796c0705f8444c4d5cad43a5234c22f850bd551db7215",
+      "contentHash": "ba35b378d631bcc413767520c0ca74e7a27444046bb09fbed025ee5828321ac2",
       "declarations": [
         null
       ],
@@ -4254,7 +4254,7 @@
       ],
       "path": "src/adapters/typescript.js",
       "semanticBytes": 486,
-      "sourceBytes": 1594
+      "sourceBytes": 1797
     },
     {
       "blocks": [
@@ -12178,7 +12178,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "017ad97c051d180dd616f688c688b5af055908fcba7cc16e31325b067191f53b",
+      "contentHash": "d7c2cc2d87d8e7dea2f2fe0ebab48de2b76d43764aa6cdcf6e26c125fca99be6",
       "declarations": [],
       "imports": [
         "../benchmarks/combination-evaluation.js",
@@ -12194,7 +12194,7 @@
       ],
       "path": "tests/combination.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 16754
+      "sourceBytes": 16817
     },
     {
       "blocks": [],
@@ -12303,7 +12303,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "72225b4922271aa095584ccb0e95fb9c95d649702e386635158ce59282807c40",
+      "contentHash": "a91ea98360d3374b14ccb6ab6d78459c69257926dfe4a4771a1b19266b260ed6",
       "declarations": [],
       "imports": [
         "../benchmarks/decision-revalidation.js",
@@ -12322,7 +12322,7 @@
       ],
       "path": "tests/decisions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 18500
+      "sourceBytes": 18563
     },
     {
       "blocks": [],

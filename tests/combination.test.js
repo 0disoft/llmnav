@@ -1,7 +1,7 @@
 import { summarizeHandoff, rememberSelection, recordHandoff, createDecisionCache, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, realpath, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -249,11 +249,12 @@ test("joint replay isolates host authority, cancellation and a provider lock acq
   const restricted = await run({ repositories: options.repositories.filter(item => item.repo !== "tax") });
   assert.equal(restricted.mode, "full");
   assert.equal(restricted.checks[0].status, "unknown");
+  const providerFile = await realpath(at("tax", "api.mjs"));
   const inject = change => {
     let reads = 0;
     return { async readFile(name, ...args) {
       const text = await readFile(name, ...args);
-      if (name === at("tax", "api.mjs") && ++reads === 2) await change();
+      if (name === providerFile && ++reads === 2) await change();
       return text;
     } };
   };

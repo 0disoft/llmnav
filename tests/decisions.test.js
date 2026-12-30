@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, realpath, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -286,12 +286,13 @@ test("replay detects a replaced shared receipt and a changed log between passes"
   const decisionCache = createDecisionCache({ sampleEvery: 1 });
   const options = { repositories, decisionCache, cacheScope };
   await revalidateDecisions(root, scope.receipt, options);
+  const providerFile = await realpath(path.join(parent, "tax/lib.js"));
   async function duringSample(change) {
     let reads = 0;
     const io = { async readFile(name, ...args) {
       const text = await readFile(name, ...args);
       // The provider is visited first by the input stamps, then by the independent replay.
-      if (name === path.join(parent, "tax/lib.js") && ++reads === 2) await change();
+      if (name === providerFile && ++reads === 2) await change();
       return text;
     } };
     const result = await revalidateDecisions(root, scope.receipt, { ...options, io });
