@@ -4412,7 +4412,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4ea18f9af9058c8fdbbe6b0cb60177864d6e2c7db55ccbe1d0700ecebec216d6",
+      "contentHash": "4fccd8cd640dea9cab8093e393394544aadf37e10bbb1558967f9dd1d8824ad3",
       "declarations": [
         null
       ],
@@ -4423,7 +4423,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 10677
+      "sourceBytes": 10612
     },
     {
       "blocks": [],
@@ -11068,7 +11068,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "98f951b7d620724a35822d0b09ecdc3a70b66eb463867801e42dba10f1aef170",
+      "contentHash": "08f7cb2e8a6a527623de2ef78fcc645c1649e346116f0602607040e95a35b009",
       "declarations": [],
       "imports": [
         "../src/agents.js",
@@ -11081,7 +11081,7 @@
       ],
       "path": "tests/agent-instructions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7052
+      "sourceBytes": 8733
     },
     {
       "blocks": [],

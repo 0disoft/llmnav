@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -25,6 +25,37 @@ test("every installed adapter permits targeted ordinary navigation and avoids re
     assert.ok(text.includes("Skip semantic navigation"));
     assert.ok(text.includes("only for missing contract detail"));
     assert.ok(text.includes("Reuse sufficient excerpts"));
+  }
+});
+
+test("Cursor keeps existing rule scope and team instructions on install and refresh", async t => {
+  const root = await fixture(t);
+  const file = path.join(root, ".cursor/rules/llmnav.mdc");
+  await installAgentInstructions(root, ["cursor"]);
+  assert.match(await readFile(file, "utf8"), /^---\ndescription: .+\nalwaysApply: true\n---\n/u);
+  const prefix = "---\nglobs: src/**\nalwaysApply: false\n---\n\nKeep this rule.\n";
+  await writeFile(file, prefix);
+  await installAgentInstructions(root, ["cursor"]);
+  const installed = await readFile(file, "utf8");
+  assert.ok(installed.startsWith(prefix));
+  assert.ok(installed.includes(AGENT_PROTOCOL));
+  const suffix = "\nKeep this note.\n";
+  await writeFile(file, installed.replace(AGENT_PROTOCOL, "<!-- llmnav:start -->\nOld\n<!-- llmnav:end -->") + suffix);
+  await installAgentInstructions(root, ["cursor"]);
+  assert.equal(await readFile(file, "utf8"), installed + suffix);
+  assert.deepEqual(await installAgentInstructions(root, ["cursor"]), []);
+});
+
+test("invalid Cursor markers stop forced bootstrap before any writes", async t => {
+  const root = await fixture(t);
+  const file = path.join(root, ".cursor/rules/llmnav.mdc");
+  await mkdir(path.dirname(file), { recursive: true });
+  const start = "<!-- llmnav:start -->", end = "<!-- llmnav:end -->";
+  for (const invalid of [start, end + start, start + end + start + end]) {
+    await writeFile(file, invalid);
+    await assert.rejects(initializeProject(root, { agents: ["all"], force: true }), { exitCode: 2, message: /llmnav\.mdc/u });
+    assert.equal(await readFile(file, "utf8"), invalid);
+    assert.deepEqual(await readdir(root), [".cursor"]);
   }
 });
 

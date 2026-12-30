@@ -70,7 +70,7 @@ const targets = {
   agents: ["AGENTS.md", "# Repository instructions"],
   claude: ["CLAUDE.md", "# Claude Code instructions"],
   copilot: [".github/copilot-instructions.md", "# GitHub Copilot instructions"],
-  cursor: [".cursor/rules/llmnav.mdc", null],
+  cursor: [".cursor/rules/llmnav.mdc", "---\ndescription: Use LLMNav before broad codebase exploration\nalwaysApply: true\n---"],
 };
 
 // Inspect bounded, known client entry points without copying command text or executing scripts.
@@ -108,9 +108,7 @@ async function planAgentInstructions(root, adapters) {
     const target = path.join(root, displayPath);
     await assertNoSymlinkTraversal(root, target, displayPath);
     const existing = await readText(target, "");
-    const content = adapter === "cursor"
-      ? `---\ndescription: Use LLMNav before broad codebase exploration\nalwaysApply: true\n---\n\n${AGENT_PROTOCOL}\n`
-      : renderMarkdown(existing, displayPath, title, AGENT_PROTOCOL);
+    const content = renderMarkdown(existing, displayPath, title, AGENT_PROTOCOL);
     if (existing !== content) planned.push({ path: displayPath, target, content });
   }
 
