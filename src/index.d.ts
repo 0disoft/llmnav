@@ -454,6 +454,28 @@ export interface SelectionReview {
     bodyChanged: boolean | null;
   })[];
 }
+export type RecallKind = "handoff" | "reuse" | "plan" | "selection";
+export interface RecallResult {
+  ref: NavigationRef;
+  advisory: true;
+  index: "scan" | "used" | "rebuilt";
+  incomplete: boolean;
+  limitReached: boolean;
+  skipped: number;
+  scanned: number;
+  total: number;
+  candidates: Array<{
+    kind: RecallKind;
+    receipt: string;
+    view: string | null;
+    sameView: boolean;
+    summary: string;
+  }>;
+}
+export function recallRecords(root: string, ref: NavigationRef, options?: GenerationLockOptions & {
+  kind?: RecallKind; limit?: number; top?: number; rebuildIndex?: boolean;
+}): Promise<RecallResult>;
+
 export function rememberSelection(root: string, ref: NavigationRef, options?: GenerationLockOptions): Promise<SelectionReceipt>;
 export function reviewSelection(root: string, previous: NavigationRef | string, options?: GenerationLockOptions): Promise<SelectionReview>;
 export function reselectProjectRef(root: string, previous: NavigationRef | string, choice: NavigationRef, options?: GenerationLockOptions): Promise<SelectionReceipt>;

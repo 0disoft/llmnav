@@ -89,8 +89,7 @@ export async function inspectVerification(root, id, options) {
   if (text === null) return { schemaVersion: 1, id, status: "unknown", reason: "receipt-not-found", applicability: "unknown" };
   if (sha256(text) !== id) throw new Error("Verification receipt integrity mismatch.");
   const receipt = JSON.parse(text);
-  validateSnapshot(receipt.snapshot);
-  if (receipt.schemaVersion !== 1 || receipt.provenance !== "caller-reported" || !["passed", "failed", "unknown"].includes(receipt.outcome) || receipt.startedAt !== receipt.snapshot.capturedAt || typeof receipt.finishedAt !== "string" || receipt.finishedAt.length > 32 || !Number.isFinite(Date.parse(receipt.finishedAt)) || !["matches", "stale"].includes(receipt.recordingSourceMatch) || !Array.isArray(receipt.evidence) || receipt.evidence.length > 32 || receipt.evidence.some(item => typeof item.path !== "string" || !HASH.test(item.sha256))) throw new TypeError("Invalid verification receipt.");
+  validateVerificationRecord(receipt);
   const sources = await sourceMatch(root, receipt.snapshot.sourceHashes, options);
   const basicEnvironment = stableStringify(environment()) === stableStringify(receipt.snapshot.environment);
   const knownContext = !Object.keys(receipt.snapshot.context).length || requestedContext !== undefined;
@@ -110,6 +109,11 @@ async function sourceMatch(root, hashes, options) {
   const current = await mapWithConcurrency(files, 8, file => fingerprintFile(root, file, options), { signal: options.signal });
   return files.every((file, i) => current[i] === hashes[file]) ? "matches" : "stale";
 }
+export function validateVerificationRecord(receipt) {
+  validateSnapshot(receipt.snapshot);
+  if (receipt.schemaVersion !== 1 || receipt.provenance !== "caller-reported" || !["passed", "failed", "unknown"].includes(receipt.outcome) || receipt.startedAt !== receipt.snapshot.capturedAt || typeof receipt.finishedAt !== "string" || receipt.finishedAt.length > 32 || !Number.isFinite(Date.parse(receipt.finishedAt)) || !["matches", "stale"].includes(receipt.recordingSourceMatch) || !Array.isArray(receipt.evidence) || receipt.evidence.length > 32 || receipt.evidence.some(item => typeof item.path !== "string" || !HASH.test(item.sha256))) throw new TypeError("Invalid verification receipt.");
+}
+
 function validateSnapshot(snapshot) {
   if (snapshot?.schemaVersion !== 1 || snapshot.scope !== "explicit-files" || typeof snapshot.completeInputs !== "boolean" || typeof snapshot.capturedAt !== "string" || snapshot.capturedAt.length > 32 || !Number.isFinite(Date.parse(snapshot.capturedAt)) || !snapshot.sourceHashes || Array.isArray(snapshot.sourceHashes) || Object.keys(snapshot.sourceHashes).length < 1 || Object.keys(snapshot.sourceHashes).length > 1000 || Object.values(snapshot.sourceHashes).some(hash => typeof hash !== "string" || !HASH.test(hash))) throw new TypeError("Invalid verification snapshot.");
   context(snapshot.environment);

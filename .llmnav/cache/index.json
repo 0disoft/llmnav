@@ -394,9 +394,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "dee172d3eb4fb37903de324b1688cf1de5f0397a628e4859d3de710ee6ad244c",
+        "body": "9b8be603b7fff580da732d604994d84355a3cf7b18a88a3aca918ea156416af8",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "a4a45488e075a4554f251254eb739c8d2978183118f5d5d9513919b957c309bc"
+        "structure": "7ba98553f86df09351a12a6acc9a7be406b7d4fe8e19859e1775f96502bee0e3"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -428,6 +428,7 @@
         "./navigation-ref.js",
         "./policy.js",
         "./prompt-bundle.js",
+        "./recall.js",
         "./reuse.js",
         "./sarif.js",
         "./search.js",
@@ -1942,7 +1943,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "07cc459e33254e354c01917cffbd66e924bf26ed2f33d8617cd84ad56af23f3e",
+        "body": "de42a485503d3876de4adec02ef5f06cbd8e54b8d991933bdab4a79f797f2710",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -3507,7 +3508,7 @@
         "semantic card validation"
       ],
       "hashes": {
-        "body": "9a34ee6246a957899d47e484c024d005d0fed0cc916f91b0268273f532859545",
+        "body": "f4941423bf34046577b0350fb54abef4bd7eb213f5ee7edb19369ee2aa8be357",
         "semantic": "5255b6e6382452bacdf57e95725b8fa39cb862a1ada3663339a1ca7ca845b172",
         "structure": "54cfcbb60b2dfb5b4b5858e0c68b290d78d7dbfab0e402b0aa4b7b1a3493964e"
       },
@@ -4029,7 +4030,7 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "e6f3a224a06dc4572e62c0b29a4e059ae51b1858a7154ec0e89e5dab5d322894",
+        "body": "3db888274a476f7573307d8a61893ff8e4a58dee38c053bde9bbc1370c49f278",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
         "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
       },
@@ -4293,7 +4294,7 @@
         "test execution"
       ],
       "hashes": {
-        "body": "662ee73af0307b5720726213c4041b5532f1c33a7361b96ade0cd0cd206dce5d",
+        "body": "ffefc1b152bc27ce1bfeff597f49bbe0a8d6b85b914432dc3fa3ca2b02e8a8ce",
         "semantic": "3554ae17c77774ec77ee1a9f801344fc35a14b0bbe96475b46004118f6e87f8d",
         "structure": "007d2776374a915ac66ae442f7c97d2c78f1f63af11ba618e540379d31ff43ea"
       },
@@ -5088,11 +5089,71 @@
         "resume trials"
       ],
       "stability": "architecture"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "approval decisions",
+        "evidence execution",
+        "automatic selection"
+      ],
+      "hashes": {
+        "body": "dc0d1ff4f1b699a4170dccf1479aaba528b00c2a4a3aea02d18e25cb386bfb03",
+        "semantic": "33682f49e5ce696736ba006ae6d5bb89fa37082d0259eeed6ca09f7adf6b21c7",
+        "structure": "03f3b72d5d43bb7b9465f2f2edeb2c5c1599e6a4cbd691787e4d34b2f56056dc"
+      },
+      "id": "llmnav.history.recall",
+      "imports": [
+        "./abort.js",
+        "./decision-evidence.js",
+        "./evidence-files.js",
+        "./handoff.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js",
+        "./verification.js",
+        "node:fs/promises"
+      ],
+      "invariant": [
+        "Only verified original records can supply historical candidates and no match grants approval."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/recall.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "bounded receipt lookup",
+        "derived history index",
+        "historical view separation"
+      ],
+      "rel": [
+        "workflow>llmnav.selection.review",
+        "workflow>llmnav.handoff.resume"
+      ],
+      "role": "Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference.",
+      "scope": "module",
+      "search": [
+        "recall previous decisions",
+        "find receipt by semantic ID",
+        "local history index"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "456d778a94b08573f103f6bb739fed9c1b467d29e8e7e4293555302b24d00d55"
+      "sha256": "f8092fe78d65e9c13a22bd69fd6d6af7b3cfc5a438c6e6a26f17254d88c66015"
     },
     "exportedApi": {
       "count": 5,
@@ -5100,9 +5161,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.12.0",
+  "generatedBy": "llmnav@1.13.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "5aedcea95377a331f86d11818161e1d81ce0058abe2c16fb1cc90955f7499077",
+  "sourceHash": "847b02c9162373028f9d98ce8ac9f87ff13138b41eb40ddb0b5d5ac1aadd8b27",
   "specVersion": "1"
 }

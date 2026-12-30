@@ -95,3 +95,4 @@ llmnav.eval.cache
 llmnav.project.check
 llmnav.index.render
 llmnav.eval.pilot
+llmnav.history.recall

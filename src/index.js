@@ -114,6 +114,7 @@ export {
 } from "./parser.js";
 export { scanProject } from "./project.js";
 export { planReuse, reviewReuse, recordReuse } from "./reuse.js";
+export { recallRecords } from "./recall.js";
 export { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 export { NavigationRefError } from "./navigation-ref.js";
 export { ensureActiveIds, loadRegistry, mergeActiveIds, renderRegistryRecords, resolveRegistryId } from "./registry.js";

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.13.0] — 2026-12-31
+
+* Add [recall](docs/cli.md#llmnav-recall) and `recallRecords` for bounded local lookup of saved selections, plans, reviews and handoffs. Optional indexing keeps original receipts unchanged. MCP tool schema 9 is unchanged.
+
 ## [1.12.0] — 2026-12-31
 
 * Add opt-in [evaluation diagnostics](docs/cli.md#diagnosing-misses) for local aliases, missing IDs, ranking and unexpected hits. Expand Korean task vocabulary and evaluation cases in this repository only.

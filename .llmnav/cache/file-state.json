@@ -5334,7 +5334,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "dee172d3eb4fb37903de324b1688cf1de5f0397a628e4859d3de710ee6ad244c",
+      "contentHash": "9b8be603b7fff580da732d604994d84355a3cf7b18a88a3aca918ea156416af8",
       "declarations": [
         null
       ],
@@ -5367,6 +5367,7 @@
         "./navigation-ref.js",
         "./policy.js",
         "./prompt-bundle.js",
+        "./recall.js",
         "./reuse.js",
         "./sarif.js",
         "./search.js",
@@ -5378,7 +5379,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 45001
+      "sourceBytes": 46274
     },
     {
       "blocks": [
@@ -8140,7 +8141,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "662ee73af0307b5720726213c4041b5532f1c33a7361b96ade0cd0cd206dce5d",
+      "contentHash": "ffefc1b152bc27ce1bfeff597f49bbe0a8d6b85b914432dc3fa3ca2b02e8a8ce",
       "declarations": [
         null
       ],
@@ -8156,7 +8157,7 @@
       ],
       "path": "src/handoff.js",
       "semanticBytes": 584,
-      "sourceBytes": 7363
+      "sourceBytes": 7406
     },
     {
       "blocks": [
@@ -8270,18 +8271,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "2522c5a214559da66a989a819b8a056600f86e81f35e2b4ddee0bf3265ae082d",
+      "contentHash": "19d7819f4a0f1575815252dd43212522dc40688a1d9c89c3f37210368af68ca0",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 53993
+      "sourceBytes": 54620
     },
     {
       "blocks": [],
-      "contentHash": "951241236bb4ad94588bddb8d01338f6d7fb8168f79724a79968f1745353d388",
+      "contentHash": "3526b9c62e91b377c2f3cb709173b7ece8543f0aab287c33dce5c8793f123ef7",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -8321,6 +8322,7 @@
         "./project.js",
         "./prompt-bundle.js",
         "./read-operation.js",
+        "./recall.js",
         "./registry.js",
         "./reuse.js",
         "./runtime.js",
@@ -8336,7 +8338,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 5143
+      "sourceBytes": 5188
     },
     {
       "blocks": [
@@ -9974,6 +9976,132 @@
           "card": {
             "effect": [],
             "excludes": [
+              "approval decisions",
+              "evidence execution",
+              "automatic selection"
+            ],
+            "id": "llmnav.history.recall",
+            "invariant": [
+              "Only verified original records can supply historical candidates and no match grants approval."
+            ],
+            "owns": [
+              "bounded receipt lookup",
+              "derived history index",
+              "historical view separation"
+            ],
+            "rel": [
+              "workflow>llmnav.selection.review",
+              "workflow>llmnav.handoff.resume"
+            ],
+            "risk": [],
+            "role": "Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference.",
+            "scope": "module",
+            "search": [
+              "recall previous decisions",
+              "find receipt by semantic ID",
+              "local history index"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 575,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.history.recall"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "bounded receipt lookup|derived history index|historical view separation"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "approval decisions|evidence execution|automatic selection"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "recall previous decisions|find receipt by semantic ID|local history index"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Only verified original records can supply historical candidates and no match grants approval."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.selection.review"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.handoff.resume"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/recall.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.history.recall\nrole=Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference.\nowns=bounded receipt lookup|derived history index|historical view separation\nexcludes=approval decisions|evidence execution|automatic selection\nsearch=recall previous decisions|find receipt by semantic ID|local history index\ninvariant=Only verified original records can supply historical candidates and no match grants approval.\nrel=workflow>llmnav.selection.review\nrel=workflow>llmnav.handoff.resume\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "dc0d1ff4f1b699a4170dccf1479aaba528b00c2a4a3aea02d18e25cb386bfb03",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./abort.js",
+        "./decision-evidence.js",
+        "./evidence-files.js",
+        "./handoff.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js",
+        "./verification.js",
+        "node:fs/promises"
+      ],
+      "path": "src/recall.js",
+      "semanticBytes": 575,
+      "sourceBytes": 9223
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "source card parsing",
               "search ranking"
             ],
@@ -10191,7 +10319,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "e6f3a224a06dc4572e62c0b29a4e059ae51b1858a7154ec0e89e5dab5d322894",
+      "contentHash": "3db888274a476f7573307d8a61893ff8e4a58dee38c053bde9bbc1370c49f278",
       "declarations": [
         null
       ],
@@ -10208,7 +10336,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 11930
+      "sourceBytes": 11952
     },
     {
       "blocks": [
@@ -10879,7 +11007,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "07cc459e33254e354c01917cffbd66e924bf26ed2f33d8617cd84ad56af23f3e",
+      "contentHash": "de42a485503d3876de4adec02ef5f06cbd8e54b8d991933bdab4a79f797f2710",
       "declarations": [
         null
       ],
@@ -11315,7 +11443,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "9a34ee6246a957899d47e484c024d005d0fed0cc916f91b0268273f532859545",
+      "contentHash": "f4941423bf34046577b0350fb54abef4bd7eb213f5ee7edb19369ee2aa8be357",
       "declarations": [
         null
       ],
@@ -11328,7 +11456,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 9761
+      "sourceBytes": 9857
     },
     {
       "blocks": [],
@@ -12565,6 +12693,25 @@
       "path": "tests/real-navigation.test.js",
       "semanticBytes": 0,
       "sourceBytes": 1183
+    },
+    {
+      "blocks": [],
+      "contentHash": "ba757b3bff609e06d3a33d2b1e369494cf08b359566b514dbd41921bc845670e",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/reuse-pilot.js",
+        "../src/index.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/recall.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 7832
     },
     {
       "blocks": [],

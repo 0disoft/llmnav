@@ -29,7 +29,7 @@ function receiptId(value) {
   return value;
 }
 
-function intent(input) {
+export function reuseIntent(input) {
   const { selection, decision, reason, targetId, eligibility = "unknown" } = input;
   if (!["reuse", "extend", "new"].includes(decision) || !["eligible", "forbidden", "unknown"].includes(eligibility) ||
     typeof targetId !== "string" || !ID_PATTERN.test(targetId) || typeof reason !== "string" ||
@@ -107,7 +107,7 @@ async function observe(root, snapshot, providerId, targetId, options) {
 }
 
 export async function planReuse(root, input, options = {}) {
-  const plan = intent(input);
+  const plan = reuseIntent(input);
   const selected = await readPrevious(root, plan.selection, options);
   return withProjectSnapshot(root, options, async snapshot => {
     const providerId = selectedId(snapshot, selected.ref);
@@ -126,7 +126,7 @@ export async function loadPlan(root, id, options) {
   const text = await readReceiptText(root, receiptDirectories.plan + "/" + receiptId(id) + ".json", options, "Reuse");
   if (!text || sha256(text) !== id) throw new NavigationRefError("unknown");
   const plan = JSON.parse(text);
-  const selection = await readPrevious(root, intent(plan).selection, options);
+  const selection = await readPrevious(root, reuseIntent(plan).selection, options);
   if (plan.schemaVersion !== 1 || stableJson(plan.before?.provider?.ref) !== stableJson(selection.ref)) {
     throw new NavigationRefError("unknown");
   }

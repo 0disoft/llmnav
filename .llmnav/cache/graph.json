@@ -1137,6 +1137,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "4dedc2e12cc6a87d569763e42d1a938866f5719759306f2f16dcab0ff15014e5",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.history.recall"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "a0f746e928da9bc3e5ddf40b25a7745c9e5dc55cdd917e549b10600908323876",
       "kind": "imports",
       "provenance": {
@@ -3482,6 +3496,160 @@
         "line": null,
         "path": "src/handoff.js",
         "source": "src/handoff.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "94e97c0a9c894d771c4ac12e5dc915b1e41af27a75a1964c798fe5aa57305143",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "e8d659c90a71a9c4db5ed4ccbf3c9430f7b0ed43247e3cca94dfd9528cedf854",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "8d426363ee1dcd48e4f3d9ecd02c908627a3650810f93b5c5160c12ae89b56ae",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "d117e9426619210144c611986f458390c5289cfa7a91ad754e9b77ebd766f4bd",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "f6ba4e7e7bcd1dfdc79368a4c3fffa436fcb726a1e573f0fb9e02a504a3cda6f",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "305a5d3209741aab87cfe6acc82220137a2cc5dc1bd9bcde729be9c9c614be6e",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "5d406b69e0026f8f807dcdb7edc44fdbb07af82452182af88ccb205c4fc7a71c",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "8f74552f0fd0e866aef829a39086d05e6fc77bf3d50bc48e40bc85e6ec6bf153",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "a0e3c6ec8229dcf78e3e48542732743f958cb6ed218a09aaffb4b68dd453892d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "9435c8a015e6cde30dbcacfb048a436ea19e26ee3b2a80308a65d2c124226874",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "5dc99e80afdb74ed3163885282e17c4731a88a76f96a3fa8c8ccfd744e71aaab",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
         "type": "local-import"
       },
       "to": "llmnav/llmnav.support.abort"
@@ -7565,6 +7733,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.history.recall",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/recall.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference.",
+      "semanticId": "llmnav.history.recall",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.index.changes",
       "location": {
         "declarationLine": null,
@@ -8555,11 +8745,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "737b2a10bb362e3846b0d5d083196c1c6fb14dedb398b4a8c8c472a395f974b6",
+  "sourceHash": "31df951e36eb193c65e8ca532b3d5013dd0584772ed77d65e2458c1ff1f716ff",
   "stats": {
-    "edgeCount": 454,
+    "edgeCount": 466,
     "importedIndexCount": 0,
-    "nodeCount": 97,
+    "nodeCount": 98,
     "unresolvedNodeCount": 0
   }
 }

@@ -390,6 +390,22 @@ import { KEY_ORDER, EFFECT_KINDS, RISK_KINDS } from "llmnav/spec";
 
 Each query record requires a non-empty `query`. A positive case supplies at least one non-empty ID in `expected`; multiple IDs mean **any one** is an acceptable answer. A no-result case supplies `"expectNoResults": true` and omits `expected`. Recall@1, Recall@5, and MRR use only positive cases, while every no-result case must return zero cards for `status: "passed"`. At least one positive case is needed to pass. The current format does not require every listed ID to be found.
 
+## Recall saved work
+
+```js
+import { recallRecords, resolveProjectRef, resumeHandoff } from "llmnav";
+
+const ref = await resolveProjectRef(root, "shop.fee");
+const result = await recallRecords(root, ref, { kind: "handoff", top: 3 });
+if (result.incomplete) console.warn("Some records could not be checked.");
+for (const candidate of result.candidates) {
+  const review = await resumeHandoff(root, candidate.receipt);
+  console.log(candidate.sameView, review.steps.map(step => step.status));
+}
+```
+
+Use a current local ref. The result is advisory. Each candidate carries its kind, receipt, matching or historical view, view comparison and a short summary. `total` counts matches before the top limit. `scanned` counts distinct source records attempted, including dependencies. `skipped` counts rejected top-level records. `index` reports `scan`, `used` or `rebuilt`. Set `rebuildIndex: true` to request a full local index. See [limits and order](cli.md#llmnav-recall).
+
 ## Selection history
 
 ```js

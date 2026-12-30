@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.history
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.history.recall
+role Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference.
+owns bounded receipt lookup, derived history index, historical view separation
+excludes approval decisions, evidence execution, automatic selection
+invariant Only verified original records can supply historical candidates and no match grants approval.
+rel workflow>llmnav.selection.review, workflow>llmnav.handoff.resume

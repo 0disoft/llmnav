@@ -24,6 +24,7 @@
       "module:llmnav.failure",
       "module:llmnav.graph",
       "module:llmnav.handoff",
+      "module:llmnav.history",
       "module:llmnav.index",
       "module:llmnav.merge",
       "module:llmnav.project",
@@ -40,7 +41,7 @@
     ],
     "volatileContextAfter": true
   },
-  "bundleHash": "1beeba87dcf51cda9ac12b2d674148c8dbef591f3173cd724785676098f7489d",
+  "bundleHash": "da00bb49c407c77fba9de42c5437076eebcaa6c5fc9791daf3ecf70ee149ef8c",
   "partitions": [
     {
       "cacheBoundaryAfter": true,
@@ -230,6 +231,15 @@
       "contentType": "text/plain",
       "estimatedTokens": 160,
       "id": "module:llmnav.handoff"
+    },
+    {
+      "cacheBoundaryAfter": true,
+      "cacheScope": "module",
+      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.history\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.history.recall\nrole Find local selection, reuse and handoff receipts by the semantic ID of a selected repository reference.\nowns bounded receipt lookup, derived history index, historical view separation\nexcludes approval decisions, evidence execution, automatic selection\ninvariant Only verified original records can supply historical candidates and no match grants approval.\nrel workflow>llmnav.selection.review, workflow>llmnav.handoff.resume\n",
+      "contentHash": "ed0efaaf7699f0bb313b058e7bfc0dd8df503e7b4081d969ae8e8126aca153c4",
+      "contentType": "text/plain",
+      "estimatedTokens": 155,
+      "id": "module:llmnav.history"
     },
     {
       "cacheBoundaryAfter": true,

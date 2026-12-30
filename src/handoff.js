@@ -27,7 +27,7 @@ export function handoffId(id) {
   return id;
 }
 
-function normalize(steps) {
+export function normalizeHandoffSteps(steps) {
   if (!Array.isArray(steps) || !steps.length || steps.length > 32) throw new TypeError("Supply 1 to 32 handoff steps.");
   const seen = new Set();
   return steps.map(step => {
@@ -48,7 +48,7 @@ function normalize(steps) {
 }
 
 export function recordHandoff(root, steps, options = {}) {
-  const items = normalize(steps);
+  const items = normalizeHandoffSteps(steps);
   return withProjectSnapshot(root, options, snapshot => saveLocalRecord(root, directory,
     { schemaVersion: 1, repo: snapshot.index.repositoryId, steps: items }, options, "Handoff"));
 }
@@ -107,7 +107,7 @@ async function fromSelection(root, snapshot, step, options) {
 
 export async function resumeHandoff(root, receipt, options = {}) {
   const record = await readRecord(root, directory, receipt, options);
-  const steps = normalize(record.steps);
+  const steps = normalizeHandoffSteps(record.steps);
   return withProjectSnapshot(root, options, async snapshot => {
     if (record.repo !== snapshot.index.repositoryId) throw new NavigationRefError("stale");
     let live = null;

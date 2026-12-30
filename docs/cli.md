@@ -189,6 +189,24 @@ Save the local card selected by query or resolve before switching tasks. Copy it
 llmnav remember <repo/id> --view <view> --json
 ```
 
+## `llmnav recall`
+
+Find saved work without knowing a receipt ID. Use the local repository, semantic ID and view returned together by `query` or `resolve`.
+
+```sh
+llmnav recall <repo/id> --view <view> --json
+llmnav recall <repo/id> --view <view> --kind handoff --top 3
+llmnav recall <repo/id> --view <view> --limit 512 --rebuild-index
+```
+
+The default is three results (1–100). Filter by `handoff`, `reuse` (review report), `plan` or `selection`. Current-view matches sort first, then those four kinds in that order, then receipt ID ascending. Records have no reliable creation time. The order does not indicate recency. A planned target that did not yet exist has a null view. A handoff with only unlinked checklist text cannot be found by semantic ID.
+
+These are historical leads. Check the exact receipt with `resume`, `reselect` or a fresh reuse review before relying on it. A matching view alone never establishes that tests still apply. Commands, logs, step titles and reasons are omitted.
+
+The default limit is 256 (1–1024), applied separately to directory entries and distinct records including dependencies. An incomplete lookup exits successfully with a warning. Check `incomplete` before treating an empty result as absence. Raise the limit when `limitReached` is true. A damaged or missing dependency can exclude an entire record. A partial scan never replaces the index.
+
+Only `--rebuild-index` writes `.llmnav/local/recall-index.json`. This optional file maps local IDs to receipt keys. A missing, damaged or outdated index falls back to scanning. Even indexed hits require original evidence. Delete just this file to revert to scanning. Keep the original receipts private and intact.
+
 ## `llmnav reselect`
 
 ```sh

@@ -32,6 +32,7 @@ import { generateProject } from "./generator.js";
 import { renderCompactCard } from "./card-render.js";
 import { recordFailure, reviewFailure } from "./failure.js";
 import { planReuse, reviewReuse, recordReuse, validateReuseInput } from "./reuse.js";
+import { recallRecords } from "./recall.js";
 import { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, resolveProjectRef, showProjectCard } from "./search.js";
@@ -57,7 +58,7 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--mode", "--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--limit", "--mode", "--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
@@ -91,6 +92,7 @@ const COMMAND_OPTIONS = Object.freeze({
   analyze: new Set(["--language", "--project", "--typescript", "--python", "--allow-errors", "--metadata", "--output", "--root", "--json"]),
   discover: new Set(["--precise", "--top", "--root", "--json", "--include-source", "--source-budget"]),
   query: new Set(["--top", "--root", "--json"]),
+  recall: new Set(["--view", "--kind", "--limit", "--top", "--rebuild-index", "--root", "--json"]),
   remember: new Set(["--view", "--root", "--json"]),
   reselect: new Set(["--view", "--choose", "--candidate-view", "--root", "--json"]),
   resolve: new Set(["--root", "--json"]),
@@ -288,6 +290,7 @@ export async function runCli(argv) {
       return runDiscover(root, args, json);
     case "query":
       return runQuery(root, args, json);
+    case "recall":
     case "remember":
     case "reselect":
     case "resolve":
@@ -536,6 +539,22 @@ async function runSelection(command, root, args, json) {
     const view = getOption(args, "--view");
     if (command === "reselect" && view === undefined) return await runReselect(root, ids[0], args, json);
     const ref = parseSelection(ids[0], view);
+    if (command === "recall") {
+      const result = await recallRecords(root, ref, {
+        kind: getOption(args, "--kind"), top: parseCliIntegerOption(args, "--top", 3),
+        limit: parseCliIntegerOption(args, "--limit", 256), rebuildIndex: hasFlag(args, "--rebuild-index"),
+      });
+      if (json) console.log(JSON.stringify(result, null, 2));
+      else {
+        console.log(`Historical candidates only: ${result.candidates.length}/${result.total} (index=${result.index}). Recheck before use.`);
+        for (const item of result.candidates) {
+          console.log([item.kind, item.receipt, item.sameView ? "same-view" : "other-view", item.summary].join(" "));
+        }
+        if (result.limitReached) console.error("Incomplete lookup. Increase --limit if possible (maximum 1024).");
+        else if (result.incomplete) console.error(`Incomplete lookup. Check ${result.skipped} unreadable local record(s) or dependencies.`);
+      }
+      return 0;
+    }
     if (command === "remember") return printReceipt(await rememberSelection(root, ref), json);
     if (command === "reselect") return await runReselect(root, ref, args, json);
     return await (command === "show" ? runShow : runContext)(root, args, json, ref);
@@ -900,6 +919,7 @@ Usage
     TypeScript/JavaScript: [--project tsconfig.json] [--typescript path]; Python: [--python python3]
   llmnav discover "<text>" [--top <n>] [--include-source] [--source-budget <bytes>] [--root <path>] [--json]
   llmnav query "<task>" [--top ${SEARCH_LIMITS.top.default}]
+  llmnav recall <repo/id> --view <view> [--kind handoff|reuse|plan|selection] [--limit 256] [--top 3] [--rebuild-index] [--json]
   llmnav remember <repo/id> --view <view> [--json]
   llmnav reselect <receipt | repo/id --view view> [--choose <repo/id> --candidate-view <view>] [--json]
   llmnav resolve <semantic-id>
