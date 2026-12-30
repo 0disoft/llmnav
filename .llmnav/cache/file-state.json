@@ -12702,7 +12702,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c926fe957157143427f21ae0344fb85f8684ee3d66b53b7901a221f0630b05c2",
+      "contentHash": "f1a337aa48cb832299efcc659443edd1cad1700c0d11e3fe4499fe056dc7ac99",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12716,7 +12716,7 @@
       ],
       "path": "tests/handoff.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 10982
+      "sourceBytes": 12793
     },
     {
       "blocks": [],

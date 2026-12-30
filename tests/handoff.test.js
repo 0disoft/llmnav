@@ -136,6 +136,33 @@ test("a new process preserves verified steps, detects partial rollback and reche
   assert.equal(await readFile(path.join(root, "fee.mjs"), "utf8"), "export const fee = () => 3;\n");
 });
 
+test("a passing check recorded for both symbols completes only the selected one", async t => {
+  const { root, write, cli, selection } = await fixture(t);
+  await write("tax.mjs", "/* llmnav/1 symbol\nid=shop.tax\nrole=Calculate tax.\nstability=contract\n*/\nexport function tax() { return 3; }\n");
+  assert.equal((await generateProject(root)).ok, true);
+  const fee = await resolveProjectRef(root, "shop.fee");
+  const tax = await resolveProjectRef(root, "shop.tax");
+  assert.notEqual(tax.view, fee.view);
+  const snapshot = ref => cli("snapshot", "fee.mjs", "tax.mjs", "--selection", selection, "--view", ref.view, "--complete-inputs");
+  const taxSnapshot = snapshot(tax);
+  const feeSnapshot = snapshot(fee);
+  const command = [process.execPath, "--input-type=module", "-e",
+    "import {fee} from './fee.mjs'; import {tax} from './tax.mjs'; if (fee() !== 2 || tax() !== 3) process.exit(1); console.log('ok');"];
+  await write("both.log", execFileSync(command[0], command.slice(1), { cwd: root, encoding: "utf8" }));
+  const verify = async snapshot => (await recordVerification(root, {
+    snapshot, command, evidence: ["both.log"], outcome: "passed",
+  })).id;
+  const { receipt } = await recordHandoff(root, [
+    { title: "Tax", selection, ref: tax, verification: await verify(taxSnapshot) },
+    { title: "Fee", selection, ref: fee, verification: await verify(feeSnapshot) },
+  ]);
+  const { steps } = await resumeHandoff(root, receipt);
+  assert.deepEqual(steps.map(step => [step.status, step.reason]), [["review", "selection-mismatch"], ["complete", "passed"]]);
+  const summary = await summarizeHandoff(root, receipt);
+  assert.deepEqual(summary.complete.map(step => step.position), [2]);
+  assert.deepEqual(summary.review.map(step => [step.position, step.action]), [[1, "reviewSelection"]]);
+});
+
 test("untrusted lists, tampering, failed checks and missing receipts never claim completion", async t => {
   const { root, write, cli, selection, ref, verify } = await fixture(t);
   await write("legacy.md", "# Done\r\n- [X] Fee\r\n- [ ] Review\r\n1. Report\r\n");

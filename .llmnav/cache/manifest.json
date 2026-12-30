@@ -4,7 +4,7 @@
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
     ".llmnav/cache/cards.jsonl": "e349a2844b661bf452c6489bbf235e324f9bb06b5c10cf98def9ba7be3d8e522",
-    ".llmnav/cache/file-state.json": "60e3a980b0c037103bb85faa812a83ee36dec46616b2c45b85b7d61677cff747",
+    ".llmnav/cache/file-state.json": "86c1f240b882af8921be665cb9814a8c11497461dc323d674ced73cb31df7c12",
     ".llmnav/cache/graph-state.json": "58762115a81612d721bfaf11cfa937ddcbafa33105085e5e75825184eecbd0ea",
     ".llmnav/cache/graph.json": "d740e75753ef9a96a041da2b3cf8a2ae08d91f01f8bb510e738b2eb6dfbe9f90",
     ".llmnav/cache/index.json": "79576b113279b8298ade3aa4df4904962e67bcd2f17af2acc5b23e29f047afbc",
@@ -721,7 +721,7 @@
       ],
       [
         "tests/handoff.test.js",
-        "c926fe957157143427f21ae0344fb85f8684ee3d66b53b7901a221f0630b05c2"
+        "f1a337aa48cb832299efcc659443edd1cad1700c0d11e3fe4499fe056dc7ac99"
       ],
       [
         "tests/helpers/query-benchmark-worker.js",
