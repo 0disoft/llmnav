@@ -411,8 +411,9 @@ function journalRecord(transaction, options, phase) {
 }
 
 async function persistJournal(transaction, options, phase) {
-  transaction.journal = journalRecord(transaction, options, phase);
-  await atomicWrite(transaction.root, transaction.journalPath, stableStringify(transaction.journal), { runtime: options.runtime });
+  const journal = journalRecord(transaction, options, phase);
+  await atomicWrite(transaction.root, transaction.journalPath, stableStringify(journal), { runtime: options.runtime });
+  transaction.journal = journal;
 }
 
 async function moveCacheAside(transaction, options) {
@@ -447,6 +448,8 @@ async function failTransaction(error, transaction, options) {
   // An abort failpoint reproduces a crash: the journal must survive so the
   // next read or generation can recover the interrupted swap.
   if (error instanceof TransactionAbortError) throw error;
+  // Final cleanup may already have removed the journal and all backups.
+  if (transaction.journal?.phase === "committed") throw error;
   const journal = await readJournalForRollback(transaction.journalPath);
   const ownedJournal = journal?.ownerId === options.lockOwnerId ? journal : null;
   if (ownedJournal?.phase !== "committed") {

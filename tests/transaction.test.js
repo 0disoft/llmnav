@@ -287,6 +287,44 @@ async function createProject(root) {
 }
 
 
+test("first generation only rolls back failures before the committed journal is published", async t => {
+  for (const committed of [false, true]) {
+    const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-commit-cleanup-"));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    await writeFile(path.join(root, "demo.js"), "/* llmnav/1 module\nid=demo.main\nrole=Capture demo.\nstability=contract\n*/\nexport const value = 1;\n");
+    const control = path.join(root, ".llmnav");
+    const artifacts = ["cache/index.json", "ids.jsonl", "order.lock"].map(file => path.join(control, file));
+    const failure = Object.assign(new Error("injected filesystem failure"), { code: "EIO" });
+    const method = committed ? "rm" : "rename";
+    const original = fs[method];
+    let before;
+    const mock = t.mock.method(fs, method, async (...args) => {
+      if (!before && (committed ? args[0] === path.join(control, ".transactions") :
+        args[1] === path.join(control, "generation-transaction.json") &&
+          JSON.parse(await readFile(args[0], "utf8")).phase === "committed")) {
+        before = await Promise.all(artifacts.map(file => readFile(file)));
+        throw failure;
+      }
+      return original(...args);
+    });
+    syncBuiltinESMExports();
+    try {
+      await assert.rejects(generateProject(root), error => error === failure);
+    } finally {
+      mock.mock.restore();
+      syncBuiltinESMExports();
+    }
+    assert.ok(before);
+    if (committed) {
+      assert.deepEqual(await Promise.all(artifacts.map(file => readFile(file))), before);
+      assert.equal((await generateProject(root, { check: true, incremental: false })).ok, true);
+    } else {
+      for (const file of artifacts) await assert.rejects(access(file), { code: "ENOENT" });
+      assert.equal((await generateProject(root)).ok, true);
+    }
+  }
+});
+
 test("an injected commit failure rolls back to the byte-identical previous cache", async (context) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-transaction-throw-"));
   context.after(() => rm(root, { recursive: true, force: true }));
