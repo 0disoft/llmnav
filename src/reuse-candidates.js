@@ -16,7 +16,7 @@ import { readFailureWarnings, validateProposal, validateScenarioKeys } from "./f
 import { checkLiveSources } from "./navigation-ref.js";
 import { reuseHistory } from "./recall.js";
 import { graphFacts } from "./reuse.js";
-import { MissingIndexError, queryPreparedIndex, withProjectSnapshot } from "./search.js";
+import { isExcludedScopeQuery, MissingIndexError, queryPreparedIndex, withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { ID_PATTERN } from "./spec.js";
 import { compareText } from "./util.js";
@@ -47,6 +47,9 @@ async function compare(root, snapshot, task, targetId, scenario, options) {
   if (!target && snapshot.registry.byId.has(targetId)) throw new TypeError("Target ID is reserved or inactive.");
   const targetRef = target ? describe(snapshot, targetId).ref : null;
   const inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: true });
+  const failureReview = scenario && targetRef
+    ? await readFailureWarnings(root, snapshot, validateProposal({ ref: targetRef, ...scenario }), options) : null;
+  if (isExcludedScopeQuery(task)) return { targetRef, candidates: [], historyIncomplete: false, failureReview };
   const hits = queryPreparedIndex(index, searchIndex, task, { lexicon, graph, top: 10, signal: options.signal });
   const matches = new Map(hits.map(hit => [hit.id, hit]));
   const { history, incomplete } = await reuseHistory(root, index.repositoryId, targetId, [...matches.keys()], options.signal);
@@ -59,8 +62,6 @@ async function compare(root, snapshot, task, targetId, scenario, options) {
   const ids = new Set([...ranked.slice(0, 1), ...(priorHit ? [priorHit] : []),
     ...ranked.filter(id => history.has(id)), ...past, ...ranked]);
   const candidates = [...ids].slice(0, 3).map(id => candidate(snapshot, inputs, target, id, matches.get(id), history.get(id) ?? []));
-  const failureReview = scenario && targetRef
-    ? await readFailureWarnings(root, snapshot, validateProposal({ ref: targetRef, ...scenario }), options) : null;
   return { targetRef, candidates, historyIncomplete: incomplete, failureReview };
 }
 
@@ -80,7 +81,7 @@ export async function findReuseCandidates(root, input, options = {}) {
     result = { targetRef: null, candidates: [], historyIncomplete: true, failureReview: null };
   }
   const declarations = [];
-  if (!result.candidates.length) {
+  if (!result.candidates.length && !isExcludedScopeQuery(task)) {
     const discovery = await discoverProject(root, task, { top: 20, signal: options.signal });
     declarations.push(...discovery.results.filter(item => item.source === "declaration").slice(0, 3));
   }

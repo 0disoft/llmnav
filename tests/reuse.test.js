@@ -379,6 +379,9 @@ test("pre-edit candidates preserve target-specific choices without saving, selec
   const saved = await rememberSelection(root, chosen.ref);
   const plan = await planReuse(root, { selection: saved.receipt, targetId, decision: "new",
     eligibility: "forbidden", reason: "Legacy rounding is prohibited." });
+  const exclusion = await findReuseCandidates(root, { task: " EXCLUDES: shared", targetId });
+  assert.deepEqual(exclusion.candidates, []);
+  assert.deepEqual(exclusion.declarations, []);
   const previous = await findReuseCandidates(root, { task: "unmatchedzz", targetId });
   assert.deepEqual(previous.candidates.map(item => item.ref.id), [provider]);
   assert.equal(previous.candidates[0].previous[0].receipt, plan.receipt);
@@ -394,6 +397,17 @@ test("pre-edit candidates preserve target-specific choices without saving, selec
   }
   await write("lib.js", library("return 0;"));
   await assert.rejects(findReuseCandidates(root, { task, targetId }), { reason: "stale" });
+});
+
+test("an explicitly excluded responsibility is searchable but cannot suggest a reuse provider", async t => {
+  const { root, write, rebuild, cli } = await fixture(t);
+  await write("lib.js", library(calculation).replace("stability=contract", "excludes=legacy rounding\nstability=contract"));
+  await rebuild();
+  const task = "excludes: legacy rounding";
+  assert.equal(cli("query", task)[0].id, provider);
+  const result = cli("reuse-candidates", targetId, task);
+  assert.deepEqual(result.candidates, []);
+  assert.deepEqual(result.declarations, []);
 });
 
 test("unindexed declarations never acquire semantic references and malformed indexes fail closed", async t => {

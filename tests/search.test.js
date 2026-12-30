@@ -310,6 +310,12 @@ test("session phrase candidates preserve ties, field boundaries and Unicode acro
   assert.equal(metrics.phraseDocumentsScanned, cards.length);
   for (let i = 0; i < 7; i++) check("ababa");
   assert.equal(metrics.phraseDocumentsScanned, 3);
+  cards.length = 100;
+  await save();
+  await session.refresh();
+  await full.refresh();
+  for (let i = 0; i < 10; i++) check("ababa");
+  assert.equal(metrics.phraseDocumentsScanned, cards.length);
 });
 
 test("phrase index discards interrupted builds and falls back at the allocation limit", async () => {

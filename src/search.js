@@ -268,7 +268,7 @@ async function loadSessionSnapshot(root, options = {}) {
   // Register ownership now; build adjacency only when a query or context traverses it.
   if (snapshot.graph) sessionGraphAdjacencyCache.set(snapshot.graph, null);
   const metadata = prepareSearchMetadata(snapshot.index, snapshot.lexicon, snapshot.graph, true, snapshot.graphResolver.compatible);
-  if (options.phraseCandidates === true) {
+  if (options.phraseCandidates === true && snapshot.index.cards.length >= 1000) {
     metadata.phraseCandidates = createPhraseCandidates();
   }
   sessionSearchMetadataCache.set(snapshot.index, metadata);
@@ -437,8 +437,12 @@ function matchesAlias(query, alias) {
 
 const EXCLUDED_SCOPE = /^\s*excludes:\s*(.*)$/isu;
 
+export function isExcludedScopeQuery(query) {
+  return EXCLUDED_SCOPE.test(query);
+}
+
 export function evaluationAliasTargets(lexicon, query) {
-  if (EXCLUDED_SCOPE.test(query)) return null;
+  if (isExcludedScopeQuery(query)) return null;
   return [...matchingAliasReasons(prepareAliases(lexicon), normalizeSearchText(query)).keys()];
 }
 

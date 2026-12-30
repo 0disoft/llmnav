@@ -10653,7 +10653,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "bcb502152baa877275bf89f3c6b4f07814faec095dd0653c685a5e2ff17b4b2b",
+      "contentHash": "3f0b02cb0336eabcbac9cfe8697ef4bd15d7d748a8b72279f35573e198630d25",
       "declarations": [
         null
       ],
@@ -10670,7 +10670,7 @@
       ],
       "path": "src/reuse-candidates.js",
       "semanticBytes": 617,
-      "sourceBytes": 5218
+      "sourceBytes": 5384
     },
     {
       "blocks": [
@@ -11212,7 +11212,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b51116686afb37418e2a085b584322f6db3c8aa21cb45aff5415f4f2ecadc86c",
+      "contentHash": "a0dd12cab2fab25e2129e4e18de9d9f6a9a07174f7d601f93b930af456fc3d91",
       "declarations": [
         null
       ],
@@ -11236,7 +11236,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 43738
+      "sourceBytes": 43864
     },
     {
       "blocks": [
@@ -13259,7 +13259,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "8ff36bc6b23ca7587c65c5e8c981c1825fa64b32cd2915b5e1ec352cb29669eb",
+      "contentHash": "65d57ff4760c4c2886f87ec93ffa6a63d060a0fe598a5395ad444c03c51cad03",
       "declarations": [],
       "imports": [
         "../src/evidence-files.js",
@@ -13274,7 +13274,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 27850
+      "sourceBytes": 28596
     },
     {
       "blocks": [],
@@ -13330,7 +13330,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "9dcbf697c5759ad430af9c2412d9613a5e50be774c8335a80b217617351d28f8",
+      "contentHash": "ff2d685653e47e9a3e52d993c0f135971cbe8a6490b4fb1ab53bc108ddfc9f9d",
       "declarations": [],
       "imports": [
         "../src/inverted-index.js",
@@ -13345,7 +13345,7 @@
       ],
       "path": "tests/search.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 16229
+      "sourceBytes": 16427
     },
     {
       "blocks": [],

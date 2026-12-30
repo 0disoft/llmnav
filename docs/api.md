@@ -562,7 +562,7 @@ The MCP server refreshes sessions when configuration, aliases, registry records,
 
 Each stdio request frame is limited to 1 MiB of UTF-8 bytes, excluding its CR/LF delimiter. The limit is enforced before line assembly, even without a delimiter or EOF. Overflow cancels active work and rejects `serveMcpStdio` with code `LLMNAV_MCP_FRAME_LIMIT`. Direct `handleLine` calls check the supplied line before JSON parsing and return JSON-RPC error `-32600` with a null ID on overflow.
 
-For large sessions with repeated sparse searches, opt in with `createProjectSession(root, { phraseCandidates: true })`. The eighth normalized phrase of at least four UTF-16 code units builds a temporary filter. Refresh discards it. Common windows or insufficient space fall back to scanning. See [session phrase search](benchmarking.md#session-phrase-search).
+For large sessions with repeated sparse searches, opt in with `createProjectSession(root, { phraseCandidates: true })`. In sessions with at least 1,000 cards, the eighth normalized phrase of at least four UTF-16 code units builds a temporary filter. Refresh discards it. Common windows or insufficient space fall back to scanning. See [session phrase search](benchmarking.md#session-phrase-search).
 
 Pass `{ withPromptBundle: true }` to `createProjectSession` when a host needs prompt partitions and navigation from the same generation. The returned session exposes `promptBundle` and a content-derived `generationHash`; `refresh()` replaces both alongside the search snapshot. The hash identifies generated cache content, not whether ungenerated source edits exist in the working tree.
 

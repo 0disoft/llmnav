@@ -246,9 +246,9 @@ The result reports the corpus digest, number of comparisons, correct source matc
 
 Run `node benchmarks/phrase-search.js` from the checkout. Each fixture runs in separate Node processes with filtering off and on. The benchmark checks ordered IDs, scores and reasons by digest, including warmup and extra common, short and multilingual probes. It reports first query and maximum warmup latency separately from repeated p95 (milliseconds), process peak RSS (KiB), and document visits in the timed queries. Session loading is outside query timing but included in peak RSS.
 
-Opt in only for long-lived sessions with sparse phrases. Four-unit windows use the existing normalized UTF-16 fields. A hash collision can add candidates, but each candidate must still match within one field. Buckets covering more than a quarter of the documents are ignored. With no selective bucket or if typed arrays would exceed 16 MiB, the session scans normally. The eighth qualifying query builds the lists synchronously. Refresh drops them.
+Opt in only for long-lived sessions with sparse phrases. Starting in 1.19.0, sessions below 1,000 cards stay on the full scan even when enabled. Four-unit windows use the existing normalized UTF-16 fields. A hash collision can add candidates, but each candidate must still match within one field. Buckets covering more than a quarter of the documents are ignored. With no selective bucket or if typed arrays would exceed 16 MiB, the session scans normally. The eighth qualifying query builds the lists synchronously. Refresh drops them.
 
-Local Node 24.24.0 Linux observations, median of three runs per mode. Synthetic queries look up 100 distinct operation codes. The 100-card checkout uses 76 mixed evaluation queries.
+Historical 1.16.0 Node 24.24.0 Linux observations before the small-session cutoff, median of three runs per mode. Synthetic queries look up 100 distinct operation codes. The 100-card checkout uses 76 mixed evaluation queries.
 
 | Cards | Full p95 (ms) | Filtered p95 (ms) | Filtered maximum warmup (ms) | Largest paired peak RSS increase |
 | --- | ---: | ---: | ---: | ---: |
