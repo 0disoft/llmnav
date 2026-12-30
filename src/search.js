@@ -777,33 +777,34 @@ function buildSnapshotContext(snapshot, id, options = {}) {
 function buildGraphContext(index, graph, rootNode, options) {
   const { depth, budget, maxEdges } = options;
   const byId = indexCardLookup(index);
-  let graphAdjacency = null;
-  if (depth > 0 && maxEdges > 0) {
-    const rootOnly = depth === 1 && !sessionGraphAdjacencyCache.has(graph);
-    graphAdjacency = buildGraphAdjacency(graph, rootOnly ? new Set([rootNode.key]) : null);
-  }
-  const queue = [{ key: rootNode.key, depth: 0 }];
-  const visited = new Set();
+  const sessionGraph = sessionGraphAdjacencyCache.has(graph);
+  let frontier = new Set([rootNode.key]);
+  const discovered = new Set(frontier);
   const selected = [];
   const selectedEdges = [];
   const seenEdges = new Set();
-  while (queue.length > 0) {
-    const current = queue.shift();
-    if (!current || visited.has(current.key)) continue;
-    visited.add(current.key);
-    const node = findGraphNode(graph, current.key);
-    if (!node) continue;
-    const localId = localSemanticId(node.key, index.repositoryId);
-    selected.push({ node, card: localId ? byId.get(localId) ?? null : null });
-    if (current.depth >= depth || selectedEdges.length >= maxEdges) continue;
-    for (const entry of graphAdjacency.get(current.key) ?? []) {
-      if (selectedEdges.length >= maxEdges) break;
-      if (!seenEdges.has(entry.edge.id)) {
-        selectedEdges.push(entry.edge);
-        seenEdges.add(entry.edge.id);
+  for (let level = 0; frontier.size > 0; level++) {
+    const adjacency = level < depth && selectedEdges.length < maxEdges
+      ? buildGraphAdjacency(graph, sessionGraph ? null : frontier) : null;
+    const next = new Set();
+    for (const key of frontier) {
+      const node = findGraphNode(graph, key);
+      if (!node) continue;
+      const localId = localSemanticId(node.key, index.repositoryId);
+      selected.push({ node, card: localId ? byId.get(localId) ?? null : null });
+      for (const entry of adjacency?.get(key) ?? []) {
+        if (selectedEdges.length >= maxEdges) break;
+        if (!seenEdges.has(entry.edge.id)) {
+          selectedEdges.push(entry.edge);
+          seenEdges.add(entry.edge.id);
+        }
+        if (!discovered.has(entry.neighbor)) {
+          discovered.add(entry.neighbor);
+          next.add(entry.neighbor);
+        }
       }
-      queue.push({ key: entry.neighbor, depth: current.depth + 1 });
     }
+    frontier = next;
   }
 
   const rootOutputId = contextNodeId(rootNode, index.repositoryId);

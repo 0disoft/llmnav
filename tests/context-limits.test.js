@@ -53,8 +53,14 @@ test("root-only context and show defer graph adjacency until expansion, then reu
     assert.deepEqual(direct, session.context(ref));
     assert.deepEqual(new Set(direct.included), new Set(["route.part0", "route.part1", "route.part99"]));
     assert.equal(sortedEdges - afterFirstExpansion, 2, "only the incoming and outgoing root edges need sorting");
+    const beforeDeeper = sortedEdges;
     const deeper = await buildContext(root, ref, { depth: 2 });
     assert.deepEqual(deeper, session.context(ref, { depth: 2 }));
+    assert.ok(sortedEdges - beforeDeeper <= 6, "two hops need only the root and its two neighbors on the ring");
+    const beforeLimited = sortedEdges;
+    const limited = await buildContext(root, ref, { depth: 8, maxEdges: 1 });
+    assert.deepEqual(limited, session.context(ref, { depth: 8, maxEdges: 1 }));
+    assert.equal(sortedEdges - beforeLimited, 2, "stop preparing relationships once the edge limit is reached");
     assert.ok(deeper.included.includes("route.part2") && deeper.included.includes("route.part98"));
   } finally { Array.prototype.sort = originalSort; }
 });
