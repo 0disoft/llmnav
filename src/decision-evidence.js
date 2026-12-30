@@ -62,7 +62,7 @@ export function affectedKeys(reverse, changed) {
   return affected;
 }
 
-export async function traceDecisions(root, items, options) {
+export async function traceDecisions(root, items, options, testEvidence) {
   const edges = new Map(), leaves = new Map(), seen = new Set();
   const pending = [...items];
   function edge(source, target) {
@@ -84,6 +84,7 @@ export async function traceDecisions(root, items, options) {
       const id = "input:" + hash(tuple);
       leaves.set(id, tuple);
       edge(id, key);
+      return id;
     };
     leaf("record", fileFor(item), item.receipt);
     switch (item.kind) {
@@ -94,7 +95,10 @@ export async function traceDecisions(root, items, options) {
         if (row.snapshot.completeInputs !== true || !row.evidence.length) throw new Error("Incomplete verification scope.");
         leaf("environment");
         for (const path of Object.keys(row.snapshot.sourceHashes)) leaf("file", path);
-        for (const evidence of row.evidence) leaf("file", evidence.path);
+        for (const evidence of row.evidence) {
+          const id = leaf("file", evidence.path);
+          testEvidence?.add(id);
+        }
         break;
       case "plan":
         parent("selection", row.selection);
@@ -159,6 +163,14 @@ export async function traceDecisions(root, items, options) {
   return { reverse, inputs: Object.fromEntries(leaves) };
 }
 
+export class DecisionInputError extends Error {
+  constructor(key, input) {
+    super("Incomplete evidence.");
+    this.input = input;
+    this.key = key;
+  }
+}
+
 export async function stamps(root, inputs, options) {
   const result = {}, locations = new Map();
   for (const [id, [kind, group]] of Object.entries(inputs)) {
@@ -180,7 +192,11 @@ export async function stamps(root, inputs, options) {
       const location = first === undefined ? root : locations.get(first);
       await requireIdle(location);
       const snapshot = await readCombinationSnapshot(location, options);
-      await checkLiveSources(location, snapshot, options);
+      try { await checkLiveSources(location, snapshot, options); }
+      catch (error) {
+        if (error.reason === "stale") throw new DecisionInputError(id, "stale-view");
+        throw error;
+      }
       await requireIdle(location);
       result[id] = snapshot.view;
     } else if (["record", "marker", "file"].includes(kind)) {
@@ -190,6 +206,7 @@ export async function stamps(root, inputs, options) {
   }
   const values = await mapWithConcurrency(files, DEFAULT_IO_CONCURRENCY, async file => {
     const value = await fingerprintFile(file.location, file.path, options);
+    if (value === null && file.kind === "file") throw new DecisionInputError(file.id, "missing-file");
     if ((!value && file.kind !== "marker") || (file.kind === "record" && value !== file.expected)) throw new Error("Incomplete evidence.");
     return value;
   }, { signal: options.signal });

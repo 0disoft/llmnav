@@ -135,6 +135,7 @@ async function callTool(id, params, root, session, sessionCache, requestTimeoutM
         repositories: options.repositories,
         decisionCache: options.decisionCache,
         cacheScope: options.cacheScope,
+        explain: options.explainRevalidation === true,
         signal: controller.signal,
       });
     });

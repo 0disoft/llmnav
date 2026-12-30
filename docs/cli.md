@@ -225,10 +225,10 @@ JSON inputs for decision, combination, merge, exception and handoff commands mus
 
 ```sh
 llmnav decision-index --file decisions.json [--repositories <absolute-file>]
-llmnav revalidate <receipt> [--mode compare|incremental|full] [--repositories <absolute-file>]
+llmnav revalidate <receipt> [--mode compare|incremental|full] [--repositories <absolute-file>] [--explain]
 ```
 
-The default compares selective checks with a full replay. Inspect the returned mode and reason for fallback. See [decision scope and results](revalidation.md).
+Use `--explain` for affected decision IDs and next actions. The default compares selective checks with a full replay. Inspect the returned mode and reason for fallback. See [decision scope and results](revalidation.md).
 
 ## Joint repository verification
 
@@ -423,7 +423,7 @@ Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show
 ## `llmnav mcp`
 
 ```sh
-llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates]
+llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates] [--explain-revalidation]
 ```
 
 Use [decision caching](decision-cache.md) only in a dedicated single-user MCP process.
@@ -445,6 +445,8 @@ llmnav editor vscode
 ```
 
 Prints a schemaVersion 1 editor integration envelope containing a VS Code `tasks.json` configuration. The command is repository-independent and does not write `.vscode` files. Merge the returned task into an existing configuration when necessary.
+
+Use `--explain-revalidation` to include [next actions](revalidation.md) in revalidation responses without changing tool inputs.
 
 Use `--phrase-candidates` for repeated sparse searches in large projects. It is off by default. The eighth eligible search builds a temporary filter and may take longer. No index files or MCP tool schemas change. See [measurements](benchmarking.md#session-phrase-search).
 

@@ -481,7 +481,7 @@ Pass `{decisionCache: createDecisionCache(), cacheScope: {principal, authority, 
 
 ## Decision revalidation
 
-`buildDecisionIndex(root, decisions, options)` replays the selected receipt list and returns a scope receipt, an optional derived index ID, completeness and baseline checks. `revalidateDecisions(root, receipt, {mode, repositories})` returns fresh checks, skipped references and comparison metadata. Pass the scope receipt as the second argument. See [revalidation modes and limitations](revalidation.md).
+`buildDecisionIndex(root, decisions, options)` replays the selected receipt list and returns a scope receipt, an optional derived index ID, completeness and baseline checks. `revalidateDecisions(root, receipt, {mode, repositories, explain: true})` adds optional `guidance` to fresh checks, skipped references and comparison metadata. Pass the scope receipt as the second argument. See [revalidation modes and limitations](revalidation.md).
 
 ## Joint repository verification
 

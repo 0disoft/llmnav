@@ -70,7 +70,7 @@ const COMMAND_OPTIONS = Object.freeze({
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
   "decision-index": new Set(["--root", "--repositories", "--file", "--json"]),
-  revalidate: new Set(["--root", "--repositories", "--mode", "--json"]),
+  revalidate: new Set(["--root", "--repositories", "--mode", "--explain", "--json"]),
   "combination-snapshot": new Set(["--root", "--repositories", "--file", "--output", "--json"]),
   "combination-record": new Set(["--root", "--repositories", "--combination", "--verification", "--json"]),
   "combination-review": new Set(["--root", "--repositories", "--json"]),
@@ -109,7 +109,7 @@ const COMMAND_OPTIONS = Object.freeze({
   explain: new Set(["--root", "--json"]),
   spec: new Set(["--root", "--json"]),
   tools: new Set(["--json"]),
-  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache", "--phrase-candidates"]),
+  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache", "--phrase-candidates", "--explain-revalidation"]),
   bundle: new Set(["--root", "--json"]),
   editor: new Set(["--json"]),
   help: new Set(["--root", "--json"]),
@@ -174,7 +174,7 @@ export async function runCli(argv) {
         throw usageError("Use --mode compare, incremental or full. For cached replay use llmnav mcp --decision-cache.");
       }
       const result = await revalidateDecisions(root, ids[0], {
-        repositories: await hostRepositories(args), mode,
+        repositories: await hostRepositories(args), mode, explain: hasFlag(args, "--explain"),
       });
       console.log(JSON.stringify(result, null, 2));
       return 0;
@@ -810,7 +810,7 @@ async function runMcp(args) {
     decisionCache: createDecisionCache(),
     cacheScope: { principal: "stdio-client", authority: "dedicated-server", environment: "local" },
   } : {};
-  return serveMcpStdio({ root, ...cache, phraseCandidates: hasFlag(args, "--phrase-candidates"), repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
+  return serveMcpStdio({ root, ...cache, explainRevalidation: hasFlag(args, "--explain-revalidation"), phraseCandidates: hasFlag(args, "--phrase-candidates"), repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
 }
 
 async function runBundle(root, json) {
@@ -950,7 +950,7 @@ Usage
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
   llmnav decision-index --file <decisions.json> [--repositories <absolute-file>]
-  llmnav revalidate <receipt> [--mode <compare|incremental|full>] [--repositories <absolute-file>]
+  llmnav revalidate <receipt> [--mode <compare|incremental|full>] [--repositories <absolute-file>] [--explain]
   llmnav combination-snapshot --repositories <absolute-file> --file <members.json> --output <snapshot.json>
   llmnav combination-record --repositories <absolute-file> --combination <id> --verification <id>
   llmnav combination-review <receipt> --repositories <absolute-file>
@@ -975,7 +975,7 @@ Usage
   llmnav explain <file>
   llmnav spec
   llmnav tools [--json]
-  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates]
+  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates] [--explain-revalidation]
   llmnav bundle [--json]
   llmnav editor vscode
 

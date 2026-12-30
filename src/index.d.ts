@@ -279,9 +279,10 @@ export type RevalidationMode = "compare" | "incremental" | "full" | "cached";
 export function buildDecisionIndex(root: string, items: DecisionRef[], options?: DecisionOptions): Promise<{
   receipt: string; index: string | null; complete: boolean; checks: DecisionCheck[];
 }>;
-export function revalidateDecisions(root: string, receipt: string, options?: DecisionOptions & DecisionCacheOptions & { mode?: RevalidationMode }): Promise<{
+export function revalidateDecisions(root: string, receipt: string, options?: DecisionOptions & DecisionCacheOptions & { mode?: RevalidationMode; explain?: boolean }): Promise<{
   schemaVersion: 1; advisory: true; receipt: string; total: number; mode: RevalidationMode; reason: string | null;
   checks: DecisionCheck[]; skipped: DecisionRef[]; changed: string[]; shadowCount: number; missed: string[];
+  guidance?: { input: string; decisions: string[]; action: "human-review" | "check-bindings" | "reviewSelection" | "review-contract" | "rerun-tests" | "review-evidence" | "rebuild-index" | "retry-full" | "regenerate" | "review-cache" | "restore-file" }[];
   cache?: { reused: number; replayed: number; sampled: boolean };
   evidence?: { key: string; kind: string; path?: string; repo?: string; decisions: string[] }[];
 }>;
@@ -1143,7 +1144,7 @@ export function diagnosticsToEditor(diagnostics: Diagnostic[]): EditorDiagnostic
 export function renderEditorDiagnostics(diagnostics: Diagnostic[]): string;
 export function getEditorIntegration(name: "vscode"): { schemaVersion: 1; editor: "vscode"; target: ".vscode/tasks.json"; config: Record<string, unknown> };
 export function getAgentToolDefinitions(): AgentToolDefinition[];
-export function executeAgentOperation(root: string, name: string, input?: Record<string, unknown>, options?: GenerationLockOptions & DecisionCacheOptions & { session?: ProjectSession; repositories?: RepositoryBinding[] }): Promise<AgentOperationResult>;
+export function executeAgentOperation(root: string, name: string, input?: Record<string, unknown>, options?: GenerationLockOptions & DecisionCacheOptions & { explain?: boolean; session?: ProjectSession; repositories?: RepositoryBinding[] }): Promise<AgentOperationResult>;
 export function buildPromptPrefixBundle(input: { repositoryId: string; toolDefinitions: AgentToolDefinition[]; agentProtocol: string; repositoryCore: string; modules?: Array<{ id: string; content: string }> }): PromptPrefixBundle;
 export function isCompatiblePromptPrefixBundle(bundle: unknown, repositoryId?: string): bundle is PromptPrefixBundle;
 export function loadPromptPrefixBundle(root: string): Promise<PromptPrefixBundle>;

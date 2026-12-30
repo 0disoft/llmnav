@@ -43,6 +43,11 @@ test("existing receipts replay deterministically and only changed inputs prompt 
   assert.equal(first.skipped.length, 3);
   await write("a.log", "changed");
   const selective = cli("revalidate", receipt, "--mode", "incremental");
+  const { guidance, ...plain } = cli("revalidate", receipt, "--explain", "--mode", "incremental");
+  assert.deepEqual(plain, selective);
+  assert.deepEqual(guidance, [{ input: "test-evidence", decisions: ["verification:" + items[0].receipt], action: "rerun-tests" }]);
+  assert.deepEqual((await executeAgentOperation(root, "llmnav_revalidate", { receipt }, { explain: true })).data.guidance, guidance);
+  assert.equal((await executeAgentOperation(root, "llmnav_revalidate", { receipt, explain: "true" })).error.code, "LNVAP002");
   assert.equal(selective.checks.length, 1);
   assert.equal(selective.checks[0].receipt, items[0].receipt);
   assert.equal(selective.checks[0].status, "stale");
@@ -61,6 +66,9 @@ test("existing receipts replay deterministically and only changed inputs prompt 
   await rm(path.join(root, "b"));
   const fallback = await revalidateDecisions(root, receipt, { mode: "incremental" });
   assert.equal(fallback.mode, "full");
+  const explained = await revalidateDecisions(root, receipt, { mode: "incremental", explain: true });
+  assert.deepEqual(explained.guidance, [{ input: "missing-file", action: "restore-file", decisions: ["verification:" + items[1].receipt] }]);
+  assert.deepEqual(explained.checks, fallback.checks);
   assert.equal(fallback.checks.length, 3);
   assert.equal(await read(original), bytes);
   assert.equal((await buildDecisionIndex(root, items)).complete, false);
@@ -82,19 +90,24 @@ test("a missed dependency discards the derived index and a cycle or corrupt inde
   const input = Object.keys(index.inputs).find(key => index.inputs[key][1] === "a");
   const incorrect = await withGraph({ ...index.reverse, [input]: [] });
   await write("a", "after");
-  const detected = await revalidateDecisions(root, incorrect);
+  const detected = await revalidateDecisions(root, incorrect, { explain: true });
+  const rebuild = [{ input: "index", action: "rebuild-index", decisions: items.map(item => "verification:" + item.receipt).sort() }];
+  assert.deepEqual(detected.guidance, rebuild);
   assert.equal(detected.reason, "mismatch");
   assert.deepEqual(detected.missed, ["verification:" + items[0].receipt]);
   assert.deepEqual(detected.checks, (await revalidateDecisions(root, base.receipt, { mode: "full" })).checks);
   assert.equal((await revalidateDecisions(root, incorrect, { mode: "incremental" })).reason, "discarded");
   const cycle = await withGraph({ ...index.reverse, a: ["b"], b: ["a"] });
   assert.equal((await revalidateDecisions(root, cycle)).mode, "full");
+  assert.deepEqual((await revalidateDecisions(root, cycle, { explain: true })).guidance, rebuild);
   await write(indexPath, "{}");
+  assert.deepEqual((await revalidateDecisions(root, base.receipt, { explain: true })).guidance, rebuild);
   assert.equal((await revalidateDecisions(root, base.receipt)).mode, "full");
   await rm(path.join(root, ".llmnav/local/verifications", items[0].receipt + ".json"));
   const incomplete = await buildDecisionIndex(root, items);
   assert.equal(incomplete.index, null);
-  const result = await revalidateDecisions(root, incomplete.receipt);
+  const result = await revalidateDecisions(root, incomplete.receipt, { explain: true });
+  assert.deepEqual(result.guidance, rebuild);
   assert.equal(result.mode, "full");
   assert.ok(result.checks.some(check => check.status === "unknown"));
 });
@@ -169,7 +182,8 @@ test("sample discrepancy disables only the affected handle and never changes evi
   const { cacheRequest } = await import("../src/decision-cache.js");
   const { state } = cacheRequest(options);
   state.entries.values().next().value.digest = "wrong";
-  const sampled = await run();
+  const sampled = await revalidateDecisions(root, receipt, { ...options, explain: true });
+  assert.equal(sampled.guidance[0].action, "review-cache");
   assert.equal(sampled.reason, "mismatch");
   assert.equal(sampled.shadowCount, items.length);
   assert.equal(sampled.missed.length, 1);
@@ -184,7 +198,7 @@ test("host-only cache options reach MCP and agent input cannot change cache scop
   const { root, items } = await fixture(t);
   const { receipt } = await buildDecisionIndex(root, items);
   const { createMcpServer } = await import("../src/mcp.js");
-  const server = createMcpServer({ root, decisionCache: createDecisionCache({ sampleEvery: 1 }), cacheScope });
+  const server = createMcpServer({ root, explainRevalidation: true, decisionCache: createDecisionCache({ sampleEvery: 1 }), cacheScope });
   async function ask(input) {
     const answer = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/call",
       params: { name: "llmnav_revalidate", arguments: input } });
@@ -196,6 +210,11 @@ test("host-only cache options reach MCP and agent input cannot change cache scop
   assert.equal(sampled.cache.sampled, true);
   assert.equal(sampled.shadowCount, 3);
   assert.equal(sampled.cache.reused, 3);
+  await writeFile(path.join(root, "a.log"), "private new test output");
+  assert.equal((await ask({ receipt, explain: true })).error.code, "LNVAP002");
+  const response = await ask({ receipt });
+  assert.deepEqual(response.data.guidance, [{ input: "test-evidence", action: "rerun-tests", decisions: ["verification:" + items[0].receipt] }]);
+  assert.doesNotMatch(JSON.stringify(response), /private new test output|fixture/u);
 });
 
 test("decision replay reads the existing receipt layout and tracks the original revocation marker", async t => {

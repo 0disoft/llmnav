@@ -2,7 +2,7 @@
 
 ## Preview host
 
-Use the [matching 1.16.0 package](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies all three options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
+Use the [matching 1.17.0 package](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies all three options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
 
 ### Session policy
 
@@ -110,7 +110,7 @@ Look for `llmnav_reselect` in tools/list. Earlier schema 9 servers lack this opt
 
 ## Reviewing implementation choices
 
-Check tools/list for optional `llmnav_revalidate`. Pass `{receipt}` for [read-only comparison](revalidation.md) with full replay. The tool cannot build or retire indexes. If full comparison reports an index mismatch, discard the index in the host and use full replay. Never grant approval from skipped entries. Dedicated hosts may enable [cached replay](decision-cache.md) with automatic shutdown on a cache mismatch. Only retire the index for an index mismatch.
+Check tools/list for optional `llmnav_revalidate`. Use `llmnav mcp --explain-revalidation` to include guidance. Pass `{receipt}` for [read-only comparison](revalidation.md) with full replay. The tool cannot build or retire indexes. If full comparison reports an index mismatch, discard the index in the host and use full replay. Never grant approval from skipped entries. Dedicated hosts may enable [cached replay](decision-cache.md) with automatic shutdown on a cache mismatch. Only retire the index for an index mismatch.
 
 Check tools/list for optional `llmnav_combination`. Pass only `{receipt}`. Supply trusted `repositories` to the host or start MCP with `--repositories <absolute-file>`. Disabled or incomplete bindings yield an unknown combination. See [joint verification](combination.md).
 

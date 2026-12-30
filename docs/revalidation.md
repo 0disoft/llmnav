@@ -60,3 +60,28 @@ llmnav revalidate <목록-ID> --mode full --repositories /opt/llmnav/roots.json
 저장소에서 `node benchmarks/decision-revalidation.js`를 실행하세요. 임시 폴더에 합성 검증 기록 120개를 만들고 각 입력 파일을 10개씩 공유하게 해요. 기준 상태에서 파일 1개, 3개, 6개를 바꾼 세 경우의 선별 판정을 각각 전체 재검증과 비교해요.
 
 `missed`는 전체 결과와 달라진 결정 수, `reduction`은 전체 대비 선별 판정 건수 감소율이에요. 누락 0건과 40% 이상 감소가 목표예요. 이 실험의 건수에는 근거 파일을 다시 읽는 비용이나 대조용 전체 판정이 포함되지 않아요. 실행 시간과 실제 저장소의 절감률은 별도 측정이 필요해요.
+
+## 3. 다시 확인할 이유와 다음 행동 보기
+
+`llmnav revalidate <목록-ID> --explain`을 실행하세요. ESM은 `revalidateDecisions(root, receipt, { explain: true })`, MCP는 서버를 `llmnav mcp --explain-revalidation`으로 시작한 뒤 기존처럼 `llmnav_revalidate`에 `{ "receipt": "<목록-ID>" }`를 보내세요.
+
+예를 들어 테스트 로그를 바꾼 뒤 다음과 같은 항목이 `guidance`에 나타나요.
+
+```json
+{"input":"test-evidence","decisions":["handoff:<인수인계 ID>","reuse:<보고서 ID>"],"action":"rerun-tests"}
+```
+
+| 입력 또는 상황 | 권장 행동 | 확인할 내용 |
+| --- | --- | --- |
+| 테스트 근거, 소스 파일, 실행 환경 또는 검증 실패 | `rerun-tests` | 같은 조건에서 테스트를 다시 실행하고 검증 기록을 새로 만드세요. |
+| 선택과 연결된 저장소 뷰 변경 | `reviewSelection` | 원래 선택 영수증으로 `reviewSelection` 또는 `llmnav reselect`를 실행하세요. ID가 분할됐다면 후보별 역할과 제약을 비교한 뒤 직접 선택하세요. |
+| 그 밖의 뷰 변경 또는 근거 변경 | `review-contract`, `review-evidence` | 관련 계약과 원본 영수증을 확인하세요. |
+| 승인 만료, 취소 또는 예외 계약 변경 | `human-review` | 기존 승인에 의존하지 말고 검토자에게 다시 요청하세요. |
+| 외부 저장소 연결 변경 | `check-bindings` | 호스트에 등록한 저장소와 식별자를 확인하세요. |
+| 파일 누락 또는 생성된 뷰와 소스 불일치 | `restore-file`, `regenerate` | 누락된 원본을 확인하거나 해당 저장소에서 `llmnav generate`를 실행한 뒤 다시 검증하세요. |
+| 색인 불완전, 폐기 또는 대조 불일치 | `rebuild-index` | 전체 결과를 사용하고 원본을 점검한 뒤 `decision-index`로 목록을 다시 만드세요. |
+| 입력 변동 또는 캐시 중단 | `retry-full`, `review-cache` | 입력이 안정되면 전체 검증을 실행하고 캐시 설정과 대조 결과를 확인하세요. |
+
+같은 입력 유형과 권장 행동은 한 행에 모아요. 설명을 요청하면 변경 연결을 확인하기 위해 원본 영수증을 추가로 읽을 수 있어요. 연결을 검증하지 못하면 파일별 원인을 추정하지 않아요. 전체 검증으로 전환한 경우 처음 확인된 누락만 표시할 수 있어요. 직접 요청한 전체 검증은 기준 색인과 비교하지 않아요.
+
+`guidance`에는 명령 원문, 로그 본문, 파일 경로를 넣지 않아요. 기존 캐시 응답의 `evidence`에는 상대경로가 남아요. 안내는 검토할 연결을 보여 주며 실제 결함의 원인을 증명하거나 테스트·재선택·승인을 실행하지 않아요. 옵션을 생략하면 기존 응답을 유지해요.

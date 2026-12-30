@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.17.0] — 2026-12-31
+
+* Request [revalidation guidance](docs/revalidation.md) with `revalidate --explain` or `explain: true` in ESM. Use `mcp --explain-revalidation` for MCP. Decision hashes and exit codes are unchanged.
+
 ## [1.16.0] — 2026-12-31
 
 * Opt in with `llmnav mcp --phrase-candidates` or `createProjectSession(root, { phraseCandidates: true })` to narrow repeated exact phrase searches in project sessions with bounded in-memory candidate lists. Ranking and generated index formats are unchanged.

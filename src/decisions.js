@@ -12,9 +12,9 @@ stability=contract
 */
 
 import { throwIfAborted } from "./abort.js";
-import { cachedReplay, cacheRequest } from "./decision-cache.js";
+import { cachedReplay, cacheRequest, explainChanges } from "./decision-cache.js";
 import { reviewCombination } from "./combination.js";
-import { affectedKeys, decisionId, decisionKey, readDecision, stamps, traceDecisions } from "./decision-evidence.js";
+import { DecisionInputError, affectedKeys, decisionId, decisionKey, readDecision, stamps, traceDecisions } from "./decision-evidence.js";
 import { evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { reviewException } from "./exception.js";
 import { replayFailure } from "./failure.js";
@@ -138,6 +138,14 @@ export async function buildDecisionIndex(root, items, options = {}) {
 }
 
 export async function revalidateDecisions(root, receipt, options = {}) {
+  const context = options.explain === true ? {} : null;
+  const result = await recheck(root, receipt, options, context);
+  if (!context) return result;
+  const guidance = await explainRecheck(root, result, context, options);
+  return { ...result, guidance };
+}
+
+async function recheck(root, receipt, options, context) {
   const mode = options.mode ?? (options.decisionCache ? "cached" : "compare");
   if (!["compare", "incremental", "full", "cached"].includes(mode)) throw new TypeError("Invalid revalidation mode.");
   if (mode === "cached") options = { ...options, repositories: options.repositories?.map(binding => ({ ...binding })) };
@@ -155,6 +163,7 @@ export async function revalidateDecisions(root, receipt, options = {}) {
     if (await readReceiptText(root, disabled(record.index), options) !== null) return full("discarded");
     if (!unchanged(Object.keys(index.hashes).sort(compareText), decisions.map(decisionKey)) ||
       !unchanged(Object.keys(index.inputs).sort(compareText), Object.keys(index.baseline).sort(compareText))) return full("incomplete");
+    if (context) Object.assign(context, { index, decisions });
     const before = await stamps(root, index.inputs, options);
     const changed = Object.keys(before).filter(id => before[id] !== index.baseline[id]).sort(compareText);
     const affected = affectedKeys(index.reverse, changed);
@@ -178,8 +187,65 @@ export async function revalidateDecisions(root, receipt, options = {}) {
       return full("mismatch", shadow, missed);
     }
     return { ...base, mode, reason: null, checks, skipped, changed, shadowCount: shadow.length, missed: [] };
-  } catch {
+  } catch (error) {
+    if (context && error instanceof DecisionInputError) context.failure = error;
     throwIfAborted(options.signal);
     return full("incomplete");
   }
+}
+
+function nextAction(kind, decision) {
+  if (kind === "validity" || kind === "marker" || decision.kind === "exception") return "human-review";
+  if (kind === "bindings") return "check-bindings";
+  if (kind === "view") return ["reuse", "handoff", "failure"].includes(decision.kind) ? "reviewSelection" : "review-contract";
+  if (kind === "environment" || kind === "file") return "rerun-tests";
+  return "review-evidence";
+}
+
+async function explainRecheck(root, result, { index, decisions, failure }, options) {
+  const rows = new Map();
+  function add(input, action, keys) {
+    const id = input + ":" + action;
+    if (!rows.has(id)) rows.set(id, { input, action, decisions: new Set() });
+    for (const key of keys) rows.get(id).decisions.add(key);
+  }
+  const all = result.checks.map(decisionKey);
+  const fallback = () => add("index", "rebuild-index", all);
+  if (result.mode === "full" && !failure) {
+    if (result.reason === "unstable") add("unstable", "retry-full", all);
+    else if (result.reason === "mismatch" && result.evidence) {
+      add("cache", "review-cache", all);
+    } else if (["incomplete", "discarded", "mismatch"].includes(result.reason)) fallback();
+    else if (result.reason !== "requested") add("cache", "review-cache", all);
+  } else if (failure || result.changed.length) {
+    try {
+      // Never attribute changes using unchecked edges, even in incremental mode.
+      const testEvidence = new Set();
+      const graph = await traceDecisions(root, decisions, options, testEvidence);
+      if (!unchanged(graph, { inputs: index.inputs, reverse: index.reverse })) fallback();
+      else {
+        const links = result.evidence ?? explainChanges(failure ? [failure.key] : result.changed, index, decisions);
+        const checks = new Map(result.checks.map(check => [decisionKey(check), check]));
+        for (const link of links) {
+          for (const key of link.decisions) {
+            if (failure) add(failure.input, failure.input === "missing-file" ? "restore-file" : "regenerate", [key]);
+            else add(testEvidence.has(link.key) ? "test-evidence" : link.kind, nextAction(link.kind, checks.get(key)), [key]);
+          }
+        }
+      }
+    } catch {
+      throwIfAborted(options.signal);
+      fallback();
+    }
+  }
+  for (const check of result.checks) {
+    const key = decisionKey(check);
+    if (check.kind === "exception") {
+      if (["expired", "revoked"].includes(check.status)) add(check.status === "expired" ? "validity" : "marker", "human-review", [key]);
+      else if (check.status.endsWith("-changed")) add("contract", "human-review", [key]);
+    } else if (check.kind === "verification" && ["failed", "stale"].includes(check.status) && result.reason === "requested") {
+      add("verification", "rerun-tests", [key]);
+    }
+  }
+  return [...rows.values()].map(row => ({ ...row, decisions: [...row.decisions].sort(compareText) }));
 }

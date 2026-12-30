@@ -17,7 +17,7 @@ async function review(root, receipt) {
 
 핸들은 호스트가 사용자별로 한 번 만들고 재사용해요. 세 식별자는 각각 1~256자이며 비밀값을 넣지 마세요. 권한 정책이나 실행 환경이 달라지면 해당 식별자를 바꾸세요. 호스트가 지정한 저장소 연결, 루트의 실제 경로, 실행 계정, 런타임, 패키지와 규칙 버전, 원본 색인 영수증도 구분해요.
 
-단일 사용자 전용 stdio 서버는 `llmnav mcp --decision-cache`로 켜요. `llmnav_revalidate` 요청은 기존처럼 `{receipt}`만 받아요. 한 프로세스를 서로 다른 사용자나 권한으로 공유하지 마세요. 여러 사용자를 지원하는 호스트는 위 API로 범위를 분리하세요.
+단일 사용자 전용 stdio 서버는 `llmnav mcp --decision-cache`로 켜요. `llmnav_revalidate` 요청은 `{receipt}`를 받아요. [다음 행동](revalidation.md)도 보려면 서버 시작 시 `--explain-revalidation`을 추가하세요. 한 프로세스를 서로 다른 사용자나 권한으로 공유하지 마세요. 여러 사용자를 지원하는 호스트는 위 API로 범위를 분리하세요.
 
 ## 결과와 복구
 

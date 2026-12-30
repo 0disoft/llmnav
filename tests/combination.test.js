@@ -110,12 +110,17 @@ test("sorted contract combination requires live inputs in all three repositories
   assert.equal(invalidated.evidence[0].repo, "fees");
   assert.equal(invalidated.evidence[0].path, "version.txt");
   const changed = await revalidateDecisions(root, scope.receipt, options);
+  const explanation = await revalidateDecisions(root, scope.receipt, { ...options, explain: true });
+  assert.deepEqual(explanation.guidance, [{ input: "file", action: "rerun-tests", decisions: ["combination:" + receipt] }]);
+  for (const repo of options.repositories) assert.ok(!JSON.stringify(explanation).includes(repo.root));
   assert.equal(changed.mode, "compare");
   assert.equal(changed.checks[0].status, "unknown");
   assert.equal((await review()).status, "unknown");
   await writeFile(at("fees", "version.txt"), "one");
   await writeFile(at("tax", "api.mjs"), code("tax", 2));
   assert.equal((await review()).applicable, false);
+  const stale = await revalidateDecisions(root, scope.receipt, { ...options, explain: true });
+  assert.deepEqual(stale.guidance, [{ input: "stale-view", action: "regenerate", decisions: ["combination:" + receipt] }]);
   await generateProject(at("tax"));
   assert.equal((await review()).applicable, false);
   await writeFile(at("tax", "api.mjs"), code("tax", 1));

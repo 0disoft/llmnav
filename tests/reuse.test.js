@@ -124,6 +124,10 @@ test("a real aliased compiler call needs a matching behavior test and binds both
   assert.equal((await resume()).status, "review");
   const changed = await revalidateDecisions(root, indexed.receipt);
   assert.equal(changed.mode, "compare");
+  const explained = await revalidateDecisions(root, indexed.receipt, { explain: true });
+  assert.deepEqual(explained.guidance, [{ input: "test-evidence", action: "rerun-tests",
+    decisions: ["handoff:" + handoff.receipt, "reuse:" + saved.receipt] }]);
+  assert.deepEqual(explained.checks, changed.checks);
   assert.deepEqual(changed.checks.map(check => check.kind), ["handoff", "reuse"]);
   assert.equal((await review(verification)).test.status, "stale");
   assert.equal((await review(verification)).status, "needs-review");
@@ -133,6 +137,10 @@ test("a real aliased compiler call needs a matching behavior test and binds both
   await assert.rejects(planReuse(root, { selection, targetId, decision: "reuse", reason: "late" }), { reason: "stale" });
   await write("checkout.js", checkout("return amount;"));
   await assert.rejects(review(), { reason: "stale" });
+  await rebuild();
+  const moved = await revalidateDecisions(root, indexed.receipt, { explain: true });
+  assert.ok(moved.guidance.some(row => row.input === "view" && row.action === "reviewSelection" &&
+    row.decisions.includes("reuse:" + saved.receipt)));
 });
 
 test("an unused import and a duplicated body cannot pass as reuse even when behavior passes", async t => {

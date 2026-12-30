@@ -73,9 +73,9 @@ function dependencies(index, decisions) {
   });
 }
 
-function explain(changed, inputs, sets, decisions) {
+export function explainChanges(changed, index, decisions, sets = dependencies(index, decisions)) {
   return changed.map(key => {
-    const [kind, value, repo] = inputs[key];
+    const [kind, value, repo] = index.inputs[key];
     const source = { key, kind };
     if (["record", "file", "marker"].includes(kind)) source.path = value;
     if (kind === "file" && repo) source.repo = repo;
@@ -94,7 +94,7 @@ export async function cachedReplay(request, root, base, decisions, index, before
   const pending = decisions.filter((_, i) => !cached[i]);
   const reused = decisions.length - pending.length;
   const sampled = reused > 0 && ++state.hits % state.sampleEvery === 0;
-  const evidence = explain(changed, index.inputs, sets, decisions);
+  const evidence = explainChanges(changed, index, decisions, sets);
   if (!reused) {
     const graph = await traceDecisions(root, decisions, options);
     if (digest(graph) !== digest({ reverse: index.reverse, inputs: index.inputs })) {

@@ -1,6 +1,6 @@
 # LLMNav
 
-LLMNav 1.16.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+LLMNav 1.17.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 

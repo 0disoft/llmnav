@@ -93,6 +93,11 @@ test("CLI and agent reviews enforce expiry and persistent revocation, imports re
   assert.equal(late.cache.reused, 0);
   assert.equal(late.evidence[0].kind, "validity");
   const due = await revalidateDecisions(root, indexed.receipt, { now: () => Date.parse(expiresAt) });
+  const explain = (now, extra) => revalidateDecisions(root, indexed.receipt, { explain: true, now, ...extra });
+  const expiration = await explain(() => Date.parse(expiresAt));
+  assert.deepEqual(expiration.checks, due.checks);
+  assert.deepEqual(expiration.guidance, [{ input: "validity", action: "human-review", decisions: ["exception:" + receipt] }]);
+  assert.deepEqual((await explain(() => Date.parse(expiresAt), cache)).guidance, expiration.guidance);
   assert.equal(due.mode, "compare");
   assert.equal(due.checks[0].status, "expired");
   const expired = await reviewException(root, request, { now: () => Date.parse(expiresAt) });
@@ -106,6 +111,7 @@ test("CLI and agent reviews enforce expiry and persistent revocation, imports re
   assert.equal(afterRevocation.evidence[0].kind, "marker");
   const revoked = await revalidateDecisions(root, indexed.receipt);
   assert.equal(revoked.checks[0].status, "revoked");
+  assert.deepEqual((await explain()).guidance, [{ input: "marker", action: "human-review", decisions: ["exception:" + receipt] }]);
   await generateProject(root, { full: true });
   assert.equal(cli("exception-review", "--file", "review.json").status, "revoked");
   await write("old.md", "- [x] Waive migration checks\n");

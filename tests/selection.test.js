@@ -6,6 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  buildDecisionIndex, captureVerificationSnapshot, recordVerification, recordHandoff, revalidateDecisions,
   buildContext, executeAgentOperation, generateProject, initializeProject, queryProject,
   rememberSelection, reselectProjectRef, resolveProjectRef, reviewSelection, showProjectCard,
 } from "../src/index.js";
@@ -74,6 +75,12 @@ test("review is read-only and records an explicit child after a redirect and rol
 test("split and converging redirects list unique candidates and reject unrelated or outdated choices", async t => {
   const { root, ref, file, setRegistry, regenerate } = await fixture(t);
   const parent = await rememberSelection(root, ref);
+  const snapshot = await captureVerificationSnapshot(root, ["src/session.js"], { completeInputs: true,
+    context: { selection: parent.receipt, targetView: ref.view } });
+  await writeFile(path.join(root, "result.log"), "private-log");
+  const { id: verification } = await recordVerification(root, { snapshot, command: ["private-command"], outcome: "passed", evidence: ["result.log"] });
+  const handoff = await recordHandoff(root, [{ title: "Session", selection: parent.receipt, ref, verification }]);
+  const scope = await buildDecisionIndex(root, [{ kind: "handoff", receipt: handoff.receipt }]);
   await writeFile(file, source(rotate));
   await writeFile(path.join(root, "src/revoke.js"), source(revoke, "Revoke session credentials."));
   await writeFile(path.join(root, "src/other.js"), source("auth.other", "Inspect user credentials."));
@@ -82,6 +89,10 @@ test("split and converging redirects list unique candidates and reject unrelated
   await regenerate();
   const result = await reviewSelection(root, parent.receipt);
   assert.equal(result.split, true);
+  const explained = await revalidateDecisions(root, scope.receipt, { explain: true });
+  assert.ok(explained.guidance.some(row => row.input === "view" && row.action === "reviewSelection" &&
+    row.decisions.includes("handoff:" + handoff.receipt)));
+  assert.doesNotMatch(JSON.stringify(explained), /private-command|private-log/u);
   assert.deepEqual(result.candidates.map(item => item.ref.id), [revoke, rotate]);
   assert.deepEqual(result.candidates[1].predecessors, ["auth.intermediate", original]);
   const unrelated = await resolveProjectRef(root, "auth.other");
