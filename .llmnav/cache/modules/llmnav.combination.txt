@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.combination
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.combination.review
+role Check a jointly tested consumer and provider combination against live host-bound repositories.
+owns repository allowlist, sorted contract evidence, joint verification applicability
+excludes network synchronization, provider writes, automatic approval from graph names
+invariant Only a complete current combination and its own passing verification can support reuse.
+rel workflow>llmnav.evidence.verification, workflow>llmnav.search.reference, workflow>llmnav.graph.generate

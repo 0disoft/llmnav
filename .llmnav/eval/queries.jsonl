@@ -55,3 +55,5 @@
 {"query":"exception evaluation retired approval reuse unnecessary review rate","expected":["llmnav.eval.exception"]}
 {"query":"merge conflicting session choices parallel duplicate implementation","expected":["llmnav.merge.review"]}
 {"query":"merge duplicate detection precision recall","expected":["llmnav.eval.merge"]}
+{"query":"jointly tested library versions cross repository verification","expected":["llmnav.combination.review"]}
+{"query":"combination evaluation cross repository false matches","expected":["llmnav.eval.combination"]}

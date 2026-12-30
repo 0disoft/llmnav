@@ -168,6 +168,117 @@
       "sourceBytes": 1808
     },
     {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "automatic correctness judgments",
+              "release authorization"
+            ],
+            "id": "llmnav.eval.combination",
+            "invariant": [
+              "Missing adverse or restored cases cannot establish safe recovery."
+            ],
+            "owns": [
+              "one-sided updates",
+              "offline evidence",
+              "repository collisions",
+              "rollback cohorts"
+            ],
+            "rel": [
+              "workflow>llmnav.combination.review"
+            ],
+            "risk": [],
+            "role": "Count false matches and missed restorations across host-bound repository combinations.",
+            "scope": "module",
+            "search": [
+              "combination evaluation",
+              "cross repository false matches",
+              "version rollback"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 494,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.combination"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Count false matches and missed restorations across host-bound repository combinations."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "one-sided updates|offline evidence|repository collisions|rollback cohorts"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic correctness judgments|release authorization"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "combination evaluation|cross repository false matches|version rollback"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Missing adverse or restored cases cannot establish safe recovery."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.combination.review"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/combination-evaluation.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.combination\nrole=Count false matches and missed restorations across host-bound repository combinations.\nowns=one-sided updates|offline evidence|repository collisions|rollback cohorts\nexcludes=automatic correctness judgments|release authorization\nsearch=combination evaluation|cross repository false matches|version rollback\ninvariant=Missing adverse or restored cases cannot establish safe recovery.\nrel=workflow>llmnav.combination.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "d26b5cc735f81d6b8cb3dbfdbdc91c9e284b8883bfff6b012d1c187cfd7b9763",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/combination-evaluation.js",
+      "semanticBytes": 494,
+      "sourceBytes": 1995
+    },
+    {
       "blocks": [],
       "contentHash": "48a55c15669f56b19316290eb61145602c25f1416f7bfdcd59b1b60fa73f43dd",
       "declarations": [],
@@ -1885,7 +1996,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4dae7784fb585f6d5cdab03456f893b4bbe0e419c95941317673338a4d084a5a",
+      "contentHash": "fdc755d0b94ac7a67cbc26784c9a78d73b98140bacd277e056423beb2e22134e",
       "declarations": [
         null
       ],
@@ -1894,7 +2005,7 @@
       ],
       "path": "examples/provider-neutral-host.mjs",
       "semanticBytes": 566,
-      "sourceBytes": 2656
+      "sourceBytes": 2693
     },
     {
       "blocks": [
@@ -2470,7 +2581,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "bd56535c48e809bd218c90477873675ec123fa91652634b730b057284d5bebaa",
+      "contentHash": "1ec98f3d265cba4c34c2d7f63bd57d5835a345744d662514131506e01ab61c38",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2481,7 +2592,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 13036
+      "sourceBytes": 13238
     },
     {
       "blocks": [],
@@ -3844,7 +3955,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f21d52b999649a36f687ba4018190980f7c470590b192d5c7db0ba1bd24b1a96",
+      "contentHash": "f046043f0cddae8c54f4ad0214d28e5b67dd5e3bdea9ed4d041d132a6fb1acda",
       "declarations": [
         null
       ],
@@ -3853,6 +3964,7 @@
         "./agent-tools.js",
         "./audit.js",
         "./code-metadata.js",
+        "./combination.js",
         "./discovery.js",
         "./errors.js",
         "./exception.js",
@@ -3873,7 +3985,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 15194
+      "sourceBytes": 15527
     },
     {
       "blocks": [
@@ -3966,7 +4078,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "351dc906ac7b9e45ef41964cda8c1634e47d655e48b908c5f4c608c54630fb11",
+      "contentHash": "db9db507e615f9848e97b13797bb417bdd4625808af5031f39d4f29105cb543c",
       "declarations": [
         null
       ],
@@ -3975,7 +4087,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 9235
+      "sourceBytes": 9458
     },
     {
       "blocks": [
@@ -4065,7 +4177,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "24b10f5cd00fbcb812853e9ea2ff8cbf0e1b9c8eebc86a6037149d4ed9570321",
+      "contentHash": "69746545a6e90646da199699986c68ff57168f5c6ca132f20ae6f2ab4f320751",
       "declarations": [
         null
       ],
@@ -4075,7 +4187,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 8828
+      "sourceBytes": 9067
     },
     {
       "blocks": [],
@@ -4662,7 +4774,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a3fb9395a0d211ee17f26c8d1ad5ae7a4c3e3bec9e6dd1bc688005e6a17bedc3",
+      "contentHash": "dff82612c482ae1883e5d654ddfd342796f23c9118db9b022971ef264f477e67",
       "declarations": [
         null
       ],
@@ -4670,6 +4782,7 @@
         "./agent-protocol.js",
         "./analysis.js",
         "./audit.js",
+        "./combination.js",
         "./discovery.js",
         "./doctor.js",
         "./editor.js",
@@ -4704,7 +4817,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 40330
+      "sourceBytes": 42877
     },
     {
       "blocks": [
@@ -4815,6 +4928,137 @@
       "path": "src/code-metadata.js",
       "semanticBytes": 544,
       "sourceBytes": 7001
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "network synchronization",
+              "provider writes",
+              "automatic approval from graph names"
+            ],
+            "id": "llmnav.combination.review",
+            "invariant": [
+              "Only a complete current combination and its own passing verification can support reuse."
+            ],
+            "owns": [
+              "repository allowlist",
+              "sorted contract evidence",
+              "joint verification applicability"
+            ],
+            "rel": [
+              "workflow>llmnav.evidence.verification",
+              "workflow>llmnav.search.reference",
+              "workflow>llmnav.graph.generate"
+            ],
+            "risk": [],
+            "role": "Check a jointly tested consumer and provider combination against live host-bound repositories.",
+            "scope": "module",
+            "search": [
+              "cross repository verification",
+              "jointly tested library versions",
+              "consumer provider combination"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 649,
+          "endLine": 12,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.combination.review"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Check a jointly tested consumer and provider combination against live host-bound repositories."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "repository allowlist|sorted contract evidence|joint verification applicability"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "network synchronization|provider writes|automatic approval from graph names"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "cross repository verification|jointly tested library versions|consumer provider combination"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Only a complete current combination and its own passing verification can support reuse."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.evidence.verification"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.search.reference"
+            },
+            {
+              "key": "rel",
+              "line": 10,
+              "order": 8,
+              "value": "workflow>llmnav.graph.generate"
+            },
+            {
+              "key": "stability",
+              "line": 11,
+              "order": 9,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/combination.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.combination.review\nrole=Check a jointly tested consumer and provider combination against live host-bound repositories.\nowns=repository allowlist|sorted contract evidence|joint verification applicability\nexcludes=network synchronization|provider writes|automatic approval from graph names\nsearch=cross repository verification|jointly tested library versions|consumer provider combination\ninvariant=Only a complete current combination and its own passing verification can support reuse.\nrel=workflow>llmnav.evidence.verification\nrel=workflow>llmnav.search.reference\nrel=workflow>llmnav.graph.generate\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "75e624e2128aea7004d0e648ed9e5eff666e062a6658df118e4e15caa2456848",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./abort.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js",
+        "./verification.js",
+        "node:fs/promises",
+        "node:path"
+      ],
+      "path": "src/combination.js",
+      "semanticBytes": 649,
+      "sourceBytes": 9043
     },
     {
       "blocks": [
@@ -7091,18 +7335,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "482ca7ac168d0e80c08f0d3869111a80ec8d85f7a8141cdacc47ea063943553f",
+      "contentHash": "5d5f839529cb5f7f355d33e9a7e30c044b50ed7d43b651e963e3dacbf08d5097",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 50755
+      "sourceBytes": 51984
     },
     {
       "blocks": [],
-      "contentHash": "8c836a32307fda971ee202d66c3b98f6a70f8766565985e17532b98554d7f9d4",
+      "contentHash": "2fe3a8888b70908a9422cca42276e102b41bf0d205ef2ab1aa57ee656eb4090b",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -7112,6 +7356,7 @@
         "./audit.js",
         "./boundaries.js",
         "./changes.js",
+        "./combination.js",
         "./config.js",
         "./contracts.js",
         "./declaration.js",
@@ -7154,7 +7399,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4917
+      "sourceBytes": 5010
     },
     {
       "blocks": [
@@ -7612,7 +7857,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "47fc73a4688b5c449d0587033622b66dfcc804713dbb3f49c1451626507a0e29",
+      "contentHash": "56638e93c34e799a73b8e4cd78d508e09d0b4de16385eb1b88183255f6b9c026",
       "declarations": [
         null
       ],
@@ -7634,7 +7879,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17717
+      "sourceBytes": 17783
     },
     {
       "blocks": [
@@ -9436,7 +9681,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "81367c4319d3e8cf05fc8d6cc857694296b68df1b5f2c6698d358cf143c64328",
+      "contentHash": "3e70422d5efb01074930e95ee28b163e31c9e433082ab902abe142103c5460c3",
       "declarations": [
         null
       ],
@@ -9459,7 +9704,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 42146
+      "sourceBytes": 42511
     },
     {
       "blocks": [
@@ -9696,7 +9941,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ae34cdf3aef6932db136a935f18a5feef835cdf907a97a806a874ba36f22864d",
+      "contentHash": "a09db88fa3f55cb51bee8ea498d098eec81a3b463f232802ffebf5c584cfd28e",
       "declarations": [
         null
       ],
@@ -10229,7 +10474,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "dbfc17aa5266b8404ad4688647a47b65abb65bc8f98062a06ed53bd15594dd49",
+      "contentHash": "39e1eb4d31945fbded3366bc19da529e3eb0ac80d402875b85773a4f16752ab9",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -10244,7 +10489,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12969
+      "sourceBytes": 12995
     },
     {
       "blocks": [],
@@ -10337,7 +10582,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "fbb4efea577c09abc87cd227734e808f0353af7b88bfbeb5ebaa8ecae2674b3b",
+      "contentHash": "a7f6af2669717705d6691cc01ccdd43fd4d2cf4b573625d88eeb22154b3297e3",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -10352,7 +10597,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5720
+      "sourceBytes": 5746
     },
     {
       "blocks": [],
@@ -10390,6 +10635,26 @@
       "path": "tests/coding-summary.test.js",
       "semanticBytes": 0,
       "sourceBytes": 2680
+    },
+    {
+      "blocks": [],
+      "contentHash": "b5682f956fc4d7fcf05d037c56fb5caefb93fcd079749ce5e9f498b9f83d32f4",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/combination-evaluation.js",
+        "../src/index.js",
+        "../src/mcp.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/combination.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 10187
     },
     {
       "blocks": [],
@@ -11003,7 +11268,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "21782581e7328bf7b50a91499ccdc65432d0f893b67160978d79f435d9616756",
+      "contentHash": "caaeda72aaf96189c09d2dad7ef43babb0485969647b63af3949395e05fe0989",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -11026,7 +11291,7 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39535
+      "sourceBytes": 39557
     },
     {
       "blocks": [],
@@ -11227,7 +11492,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c79ac8e5cf4d01233e5b53328b668fd1cc8c23d1bfc6577b5fe9c70f46a46a94",
+      "contentHash": "7010b4fea9ee5785119d185f5d500c3bd6d16ecd56b393be51792e35a23c6452",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -11243,7 +11508,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4939
+      "sourceBytes": 4965
     },
     {
       "blocks": [],

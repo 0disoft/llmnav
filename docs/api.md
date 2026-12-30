@@ -429,6 +429,10 @@ const recorded = await recordReuse(root, input);
 
 Recording rechecks the inputs. Keep the returned receipt and record. For an older patch use `{selection: saved.receipt, ref: targetRef}` without a plan or verification. See [evidence limits and rollback](reuse.md).
 
+## Joint repository verification
+
+`captureCombination(root, {members, completeInputs: true}, {repositories})` returns `{combination, snapshot}`. Run the integration test and use that snapshot with `recordVerification`. Pass its ID to `recordCombination(root, {combination, verification}, {repositories})`. Recheck the returned receipt using `reviewCombination(root, receipt, {repositories})` before reuse. See [host bindings and evidence limits](combination.md).
+
 ## Merge review
 
 `recordMergeBase(root, ref)` saves a shared selection before parallel work. Call `recordBranchChoice(root, {base, ref, provider?, exception?})` in each branch. Pass the two receipt IDs and the merged ref to `reviewMerge(root, {left, right, ref})`. Only `resolveMerge(root, {left, right, ref, decision, reason})` persists the two-parent decision. See [merge review](merge.md).
@@ -447,7 +451,7 @@ Recording rechecks the inputs. Keep the returned receipt and record. For an olde
 
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of sixteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of seventeen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";

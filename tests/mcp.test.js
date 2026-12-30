@@ -138,7 +138,7 @@ test("MCP annotations distinguish automatic cache writes from session-independen
   const server = createMcpServer({ root: ".", autoGenerate: true });
   const listed = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
   for (const tool of listed.result.tools) {
-    assert.equal(tool.annotations.readOnlyHint, ["llmnav_discover", "llmnav_history", "llmnav_verification", "llmnav_reselect", "llmnav_reuse", "llmnav_failure", "llmnav_resume", "llmnav_exception", "llmnav_merge"].includes(tool.name));
+    assert.equal(tool.annotations.readOnlyHint, ["llmnav_discover", "llmnav_history", "llmnav_verification", "llmnav_reselect", "llmnav_reuse", "llmnav_failure", "llmnav_resume", "llmnav_exception", "llmnav_merge", "llmnav_combination"].includes(tool.name));
     assert.equal(tool.annotations.destructiveHint, false);
   }
   // Transport-specific hints do not change the provider-neutral schema contract.

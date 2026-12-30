@@ -114,6 +114,8 @@ const { receipt: base } = await recordMergeBase(process.cwd(), result.data[0].re
 const { receipt: branch } = await recordBranchChoice(process.cwd(), { base, ref: result.data[0].ref });
 const merge = await host.execute({ name: "llmnav_merge", input: { left: branch, right: branch, ref: result.data[0].ref } });
 if (!merge.ok || merge.data.status !== "undetermined") process.exit(1);
+const combination = await host.execute({ name: "llmnav_combination", input: { receipt } });
+if (!combination.ok || combination.data.status !== "unknown" || combination.data.applicable) process.exit(1);
 const invalidPair = await host.execute({ name: "llmnav_exception", input: { receipt, consumer: result.data[0].ref,
   provider: result.data[0].ref, relation: "calls" } });
 if (invalidPair.ok || invalidPair.error.code !== "LNVAP002") process.exit(1);

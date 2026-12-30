@@ -87,3 +87,10 @@ owns merge precision and recall, independent implementation safety
 excludes automatic semantic judgments, release authorization
 invariant Missing positive or independent cases cannot establish the target and any automatic consolidation of independent work fails.
 rel workflow>llmnav.merge.review
+
+@llmnav.eval.combination
+role Count false matches and missed restorations across host-bound repository combinations.
+owns one-sided updates, offline evidence, repository collisions, rollback cohorts
+excludes automatic correctness judgments, release authorization
+invariant Missing adverse or restored cases cannot establish safe recovery.
+rel workflow>llmnav.combination.review

@@ -15,7 +15,7 @@ import {
   getAgentToolDefinitions,
 } from "llmnav";
 
-export async function createLlmnavHost(root) {
+export async function createLlmnavHost(root, { repositories } = {}) {
   const toolDefinitions = getAgentToolDefinitions();
   if (!toolDefinitions.some(tool => tool.name === "llmnav_resolve") ||
     !toolDefinitions.every(tool => tool.schemaVersion === 9)) {
@@ -33,7 +33,7 @@ export async function createLlmnavHost(root) {
       return selectPromptPartitions(bundle, moduleIds);
     },
     execute(call) {
-      return executeAgentOperation(root, call.name, call.input ?? {}, { session });
+      return executeAgentOperation(root, call.name, call.input ?? {}, { session, repositories });
     },
     async refresh() {
       const sequence = ++refreshSequence;

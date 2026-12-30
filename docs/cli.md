@@ -201,6 +201,16 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+## Joint repository verification
+
+```sh
+llmnav combination-snapshot --repositories <absolute-file> --file members.json --output snapshot.json
+llmnav combination-record --repositories <absolute-file> --combination <id> --verification <id>
+llmnav combination-review <receipt> --repositories <absolute-file>
+```
+
+The host controls the repository list. Use the captured snapshot with record-verification before combination-record. Check applicability and all returned refs. See [joint verification](combination.md).
+
 ## Merge review
 
 ```sh
@@ -341,7 +351,7 @@ Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show
 ## `llmnav mcp`
 
 ```sh
-llmnav mcp [--root <path>] [--auto-generate]
+llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>]
 ```
 
 Serves the same tool definitions and operation envelope over the Model Context Protocol stdio transport as newline-delimited JSON-RPC 2.0 on stdout. The server answers `initialize`, `ping`, `tools/list`, and `tools/call` with protocol version 2024-11-05, accepts notifications silently, and never writes diagnostics to stdout, so a host can parse every line as protocol traffic. Each `tools/call` result carries the schemaVersion 1 agent operation envelope as text content and sets `isError` whenever `ok` is false. Malformed frames return JSON-RPC parse or invalid-request errors and leave the session alive. The server prepares one index snapshot and reloads it only when `.llmnav/cache` artifacts change, so repeated calls avoid re-reading the cache while a regenerated index is still visible on the next call.

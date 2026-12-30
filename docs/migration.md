@@ -182,3 +182,7 @@ Import old exception lists as unverified handoff items. Approvals and revocation
 ## 1.5 to 1.6
 
 Start recording a shared selection before parallel work. Do not reconstruct missing ancestry. Check tools/list for optional `llmnav_merge`. On rollback, skip merge review and preserve the base, both branches and resolution receipts together. See [merge review](merge.md).
+
+## 1.6 to 1.7
+
+Qualified graph names remain candidates. Opt in with a trusted host list and a joint test. Only use the optional schema 9 tool `llmnav_combination` when advertised. On rollback or disconnection, withhold external approvals and keep the local combination records, original verification and logs. See [joint verification](combination.md).

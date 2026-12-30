@@ -15,6 +15,7 @@ stability=architecture
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
+import { captureCombination, recordCombination, reviewCombination } from "./combination.js";
 import { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
 import { approveException, reviewException, revokeException } from "./exception.js";
 import { recordHandoff, resumeHandoff, importHandoff, handoffId } from "./handoff.js";
@@ -55,13 +56,16 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
+  "combination-snapshot": new Set(["--root", "--repositories", "--file", "--output", "--json"]),
+  "combination-record": new Set(["--root", "--repositories", "--combination", "--verification", "--json"]),
+  "combination-review": new Set(["--root", "--repositories", "--json"]),
   "merge-base": new Set(["--view", "--root", "--json"]),
   "merge-branch": new Set(["--file", "--root", "--json"]),
   "merge-review": new Set(["--file", "--root", "--json"]),
@@ -96,7 +100,7 @@ const COMMAND_OPTIONS = Object.freeze({
   explain: new Set(["--root", "--json"]),
   spec: new Set(["--root", "--json"]),
   tools: new Set(["--json"]),
-  mcp: new Set(["--root", "--auto-generate"]),
+  mcp: new Set(["--root", "--auto-generate", "--repositories"]),
   bundle: new Set(["--root", "--json"]),
   editor: new Set(["--json"]),
   help: new Set(["--root", "--json"]),
@@ -138,6 +142,28 @@ export async function runCli(argv) {
     case "reuse-plan":
     case "reuse-review":
       return runReuse(command, root, args);
+    case "combination-snapshot":
+    case "combination-record":
+    case "combination-review": {
+      const ids = getPositionals(args);
+      if (ids.length !== (command === "combination-review" ? 1 : 0)) throw usageError("Unexpected combination arguments.");
+      const options = { repositories: await hostRepositories(args) };
+      let result;
+      if (command === "combination-snapshot") {
+        const file = getOption(args, "--file"), output = getOption(args, "--output");
+        if (!file || !output) throw usageError("combination-snapshot requires --file and --output.");
+        const input = JSON.parse(await readReceiptText(root, file, {}, "Combination"));
+        const { combination, snapshot } = await captureCombination(root, input, options);
+        const destination = await evidencePath(root, output);
+        await atomicWrite(root, destination.absolute, JSON.stringify(snapshot, null, 2) + "\n");
+        result = { combination, path: destination.relative };
+      } else if (command === "combination-record") {
+        result = await recordCombination(root, { combination: getOption(args, "--combination"),
+          verification: getOption(args, "--verification") }, options);
+      } else result = await reviewCombination(root, ids[0], options);
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
     case "merge-base": {
       const ids = getPositionals(args);
       if (ids.length !== 1) throw usageError("merge-base requires one qualified ID.");
@@ -697,10 +723,19 @@ function runTools(json) {
   return 0;
 }
 
+async function hostRepositories(args) {
+  const file = getOption(args, "--repositories");
+  if (!file) return undefined;
+  if (!path.isAbsolute(file)) throw usageError("--repositories requires an absolute host-controlled path.");
+  const text = await readReceiptText(path.dirname(file), path.basename(file), {}, "Host binding");
+  if (!text) throw usageError("Missing host repository list.");
+  return JSON.parse(text);
+}
+
 async function runMcp(args) {
   const rootOption = getOption(args, "--root");
   const root = rootOption ? path.resolve(rootOption) : await findProjectRoot(process.cwd());
-  return serveMcpStdio({ root, autoGenerate: hasFlag(args, "--auto-generate") });
+  return serveMcpStdio({ root, repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
 }
 
 async function runBundle(root, json) {
@@ -837,6 +872,9 @@ Usage
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
+  llmnav combination-snapshot --repositories <absolute-file> --file <members.json> --output <snapshot.json>
+  llmnav combination-record --repositories <absolute-file> --combination <id> --verification <id>
+  llmnav combination-review <receipt> --repositories <absolute-file>
   llmnav merge-base <repo/id> --view <view>
   llmnav merge-branch --file <choice.json>
   llmnav merge-review --file <merge.json>
@@ -858,7 +896,7 @@ Usage
   llmnav explain <file>
   llmnav spec
   llmnav tools [--json]
-  llmnav mcp [--root <path>] [--auto-generate]
+  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>]
   llmnav bundle [--json]
   llmnav editor vscode
 

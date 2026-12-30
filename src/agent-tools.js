@@ -100,6 +100,9 @@ const DEFINITIONS = [
     right: stringProperty("Second branch receipt."),
     ref: referenceProperty(),
   }, ["left", "right", "ref"]),
+  tool("llmnav_combination", "Recheck a jointly tested combination of host-bound repositories. Unknown evidence never supports reuse.", {
+    receipt: stringProperty("Local combination result receipt."),
+  }, ["receipt"]),
 ];
 
 export function getAgentToolDefinitions() {

@@ -47,6 +47,7 @@ export const authSession = true;
     "llmnav_resume",
     "llmnav_exception",
     "llmnav_merge",
+    "llmnav_combination",
   ]);
   assert.deepEqual(host.basePromptPartitions.map((item) => item.id), [
     "package:tool-definitions",

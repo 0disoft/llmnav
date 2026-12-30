@@ -47,14 +47,14 @@ export class SemanticIdLookupError extends Error {
 export async function loadSearchData(root, options = {}) {
   return withGenerationLock(root, async lock => {
     // Prepared resolvers belong to private snapshots, never caller-owned graphs.
-    const { graphResolver, config, identity, navigation, ...data } = await loadSearchDataLocked(root, lock, options);
+    const { graphResolver, config, identity, navigation, ...data } = await readSearchData(root, lock, options);
     return data;
   }, options);
 }
 
-async function loadSearchDataLocked(root, lock, options = {}) {
+async function readSearchData(root, lock, options = {}) {
   const { config } = await loadConfig(root, options);
-  await recoverGenerationTransaction(root, { cacheDirectory: config.generation.cacheDirectory, lockOwnerId: lock.ownerId });
+  if (lock) await recoverGenerationTransaction(root, { cacheDirectory: config.generation.cacheDirectory, lockOwnerId: lock.ownerId });
   const cacheRoot = path.join(root, config.generation.cacheDirectory);
   await assertNoSymlinkTraversal(root, cacheRoot, config.generation.cacheDirectory);
   const indexPath = path.join(cacheRoot, "index.json");
@@ -318,14 +318,22 @@ async function loadProjectSnapshot(root, options = {}) {
 
 // Keep generated inputs and lifecycle records pinned until an explicit selection is saved.
 export async function withProjectSnapshot(root, options, operation) {
-  return withGenerationLock(root, async (lock) => {
-    const data = await loadSearchDataLocked(root, lock, options);
-    const registry = await loadRegistry(root, options);
-    const prompt = options.withPromptBundle ? await loadPromptPrefixBundleLocked(root, lock) : null;
-    const view = data.identity && !registry.errors.length ? sha256(stableJson([data.identity, registry.records])) : null;
-    return operation({ ...data, view, root: path.resolve(root), cardsById: indexCardLookup(data.index),
-      registry, promptBundle: prompt?.bundle, generationHash: prompt?.generationHash });
-  }, options);
+  return withGenerationLock(root, async lock => operation(await projectSnapshot(root, lock, options)), options);
+}
+
+// Combination reads must not create locks or recover transactions in provider repositories.
+// The caller checks for active transactions and compares two complete observations.
+export function readCombinationSnapshot(root, options) {
+  return projectSnapshot(root, null, options);
+}
+
+async function projectSnapshot(root, lock, options) {
+  const data = await readSearchData(root, lock, options);
+  const registry = await loadRegistry(root, options);
+  const prompt = lock && options.withPromptBundle ? await loadPromptPrefixBundleLocked(root, lock) : null;
+  const view = data.identity && !registry.errors.length ? sha256(stableJson([data.identity, registry.records])) : null;
+  return { ...data, view, root: path.resolve(root), cardsById: indexCardLookup(data.index),
+    registry, promptBundle: prompt?.bundle, generationHash: prompt?.generationHash };
 }
 
 export function queryIndex(index, query, options = {}) {

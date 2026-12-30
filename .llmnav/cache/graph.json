@@ -409,6 +409,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "e0ff33d0a6f56c28da08b290ae740b66a65a5824d71d67e19b642228f9dd7b59",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "6e71ff598117b37cfffe2c492de6eb960fdd962abb45832e8b5f410dc4d3c688",
       "kind": "imports",
       "provenance": {
@@ -913,6 +927,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "77b773a06d0e5235e6d2a362f34232180868076bb490be8182bf74e03c95aeb3",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "8c499cfa2f27ca174b09d7b284d6201ca6546dca84dd41685e90eaabbefa8681",
       "kind": "imports",
       "provenance": {
@@ -1359,6 +1387,132 @@
       "to": "llmnav/llmnav.support.policy"
     },
     {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "ba32fa9ded2bb6d7381bd785c241916f7b26e352dcf8d9b7fe1e68d3db89a8e5",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "dc35d5ebd8b57b038d90750c89fb7e26f751be18992593b2777cecd01e788590",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "4bea24c05e4ccb3745cb0d31d3d72778f534c393c890ec815dec83b3e9369838",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "69fd4fd65f4cd93abcf25275c7677b1bc0a337918646f27079c090454c5ba288",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.graph.generate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "3460db6f1bfbb137e22827e1a2a9dd9986eb8ed456b1434a0a18d71b14dfbe55",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "bd2969a52330cb3822dd614524c39b4ee4b8beaf281641c1356c68d2665da02c",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "87b3127713d222bbbce579b64277b21e50a738e69c2096091fb1ba56b358f062",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "072a01f48598b32a8ba36e69b1b9f68d71cd824f2fad1c57943a2ac101df0d1a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.combination.review",
+      "id": "25ebf0343ebcc22ab02b613179103961f29d5c1337ac6f6eea2793543ab5909b",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/combination.js",
+        "source": "src/combination.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
       "confidence": 1,
       "from": "llmnav/llmnav.config.load",
       "id": "48aa54db0cde893c16849a89b5cfebc1fa4d274402faf5c8bde6465240029c31",
@@ -1609,6 +1763,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.combination",
+      "id": "00f1a1a85577d45edd6b23448f92883df2b4fa648e26c9fd0b7c6eecc33f2171",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/combination-evaluation.js",
+        "source": "benchmarks/combination-evaluation.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.combination.review"
     },
     {
       "confidence": 0.85,
@@ -6011,6 +6179,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.combination.review",
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/combination.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Check a jointly tested consumer and provider combination against live host-bound repositories.",
+      "semanticId": "llmnav.combination.review",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.config.load",
       "location": {
         "declarationLine": null,
@@ -6138,6 +6328,28 @@
       "repositoryId": "llmnav",
       "role": "Serialize deterministic LLMNav diagnostics as a SARIF 2.1.0 result log.",
       "semanticId": "llmnav.diagnostics.sarif",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.eval.combination",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/combination-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Count false matches and missed restorations across host-bound repository combinations.",
+      "semanticId": "llmnav.eval.combination",
       "unresolved": false
     },
     {
@@ -7551,11 +7763,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "33426ad1f3eeea5e18e9ee1dee37075eb66f30cfdef51c1065d7ce92cb2df952",
+  "sourceHash": "66a33a37830afa2c1c7e4b3ce40635b4d0f8d946cd5adb05583275dada589da5",
   "stats": {
-    "edgeCount": 398,
+    "edgeCount": 410,
     "importedIndexCount": 0,
-    "nodeCount": 87,
+    "nodeCount": 89,
     "unresolvedNodeCount": 0
   }
 }

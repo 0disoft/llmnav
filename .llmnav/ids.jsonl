@@ -85,3 +85,5 @@
 {"id":"llmnav.exception.review","state":"active"}
 {"id":"llmnav.eval.merge","state":"active"}
 {"id":"llmnav.merge.review","state":"active"}
+{"id":"llmnav.eval.combination","state":"active"}
+{"id":"llmnav.combination.review","state":"active"}

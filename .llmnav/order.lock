@@ -85,3 +85,5 @@ llmnav.eval.exception
 llmnav.exception.review
 llmnav.eval.merge
 llmnav.merge.review
+llmnav.combination.review
+llmnav.eval.combination

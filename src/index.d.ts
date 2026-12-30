@@ -261,6 +261,21 @@ export class NavigationRefError extends Error {
   readonly reason: "invalid" | "unknown" | "stale";
   readonly exitCode: 1 | 2;
 }
+export interface RepositoryBinding { repo: string; identity: string; root: string }
+export interface CombinationMember { role: "consumer" | "provider"; ref: NavigationRef; files?: string[] }
+export type CombinationOptions = GenerationLockOptions & { repositories: RepositoryBinding[] };
+export interface CombinationResult {
+  schemaVersion: 1; combination: string; verification: string; provenance: "caller-reported";
+}
+export function captureCombination(root: string, input: { completeInputs: true; members: CombinationMember[] },
+  options: CombinationOptions): Promise<{ combination: string; snapshot: VerificationSnapshot }>;
+export function recordCombination(root: string, input: { combination: string; verification: string },
+  options: CombinationOptions): Promise<{ receipt: string; record: CombinationResult }>;
+export function reviewCombination(root: string, receipt: string, options?: CombinationOptions): Promise<{
+  schemaVersion: 1; receipt: string; advisory: true;
+} & ({ status: "unknown"; applicable: false; members: [] } |
+  (CombinationResult & { status: "matches"; applicable: true; members: Omit<CombinationMember, "files">[] }))>;
+
 export type MergeSelection = SelectionEvidence & { hashes: IndexedCard["hashes"] };
 export interface BranchChoice {
   base: string; ref: NavigationRef; provider?: NavigationRef;
@@ -504,7 +519,7 @@ export interface LlmnavConfig {
 
 export interface AgentToolDefinition {
   schemaVersion: 9;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge";
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge" | "llmnav_combination";
   description: string;
   inputSchema: {
     type: "object";
@@ -516,7 +531,7 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "combination" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
   error: { code: string; message: string; data?: unknown } | null;
@@ -1016,7 +1031,7 @@ export function diagnosticsToEditor(diagnostics: Diagnostic[]): EditorDiagnostic
 export function renderEditorDiagnostics(diagnostics: Diagnostic[]): string;
 export function getEditorIntegration(name: "vscode"): { schemaVersion: 1; editor: "vscode"; target: ".vscode/tasks.json"; config: Record<string, unknown> };
 export function getAgentToolDefinitions(): AgentToolDefinition[];
-export function executeAgentOperation(root: string, name: string, input?: Record<string, unknown>, options?: GenerationLockOptions & { session?: ProjectSession }): Promise<AgentOperationResult>;
+export function executeAgentOperation(root: string, name: string, input?: Record<string, unknown>, options?: GenerationLockOptions & { session?: ProjectSession; repositories?: RepositoryBinding[] }): Promise<AgentOperationResult>;
 export function buildPromptPrefixBundle(input: { repositoryId: string; toolDefinitions: AgentToolDefinition[]; agentProtocol: string; repositoryCore: string; modules?: Array<{ id: string; content: string }> }): PromptPrefixBundle;
 export function isCompatiblePromptPrefixBundle(bundle: unknown, repositoryId?: string): bundle is PromptPrefixBundle;
 export function loadPromptPrefixBundle(root: string): Promise<PromptPrefixBundle>;

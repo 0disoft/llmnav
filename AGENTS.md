@@ -21,6 +21,8 @@ For a saved selection, use llmnav reselect or the read-only llmnav_reselect tool
 
 If a pre-edit reuse plan exists, compare the edited target using llmnav reuse-review or llmnav_reuse. Look for new compiler calls and matching behavior tests. Treat imports, similar names and duplicate-body warnings as leads for review.
 
+Before relying on a jointly tested library combination, use combination-review or llmnav_combination. Require applicable=true and check all returned refs. Only the host supplies repository bindings. A qualified name alone is a candidate.
+
 After merging recorded branch choices, use merge-review or llmnav_merge with both receipts and the current result ref. Missing shared evidence stays undetermined. Never delete, combine or approve implementations from a warning.
 
 Before relying on a design exception, use exception-review or llmnav_exception with both current refs and the directed relation. Require applicable=true. Missing, expired or revoked approvals require manual review. Never approve on behalf of a reviewer.

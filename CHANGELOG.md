@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.7.0-alpha.1] — Unreleased
+
+* Capture a sorted combination of host-bound consumer and provider references, contracts and file inputs. Record and recheck local caller-reported integration evidence without writing to providers.
+* Add read-only llmnav_combination and evaluate one-sided updates, name collisions, offline providers and rollback. Incomplete combinations return unknown.
+
 ## [1.6.0-alpha.1] — Unreleased
 
 * Record a shared selection before parallel work and review two branch choices against a merged target. Report possible duplicate implementations, provider divergence and differences in exception use.
