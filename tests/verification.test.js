@@ -32,6 +32,29 @@ test("verification separates caller-reported outcomes from source, context and e
   await rm(path.join(root, "test.log"));
   assert.equal((await getVerification(root, id, options)).evidenceMatch, "stale");
 });
+test("concurrent lookups keep their original context and detail choice when sharing options", async t => {
+  const root = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["source.ts"], { completeInputs: true, context: { env: "prod" } });
+  const { id } = await recordVerification(root, { snapshot, command: ["test"], outcome: "passed", evidence: ["test.log"] });
+  const options = { context: { env: "test" }, details: false };
+  const summary = getVerification(root, id, options);
+  options.context.env = "prod";
+  options.details = true;
+  const detailed = getVerification(root, id, options);
+  delete options.context;
+  delete options.details;
+  const unspecified = getVerification(root, id, options);
+  options.context = { env: "prod" };
+  options.details = true;
+  const [first, second, third] = await Promise.all([summary, detailed, unspecified]);
+  assert.equal(first.applicability, "stale");
+  assert.equal(first.receipt, undefined);
+  assert.equal(second.applicability, "matches");
+  assert.deepEqual(second.receipt.snapshot, snapshot);
+  assert.equal(third.applicability, "unknown");
+  assert.equal(third.receipt, undefined);
+});
+
 test("snapshot scope stays bound to the original files, completeness and context during path checks", async t => {
   const root = await fixture(t);
   const paths = ["source.ts", "config.json"];
