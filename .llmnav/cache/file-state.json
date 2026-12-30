@@ -4716,7 +4716,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "cf5c000faae52d62903ab8ba7eed54183846e1d9fb94444591bfeda885a7132f",
+      "contentHash": "29bb97c961beff3cb9fb8286a7b89bb165f264d4a5f3593e83b4b65344b75508",
       "declarations": [
         null
       ],
@@ -4736,7 +4736,7 @@
       ],
       "path": "src/analysis.js",
       "semanticBytes": 661,
-      "sourceBytes": 9610
+      "sourceBytes": 9624
     },
     {
       "blocks": [
@@ -12041,7 +12041,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "01bec22a6e293c7957bf6aaec34eada9cd342f9ffe70cc04ac6f6209462bed6e",
+      "contentHash": "3a820fdfc96084d09c50bc7245cc908e71a3a0e146e222b42544607712b7e142",
       "declarations": [],
       "imports": [
         "../src/adapters/go.js",
@@ -12061,7 +12061,7 @@
       ],
       "path": "tests/analysis.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 30786
+      "sourceBytes": 31605
     },
     {
       "blocks": [],

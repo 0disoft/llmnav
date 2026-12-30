@@ -21,7 +21,7 @@ import { normalizeGraphInput, assertCompilerInputFresh } from "./graph-input.js"
 import { validateProject } from "./validator.js";
 import { loadConfig } from "./config.js";
 import { scanProject } from "./project.js";
-import { assertNoSymlinkTraversal, atomicWrite, compareText, outputMatchesInput, readBytes, sha256, stableStringify } from "./util.js";
+import { assertNoSymlinkTraversal, atomicWrite, compareText, outputMatchesInput, readBytes, relativePosix, sha256, stableStringify } from "./util.js";
 
 export async function analyzeProject(root, options = {}) {
   root = path.resolve(root);
@@ -38,7 +38,7 @@ export async function analyzeProject(root, options = {}) {
     const absolute = path.resolve(root, file);
     await assertNoSymlinkTraversal(root, absolute, file);
     const content = await readBytes(absolute, null, options);
-    if (content !== null) sourceHashes[file.split(path.sep).join("/")] = sha256(content);
+    if (content !== null) sourceHashes[relativePosix(root, absolute)] = sha256(content);
   }
   const adapter = ({ go: analyzeGo, python: analyzePython, rust: analyzeRust })[options.language] ?? analyzeTypeScript;
   const raw = await adapter(root, selected.map(file => file.absolutePath), options);

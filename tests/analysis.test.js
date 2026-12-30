@@ -84,6 +84,20 @@ test("TypeScript binds overloaded implementations to reviewed cards and call edg
   }
 });
 
+test("absolute and dot-relative TypeScript projects share one repository-relative hash", async t => {
+  const root = await fixture(t, {
+    "app.ts": "export const amount = 50;\n",
+    "tsconfig.json": JSON.stringify({ compilerOptions: { types: [] }, files: ["app.ts"] }),
+  });
+  const analyze = project => analyzeProject(root, { language: "typescript", project });
+  const absolute = await analyze(path.join(root, "tsconfig.json"));
+  const relative = await analyze("./tsconfig.json");
+  assert.deepEqual(relative.graph, absolute.graph);
+  assert.deepEqual(Object.keys(absolute.graph.sourceHashes).sort(), ["app.ts", "tsconfig.json"]);
+  await writeAnalysis(root, ".llmnav/imports/code.json", absolute);
+  await assert.rejects(analyze(path.resolve(root, "..", "tsconfig.json")), /escapes the repository root/u);
+});
+
 test("TypeScript invalidates compiler graphs when an extended configuration changes", async context => {
   const root = await fixture(context, {
     "first.mts": `${card}export function rotate(token: string) { return token; }\n`,
