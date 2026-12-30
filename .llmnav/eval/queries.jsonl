@@ -53,3 +53,5 @@
 {"query":"paired handoff evaluation resume success rate","expected":["llmnav.eval.handoff"]}
 {"query":"design exception review expired approval","expected":["llmnav.exception.review"]}
 {"query":"exception evaluation retired approval reuse unnecessary review rate","expected":["llmnav.eval.exception"]}
+{"query":"merge conflicting session choices parallel duplicate implementation","expected":["llmnav.merge.review"]}
+{"query":"merge duplicate detection precision recall","expected":["llmnav.eval.merge"]}

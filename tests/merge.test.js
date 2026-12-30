@@ -1,0 +1,142 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { approveException, executeAgentOperation, generateProject, recordMergeBase, recordBranchChoice,
+  resolveMerge, resolveProjectRef, reviewMerge, revokeException } from "../src/index.js";
+
+const code = (id, owns, provider, value = 1) => "/* llmnav/1 module\nid=shop." + id +
+  "\nrole=Implement " + id + ".\nowns=" + owns + (provider ? "\nrel=workflow>shop." + provider : "") +
+  "\nstability=contract\n*/\nexport const value = " + value + ";\n";
+
+async function fixture(t) {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-merge-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const write = (file, text) => writeFile(path.join(root, file), text);
+  const git = (...args) => execFileSync("git", ["-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+    "-c", "commit.gpgSign=false", "-c", "core.autocrlf=false", ...args], { cwd: root, encoding: "utf8" });
+  const cli = (...args) => JSON.parse(execFileSync(process.execPath,
+    [fileURLToPath(new URL("../bin/llmnav.js", import.meta.url)), ...args, "--json"], { cwd: root, encoding: "utf8" }));
+  const generate = async () => {
+    const result = await generateProject(root);
+    assert.equal(result.ok, true, JSON.stringify(result.diagnostics));
+  };
+  const ref = name => resolveProjectRef(root, "shop." + name);
+  await mkdir(path.join(root, ".llmnav"));
+  await write(".llmnav/config.json", '{"repositoryId":"shop"}');
+  for (const id of ["orders", "fee", "tax"]) await write(id + ".js", code(id, id));
+  git("init", "-q", "-b", "main");
+  git("add", "orders.js", "fee.js", "tax.js");
+  git("commit", "-qm", "base");
+  await generate();
+  const anchor = await ref("orders");
+  const { receipt: base } = cli("merge-base", "shop/shop.orders", "--view", anchor.view);
+  return { root, write, git, cli, generate, ref, base };
+}
+
+test("clean Git merge exposes parallel implementations, provider and exception differences without editing either branch", async t => {
+  const { root, write, git, cli, generate, ref, base } = await fixture(t);
+  async function branch(name, provider, allow) {
+    git("checkout", "-qb", name, "main");
+    await write(name + ".js", code(name, "price rounding", provider));
+    git("add", name + ".js");
+    git("commit", "-qm", name);
+    await generate();
+    const pair = { consumer: await ref(name), provider: await ref(provider), relation: "workflow" };
+    const choice = { base, ref: pair.consumer, provider: pair.provider };
+    if (allow) {
+      const approved = await approveException(root, { ...pair, reviewer: "owner", reason: "Migration", expiresAt: "2100-01-01T00:00:00Z" });
+      choice.exception = { receipt: approved.receipt, relation: pair.relation };
+    }
+    await write("branch.json", JSON.stringify(choice));
+    return cli("merge-branch", "--file", "branch.json").receipt;
+  }
+  const left = await branch("north", "fee", true);
+  // Each branch starts with the original registry, while local decision receipts survive.
+  for (const file of ["ids.jsonl", "order.lock"]) await rm(path.join(root, ".llmnav", file), { force: true });
+  const right = await branch("south", "tax", false);
+  git("merge", "--no-ff", "-qm", "combine", "north");
+  assert.equal(git("ls-files", "-u"), "");
+  await generate();
+  const input = { left, right, ref: await ref("north") };
+  const original = git("status", "--porcelain", "--untracked-files=no");
+  await write("merge.json", JSON.stringify(input));
+  const report = cli("merge-review", "--file", "merge.json");
+  assert.deepEqual(report.findings, ["possible-duplicate", "different-provider", "exception-conflict"]);
+  assert.equal(report.responsibility, "owns");
+  assert.equal(report.left.state, "retained");
+  assert.equal(report.right.state, "retained");
+  assert.deepEqual((await executeAgentOperation(root, "llmnav_merge", input)).data, report);
+  assert.equal((await executeAgentOperation(root, "llmnav_merge", { ...input, decision: "select" })).error.code, "LNVAP002");
+  assert.equal((await reviewMerge(root, { ...input, left: right, right: left })).status, "review");
+  const decision = { ...input, decision: "keep-independent", reason: "Different regional rules" };
+  await write("resolution.json", JSON.stringify(decision));
+  const saved = cli("merge-resolve", "--file", "resolution.json");
+  assert.deepEqual(saved, await resolveMerge(root, decision));
+  assert.deepEqual(saved.record.parents, [left, right]);
+  assert.deepEqual(saved.record.selection.ref, input.ref);
+  assert.equal(saved.record.exception, undefined);
+  assert.equal(git("status", "--porcelain", "--untracked-files=no"), original);
+  assert.equal(await readFile(path.join(root, "south.js"), "utf8"), code("south", "price rounding", "tax"));
+  await write("south.js", code("south", "tax audit", "tax"));
+  await assert.rejects(resolveMerge(root, decision), { reason: "stale" });
+  await generate();
+  await assert.rejects(reviewMerge(root, input), { reason: "stale" });
+  const updated = await reviewMerge(root, { ...input, ref: await ref("north") });
+  assert.equal(updated.right.state, "changed");
+  assert.ok(!updated.findings.includes("possible-duplicate"));
+});
+
+test("unrelated, identical, missing and corrupted branch histories cannot authorize a resolution", async t => {
+  const { root, write, generate, ref, base } = await fixture(t);
+  const anchor = await ref("orders");
+  const other = await recordMergeBase(root, await ref("tax"));
+  const { receipt: left } = await recordBranchChoice(root, { base, ref: anchor });
+  const { receipt: right } = await recordBranchChoice(root, { base: other.receipt, ref: await ref("fee") });
+  const input = { left, right, ref: anchor };
+  for (const patch of [{}, { right: left }, { right: "f".repeat(64) }]) {
+    assert.equal((await reviewMerge(root, { ...input, ...patch })).status, "undetermined");
+    await assert.rejects(resolveMerge(root, { ...input, ...patch, decision: "select", reason: "Manual" }), /undetermined/);
+  }
+  await assert.rejects(reviewMerge(root, { ...input, left: "../file" }), TypeError);
+  await write("orders.js", code("orders", "orders", null, 2));
+  await generate();
+  const current = await ref("orders");
+  const changed = await recordBranchChoice(root, { base, ref: current });
+  const valid = { left, right: changed.receipt, ref: current };
+  assert.deepEqual((await reviewMerge(root, valid)).findings, ["divergent-implementation"]);
+  assert.equal((await resolveMerge(root, { ...valid, decision: "select", reason: "Use latest" })).record.kind, "resolution");
+  await assert.rejects(resolveMerge(root, { ...valid, decision: "keep-independent", reason: "Both" }), TypeError);
+  await write(".llmnav/local/merges/branch/" + left + ".json", "{}");
+  assert.equal((await reviewMerge(root, valid)).status, "undetermined");
+});
+
+test("independent responsibilities remain separate and revoked approvals cannot be attached", async t => {
+  const { root, write, generate, ref, base } = await fixture(t);
+  await write("round.js", code("round", "round amount", "fee"));
+  await write("audit.js", code("audit", "record payment", "fee"));
+  await generate();
+  const provider = await ref("fee"), consumer = await ref("round");
+  const { receipt } = await approveException(root, { consumer, provider, relation: "workflow",
+    reviewer: "qa", reason: "Temporary", expiresAt: "2100-01-01T00:00:00Z" });
+  await revokeException(root, receipt);
+  const choice = { base, ref: consumer, provider };
+  await assert.rejects(recordBranchChoice(root, { ...choice, exception: { receipt, relation: "workflow" } }), /not applicable/);
+  await assert.rejects(recordBranchChoice(root, { ...choice, approval: receipt }), TypeError);
+  const left = await recordBranchChoice(root, choice);
+  const right = await recordBranchChoice(root, { base, ref: await ref("audit"), provider });
+  const report = await reviewMerge(root, { left: left.receipt, right: right.receipt, ref: consumer });
+  assert.deepEqual(report.findings, []);
+  await write("fee.js", code("fee", "fee", null, 7));
+  await generate();
+  const revised = await recordBranchChoice(root, { base, ref: await ref("audit"), provider: await ref("fee") });
+  const comparison = await reviewMerge(root, { left: left.receipt, right: revised.receipt, ref: await ref("round") });
+  assert.deepEqual(comparison.findings, ["divergent-provider"]);
+  assert.equal(comparison.left.provider.state, "changed");
+  await write(".llmnav/local/merges/base/" + base + ".json", "broken");
+  assert.equal((await reviewMerge(root, { left: left.receipt, right: revised.receipt, ref: await ref("round") })).status,
+    "undetermined");
+});

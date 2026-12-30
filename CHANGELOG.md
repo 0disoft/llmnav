@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.6.0-alpha.1] — Unreleased
+
+* Record a shared selection before parallel work and review two branch choices against a merged target. Report possible duplicate implementations, provider divergence and differences in exception use.
+* Save explicit resolutions with both parents. Add read-only llmnav_merge and a clean-merge evaluation script. No automatic code edits or approval transfer.
+
 ## [1.5.0-alpha.1] — Unreleased
 
 * Record local design exceptions for two selected implementations and a directed relation. Check evidence, expiry and revocation with explicit fresh refs. Import old exception lists for manual review only.

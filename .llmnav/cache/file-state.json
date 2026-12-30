@@ -822,6 +822,114 @@
           "card": {
             "effect": [],
             "excludes": [
+              "automatic semantic judgments",
+              "release authorization"
+            ],
+            "id": "llmnav.eval.merge",
+            "invariant": [
+              "Missing positive or independent cases cannot establish the target and any automatic consolidation of independent work fails."
+            ],
+            "owns": [
+              "merge precision and recall",
+              "independent implementation safety"
+            ],
+            "rel": [
+              "workflow>llmnav.merge.review"
+            ],
+            "risk": [],
+            "role": "Score duplicate detection after clean text merges and count unintended edits to independent implementations.",
+            "scope": "module",
+            "search": [
+              "merge duplicate detection precision recall",
+              "independent implementation evaluation"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 557,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.merge"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Score duplicate detection after clean text merges and count unintended edits to independent implementations."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "merge precision and recall|independent implementation safety"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic semantic judgments|release authorization"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "merge duplicate detection precision recall|independent implementation evaluation"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Missing positive or independent cases cannot establish the target and any automatic consolidation of independent work fails."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.merge.review"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/merge-evaluation.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.merge\nrole=Score duplicate detection after clean text merges and count unintended edits to independent implementations.\nowns=merge precision and recall|independent implementation safety\nexcludes=automatic semantic judgments|release authorization\nsearch=merge duplicate detection precision recall|independent implementation evaluation\ninvariant=Missing positive or independent cases cannot establish the target and any automatic consolidation of independent work fails.\nrel=workflow>llmnav.merge.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "9158020114679bb9ba16e5666f40cb357eeca6ca977aa556c8603c74f44643fb",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/merge-evaluation.js",
+      "semanticBytes": 557,
+      "sourceBytes": 2066
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "production source modification",
               "sealed holdout claims",
               "self-reported success grading"
@@ -2362,7 +2470,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "947d02e9beaf2011616fa5119344e56aec50a6ce04ced8f923c24b8016e515f1",
+      "contentHash": "bd56535c48e809bd218c90477873675ec123fa91652634b730b057284d5bebaa",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2373,7 +2481,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 12614
+      "sourceBytes": 13036
     },
     {
       "blocks": [],
@@ -3736,7 +3844,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b2b5bf0d31893a6c886d64201debe521be377ebd9d3a1ff03728106aa116d6de",
+      "contentHash": "f21d52b999649a36f687ba4018190980f7c470590b192d5c7db0ba1bd24b1a96",
       "declarations": [
         null
       ],
@@ -3752,6 +3860,7 @@
         "./git-history.js",
         "./graph-input.js",
         "./handoff.js",
+        "./merge.js",
         "./navigation-ref.js",
         "./policy.js",
         "./project.js",
@@ -3764,7 +3873,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 14925
+      "sourceBytes": 15194
     },
     {
       "blocks": [
@@ -3857,7 +3966,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "8241569e4772698e0938d6da717654b7f7e4652c19f1dee896e584d2a4cd4a66",
+      "contentHash": "351dc906ac7b9e45ef41964cda8c1634e47d655e48b908c5f4c608c54630fb11",
       "declarations": [
         null
       ],
@@ -3866,7 +3975,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 8924
+      "sourceBytes": 9235
     },
     {
       "blocks": [
@@ -3956,7 +4065,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3d1a97b1a75ff61dce1b60c9c05c84867dadd3025dc37f8fd73b6be615e0597a",
+      "contentHash": "24b10f5cd00fbcb812853e9ea2ff8cbf0e1b9c8eebc86a6037149d4ed9570321",
       "declarations": [
         null
       ],
@@ -3966,7 +4075,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 8599
+      "sourceBytes": 8828
     },
     {
       "blocks": [],
@@ -4553,7 +4662,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ad4d3ec58a817adf5bd787dafd174f8955f2acdb826f869a36d93ffffa77f86b",
+      "contentHash": "a3fb9395a0d211ee17f26c8d1ad5ae7a4c3e3bec9e6dd1bc688005e6a17bedc3",
       "declarations": [
         null
       ],
@@ -4577,6 +4686,7 @@
         "./handoff.js",
         "./initializer.js",
         "./mcp.js",
+        "./merge.js",
         "./migration.js",
         "./navigation-ref.js",
         "./policy.js",
@@ -4594,7 +4704,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 38986
+      "sourceBytes": 40330
     },
     {
       "blocks": [
@@ -6981,18 +7091,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "ed7189a5837bfc9ae99ac51f75cee504dfbd9c0f4b4f1c3558e62fc46e01988f",
+      "contentHash": "482ca7ac168d0e80c08f0d3869111a80ec8d85f7a8141cdacc47ea063943553f",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 48646
+      "sourceBytes": 50755
     },
     {
       "blocks": [],
-      "contentHash": "0929a6899eb6f9acc41c982f1978319476ab1aa83e3e76bf165a6f4ad626b9a6",
+      "contentHash": "8c836a32307fda971ee202d66c3b98f6a70f8766565985e17532b98554d7f9d4",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -7022,6 +7132,7 @@
         "./incremental.js",
         "./initializer.js",
         "./inverted-index.js",
+        "./merge.js",
         "./migration.js",
         "./navigation-ref.js",
         "./parser.js",
@@ -7043,7 +7154,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4824
+      "sourceBytes": 4917
     },
     {
       "blocks": [
@@ -7501,7 +7612,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "27061fbc737d7701515463285c1aa3cb72e413d38f7f9674295d4c1edb02068e",
+      "contentHash": "47fc73a4688b5c449d0587033622b66dfcc804713dbb3f49c1451626507a0e29",
       "declarations": [
         null
       ],
@@ -7523,7 +7634,136 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17701
+      "sourceBytes": 17717
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "automatic code merging",
+              "Git ancestry inference",
+              "approval transfer"
+            ],
+            "id": "llmnav.merge.review",
+            "invariant": [
+              "A resolution requires two distinct verified branch records with the same recorded base and an explicit current choice."
+            ],
+            "owns": [
+              "merge decision lineage",
+              "parallel implementation review",
+              "provider and exception divergence"
+            ],
+            "rel": [
+              "workflow>llmnav.index.changes",
+              "workflow>llmnav.exception.review",
+              "workflow>llmnav.selection.review"
+            ],
+            "risk": [],
+            "role": "Compare two recorded branch choices against a shared selection and a live merged implementation.",
+            "scope": "module",
+            "search": [
+              "parallel duplicate implementation",
+              "merge conflicting session choices",
+              "two parent decision"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 663,
+          "endLine": 12,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.merge.review"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Compare two recorded branch choices against a shared selection and a live merged implementation."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "merge decision lineage|parallel implementation review|provider and exception divergence"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic code merging|Git ancestry inference|approval transfer"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "parallel duplicate implementation|merge conflicting session choices|two parent decision"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "A resolution requires two distinct verified branch records with the same recorded base and an explicit current choice."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.index.changes"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.exception.review"
+            },
+            {
+              "key": "rel",
+              "line": 10,
+              "order": 8,
+              "value": "workflow>llmnav.selection.review"
+            },
+            {
+              "key": "stability",
+              "line": 11,
+              "order": 9,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/merge.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.merge.review\nrole=Compare two recorded branch choices against a shared selection and a live merged implementation.\nowns=merge decision lineage|parallel implementation review|provider and exception divergence\nexcludes=automatic code merging|Git ancestry inference|approval transfer\nsearch=parallel duplicate implementation|merge conflicting session choices|two parent decision\ninvariant=A resolution requires two distinct verified branch records with the same recorded base and an explicit current choice.\nrel=workflow>llmnav.index.changes\nrel=workflow>llmnav.exception.review\nrel=workflow>llmnav.selection.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "93a17daa250c4a2a32938369750921a30632a779c0dce2c0a5a04fb7bd407bbe",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./changes.js",
+        "./evidence-files.js",
+        "./exception.js",
+        "./navigation-ref.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js"
+      ],
+      "path": "src/merge.js",
+      "semanticBytes": 663,
+      "sourceBytes": 8762
     },
     {
       "blocks": [
@@ -9456,7 +9696,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ee4d9158c35623d214c5fe32dab857dae60934113075e04d5444f48e3c787ab3",
+      "contentHash": "ae34cdf3aef6932db136a935f18a5feef835cdf907a97a806a874ba36f22864d",
       "declarations": [
         null
       ],
@@ -9989,7 +10229,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "9291711d875d7e3a992edc4446cce8604c23fc3e631780f1aaf68963209c6578",
+      "contentHash": "dbfc17aa5266b8404ad4688647a47b65abb65bc8f98062a06ed53bd15594dd49",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -10004,7 +10244,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12949
+      "sourceBytes": 12969
     },
     {
       "blocks": [],
@@ -10097,7 +10337,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "1dc3edc83b46969c752c01182d1db7b14e5c504c164adda8db036043237e7571",
+      "contentHash": "fbb4efea577c09abc87cd227734e808f0353af7b88bfbeb5ebaa8ecae2674b3b",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -10112,7 +10352,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5700
+      "sourceBytes": 5720
     },
     {
       "blocks": [],
@@ -10763,7 +11003,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "fc9ccd3bd00b93f4273dc986d47f33cb6f014aaa4e0206d9450cf7ce2361d45a",
+      "contentHash": "21782581e7328bf7b50a91499ccdc65432d0f893b67160978d79f435d9616756",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -10786,7 +11026,38 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39519
+      "sourceBytes": 39535
+    },
+    {
+      "blocks": [],
+      "contentHash": "011048dde4c0cc78698ac41f0e7702e9ebce0799b526f5a7cb0d808f86347f5d",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/merge-evaluation.js",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "path": "tests/merge-evaluation.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 1026
+    },
+    {
+      "blocks": [],
+      "contentHash": "60fe4b58b9f97f3aca5f5f651ebbd4da1f46d3d39625d3c0c219462e5a7effef",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/merge.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 8893
     },
     {
       "blocks": [],
@@ -10956,7 +11227,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "1984eee9024ff03d3b901a17b5f7717ba8c38b11450c4c288fd726bfa3f082c5",
+      "contentHash": "c79ac8e5cf4d01233e5b53328b668fd1cc8c23d1bfc6577b5fe9c70f46a46a94",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -10972,7 +11243,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4919
+      "sourceBytes": 4939
     },
     {
       "blocks": [],

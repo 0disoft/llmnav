@@ -103,13 +103,17 @@ if (PACKAGE_VERSION !== ${JSON.stringify(installedPackage.version)} || SEARCH_IN
       "--input-type=module",
       "--eval",
       `import { createLlmnavHost } from "llmnav/examples/provider-neutral-host.mjs";
-import { planReuse, rememberSelection, recordHandoff, approveException, reviewException, revokeException } from "llmnav";
+import { recordMergeBase, recordBranchChoice, planReuse, rememberSelection, recordHandoff, approveException, reviewException, revokeException } from "llmnav";
 const host = await createLlmnavHost(process.cwd());
 const result = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 const { receipt } = await rememberSelection(process.cwd(), result.data[0].ref);
 const { receipt: plan } = await planReuse(process.cwd(), { selection: receipt, targetId: "auth.session.rotate", decision: "extend", reason: "Review rotation." });
 const reuse = await host.execute({ name: "llmnav_reuse", input: { plan, ref: result.data[0].ref } });
 if (![approveException, reviewException, revokeException].every(fn => typeof fn === "function")) process.exit(1);
+const { receipt: base } = await recordMergeBase(process.cwd(), result.data[0].ref);
+const { receipt: branch } = await recordBranchChoice(process.cwd(), { base, ref: result.data[0].ref });
+const merge = await host.execute({ name: "llmnav_merge", input: { left: branch, right: branch, ref: result.data[0].ref } });
+if (!merge.ok || merge.data.status !== "undetermined") process.exit(1);
 const invalidPair = await host.execute({ name: "llmnav_exception", input: { receipt, consumer: result.data[0].ref,
   provider: result.data[0].ref, relation: "calls" } });
 if (invalidPair.ok || invalidPair.error.code !== "LNVAP002") process.exit(1);

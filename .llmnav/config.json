@@ -14,6 +14,12 @@
   },
   "coverageRules": [
     {
+      "match": ["src/merge.js"],
+      "name": "review parallel branch choices after a merge",
+      "requiredFields": ["owns", "invariant"],
+      "scope": "module"
+    },
+    {
       "match": ["src/exception.js"],
       "name": "check scoped design exception approvals",
       "requiredFields": ["owns", "invariant"],
@@ -56,7 +62,7 @@
       "scope": "module"
     },
     {
-      "match": ["benchmarks/real-navigation.js", "benchmarks/serena-navigation.js", "benchmarks/model-coding.js", "benchmarks/code-metadata.js", "benchmarks/local-analysis.js", "benchmarks/policy-coding.js", "benchmarks/reuse-evaluation.js", "benchmarks/failure-evaluation.js", "benchmarks/handoff-evaluation.js", "benchmarks/exception-evaluation.js"],
+      "match": ["benchmarks/real-navigation.js", "benchmarks/serena-navigation.js", "benchmarks/model-coding.js", "benchmarks/code-metadata.js", "benchmarks/local-analysis.js", "benchmarks/policy-coding.js", "benchmarks/reuse-evaluation.js", "benchmarks/failure-evaluation.js", "benchmarks/handoff-evaluation.js", "benchmarks/exception-evaluation.js", "benchmarks/merge-evaluation.js"],
       "name": "real-source retrieval evaluation",
       "requiredFields": ["owns", "invariant"],
       "scope": "module"

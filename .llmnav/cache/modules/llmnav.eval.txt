@@ -80,3 +80,10 @@ owns expired and revoked approvals, changed premises, unrelated review rate
 excludes approval enforcement, release authorization
 invariant Missing scenarios cannot establish zero invalid approvals.
 rel workflow>llmnav.exception.review
+
+@llmnav.eval.merge
+role Score duplicate detection after clean text merges and count unintended edits to independent implementations.
+owns merge precision and recall, independent implementation safety
+excludes automatic semantic judgments, release authorization
+invariant Missing positive or independent cases cannot establish the target and any automatic consolidation of independent work fails.
+rel workflow>llmnav.merge.review

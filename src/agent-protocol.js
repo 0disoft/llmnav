@@ -10,6 +10,7 @@ rel=workflow>llmnav.audit.coverage
 stability=contract
 */
 
+import { reviewMerge, validateMerge } from "./merge.js";
 import { reviewException, validateException } from "./exception.js";
 import { handoffId, resumeHandoff } from "./handoff.js";
 import { reviewFailure, validateProposal } from "./failure.js";
@@ -52,6 +53,7 @@ const OPERATIONS = new Map([
   ["llmnav_history", "history"],
   ["llmnav_query", "query"],
   ["llmnav_discover", "discover"],
+  ["llmnav_merge", "merge"],
   ["llmnav_exception", "exception"],
   ["llmnav_resume", "resume"],
   ["llmnav_failure", "failure"],
@@ -76,6 +78,7 @@ const OPERATION_HANDLERS = new Map([
     if (options.session) await verifySessionRef(root, options.session, ref, options);
     return { data: ref };
   }],
+  ["merge", async (input, root, options) => ({ data: await reviewMerge(root, input, options) })],
   ["exception", async (input, root, options) => ({ data: await reviewException(root, input, options) })],
   ["resume", async (input, root, options) => ({ data: await resumeHandoff(root, input.receipt, options) })],
   ["failure", async (input, root, options) => ({ data: await reviewFailure(root, input, options) })],
@@ -135,9 +138,10 @@ function resolveRequest(name, input) {
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
   }
-  if (operation === "resume" || operation === "exception") {
+  if (operation === "resume" || operation === "exception" || operation === "merge") {
     try {
       if (operation === "resume") handoffId(input.receipt);
+      else if (operation === "merge") validateMerge(input);
       else validateException(input);
     }
     catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }

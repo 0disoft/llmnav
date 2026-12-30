@@ -201,6 +201,17 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+## Merge review
+
+```sh
+llmnav merge-base <repo/id> --view <view>
+llmnav merge-branch --file choice.json
+llmnav merge-review --file merge.json
+llmnav merge-resolve --file resolution.json
+```
+
+Review returns JSON and can report `undetermined` without a command error. Resolution requires an explicit decision with two verified parents. See [merge inputs and limitations](merge.md).
+
 ## Design exceptions
 
 ```sh

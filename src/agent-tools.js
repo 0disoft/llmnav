@@ -95,6 +95,11 @@ const DEFINITIONS = [
     provider: referenceProperty(),
     relation: stringProperty("calls or the exact local semantic relation kind."),
   }, ["receipt", "consumer", "provider", "relation"]),
+  tool("llmnav_merge", "Compare two branch receipts with a current merged selection. Review possible duplicates without choosing or editing.", {
+    left: stringProperty("First branch receipt."),
+    right: stringProperty("Second branch receipt."),
+    ref: referenceProperty(),
+  }, ["left", "right", "ref"]),
 ];
 
 export function getAgentToolDefinitions() {

@@ -1,6 +1,6 @@
 # LLMNav
 
-This checkout previews 1.5.0-alpha.1. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+This checkout previews 1.6.0-alpha.1. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 
@@ -63,6 +63,7 @@ Already know the file and identifier? A direct read or exact text search is usua
 | A business responsibility captured in cards | `llmnav query "<task>" --top 3` | Ranked semantic boundaries |
 | A known ID | `llmnav resolve <id>` | Current selection with its view |
 | A choice to review in a later session | `llmnav remember <repo/id> --view <view>` | A local receipt for the selected contract |
+| Compare parallel implementations after a merge | `llmnav merge-review --file merge.json` | [Branch receipts and explicit decisions](docs/merge.md) |
 | Review a design exception | `llmnav exception-review --file review.json` | [Scope, expiry and revocation](docs/exception.md) |
 | Resume interrupted work | `llmnav handoff` then `llmnav resume` | [Step evidence, review and pending work](docs/handoff.md) |
 | Retrying a failed approach | `llmnav failure-record` after review, then `llmnav failure-review` | [Failure evidence and retry conditions](docs/failure.md) |

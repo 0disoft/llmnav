@@ -83,3 +83,5 @@ llmnav.eval.handoff
 llmnav.handoff.resume
 llmnav.eval.exception
 llmnav.exception.review
+llmnav.eval.merge
+llmnav.merge.review

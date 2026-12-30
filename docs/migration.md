@@ -178,3 +178,7 @@ Local handoffs are optional. Import a Markdown task list as unverified items and
 ## 1.4 to 1.5
 
 Import old exception lists as unverified handoff items. Approvals and revocations stay local and must be retained together. Check tools/list for the optional schema 9 tool `llmnav_exception`. On rollback, stop applying these exceptions and return to manual review. See [design exception review](exception.md).
+
+## 1.5 to 1.6
+
+Start recording a shared selection before parallel work. Do not reconstruct missing ancestry. Check tools/list for optional `llmnav_merge`. On rollback, skip merge review and preserve the base, both branches and resolution receipts together. See [merge review](merge.md).

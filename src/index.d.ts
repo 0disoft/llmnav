@@ -261,6 +261,32 @@ export class NavigationRefError extends Error {
   readonly reason: "invalid" | "unknown" | "stale";
   readonly exitCode: 1 | 2;
 }
+export type MergeSelection = SelectionEvidence & { hashes: IndexedCard["hashes"] };
+export interface BranchChoice {
+  base: string; ref: NavigationRef; provider?: NavigationRef;
+  exception?: { receipt: string; relation: ExceptionScope["relation"] } | null;
+}
+export interface MergeInput { left: string; right: string; ref: NavigationRef }
+export type MergeFinding = "possible-duplicate" | "divergent-implementation" | "different-provider" | "divergent-provider" | "exception-conflict";
+export type MergeDecision = { decision: "select" | "keep-independent"; reason: string };
+export interface MergeEndpoint { ref: NavigationRef; state: "retained" | "changed" | "missing"; changed: string[] }
+export interface MergeSide extends MergeEndpoint {
+  path: string; added: boolean; provider: MergeEndpoint | null; exception: NonNullable<BranchChoice["exception"]> | null;
+}
+export type MergeReport = { schemaVersion: 1; advisory: true; parents: [string, string]; findings: MergeFinding[] } & (
+  { status: "undetermined"; reason: string } |
+  { status: "review"; base: string; anchor: NavigationRef; left: MergeSide; right: MergeSide; ref: NavigationRef;
+    responsibility: "owns" | "role" | null }
+);
+export type MergeReceipt<T> = { receipt: string; record: { schemaVersion: 1; selection: MergeSelection } & T };
+export function recordMergeBase(root: string, ref: NavigationRef, options?: GenerationLockOptions):
+  Promise<MergeReceipt<{ kind: "base"; ids: string[] }>>;
+export function recordBranchChoice(root: string, input: BranchChoice, options?: GenerationLockOptions):
+  Promise<MergeReceipt<{ kind: "branch"; base: string; provider: MergeSelection | null; exception: NonNullable<BranchChoice["exception"]> | null }>>;
+export function reviewMerge(root: string, input: MergeInput, options?: GenerationLockOptions): Promise<MergeReport>;
+export function resolveMerge(root: string, input: MergeInput & MergeDecision, options?: GenerationLockOptions):
+  Promise<MergeReceipt<MergeDecision & { kind: "resolution"; base: string; parents: [string, string]; findings: MergeFinding[] }>>;
+
 export interface ExceptionScope {
   consumer: NavigationRef;
   provider: NavigationRef;
@@ -478,7 +504,7 @@ export interface LlmnavConfig {
 
 export interface AgentToolDefinition {
   schemaVersion: 9;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception";
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge";
   description: string;
   inputSchema: {
     type: "object";
@@ -490,7 +516,7 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
   error: { code: string; message: string; data?: unknown } | null;

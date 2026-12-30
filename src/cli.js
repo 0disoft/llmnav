@@ -15,6 +15,7 @@ stability=architecture
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
+import { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
 import { approveException, reviewException, revokeException } from "./exception.js";
 import { recordHandoff, resumeHandoff, importHandoff, handoffId } from "./handoff.js";
 import { evidencePath, readReceiptText } from "./evidence-files.js";
@@ -61,6 +62,10 @@ const COMMAND_OPTIONS = Object.freeze({
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
+  "merge-base": new Set(["--view", "--root", "--json"]),
+  "merge-branch": new Set(["--file", "--root", "--json"]),
+  "merge-review": new Set(["--file", "--root", "--json"]),
+  "merge-resolve": new Set(["--file", "--root", "--json"]),
   "exception-approve": new Set(["--file", "--root", "--json"]),
   "exception-review": new Set(["--file", "--root", "--json"]),
   "exception-revoke": new Set(["--root", "--json"]),
@@ -133,6 +138,23 @@ export async function runCli(argv) {
     case "reuse-plan":
     case "reuse-review":
       return runReuse(command, root, args);
+    case "merge-base": {
+      const ids = getPositionals(args);
+      if (ids.length !== 1) throw usageError("merge-base requires one qualified ID.");
+      const ref = parseSelection(ids[0], getOption(args, "--view"));
+      console.log(JSON.stringify(await recordMergeBase(root, ref), null, 2));
+      return 0;
+    }
+    case "merge-branch":
+    case "merge-review":
+    case "merge-resolve": {
+      const file = getOption(args, "--file");
+      if (!file || getPositionals(args).length) throw usageError(command + " requires --file.");
+      const input = JSON.parse(await readReceiptText(root, file, {}, "Merge"));
+      const run = { "merge-branch": recordBranchChoice, "merge-review": reviewMerge, "merge-resolve": resolveMerge };
+      console.log(JSON.stringify(await run[command](root, input), null, 2));
+      return 0;
+    }
     case "exception-approve":
     case "exception-review":
     case "exception-import": {
@@ -815,6 +837,10 @@ Usage
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
+  llmnav merge-base <repo/id> --view <view>
+  llmnav merge-branch --file <choice.json>
+  llmnav merge-review --file <merge.json>
+  llmnav merge-resolve --file <resolution.json>
   llmnav exception-approve --file <approval.json>
   llmnav exception-review --file <review.json>
   llmnav exception-revoke <receipt>
