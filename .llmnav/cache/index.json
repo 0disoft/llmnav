@@ -533,7 +533,7 @@
         "agent search decisions"
       ],
       "hashes": {
-        "body": "20533c2d189fa3b39a4c74dde3c37587d1bc6ef41a1f2e4a1b45b60d11d802dc",
+        "body": "3fbf44dea60849308dba3ec10f61f9b834dd40092a289a68ebef78b476071cf7",
         "semantic": "7052622c9732ab29e37c3ab87f848188e931f601684e811e7bb8adef31fbfe85",
         "structure": "1be1e102cef6e49e14ce5461f0d0e5e7a265e9c4324f81f41115111ff24278bb"
       },
@@ -968,7 +968,7 @@
         "source indexing"
       ],
       "hashes": {
-        "body": "92aa1ea9be125ac729e893fb4c56bbd12706280d45fa5dddcee5d097e4fe6c55",
+        "body": "1544997f9c7faa6da27bc97b3e6ab048037e901efa621b9dca09f6b4396787fd",
         "semantic": "ce2cf8943f71d053f8cba914886bae20316e5b6106857f52abc4d8a59afb1ef1",
         "structure": "677f00986f2ceb7d0738a5e37c9169503d3467c02fbf9381706760de68cb7efc"
       },
@@ -2158,7 +2158,7 @@
         "semantic ID reassignment"
       ],
       "hashes": {
-        "body": "af77c0f77ffa31710e13c7661a0df29c5da786eaa1524440e0b518fad363da09",
+        "body": "f55bceac2f653fcaa0a9a7714b9407a7f5d9ad73f84a0f7564beb2ab83cd1263",
         "semantic": "494a51c075eee00a0da948bbc268d3ca4af5485d1a6739fd415fec556ed2af82",
         "structure": "fa99b022b0065274f88208af05f66e629660a4af2228263596730583fb2802e6"
       },
@@ -5351,6 +5351,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "48f2d73db71e1ad17f4ff22c18931004404dc93120d1463e45d39e270003fbba",
+  "sourceHash": "4c9cbe6e795a0a4ee54627a93eb291133ea883f08e1749270afb950e632e4b78",
   "specVersion": "1"
 }

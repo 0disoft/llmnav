@@ -7855,7 +7855,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "20533c2d189fa3b39a4c74dde3c37587d1bc6ef41a1f2e4a1b45b60d11d802dc",
+      "contentHash": "3fbf44dea60849308dba3ec10f61f9b834dd40092a289a68ebef78b476071cf7",
       "declarations": [
         null
       ],
@@ -7888,7 +7888,7 @@
       ],
       "path": "src/generator.js",
       "semanticBytes": 476,
-      "sourceBytes": 23517
+      "sourceBytes": 23366
     },
     {
       "blocks": [
@@ -9260,7 +9260,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "af77c0f77ffa31710e13c7661a0df29c5da786eaa1524440e0b518fad363da09",
+      "contentHash": "f55bceac2f653fcaa0a9a7714b9407a7f5d9ad73f84a0f7564beb2ab83cd1263",
       "declarations": [
         null
       ],
@@ -9280,7 +9280,7 @@
       ],
       "path": "src/migration.js",
       "semanticBytes": 567,
-      "sourceBytes": 8858
+      "sourceBytes": 8707
     },
     {
       "blocks": [
@@ -11671,7 +11671,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "92aa1ea9be125ac729e893fb4c56bbd12706280d45fa5dddcee5d097e4fe6c55",
+      "contentHash": "1544997f9c7faa6da27bc97b3e6ab048037e901efa621b9dca09f6b4396787fd",
       "declarations": [
         null
       ],
@@ -11685,7 +11685,7 @@
       ],
       "path": "src/transaction.js",
       "semanticBytes": 393,
-      "sourceBytes": 39755
+      "sourceBytes": 40952
     },
     {
       "blocks": [],
@@ -11928,13 +11928,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "ef12b2aed8ccb5ff7a503466baa2d6521f2d95fd1702936c5363786c72bb06c2",
+      "contentHash": "a5e3e63947210f57c7fa5bf91c662ce824faa8c833ae3ef0c81e76ba82651909",
       "declarations": [],
       "imports": [
         "../src/abort.js",
         "../src/audit.js",
         "../src/generator.js",
         "../src/initializer.js",
+        "../src/migration.js",
         "../src/runtime.js",
         "../src/search.js",
         "../src/transaction.js",
@@ -11947,7 +11948,7 @@
       ],
       "path": "tests/abort-signal.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 6352
+      "sourceBytes": 7776
     },
     {
       "blocks": [],

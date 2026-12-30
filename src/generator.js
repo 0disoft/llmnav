@@ -50,7 +50,7 @@ import {
   moduleIdForCard,
   safeModuleName,
 } from "./changes.js";
-import { commitGeneratedCache, recoverGenerationTransaction, withGenerationLock } from "./transaction.js";
+import { commitGeneratedCache, recoverGenerationTransaction, withProjectGenerationLock } from "./transaction.js";
 import { loadConfig } from "./config.js";
 import { buildContractFingerprints, compareContractFingerprints } from "./contracts.js";
 import { detectBoundaries } from "./boundaries.js";
@@ -80,18 +80,13 @@ export async function generateProject(root, options = {}) {
 export async function generateProjectWithPreparation(root, prepare, options = {}) {
   assertAbortSignal(options.signal);
   throwIfAborted(options.signal);
-  const lockOptions = {
-    ...options.lockOptions,
-    ...(options.runtime === undefined ? {} : { runtime: options.runtime }),
-    signal: options.signal,
-  };
-  return withGenerationLock(
+  return withProjectGenerationLock(
     root,
     async (lock) => {
       await prepare?.();
       return generateProjectUnderLock(root, options, lock);
     },
-    lockOptions,
+    options,
   );
 }
 

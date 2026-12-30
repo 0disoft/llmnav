@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { ABORT_ERROR_NAME, createAbortError, throwIfAborted } from "../src/abort.js";
 import { auditProject } from "../src/audit.js";
+import { migrateProject } from "../src/migration.js";
 import { generateProject } from "../src/generator.js";
 import { initializeProject } from "../src/initializer.js";
 import { queryProject } from "../src/search.js";
@@ -23,6 +24,31 @@ test("query cancellation reaches its lock wait without removing another owner's 
       runtime: createRuntime({ sleep: async () => { controller.abort(); } }),
     }), { name: "AbortError" });
     assert.equal(JSON.parse(await readFile(held.lockPath, "utf8")).ownerId, held.ownerId);
+  } finally {
+    await releaseGenerationLock(held);
+  }
+});
+
+test("generation and migration respect lock cancellation before writing and during contention", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-lock-signal-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const reason = new Error("cancel lock wait");
+  const migrate = (root, options) => migrateProject(root, { ...options, write: true });
+  for (const operation of [generateProject, migrate]) {
+    await assert.rejects(operation(root, { lockOptions: { signal: AbortSignal.abort(reason) } }), error => error === reason);
+    await assert.rejects(readFile(path.join(root, ".llmnav/cache/index.json")), { code: "ENOENT" });
+  }
+  const held = await acquireGenerationLock(root);
+  try {
+    for (const operation of [generateProject, migrate]) {
+      for (const cancelLock of [true, false]) {
+        const caller = new AbortController(), waiting = new AbortController();
+        const runtime = createRuntime({ sleep: async () => (cancelLock ? waiting : caller).abort(reason) });
+        await assert.rejects(operation(root, { runtime, signal: caller.signal,
+          lockOptions: { signal: waiting.signal, delays: [0, 1] } }), error => error === reason);
+        assert.equal(JSON.parse(await readFile(held.lockPath, "utf8")).ownerId, held.ownerId);
+      }
+    }
   } finally {
     await releaseGenerationLock(held);
   }

@@ -21,7 +21,7 @@ import { FILE_STATE_SCHEMA_VERSION, SOURCE_INDEXER_VERSION, usableFileState } fr
 import { isCompatibleSearchIndex, SEARCH_INDEX_ENCODING, SEARCH_INDEX_SCHEMA_VERSION } from "./inverted-index.js";
 import { isCompatiblePromptPrefixBundle, PROMPT_BUNDLE_SCHEMA_VERSION } from "./prompt-bundle.js";
 import { SEARCH_SHARD_SCHEMA_VERSION } from "./search-shards.js";
-import { withGenerationLock } from "./transaction.js";
+import { withProjectGenerationLock } from "./transaction.js";
 import { assertNoSymlinkTraversal, readText, toPosix } from "./util.js";
 
 export const MIGRATION_REPORT_SCHEMA_VERSION = 1;
@@ -31,15 +31,10 @@ export async function migrateProject(root, options = {}) {
   const { config } = await loadConfig(root);
   const warnings = await clientWarnings(root);
   const before = await inspectGeneratedFormats(root, config);
-  const lockOptions = {
-    ...options.lockOptions,
-    ...(options.runtime === undefined ? {} : { runtime: options.runtime }),
-    signal: options.signal,
-  };
 
   // Plan and apply share one lock: a concurrent generation between them would
   // invalidate the plan and let a stale migration overwrite newer artifacts.
-  const outcome = await withGenerationLock(root, async (lock) => {
+  const outcome = await withProjectGenerationLock(root, async (lock) => {
     const plan = await generateProjectUnderLock(root, {
       check: true,
       incremental: false,
@@ -61,7 +56,7 @@ export async function migrateProject(root, options = {}) {
     }, lock);
     const after = applied.ok ? await inspectGeneratedFormats(root, config) : before;
     return { plan, required, blocked, applied, after };
-  }, lockOptions);
+  }, options);
 
   const { plan, required, blocked, applied, after } = outcome;
   if (applied === null) {

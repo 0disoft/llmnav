@@ -53,6 +53,37 @@ const DEFAULT_LOCK_POLL_MS = 50;
 const LOCK_LINK_CAPABILITY_ERRORS = new Set(["ENOSYS", "ENOTSUP", "EOPNOTSUPP", "EPERM", "EXDEV"]);
 const CONTROL_ARTIFACT_PATHS = new Set([".llmnav/ids.jsonl", ".llmnav/order.lock"]);
 
+// The nested signal only governs acquisition. Once acquired, the operation
+// owns cancellation and any rollback through its top-level signal.
+export async function withProjectGenerationLock(root, callback, { lockOptions, runtime, signal }) {
+  const options = { ...lockOptions, ...(runtime === undefined ? {} : { runtime }) };
+  const waiting = options.signal;
+  assertAbortSignal(signal);
+  assertAbortSignal(waiting);
+  throwIfAborted(signal);
+  throwIfAborted(waiting);
+  const run = lock => {
+    throwIfAborted(options.signal);
+    return callback(lock);
+  };
+  if (!waiting || !signal || waiting === signal) {
+    options.signal = signal ?? waiting;
+    return withGenerationLock(root, run, options);
+  }
+  const combined = new AbortController();
+  const cancel = () => combined.abort(signal.reason);
+  const stopWaiting = () => combined.abort(waiting.reason);
+  options.signal = combined.signal;
+  try {
+    signal.addEventListener("abort", cancel);
+    waiting.addEventListener("abort", stopWaiting);
+    return await withGenerationLock(root, run, options);
+  } finally {
+    signal.removeEventListener?.("abort", cancel);
+    waiting.removeEventListener?.("abort", stopWaiting);
+  }
+}
+
 export async function withGenerationLock(root, callback, options = {}) {
   const lock = await acquireGenerationLock(root, options);
   let result;
