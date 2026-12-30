@@ -61,6 +61,19 @@ test("joint verification uses complete source coverage without exposing oversize
   assert.equal((await reviewCombination(root, receipt, options)).applicable, false);
 });
 
+test("combination snapshot preserves the selected source, explicit files and CLI inputs", async t => {
+  const { at, input, options, cli } = await fixture(t);
+  const host = at("shop", "host.json");
+  await writeFile(host, JSON.stringify(options.repositories));
+  await writeFile(at("shop", "members.json"), JSON.stringify(input));
+  for (const file of ["api.mjs", "version.txt", "members.json", "host.json"]) {
+    const before = await readFile(at("shop", file));
+    assert.throws(() => cli("combination-snapshot", "--repositories", host, "--file", "members.json", "--output", "./" + file),
+      { status: 2, stderr: /--output must differ/u });
+    assert.deepEqual(await readFile(at("shop", file)), before);
+  }
+});
+
 test("sorted contract combination requires live inputs in all three repositories across CLI, ESM and MCP", async t => {
   const { at, root, input, options, cli, verify } = await fixture(t);
   await writeFile(at("host.json"), JSON.stringify(options.repositories));

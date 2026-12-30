@@ -24,6 +24,23 @@ test("snapshot treats every argument after -- as an input path, even output and 
   }
 });
 
+test("snapshot rejects output aliases of its inputs without changing the source", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-snapshot-overlap-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  const source = path.join(root, "payment.js");
+  await writeFile(source, "export const amount = 50;");
+  const run = output => spawnSync(process.execPath, [cli, "snapshot", "payment.js", "--output", output],
+    { cwd: root, encoding: "utf8" });
+  const rejected = run("./payment.js");
+  assert.equal(rejected.status, 2);
+  assert.match(rejected.stderr, /--output must differ/u);
+  assert.equal(await readFile(source, "utf8"), "export const amount = 50;");
+  await writeFile(path.join(root, "before.json"), "old");
+  assert.equal(run("before.json").status, 0);
+  assert.deepEqual(Object.keys(JSON.parse(await readFile(path.join(root, "before.json"), "utf8")).sourceHashes), ["payment.js"]);
+});
+
 test("decision commands identify missing or malformed inputs without leaking the JSON payload", async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-cli-input-"));
   t.after(() => rm(root, { recursive: true, force: true }));

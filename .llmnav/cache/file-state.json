@@ -5392,7 +5392,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "54b06305341e41010bef4655d213cdbc97dfe13ff3affeae69c8c87f2ce478f9",
+      "contentHash": "f009d6c85472a099f69b4377643e75acdd9a494eeef0e6fb35a90a0f0c7ae6b5",
       "declarations": [
         null
       ],
@@ -5436,11 +5436,12 @@
         "./spec.js",
         "./util.js",
         "./verification.js",
+        "node:fs/promises",
         "node:path"
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 48804
+      "sourceBytes": 49713
     },
     {
       "blocks": [
@@ -12116,7 +12117,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "6ac914fbea7f330fca277f2f1b74aecf116557271435966b32400986f969f6cf",
+      "contentHash": "5c200187b8df1c77f0fc02bc386284925ca51a8291497bc37450609dfbd5c2ef",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -12131,7 +12132,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 8941
+      "sourceBytes": 9951
     },
     {
       "blocks": [],
@@ -12172,7 +12173,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "529caba1a229893b67288b308f92c87c99b7ca5607de7dbc15597ed5d6940289",
+      "contentHash": "017ad97c051d180dd616f688c688b5af055908fcba7cc16e31325b067191f53b",
       "declarations": [],
       "imports": [
         "../benchmarks/combination-evaluation.js",
@@ -12188,7 +12189,7 @@
       ],
       "path": "tests/combination.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 16033
+      "sourceBytes": 16754
     },
     {
       "blocks": [],

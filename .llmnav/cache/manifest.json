@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "290f8feeb0b3f231faa5f1be73366b6e45a414631fb023809b5e616d2719cb3f",
-    ".llmnav/cache/file-state.json": "be97f4661f4ca5fd6ffd833e6c7817da5fa8ec55d05df35c54efbf2730a0ac46",
-    ".llmnav/cache/graph-state.json": "9ef3d4830797c5f7a488e7788a001f5f2f184f209dc4b759880ce7d3aa8753c4",
+    ".llmnav/cache/cards.jsonl": "c3fff0fbaa55e0751bebc9949988fd163333e21fdfa86855b11e564d02bbe921",
+    ".llmnav/cache/file-state.json": "76c1fbdf821b4398ba782717ddadc9f5b445c45025077854588f45213271b453",
+    ".llmnav/cache/graph-state.json": "986bb40a8fbb0660a4d6cff5257c2d204d78601660a939de1e75705e565dd7a2",
     ".llmnav/cache/graph.json": "c01b59eaa401929b29502c30e0cb8b6cba9e6f4eff0464ffd4baed08da80dd9e",
-    ".llmnav/cache/index.json": "ef4ff35c62c9f300bb3ddd8a94d841006844f11fb48b8583d6f5ea4a36011b91",
+    ".llmnav/cache/index.json": "475daa27551998b145200763e76ca5586c24fdf457ae43e79e7c836c0ee65c64",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -309,7 +309,7 @@
       ],
       [
         "src/cli.js",
-        "54b06305341e41010bef4655d213cdbc97dfe13ff3affeae69c8c87f2ce478f9"
+        "f009d6c85472a099f69b4377643e75acdd9a494eeef0e6fb35a90a0f0c7ae6b5"
       ],
       [
         "src/code-metadata.js",
@@ -593,7 +593,7 @@
       ],
       [
         "tests/cli.test.js",
-        "6ac914fbea7f330fca277f2f1b74aecf116557271435966b32400986f969f6cf"
+        "5c200187b8df1c77f0fc02bc386284925ca51a8291497bc37450609dfbd5c2ef"
       ],
       [
         "tests/code-metadata.test.js",
@@ -605,7 +605,7 @@
       ],
       [
         "tests/combination.test.js",
-        "529caba1a229893b67288b308f92c87c99b7ca5607de7dbc15597ed5d6940289"
+        "017ad97c051d180dd616f688c688b5af055908fcba7cc16e31325b067191f53b"
       ],
       [
         "tests/compiler-process.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "33b4233cf856a884948ff88c590cd125183cb1478458d68c5526fbd61d389709",
+  "sourceHash": "38630d62a3d4fc74141b3a46dc2aa03de6e471115e887e923b8bb3632aae96b3",
   "specVersion": "1"
 }

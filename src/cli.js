@@ -12,6 +12,7 @@ rel=workflow>llmnav.audit.coverage
 stability=architecture
 */
 
+import { stat } from "node:fs/promises";
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
@@ -192,8 +193,7 @@ export async function runCli(argv) {
         if (!file || !output) throw usageError("combination-snapshot requires --file and --output.");
         const input = await readCommandJson(root, file, "--file");
         const { combination, snapshot } = await captureCombination(root, input, options);
-        const destination = await evidencePath(root, output);
-        await atomicWrite(root, destination.absolute, JSON.stringify(snapshot, null, 2) + "\n");
+        const destination = await writeSnapshot(root, output, snapshot, [file, getOption(args, "--repositories")]);
         result = { combination, path: destination.relative };
       } else if (command === "combination-record") {
         result = await recordCombination(root, { combination: getOption(args, "--combination"),
@@ -275,7 +275,7 @@ export async function runCli(argv) {
         completeInputs: hasFlag(args, "--complete-inputs"), context: reusePlan ? { reusePlan } : selection ? { selection, targetView } : {},
       });
       const output = getOption(args, "--output");
-      if (output) await atomicWrite(root, (await evidencePath(root, output)).absolute, `${JSON.stringify(snapshot, null, 2)}\n`);
+      if (output) await writeSnapshot(root, output, snapshot);
       console.log(JSON.stringify(output ? { path: output, sourceCount: Object.keys(snapshot.sourceHashes).length } : snapshot, null, json ? 2 : 0));
       return 0;
     }
@@ -794,6 +794,25 @@ function runTools(json) {
     for (const definition of definitions) console.log(`${definition.name}\t${definition.description}`);
   }
   return 0;
+}
+
+async function writeSnapshot(root, output, snapshot, extraInputs = []) {
+  const destination = await evidencePath(root, output);
+  const inputs = [...Object.keys(snapshot.sourceHashes), ...extraInputs.filter(Boolean)];
+  const conflict = () => usageError("Snapshot --output must differ from every input file.");
+  if (inputs.some(file => path.resolve(root, file) === destination.absolute)) throw conflict();
+  // Different spellings can refer to one file on a case-insensitive volume.
+  let existing;
+  try { existing = await stat(destination.absolute, { bigint: true }); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
+  if (existing) {
+    for (const file of inputs) {
+      const source = await stat(path.resolve(root, file), { bigint: true });
+      if (source.dev === existing.dev && source.ino === existing.ino) throw conflict();
+    }
+  }
+  await atomicWrite(root, destination.absolute, JSON.stringify(snapshot, null, 2) + "\n");
+  return destination;
 }
 
 async function hostRepositories(args) {
