@@ -56,13 +56,17 @@ jobs:
           fi
       - name: Publish npm package
         if: steps.registry.outputs.published != 'true'
-        run: npm publish --provenance --access public
+        run: npm publish --provenance --access public --tag "$(node -p 'require("./package.json").publishConfig.tag')"
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           release_tag="${GITHUB_REF_NAME}"
+          release_flags=()
+          if [[ "$release_tag" == *-* ]]; then
+            release_flags+=(--prerelease --latest=false)
+          fi
           error_log="$(mktemp)"
           trap 'rm -f "${error_log}"' EXIT
 
@@ -71,6 +75,7 @@ jobs:
           elif grep -q "HTTP 404" "${error_log}"; then
             gh release create "${release_tag}" \
               --repo "${GITHUB_REPOSITORY}" \
+              "${release_flags[@]}" \
               --verify-tag \
               --title "llmnav ${release_tag}" \
               --generate-notes

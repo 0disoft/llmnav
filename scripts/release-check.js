@@ -15,6 +15,10 @@ if (issueConfig.includes("github.com/OWNER/")) errors.push("replace OWNER in .gi
 if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u.test(packageJson.version)) errors.push("version is not valid semver");
 if (packageJson.version !== PACKAGE_VERSION) errors.push(`package.json version ${packageJson.version} does not match src/spec.js ${PACKAGE_VERSION}`);
 if (packageLock.name !== packageJson.name || packageLock.version !== packageJson.version) errors.push("package-lock.json name or version is stale");
+const expectedTag = packageJson.version.includes("-") ? "next" : "latest";
+if (packageJson.publishConfig?.tag !== expectedTag) errors.push("publishConfig.tag must be " + expectedTag);
+if (!/npm publish[^\n]*--tag [^\n]*publishConfig\.tag/u.test(releaseWorkflow)) errors.push("publish with the configured npm tag");
+if (!releaseWorkflow.includes("--prerelease --latest=false")) errors.push("preview releases must stay off latest");
 if (packageJson.publishConfig?.access !== "public") errors.push("publishConfig.access must be public");
 if (packageJson.publishConfig?.provenance !== true) errors.push("publishConfig.provenance must enable npm provenance");
 if (!/^\s*contents:\s*write\s*$/mu.test(releaseWorkflow)) errors.push("release workflow must grant contents: write for GitHub Release creation");

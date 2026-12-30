@@ -6,6 +6,8 @@ The npm package follows Semantic Versioning. The `llmnav/N` source protocol is v
 
 ## [1.9.0-alpha.1] — Unreleased
 
+* Check live session views before async follow-ups and source excerpts. Diagnose ID-only script and managed instruction calls during migration and doctor checks.
+* Align the typed host with repository and cache options, identify invalid CLI files and isolate preview releases on the next tag.
 * Add opt-in host memory caching for confirmed checks with live evidence hashing, scoped isolation and sampled full replay. A mismatch clears and disables the handle.
 * Expose changed evidence and original decision references. Add a dedicated stdio option and a repeat latency benchmark against 1.8.
 

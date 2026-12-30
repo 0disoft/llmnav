@@ -8,8 +8,8 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const npmCli = process.env.npm_execpath;
 if (!npmCli) throw new Error("Run the packed-install smoke through `npm run smoke:pack`.");
 const args = process.argv.slice(2);
-if (args.length > 1 || (args.length === 1 && !/^--published=\d+\.\d+\.\d+$/u.test(args[0]))) {
-  throw new Error("Expected no arguments or --published=X.Y.Z.");
+if (args.length > 1 || (args.length === 1 && !/^--published=\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u.test(args[0]))) {
+  throw new Error("Supply an exact version such as --published=X.Y.Z or --published=X.Y.Z-alpha.1, or omit the option to test a local build.");
 }
 const publishedVersion = args[0]?.slice("--published=".length) ?? null;
 const temp = await mkdtemp(path.join(os.tmpdir(), "llmnav-pack-smoke-"));
@@ -124,6 +124,10 @@ const scope = await buildDecisionIndex(process.cwd(), [{ kind: "handoff", receip
 const cached = await revalidateDecisions(process.cwd(), scope.receipt, { decisionCache: createDecisionCache(),
   cacheScope: { principal: "test", authority: "project", environment: "pack" } });
 if (cached.mode !== "cached" || cached.cache.reused !== 0) process.exit(1);
+const cachedHost = await createLlmnavHost(process.cwd(), { decisionCache: createDecisionCache(),
+  cacheScope: { principal: "test", authority: "project", environment: "pack" } });
+const hosted = await cachedHost.execute({ name: "llmnav_revalidate", input: { receipt: scope.receipt } });
+if (!hosted.ok || hosted.data.mode !== "cached" || hosted.data.cache.reused !== 0) process.exit(1);
 const checked = await host.execute({ name: "llmnav_revalidate", input: { receipt: scope.receipt } });
 if (!checked.ok || checked.data.mode !== "compare" || checked.data.skipped.length !== 1) process.exit(1);
 const resumed = await host.execute({ name: "llmnav_resume", input: { receipt: handoff.receipt } });

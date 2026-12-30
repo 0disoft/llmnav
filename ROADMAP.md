@@ -91,8 +91,8 @@ In progress:
 
 * Generated-format migration tooling and the public support and deprecation policy are implemented for the current formats.
 * A read-only cross-repository conformance matrix measures validation, retrieval, audit, repeatability, and cache freshness without averaging weak repositories away.
-* LLMNav, Workduck, Sairon, and AI BOM Generator currently pass repository-isolated conformance checks across JavaScript, TypeScript, Rust, Go, and Python.
-* The current evidence covers 4 repositories and 5 required languages with no held or failed repository, while 1.0 still requires sustained Windows and Linux verification and published benchmark methodology.
+* The [1.x release review](docs/1.x-release-review.md) covers four repositories and five languages. Workduck required a full cache rebuild in a disposable checkout. Report initial and post-migration results separately.
+* Stable promotion remains gated on deprecation windows, sustained Windows and Linux verification and measured coding outcomes.
 
 ## Non-goals
 

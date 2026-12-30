@@ -75,6 +75,7 @@
   "sideEffects": false,
   "types": "./src/index.d.ts",
   "publishConfig": {
+    "tag": "next",
     "access": "public",
     "provenance": true
   },

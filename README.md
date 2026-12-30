@@ -26,19 +26,21 @@ The result gives an agent a stable boundary ID, a current location, and the reas
 
 ## Install
 
+For this unpublished preview, run `npm ci` and `npm pack` in this checkout. In a separate project install the resulting archive using its actual path. An unversioned registry install can select a 0.x client that does not accept these commands. See the [release review](docs/1.x-release-review.md).
+
 With npm:
 
 ```sh
-npm install --save-dev llmnav
+npm install --save-dev /path/to/llmnav-1.9.0-alpha.1.tgz
 ```
 
 With Bun:
 
 ```sh
-bun add --dev llmnav
+bun add --dev /path/to/llmnav-1.9.0-alpha.1.tgz
 ```
 
-Use `npx llmnav ...` or `bunx llmnav ...` for the commands below. Global installation is also supported with `npm install --global llmnav` or `bun add --global llmnav`.
+Use `npx llmnav ...` or `bunx llmnav ...` for the commands below. Run `npx llmnav --version` and check that it matches the installed archive.
 
 Both package runners require Node.js 22+: the CLI uses a Node shebang. Installation never edits your project through a `postinstall` hook.
 

@@ -2,6 +2,10 @@
 
 Maintainers publish this repository through the existing tag-triggered GitHub Actions workflow. Initial repository and npm account setup belongs to the separate bootstrap section below; it is not part of every release.
 
+## Preview gate
+
+The [1.x review](1.x-release-review.md) tracks outstanding gates. Keep preview builds on `publishConfig.tag = "next"` and mark GitHub releases as prereleases. The workflow passes the configured tag explicitly. For an approved stable release, update the version and set `publishConfig.tag` to `latest` together. `release:check` validates metadata only. No production promotion is authorized by a successful local check.
+
 ## Routine release
 
 1. Confirm the intended version agrees across `package.json`, `package-lock.json`, `src/spec.js`, and the changelog. Review the exact diff and keep unrelated changes out of the release.
@@ -66,14 +70,14 @@ Manual publication:
 
 ```sh
 npm login
-npm publish --provenance --access public
+npm publish --provenance --access public --tag "$(node -p 'require("./package.json").publishConfig.tag')"
 ```
 
 ## Verify a published version from a clean directory
 
 Use an explicit published version instead of the moving default tag. The temporary project must be outside the source repository. Do not commit installed files or credentials.
 
-From a source checkout, `npm run smoke:pack -- --published=X.Y.Z` runs the existing CLI/API/host assertions against that exact npm version in a temporary project with lifecycle scripts disabled. Without the option, it tests a locally packed tarball instead.
+From a source checkout, `npm run smoke:pack -- --published=X.Y.Z` runs the existing CLI/API/host assertions against that exact npm version in a temporary project with lifecycle scripts disabled. An exact prerelease such as `--published=1.9.0-alpha.1` is accepted once available. Omit the option to test a locally packed tarball.
 
 ```sh
 mkdir llmnav-smoke
