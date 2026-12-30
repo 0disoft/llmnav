@@ -537,9 +537,23 @@
             "type": "source-card"
           },
           "to": "llmnav/llmnav.search.query"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.agent.install",
+          "id": "f78a65bf5a2902b690ae28e27ea13a93338fd2fffbd9c573379dd7b57b4a34a0",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/agents.js",
+            "source": "src/agents.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "1eebb909bbb608fcffa6618bbd947558147ccb96000fcefb484e6989a926c58a",
+      "inputHash": "ab56ad112099aabc0f10d09fa9ad1b048301874b5e5c3ec505bdbebe12722ee6",
       "key": "card:llmnav/llmnav.agent.install",
       "nodes": [
         {
@@ -571,9 +585,18 @@
           "repositoryId": "llmnav",
           "role": null,
           "semanticId": "llmnav.search.query"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.support.abort",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.support.abort"
         }
       ],
-      "outputHash": "eef1fbee978605fb64487ea528aa0f5b76c30ff32fa0ebeeccb21a4827d13995"
+      "outputHash": "0c0a0d95c7c53bc39c7814d43b77a348b01fecc38caba3fd43e177275a181b8e"
     },
     {
       "edges": [
@@ -9554,9 +9577,23 @@
             "type": "local-import"
           },
           "to": "llmnav/llmnav.search.reference"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.project.migrate",
+          "id": "d9a5ca8d57f1087160aff86d2486c3d745a26f6ef4873d5d26d127994b1bcaee",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/migration.js",
+            "source": "src/migration.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "1c5bbf8b092da22cdba2c02c0c055c2b9f244ac34041147fc87ff52e1dbb3ca6",
+      "inputHash": "b2d7fcdec01a24c71bb0538399ade5c1f37b470e8c00223280f3ec2ce6d92b82",
       "key": "card:llmnav/llmnav.project.migrate",
       "nodes": [
         {
@@ -9669,9 +9706,18 @@
           "repositoryId": "llmnav",
           "role": null,
           "semanticId": "llmnav.search.reference"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.support.abort",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.support.abort"
         }
       ],
-      "outputHash": "89ac5a61ced5f8a0084eb9645bfd579977d8dcf66eae904a237a03eb63982151"
+      "outputHash": "d60bdab2759505097a8128c369a503e06b6ffd34e961d2d767ab74384ed8fc45"
     },
     {
       "edges": [

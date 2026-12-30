@@ -54,6 +54,23 @@ test("generation and migration respect lock cancellation before writing and duri
   }
 });
 
+test("migration cancellation takes precedence over malformed configuration before acquiring the lock", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-migrate-abort-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, ".llmnav"));
+  const config = path.join(root, ".llmnav/config.json");
+  await writeFile(config, "{");
+  const reason = new Error("cancel preflight");
+  await assert.rejects(migrateProject(root, { signal: AbortSignal.abort(reason) }), error => error === reason);
+  const controller = new AbortController();
+  const pending = migrateProject(root, { write: true, signal: controller.signal });
+  controller.abort(reason);
+  await assert.rejects(pending, error => error === reason);
+  await assert.rejects(migrateProject(root), SyntaxError);
+  assert.equal(await readFile(config, "utf8"), "{");
+  await assert.rejects(readFile(path.join(root, ".llmnav/generation.lock")), { code: "ENOENT" });
+});
+
 test("injected reads preserve syntax-error cancellation reasons instead of using fallback data", async () => {
   const controller = new AbortController();
   const reason = new SyntaxError("cancelled by caller");

@@ -11,6 +11,7 @@ rel=workflow>llmnav.index.transaction
 stability=contract
 */
 
+import { assertAbortSignal, throwIfAborted } from "./abort.js";
 import { clientWarnings } from "./agents.js";
 import { validNavigationInputs } from "./navigation-ref.js";
 import path from "node:path";
@@ -27,10 +28,13 @@ import { assertNoSymlinkTraversal, readText, toPosix } from "./util.js";
 export const MIGRATION_REPORT_SCHEMA_VERSION = 1;
 
 export async function migrateProject(root, options = {}) {
+  const { signal } = options;
+  assertAbortSignal(signal);
+  throwIfAborted(signal);
   const write = options.write === true;
-  const { config } = await loadConfig(root);
-  const warnings = await clientWarnings(root);
-  const before = await inspectGeneratedFormats(root, config);
+  const { config } = await loadConfig(root, { signal });
+  const warnings = await clientWarnings(root, signal);
+  const before = await inspectGeneratedFormats(root, config, signal);
 
   // Plan and apply share one lock: a concurrent generation between them would
   // invalidate the plan and let a stale migration overwrite newer artifacts.
@@ -38,7 +42,7 @@ export async function migrateProject(root, options = {}) {
     const plan = await generateProjectUnderLock(root, {
       check: true,
       incremental: false,
-      signal: options.signal,
+      signal,
       renameOptions: options.renameOptions,
     }, lock);
     const required = plan.changedFiles.length > 0 || before.some((format) => format.status !== "current");
@@ -49,14 +53,14 @@ export async function migrateProject(root, options = {}) {
     const applied = await generateProjectUnderLock(root, {
       check: false,
       incremental: false,
-      signal: options.signal,
+      signal,
       failpoint: options.failpoint,
       renameOptions: options.renameOptions,
       onTransactionPhase: options.onTransactionPhase,
     }, lock);
     const after = applied.ok ? await inspectGeneratedFormats(root, config) : before;
     return { plan, required, blocked, applied, after };
-  }, options);
+  }, { ...options, signal });
 
   const { plan, required, blocked, applied, after } = outcome;
   if (applied === null) {
@@ -89,14 +93,15 @@ export async function migrateProject(root, options = {}) {
   };
 }
 
-async function inspectGeneratedFormats(root, config) {
+async function inspectGeneratedFormats(root, config, signal) {
+  throwIfAborted(signal);
   const cacheDirectory = toPosix(config.generation.cacheDirectory).replace(/\/+$/u, "");
   const cacheRoot = path.join(root, cacheDirectory);
   await assertNoSymlinkTraversal(root, cacheRoot, cacheDirectory);
   const repositoryId = config.repositoryId;
   const records = [];
 
-  const index = await inspectJson(root, path.join(cacheRoot, "index.json"), `${cacheDirectory}/index.json`);
+  const index = await inspectJson(root, path.join(cacheRoot, "index.json"), `${cacheDirectory}/index.json`, signal);
   records.push(formatRecord(
     "primary-index",
     `${cacheDirectory}/index.json`,
@@ -105,7 +110,7 @@ async function inspectGeneratedFormats(root, config) {
     "schemaVersion 1",
   ));
 
-  const search = await inspectJson(root, path.join(cacheRoot, "search-index.json"), `${cacheDirectory}/search-index.json`);
+  const search = await inspectJson(root, path.join(cacheRoot, "search-index.json"), `${cacheDirectory}/search-index.json`, signal);
   records.push(formatRecord(
     "search-index",
     `${cacheDirectory}/search-index.json`,
@@ -114,7 +119,7 @@ async function inspectGeneratedFormats(root, config) {
     `schemaVersion ${SEARCH_INDEX_SCHEMA_VERSION} ${SEARCH_INDEX_ENCODING}`,
   ));
 
-  const fileState = await inspectJson(root, path.join(cacheRoot, "file-state.json"), `${cacheDirectory}/file-state.json`);
+  const fileState = await inspectJson(root, path.join(cacheRoot, "file-state.json"), `${cacheDirectory}/file-state.json`, signal);
   records.push(formatRecord(
     "file-state",
     `${cacheDirectory}/file-state.json`,
@@ -123,7 +128,7 @@ async function inspectGeneratedFormats(root, config) {
     `schemaVersion ${FILE_STATE_SCHEMA_VERSION} indexerVersion ${SOURCE_INDEXER_VERSION}`,
   ));
 
-  const graph = await inspectJson(root, path.join(cacheRoot, "graph.json"), `${cacheDirectory}/graph.json`);
+  const graph = await inspectJson(root, path.join(cacheRoot, "graph.json"), `${cacheDirectory}/graph.json`, signal);
   records.push(formatRecord(
     "repository-graph",
     `${cacheDirectory}/graph.json`,
@@ -132,7 +137,7 @@ async function inspectGeneratedFormats(root, config) {
     `schemaVersion ${GRAPH_SCHEMA_VERSION}`,
   ));
 
-  const graphState = await inspectJson(root, path.join(cacheRoot, "graph-state.json"), `${cacheDirectory}/graph-state.json`);
+  const graphState = await inspectJson(root, path.join(cacheRoot, "graph-state.json"), `${cacheDirectory}/graph-state.json`, signal);
   records.push(formatRecord(
     "graph-state",
     `${cacheDirectory}/graph-state.json`,
@@ -141,7 +146,7 @@ async function inspectGeneratedFormats(root, config) {
     `schemaVersion ${GRAPH_STATE_SCHEMA_VERSION}`,
   ));
 
-  const prompt = await inspectJson(root, path.join(cacheRoot, "prompt-prefix.json"), `${cacheDirectory}/prompt-prefix.json`);
+  const prompt = await inspectJson(root, path.join(cacheRoot, "prompt-prefix.json"), `${cacheDirectory}/prompt-prefix.json`, signal);
   records.push(formatRecord(
     "prompt-prefix",
     `${cacheDirectory}/prompt-prefix.json`,
@@ -150,7 +155,7 @@ async function inspectGeneratedFormats(root, config) {
     `schemaVersion ${PROMPT_BUNDLE_SCHEMA_VERSION}`,
   ));
 
-  const manifest = await inspectJson(root, path.join(cacheRoot, "manifest.json"), `${cacheDirectory}/manifest.json`);
+  const manifest = await inspectJson(root, path.join(cacheRoot, "manifest.json"), `${cacheDirectory}/manifest.json`, signal);
   records.push(formatRecord(
     "manifest",
     `${cacheDirectory}/manifest.json`,
@@ -178,9 +183,10 @@ function compatibleManifest(value, repositoryId) {
   );
 }
 
-async function inspectJson(root, filePath, label) {
+async function inspectJson(root, filePath, label, signal) {
+  throwIfAborted(signal);
   await assertNoSymlinkTraversal(root, filePath, label);
-  const text = await readText(filePath, null);
+  const text = await readText(filePath, null, { signal });
   if (text === null) return { state: "missing", value: null, detail: "file is missing" };
   try {
     return { state: "present", value: JSON.parse(text), detail: null };

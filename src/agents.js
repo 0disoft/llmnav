@@ -8,6 +8,7 @@ rel=workflow>llmnav.search.query
 stability=architecture
 */
 
+import { throwIfAborted } from "./abort.js";
 import { stat } from "node:fs/promises";
 import path from "node:path";
 import { assertNoSymlinkTraversal, atomicWrite, readText } from "./util.js";
@@ -74,12 +75,13 @@ const targets = {
 };
 
 // Inspect bounded, known client entry points without copying command text or executing scripts.
-export async function inspectClients(root) {
+export async function inspectClients(root, signal) {
   const warnings = [];
   let packageJson = null;
   const legacy = text => typeof text === "string" && text.split(/[&#|;\x60\r\n]/u).some(command =>
     /\bllmnav\s+(?:show|context)\s+\S/u.test(command) && !/--view(?:\s+|=)\S/u.test(command));
   for (const file of ["package.json", ".llmnav/AGENT_INSTRUCTIONS.md", ...Object.values(targets).map(([name]) => name)]) {
+    throwIfAborted(signal);
     const target = path.join(root, file);
     try {
       await assertNoSymlinkTraversal(root, target, file);
@@ -88,7 +90,7 @@ export async function inspectClients(root) {
         warnings.push(file + " requires manual client inspection (expected a regular file up to 1 MiB).");
         continue;
       }
-      const text = await readText(target);
+      const text = await readText(target, undefined, { signal });
       if (file === "package.json") packageJson = JSON.parse(text);
       const commands = file === "package.json" ? Object.values(packageJson?.scripts ?? {}) :
         text.split(START).slice(1).map(part => part.split(END)[0]);
@@ -96,14 +98,15 @@ export async function inspectClients(root) {
         warnings.push(file + " contains a possible ID-only lookup. Copy <repo/id> --view <view> from query or resolve. Update the client manually.");
       }
     } catch (error) {
+      throwIfAborted(signal);
       if (error.code !== "ENOENT") warnings.push(file + " could not be inspected. Check show/context clients manually.");
     }
   }
   return { warnings, packageJson };
 }
 
-export async function clientWarnings(root) {
-  return (await inspectClients(root)).warnings;
+export async function clientWarnings(root, signal) {
+  return (await inspectClients(root, signal)).warnings;
 }
 
 async function planAgentInstructions(root, adapters) {

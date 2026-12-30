@@ -4586,18 +4586,19 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "239b3004d9c9c4e5c11051fcb46edf6b02ce398b5a1beb490f0e9fb60a510c99",
+      "contentHash": "839ea42cbf17763cd10368beaca9363a939b8089935ccb6a03dead6900490ea4",
       "declarations": [
         null
       ],
       "imports": [
+        "./abort.js",
         "./util.js",
         "node:fs/promises",
         "node:path"
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 10895
+      "sourceBytes": 11045
     },
     {
       "blocks": [],
@@ -9260,11 +9261,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f55bceac2f653fcaa0a9a7714b9407a7f5d9ad73f84a0f7564beb2ab83cd1263",
+      "contentHash": "b07b22d5d6a0842ac35d72d40cc4ae15feef5e1d24121c6d0b0ee981f92b4fc3",
       "declarations": [
         null
       ],
       "imports": [
+        "./abort.js",
         "./agents.js",
         "./config.js",
         "./generator.js",
@@ -9280,7 +9282,7 @@
       ],
       "path": "src/migration.js",
       "semanticBytes": 567,
-      "sourceBytes": 8707
+      "sourceBytes": 9003
     },
     {
       "blocks": [
@@ -11928,7 +11930,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "a5e3e63947210f57c7fa5bf91c662ce824faa8c833ae3ef0c81e76ba82651909",
+      "contentHash": "391efcfc2b50d95473a80345d6bfd30eb7b11efafeefd8a950ea341789471de9",
       "declarations": [],
       "imports": [
         "../src/abort.js",
@@ -11948,7 +11950,7 @@
       ],
       "path": "tests/abort-signal.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7776
+      "sourceBytes": 8755
     },
     {
       "blocks": [],

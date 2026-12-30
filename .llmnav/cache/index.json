@@ -348,12 +348,13 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "239b3004d9c9c4e5c11051fcb46edf6b02ce398b5a1beb490f0e9fb60a510c99",
+        "body": "839ea42cbf17763cd10368beaca9363a939b8089935ccb6a03dead6900490ea4",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
-        "structure": "62e268ed9d2dd21c68421c28b2731d9a84ff0f7a1b1bcd17b9bde4f90f1e7cc1"
+        "structure": "179966fcb06f06358be44207e985d08a7944e5e91345d96635a99681417f1678"
       },
       "id": "llmnav.agent.install",
       "imports": [
+        "./abort.js",
         "./util.js",
         "node:fs/promises",
         "node:path"
@@ -2158,12 +2159,13 @@
         "semantic ID reassignment"
       ],
       "hashes": {
-        "body": "f55bceac2f653fcaa0a9a7714b9407a7f5d9ad73f84a0f7564beb2ab83cd1263",
+        "body": "b07b22d5d6a0842ac35d72d40cc4ae15feef5e1d24121c6d0b0ee981f92b4fc3",
         "semantic": "494a51c075eee00a0da948bbc268d3ca4af5485d1a6739fd415fec556ed2af82",
-        "structure": "fa99b022b0065274f88208af05f66e629660a4af2228263596730583fb2802e6"
+        "structure": "1b947bd144e896928e5a39c8b04722dc8020a29421ba6a4d17cbdf5b24ce1de0"
       },
       "id": "llmnav.project.migrate",
       "imports": [
+        "./abort.js",
         "./agents.js",
         "./config.js",
         "./generator.js",
@@ -5351,6 +5353,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "4c9cbe6e795a0a4ee54627a93eb291133ea883f08e1749270afb950e632e4b78",
+  "sourceHash": "e153ccce0ec3ed4c28c573f60dfd33b62d7c1948584c125de91276097eda9bb8",
   "specVersion": "1"
 }
