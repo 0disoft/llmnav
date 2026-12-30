@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { initializeProject } from "../src/initializer.js";
 import { getAgentToolDefinitions, executeAgentOperation } from "../src/agent-protocol.js";
 import { selectAuditCandidates } from "../src/audit.js";
 import { buildInvertedIndex } from "../src/inverted-index.js";
 import { AUDIT_LIMITS, SEARCH_LIMITS } from "../src/policy.js";
-import { queryIndexLegacy, queryPreparedIndex } from "../src/search.js";
+import { createProjectSession, queryIndexLegacy, queryPreparedIndex } from "../src/search.js";
 
 function buildIndex(count) {
   return {
@@ -66,7 +70,7 @@ test("audit candidate selection defaults to the shared limit", () => {
   assert.equal(selectAuditCandidates(result, "low", 15).truncated, false);
 });
 
-test("agent operation defaults come from the same policy", async () => {
+test("agent operation defaults come from the same policy", async t => {
   const session = {
     query: (task, options) => ({ task, options }),
     context: (id, options) => ({ id, options }),
@@ -74,7 +78,15 @@ test("agent operation defaults come from the same policy", async () => {
   const query = await executeAgentOperation(".", "llmnav_query", { task: "refresh token" }, { session });
   assert.equal(query.ok, true);
   assert.equal(query.data.options.top, SEARCH_LIMITS.top.default);
-  const context = await executeAgentOperation(".", "llmnav_context", { id: "auth.session.rotate" }, { session });
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-policy-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, "package.json"), '{"name":"policy"}');
+  await writeFile(path.join(root, "index.js"), "/* llmnav/1 module\nid=policy.query\nrole=Apply query limits.\nstability=contract\n*/\n");
+  await initializeProject(root, { agents: ["none"] });
+  const prepared = await createProjectSession(root);
+  const ref = prepared.resolve("policy.query");
+  prepared.context = session.context;
+  const context = await executeAgentOperation(root, "llmnav_context", { ref }, { session: prepared });
   assert.equal(context.ok, true);
   assert.deepEqual(context.data.options, {
     depth: SEARCH_LIMITS.depth.default,

@@ -324,14 +324,17 @@ const recovery = await recoverGenerationTransaction(root, {
 ## Resolve and build context
 
 ```js
-import { buildContext, showProjectCard } from "llmnav";
+import { buildContext, resolveProjectRef, showProjectCard } from "llmnav";
 
-const shown = await showProjectCard(root, "auth.session.renew");
-const context = await buildContext(root, "auth.session.renew", {
+const ref = await resolveProjectRef(root, "auth.session.renew");
+const shown = await showProjectCard(root, ref);
+const context = await buildContext(root, ref, {
   depth: 1,
   budget: 2500,
 });
 ```
+
+When a search has already selected a candidate, reuse its `ref` from `queryProject` or `session.query`. The synchronous equivalents are `session.resolve(id)`, `session.show(ref)` and `session.context(ref)`. They inspect their held snapshot only. After refresh, a changed view invalidates the old ref. Direct asynchronous lookups also verify the live file set. See [migration and failure handling](migration.md).
 
 Redirected IDs resolve through `.llmnav/ids.jsonl` before source cards are selected.
 
@@ -375,7 +378,7 @@ import {
 
 The normative source vocabulary remains available from `llmnav/spec`.
 
-`analyzeProject(root, { language, metadata: true })` opts into graph input schema 3 declaration metadata. `showProjectCard(root, id, { metadata: true, members?, top?, offset?, metadataBudget? })` adds a bounded metadata page; prepared sessions and MCP show accept the same options. Defaults continue to exclude metadata. See [compiler metadata](precise-analysis.md#opt-in-declaration-metadata) for type origins, unsupported declarations, snapshot freshness, byte budgets and follow-up paging.
+`analyzeProject(root, { language, metadata: true })` opts into graph input schema 3 declaration metadata. `showProjectCard(root, ref, { metadata: true, members?, top?, offset?, metadataBudget? })` adds a bounded metadata page; prepared sessions and MCP show accept the same options. Defaults continue to exclude metadata. See [compiler metadata](precise-analysis.md#opt-in-declaration-metadata) for type origins, unsupported declarations, snapshot freshness, byte budgets and follow-up paging.
 
 ```js
 import { KEY_ORDER, EFFECT_KINDS, RISK_KINDS } from "llmnav/spec";
@@ -389,7 +392,7 @@ Each query record requires a non-empty `query`. A positive case supplies at leas
 
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of nine schemaVersion 8 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of ten schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";
@@ -403,6 +406,8 @@ const result = await executeAgentOperation(
 ```
 
 The trusted wrapper binds `root`; the model supplies only the validated operation input. Results use one schemaVersion 1 envelope containing `operation`, `ok`, `data`, and `error`. Input errors use `LNVAP002`, missing IDs use `LNVAP404`, ambiguous IDs use `LNVAP409`, and unexpected operation failures use `LNVAP500`.
+
+Tool schema 9 adds `llmnav_resolve({id})`. Pass `{ref}` to `llmnav_show` and `llmnav_context`, including metadata page requests. The ref comes from the resolver data or the selected query hit. Stale evidence returns `LNVAP412`, unverifiable evidence returns `LNVAP428`. Inspect `error.data.reason` and `error.data.recovery`. Never automatically retry with a fresh ref.
 
 For a repair that spans several files, `llmnav_query` can locate semantic boundaries and read matching source windows in the same operation:
 

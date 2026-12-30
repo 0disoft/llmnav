@@ -24,7 +24,8 @@ import { scanProject } from "./project.js";
 import { countDiagnostics, validateProject } from "./validator.js";
 import { formatProject } from "./formatter.js";
 import { generateProject, renderCompactCard } from "./generator.js";
-import { buildContext, queryProject, showProjectCard } from "./search.js";
+import { NavigationRefError, validateRef } from "./navigation-ref.js";
+import { buildContext, queryProject, resolveProjectRef, showProjectCard } from "./search.js";
 import { evaluateProject } from "./evaluation.js";
 import { doctorProject } from "./doctor.js";
 import {
@@ -48,7 +49,7 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
   snapshot: new Set(["--root", "--json", "--output", "--complete-inputs"]),
@@ -63,8 +64,9 @@ const COMMAND_OPTIONS = Object.freeze({
   analyze: new Set(["--language", "--project", "--typescript", "--python", "--allow-errors", "--metadata", "--output", "--root", "--json"]),
   discover: new Set(["--precise", "--top", "--root", "--json", "--include-source", "--source-budget"]),
   query: new Set(["--top", "--root", "--json"]),
-  show: new Set(["--root", "--json", "--metadata", "--members", "--top", "--offset", "--metadata-budget"]),
-  context: new Set(["--depth", "--budget", "--max-edges", "--root", "--json"]),
+  resolve: new Set(["--root", "--json"]),
+  show: new Set(["--view", "--root", "--json", "--metadata", "--members", "--top", "--offset", "--metadata-budget"]),
+  context: new Set(["--view", "--depth", "--budget", "--max-edges", "--root", "--json"]),
   eval: new Set(["--file", "--top", "--root", "--json"]),
   doctor: new Set(["--root", "--json"]),
   migrate: new Set(["--check", "--write", "--root", "--json"]),
@@ -140,10 +142,10 @@ export async function runCli(argv) {
       return runDiscover(root, args, json);
     case "query":
       return runQuery(root, args, json);
+    case "resolve":
     case "show":
-      return runShow(root, args, json);
     case "context":
-      return runContext(root, args, json);
+      return runSelection(command, root, args, json);
     case "eval":
       return runEval(root, args, json);
     case "doctor":
@@ -276,6 +278,7 @@ async function runQuery(root, args, json) {
       console.log(`${index + 1}. @${result.id} score=${result.score}`);
       console.log(`   ${result.role}`);
       console.log(`   ${result.location?.path ?? "unknown"}${symbol}:${line}`);
+      if (result.ref) console.log("   " + formatRef(result.ref));
       console.log(`   why ${result.reasons.join(", ")}`);
     }
   }
@@ -319,13 +322,32 @@ async function runDiscover(root, args, json) {
   return 0;
 }
 
-async function runShow(root, args, json) {
-  const id = getPositionals(args)[0];
-  if (!id) {
-    console.error("show requires a semantic ID.");
-    return 2;
+function formatRef(ref) {
+  return ref.repo + "/" + ref.id + " --view " + ref.view;
+}
+
+async function runSelection(command, root, args, json) {
+  const ids = getPositionals(args);
+  try {
+    if (ids.length !== 1 || !ids[0].trim()) throw new NavigationRefError("invalid");
+    if (command === "resolve") {
+      const ref = await resolveProjectRef(root, ids[0]);
+      console.log(json ? JSON.stringify(ref) : formatRef(ref));
+      return 0;
+    }
+    const [repo, ...parts] = ids[0].split("/");
+    const ref = validateRef({ repo, id: parts.join("/"), view: getOption(args, "--view") });
+    return await (command === "show" ? runShow : runContext)(root, args, json, ref);
+  } catch (error) {
+    if (!(error instanceof NavigationRefError)) throw error;
+    if (json) console.log(JSON.stringify({ error: { reason: error.reason, message: error.message } }));
+    else console.error(error.message);
+    return error.exitCode;
   }
-  const result = await showProjectCard(root, id, {
+}
+
+async function runShow(root, args, json, ref) {
+  const result = await showProjectCard(root, ref, {
     metadata: hasFlag(args, "--metadata"), members: hasFlag(args, "--members"),
     ...(getOption(args, "--top") === undefined ? {} : { top: parseCliIntegerOption(args, "--top") }),
     ...(getOption(args, "--offset") === undefined ? {} : { offset: parseCliIntegerOption(args, "--offset") }),
@@ -333,7 +355,7 @@ async function runShow(root, args, json) {
   });
   if (!result.card && !result.node) {
     if (json) console.log(JSON.stringify(result, null, 2));
-    else console.error(`Unknown or inactive semantic ID ${id}.`);
+    else console.error(`Unknown or inactive semantic ID ${ref.id}.`);
     return 1;
   }
   if (json) console.log(JSON.stringify(result, null, 2));
@@ -346,13 +368,8 @@ async function runShow(root, args, json) {
   return 0;
 }
 
-async function runContext(root, args, json) {
-  const id = getPositionals(args)[0];
-  if (!id) {
-    console.error("context requires a semantic ID.");
-    return 2;
-  }
-  const result = await buildContext(root, id, {
+async function runContext(root, args, json, ref) {
+  const result = await buildContext(root, ref, {
     depth: parseCliIntegerOption(args, "--depth", SEARCH_LIMITS.depth.default),
     budget: parseCliIntegerOption(args, "--budget", SEARCH_LIMITS.budget.default),
     maxEdges: parseCliIntegerOption(args, "--max-edges", SEARCH_LIMITS.maxEdges.default),
@@ -655,12 +672,13 @@ Usage
     TypeScript/JavaScript: [--project tsconfig.json] [--typescript path]; Python: [--python python3]
   llmnav discover "<text>" [--top <n>] [--include-source] [--source-budget <bytes>] [--root <path>] [--json]
   llmnav query "<task>" [--top ${SEARCH_LIMITS.top.default}]
-  llmnav show <semantic-id> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000]
+  llmnav resolve <semantic-id>
+  llmnav show <repo/id> --view <view> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000]
   llmnav history <file> [--json]
   llmnav snapshot <file>... [--complete-inputs] [--output <snapshot.json>] [--json]
   llmnav record-verification --file <manifest.json> [--json]
   llmnav verification <receipt-id> [--details] [--metadata-budget 4000] [--json]
-  llmnav context <semantic-id> [--depth ${SEARCH_LIMITS.depth.default}] [--budget ${SEARCH_LIMITS.budget.default}] [--max-edges ${SEARCH_LIMITS.maxEdges.default}]
+  llmnav context <repo/id> --view <view> [--depth ${SEARCH_LIMITS.depth.default}] [--budget ${SEARCH_LIMITS.budget.default}] [--max-edges ${SEARCH_LIMITS.maxEdges.default}]
   llmnav eval [--file path] [--top ${SEARCH_LIMITS.top.default}]
   llmnav doctor
   llmnav migrate [--check|--write]

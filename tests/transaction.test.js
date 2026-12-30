@@ -269,10 +269,10 @@ test("a session holds its read lock through the registry snapshot", async (conte
     syncBuiltinESMExports();
   }
   const session = await reading;
-  assert.equal(session.show("billing.credit.reserve").card.role, "Reserve credits before a generation job starts.");
+  assert.equal(session.show(session.resolve("billing.credit.reserve")).card.role, "Reserve credits before a generation job starts.");
   assert.equal((await generateProject(root)).ok, true);
   await session.refresh();
-  assert.match(session.show("billing.credit.reserve").card.role, /^Atomically/u);
+  assert.match(session.show(session.resolve("billing.credit.reserve")).card.role, /^Atomically/u);
 });
 
 async function createProject(root) {

@@ -1,5 +1,7 @@
 # LLMNav
 
+This checkout previews 1.0.0-alpha.1. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+
 **Give coding agents a map of your codebase.**
 
 Find code by what it does, keep important business rules attached to stable IDs, and expand into source, types, or related boundaries only when the task needs them.
@@ -59,8 +61,9 @@ Already know the file and identifier? A direct read or exact text search is usua
 | An exact file or identifier | Your editor, a bounded read, or `rg` | Direct access to known code |
 | A name or rough task, with no cards yet | `llmnav discover "<task>" --top 1 --include-source` | Live candidates and an optional excerpt |
 | A business responsibility captured in cards | `llmnav query "<task>" --top 3` | Ranked semantic boundaries |
-| A semantic ID | `llmnav show <id>` | Its role, rules, and generated location |
-| Missing policy or workflow context | `llmnav context <id> --depth 1 --budget 2500` | A bounded bundle of related boundaries |
+| A known ID | `llmnav resolve <id>` | Current selection with its view |
+| A selected reference | `llmnav show <repo/id> --view <view>` | Its role, rules, and generated location |
+| Missing policy or workflow context | `llmnav context <repo/id> --view <view> --depth 1 --budget 2500` | A bounded bundle of related boundaries |
 | Types, signatures, or members | Opt-in `analyze --metadata`, then `show --metadata` | Saved compiler or syntax metadata, with paging |
 | File provenance | `llmnav history <file> --json` | Last file commit and staged, unstaged, or untracked state |
 
@@ -135,7 +138,7 @@ Source cards support multiple [comment styles](docs/language-examples.md). Optio
 | Python | Installed Python 3.9+ AST parser | Explicit annotations, lexical ownership, and parameters | Syntax only; no inferred call edges |
 | Rust | Built-in lexical extractor in an isolated Node process | Named types, fields, functions, and simple impl ownership | Partial syntax; no macro expansion or type checking |
 
-Details are opt-in and paged: `llmnav show <id> --metadata --members --top 5 --metadata-budget 4000 --json`. Unknown types stay unknown. See [analysis setup, support, and limits](docs/precise-analysis.md).
+Details are opt-in and paged: `llmnav show <repo/id> --view <view> --metadata --members --top 5 --metadata-budget 4000 --json`. Unknown types stay unknown. See [analysis setup, support, and limits](docs/precise-analysis.md).
 
 ## Keep meaning, structure, and evidence separate
 

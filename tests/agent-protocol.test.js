@@ -32,6 +32,7 @@ test("publishes stable provider-neutral tool definitions", () => {
     "llmnav_verification",
     "llmnav_history",
     "llmnav_query",
+    "llmnav_resolve",
     "llmnav_show",
     "llmnav_context",
     "llmnav_check",
@@ -39,7 +40,7 @@ test("publishes stable provider-neutral tool definitions", () => {
     "llmnav_audit",
     "llmnav_discover",
   ]);
-  assert.ok(definitions.every((item) => item.schemaVersion === 8));
+  assert.ok(definitions.every((item) => item.schemaVersion === 9));
   const auditTool = definitions.find((item) => item.name === "llmnav_audit");
   assert.deepEqual(auditTool.inputSchema.required, []);
   assert.deepEqual(auditTool.inputSchema.properties.priority.enum, [...AUDIT_PRIORITIES]);
@@ -61,12 +62,12 @@ test("executes bounded operations through one deterministic envelope", async (co
   assert.equal(query.operation, "query");
   assert.equal(query.data[0].id, "auth.session.rotate");
 
-  const show = await executeAgentOperation(root, "llmnav_show", { id: "auth.session.rotate" });
+  const show = await executeAgentOperation(root, "llmnav_show", { ref: query.data[0].ref });
   assert.equal(show.ok, true);
   assert.equal(show.data.card.id, "auth.session.rotate");
 
   const packed = await executeAgentOperation(root, "llmnav_context", {
-    id: "auth.session.rotate",
+    ref: query.data[0].ref,
     depth: 0,
     budget: 256,
     maxEdges: 0,
@@ -163,12 +164,12 @@ test("returns stable protocol failures for invalid input and missing IDs", async
   const invalidBound = await executeAgentOperation(root, "llmnav_context", { id: "auth.session.rotate", depth: 9 });
   assert.equal(invalidBound.error.code, "LNVAP002");
 
-  const missing = await executeAgentOperation(root, "llmnav_show", { id: "missing.capability" });
+  const missing = await executeAgentOperation(root, "llmnav_resolve", { id: "missing.capability" });
   assert.equal(missing.ok, false);
   assert.equal(missing.error.code, "LNVAP404");
 
   for (const options of [{}, { session: await createProjectSession(root) }]) {
-    const missingContext = await executeAgentOperation(root, "llmnav_context", { id: "missing.capability" }, options);
+    const missingContext = await executeAgentOperation(root, "llmnav_resolve", { id: "missing.capability" }, options);
     assert.equal(missingContext.ok, false);
     assert.equal(missingContext.error.code, "LNVAP404");
     assert.match(missingContext.error.message, /Unknown or inactive semantic ID/u);
@@ -181,10 +182,8 @@ test("returns stable protocol failures for invalid input and missing IDs", async
     "",
   ].join("\n"));
   for (const options of [{}, { session: await createProjectSession(root) }]) {
-    const ambiguousShow = await executeAgentOperation(root, "llmnav_show", { id: "old.capability" }, options);
-    const ambiguousContext = await executeAgentOperation(root, "llmnav_context", { id: "old.capability" }, options);
+    const ambiguousShow = await executeAgentOperation(root, "llmnav_resolve", { id: "old.capability" }, options);
     assert.equal(ambiguousShow.error.code, "LNVAP409");
-    assert.equal(ambiguousContext.error.code, "LNVAP409");
   }
 
   const unknown = await executeAgentOperation(root, "provider_specific_tool", {});
@@ -197,6 +196,8 @@ test("keeps the documented envelope shape and error code table", async () => {
     invalidInput: "LNVAP002",
     notFound: "LNVAP404",
     ambiguous: "LNVAP409",
+    stale: "LNVAP412",
+    unknown: "LNVAP428",
     internal: "LNVAP500",
   });
 
@@ -216,7 +217,7 @@ test("keeps the documented envelope shape and error code table", async () => {
   assert.deepEqual(invalid.error, { code: "LNVAP002", message: "Missing required input field(s): task." });
 });
 
-test("maps handler outcomes and thrown errors onto the operation envelope", async () => {
+test("maps handler outcomes and thrown errors onto the operation envelope", async t => {
   const empty = await executeAgentOperation(".", "llmnav_query", { task: "anything" }, { session: { query: () => [] } });
   assert.deepEqual(empty, { schemaVersion: 1, operation: "query", ok: true, data: [], error: null });
 
@@ -228,13 +229,14 @@ test("maps handler outcomes and thrown errors onto the operation envelope", asyn
   assert.equal(internal.data, null);
   assert.deepEqual(internal.error.data, { code: null, retryable: false, cause: [] });
 
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-envelope-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createProject(root);
+  const session = await createProjectSession(root);
+  const ref = session.resolve("auth.session.rotate");
   const ambiguousResult = { resolvedFrom: { state: "ambiguous" } };
-  const ambiguous = await executeAgentOperation(
-    ".",
-    "llmnav_show",
-    { id: "old.capability" },
-    { session: { show: () => ambiguousResult } },
-  );
+  session.show = () => ambiguousResult;
+  const ambiguous = await executeAgentOperation(root, "llmnav_show", { ref }, { session });
   assert.deepEqual(ambiguous, {
     schemaVersion: 1,
     operation: "show",
@@ -242,18 +244,20 @@ test("maps handler outcomes and thrown errors onto the operation envelope", asyn
     data: ambiguousResult,
     error: {
       code: "LNVAP409",
-      message: "Ambiguous semantic ID old.capability; qualify or replace it with one candidate.",
+      message: "Ambiguous semantic ID auth.session.rotate; qualify or replace it with one candidate.",
     },
   });
 
   const cycleResult = { resolvedFrom: { state: "cycle" } };
-  const cycle = await executeAgentOperation(".", "llmnav_show", { id: "loop.capability" }, { session: { show: () => cycleResult } });
+  session.show = () => cycleResult;
+  const cycle = await executeAgentOperation(root, "llmnav_show", { ref }, { session });
   assert.equal(cycle.error.code, "LNVAP500");
-  assert.match(cycle.error.message, /Registry cycle prevents resolving semantic ID loop\.capability/u);
+  assert.match(cycle.error.message, /Registry cycle prevents resolving semantic ID auth\.session\.rotate/u);
   assert.equal(cycle.data, cycleResult);
 
   const missingResult = { resolvedFrom: { state: "missing" } };
-  const missing = await executeAgentOperation(".", "llmnav_show", { id: "missing.capability" }, { session: { show: () => missingResult } });
+  session.show = () => missingResult;
+  const missing = await executeAgentOperation(root, "llmnav_show", { ref }, { session });
   assert.equal(missing.error.code, "LNVAP404");
   assert.equal(missing.data, missingResult);
 });

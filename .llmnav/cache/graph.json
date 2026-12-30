@@ -535,6 +535,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "34e3cdc3cf4a689a893441d5a2d2536779ba9c7ebdaa546ae8aafcc3d5bff62f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "461a804f25f0cea23aa127cccd8be2c58f99f99af302f395a2e40ef61468131e",
       "kind": "imports",
       "provenance": {
@@ -1095,6 +1109,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "a3ec6af237a53e17698dbe405e20214078c128243d21680dd2f323b0e9c32289",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "5787ca25c429859d596931031b06cf05bf4c7fe7d25b147bf6fddf5aacc86cf6",
       "kind": "imports",
       "provenance": {
@@ -1343,6 +1371,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.index.transaction"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.diagnostics.doctor",
+      "id": "17a296708fa5ff0616412f3dedd64d53dc949a50a15d4b492b5ad22ded874382",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/doctor.js",
+        "source": "src/doctor.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
     },
     {
       "confidence": 0.85,
@@ -2453,6 +2495,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.index.generate",
+      "id": "dc54d795966fc486ac8789ea4f4556cd991f6f7d56d3fcae9f351b2fa7d50d20",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/generator.js",
+        "source": "src/generator.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.index.generate",
       "id": "83c22d8a315ce12761c8a860e7ba6f92e7863fad5b8ed5b6e457bb0dd49f6a88",
       "kind": "imports",
       "provenance": {
@@ -2998,6 +3054,20 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.project.migrate",
+      "id": "c2050031dfe2d4c1c999a7dca2adebaa9ff2df2ec6706466bda400f20c5009ce",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/migration.js",
+        "source": "src/migration.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.project.scan",
       "id": "eeb95d4d5a3572aca525231531504f1f220ceec8f6f75a3111a1ba1ad47ff67e",
       "kind": "imports",
@@ -3489,6 +3559,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.search.query",
+      "id": "50c869f8513627892ae2dbbc1a123ed52d7c134e1a42ed078807ce7c73771a5a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/search.js",
+        "source": "src/search.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.search.query",
       "id": "de41d615970b6f543fe24b679165c22fc0863d9a89a5e12f8e72a1c64edf4cd3",
       "kind": "imports",
       "provenance": {
@@ -3544,31 +3628,87 @@
     },
     {
       "confidence": 0.85,
-      "from": "llmnav/llmnav.search.source-pack",
-      "id": "03376647157df39e6dda5c3ed54aa1506793cbfa0d229eedc2922e32ad17f25d",
+      "from": "llmnav/llmnav.search.reference",
+      "id": "efb6d385347e41371b83b2ab31cf04e34b3efb39328833ffc6466c8700f3cc1e",
       "kind": "imports",
       "provenance": {
         "generator": "llmnav",
         "line": null,
-        "path": "src/query-source.js",
-        "source": "src/query-source.js",
+        "path": "src/navigation-ref.js",
+        "source": "src/navigation-ref.js",
         "type": "local-import"
       },
-      "to": "llmnav/llmnav.config.load"
+      "to": "llmnav/llmnav.graph.import"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.search.reference",
+      "id": "e783cc29adc25de9b23b1da10e7f45454f7533718b05c9545ee296387a24e3a4",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/navigation-ref.js",
+        "source": "src/navigation-ref.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.search.query"
     },
     {
       "confidence": 0.85,
-      "from": "llmnav/llmnav.search.source-pack",
-      "id": "2869de763b73a631794222868fac1480b94e8c01f56690088bce20290c289892",
+      "from": "llmnav/llmnav.search.reference",
+      "id": "0d21353835c66d08d686d9f9f13639b50dd0092016457f0183a6903ed996ca2a",
       "kind": "imports",
       "provenance": {
         "generator": "llmnav",
         "line": null,
-        "path": "src/query-source.js",
-        "source": "src/query-source.js",
+        "path": "src/navigation-ref.js",
+        "source": "src/navigation-ref.js",
         "type": "local-import"
       },
       "to": "llmnav/llmnav.source.discover"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.search.reference",
+      "id": "cbb8b11c630cfd27cf00aac72ed8120669d3ccdc9f3b96b0201508f636b3fe9b",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/navigation-ref.js",
+        "source": "src/navigation-ref.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.search.reference",
+      "id": "662b74ce4564882f75a37d60312dff96d3ce722873a6cb022009eb244262179f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/navigation-ref.js",
+        "source": "src/navigation-ref.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.search.reference",
+      "id": "54f872e78d79630ebd0701ae861cd228d671ba2609279351b2fa952be0cf2e32",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/navigation-ref.js",
+        "source": "src/navigation-ref.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.concurrency"
     },
     {
       "confidence": 0.85,
@@ -5609,6 +5749,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.search.reference",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/navigation-ref.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Bind follow-up navigation to the selected repository snapshot and verify live source evidence.",
+      "semanticId": "llmnav.search.reference",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.search.source-pack",
       "location": {
         "declarationLine": null,
@@ -6181,11 +6343,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "e8dd21293e287a7091fef386b51524b63f0ab682802320198be5c44968fadbfc",
+  "sourceHash": "0170ae5b7ee4a3e1ae1dc1e00598d0a4166f69b6b30b78219b9e1d40761b07f8",
   "stats": {
-    "edgeCount": 319,
+    "edgeCount": 329,
     "importedIndexCount": 0,
-    "nodeCount": 75,
+    "nodeCount": 76,
     "unresolvedNodeCount": 0
   }
 }

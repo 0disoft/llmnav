@@ -16,12 +16,17 @@ import {
 } from "llmnav";
 
 export async function createLlmnavHost(root) {
+  const toolDefinitions = getAgentToolDefinitions();
+  if (!toolDefinitions.some(tool => tool.name === "llmnav_resolve") ||
+    !toolDefinitions.every(tool => tool.schemaVersion === 9)) {
+    throw new Error("This host requires LLMNav tool schema 9. Upgrade the host and package together.");
+  }
   let session = await createProjectSession(root, { withPromptBundle: true });
   let bundle = session.promptBundle;
   let refreshSequence = 0;
   let publishedRefresh = 0;
   const host = {
-    toolDefinitions: getAgentToolDefinitions(),
+    toolDefinitions,
     basePromptPartitions: selectPromptPartitions(bundle),
     generationHash: session.generationHash,
     selectPromptPartitions(moduleIds = []) {

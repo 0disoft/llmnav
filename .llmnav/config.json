@@ -10,6 +10,12 @@
   },
   "coverageRules": [
     {
+      "match": ["src/navigation-ref.js"],
+      "name": "selection identity and source freshness",
+      "requiredFields": ["owns", "invariant"],
+      "scope": "module"
+    },
+    {
       "match": ["src/evidence-files.js", "src/git-history.js", "src/verification.js"],
       "name": "on-demand local provenance",
       "requiredFields": ["owns", "invariant"],

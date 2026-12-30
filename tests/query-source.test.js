@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { executeAgentOperation } from "../src/agent-protocol.js";
+import { generateProject } from "../src/generator.js";
 import { initializeProject } from "../src/initializer.js";
 import { createProjectSession } from "../src/search.js";
 import { createMcpServer } from "../src/mcp.js";
@@ -44,12 +45,14 @@ test("query source mode combines live cross-file windows and compact cards witho
   // The same prepared card snapshot must still return current source evidence.
   await writeFile(path.join(root, "src/consumer.js"), "export const limitValue = 999;\n");
   const edited = await executeAgentOperation(root, "llmnav_query", input, { session });
-  assert.ok(edited.data.excerpts.find(item => item.path === "src/consumer.js").text.includes("999"));
+  assert.equal(edited.data, null);
+  assert.equal(edited.error.data.reason, "stale");
 });
 
 test("query source budgets bound UTF-8 across files and report missing or clipped matches", async context => {
   const root = await fixture(context);
   await writeFile(path.join(root, "src/large.js"), `export const limitValue = "${"가😀".repeat(3000)}";\n`);
+  await generateProject(root);
   for (const sourceBudget of [256, 257, 4000, 16000]) {
     const result = await executeAgentOperation(root, "llmnav_query", { task: "budget", includeSource: true, sourceTerms: ["limitValue"], sourceBudget });
     assert.equal(result.ok, true);
@@ -85,6 +88,7 @@ test("query source omits matching test fixtures when runtime matches exist and r
   const root = await fixture(context);
   await mkdir(path.join(root, "tests"));
   await writeFile(path.join(root, "tests/example.test.js"), "export const limitValue = 42;\n");
+  await generateProject(root);
   const result = await executeAgentOperation(root, "llmnav_query", { task: "budget", includeSource: true, sourceTerms: ["limitValue"] });
   assert.equal(result.data.matchedFiles, 3);
   assert.equal(result.data.omittedNonProductionFiles, 1);
@@ -100,11 +104,13 @@ test("query source merges touching windows, ranks late multi-term matches and bo
   lines[27] = "use(needleA);";
   lines[45] = "use(needleA, needleB);";
   await writeFile(path.join(root, "src/windows.js"), lines.join("\n"));
+  await generateProject(root);
   const input = { task: "budget", includeSource: true, sourceTerms: ["needleA", "needleB"], sourceBudget: 16000 };
   const result = (await executeAgentOperation(root, "llmnav_query", input)).data;
   assert.deepEqual(result.excerpts.map(item => [item.startLine, item.endLine]), [[38, 54], [3, 36]]);
   assert.equal(result.truncated, false);
   for (let i = 0; i < 14; i++) await writeFile(path.join(root, `src/extra${String(i).padStart(2, "0")}.js`), "use(needleA);\n");
+  await generateProject(root);
   const many = (await executeAgentOperation(root, "llmnav_query", input)).data;
   assert.equal(many.matchedFiles, 15);
   assert.equal(many.omittedFiles, 14, "broad-only matches yield to the selective identifier");
@@ -122,6 +128,7 @@ test("query source prioritizes code over help strings and excludes broad-only fi
   for (let index = 0; index < 30; index++) {
     await writeFile(path.join(root, `src/noise${index}.js`), "export const context = {};\n");
   }
+  await generateProject(root);
   const result = (await executeAgentOperation(root, "llmnav_query", {
     task: "budget", includeSource: true, sourceTerms: ["limitValue", "--limit", "context"],
   })).data;

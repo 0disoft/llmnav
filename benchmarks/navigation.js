@@ -70,7 +70,7 @@ async function measureNavigation(root, cardCount, queryCount) {
     resultSignatures.push(querySignature(results));
     for (const [key, count] of Object.entries(metrics)) work[key] = (work[key] ?? 0) + count;
     const contextStarted = performance.now();
-    const packed = session.context(item.expected, contextOptions);
+    const packed = session.context(results[0].ref, contextOptions);
     contextSamples.push(performance.now() - contextStarted);
     assert.equal(packed.included[0], item.expected);
     assert.ok(packed.includedEdges.length > 0 && packed.includedEdges.length <= contextOptions.maxEdges);
@@ -81,7 +81,7 @@ async function measureNavigation(root, cardCount, queryCount) {
   await session.refresh();
   const refreshMs = performance.now() - refreshStarted;
   assert.equal(querySignature(session.query(cases[0].query)), resultSignatures[0]);
-  assert.equal(sha256(session.context(cases[0].expected, contextOptions).text), contextSignatures[0]);
+  assert.equal(sha256(session.context(session.resolve(cases[0].expected), contextOptions).text), contextSignatures[0]);
   global.gc?.();
   const memory = process.memoryUsage();
 
@@ -100,7 +100,7 @@ async function measureNavigation(root, cardCount, queryCount) {
     directSamples.push(performance.now() - started);
     assert.equal(querySignature(results), resultSignatures[index]);
   }
-  const directContext = await buildContext(root, cases[0].expected, contextOptions);
+  const directContext = await buildContext(root, firstResult[0].ref, contextOptions);
   assert.equal(sha256(directContext.text), contextSignatures[0]);
   return {
     environment: {

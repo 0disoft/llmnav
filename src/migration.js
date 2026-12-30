@@ -11,6 +11,7 @@ rel=workflow>llmnav.index.transaction
 stability=contract
 */
 
+import { validNavigationInputs } from "./navigation-ref.js";
 import path from "node:path";
 import { loadConfig } from "./config.js";
 import { generateProjectUnderLock } from "./generator.js";
@@ -156,7 +157,7 @@ async function inspectGeneratedFormats(root, config) {
     `${cacheDirectory}/manifest.json`,
     manifest,
     (value) => compatibleManifest(value, repositoryId),
-    "schemaVersion 1 with current generated format versions",
+    "schemaVersion 1 with navigation evidence and current generated format versions",
   ));
 
   return records;
@@ -167,6 +168,7 @@ function compatibleManifest(value, repositoryId) {
     value &&
       value.schemaVersion === 1 &&
       value.repositoryId === repositoryId &&
+      validNavigationInputs(value.navigation) &&
       value.fileStateSchemaVersion === FILE_STATE_SCHEMA_VERSION &&
       value.searchIndexSchemaVersion === SEARCH_INDEX_SCHEMA_VERSION &&
       value.graphSchemaVersion === GRAPH_SCHEMA_VERSION &&

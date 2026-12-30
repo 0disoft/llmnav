@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 import { analyzeProject, writeAnalysis } from "../src/analysis.js";
 import { codeMetadataPage } from "../src/code-metadata.js";
 import { generateProject } from "../src/generator.js";
-import { createProjectSession, showProjectCard } from "../src/search.js";
+import { createProjectSession, resolveProjectRef, showProjectCard } from "../src/search.js";
 import { getAgentToolDefinitions } from "../src/agent-tools.js";
 import { sha256 } from "../src/util.js";
 
@@ -94,15 +94,16 @@ async function observe(entry) {
       await writeAnalysis(root, ".llmnav/imports/code.json", analysis);
       const generated = await timed(() => generateProject(root, { incremental: false }));
       assert.equal(generated.value.ok, true);
-      const shown = await timed(() => showProjectCard(root, target.id));
+      const ref = await resolveProjectRef(root, target.id);
+      const shown = await timed(() => showProjectCard(root, ref));
       modes[name] = { analysisMs: median(times[name]), fullGenerationMs: generated.ms,
         compilerInputBytes: bytes(analysis.graph), cacheBytes: await directoryBytes(path.join(root, ".llmnav/cache")),
         defaultShowMs: shown.ms, defaultShowBytes: bytes(shown.value) };
     }
     assert.equal(modes.legacy.defaultShowBytes, modes.metadata.defaultShowBytes);
     const session = await createProjectSession(root);
-    const lookup = await timed(() => session.show(target.id, { metadata: true }));
-    const warm = await timed(() => session.show(target.id, { metadata: true }));
+    const lookup = await timed(() => session.show(session.resolve(target.id), { metadata: true }));
+    const warm = await timed(() => session.show(session.resolve(target.id), { metadata: true }));
     assert.ok(lookup.value.metadata.items[0].metadata, "target fits in its metadata budget");
     const unchanged = await timed(() => generateProject(root));
     await writeFile(path.join(root, file), `${entry.source}\n`);

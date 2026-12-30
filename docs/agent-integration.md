@@ -42,8 +42,8 @@ Initialization checks every selected instruction file before bootstrap writes. I
 The generated instruction tells an agent to:
 
 1. Run `npm exec -- llmnav query "<task>" --top 5` before broad grep or directory scans.
-2. Resolve a selected card with `npm exec -- llmnav show <id>`.
-3. Use `npm exec -- llmnav context <id>` only when related semantic context is necessary.
+2. Resolve a selected card with `npm exec -- llmnav show <repo/id> --view <view>`.
+3. Use `npm exec -- llmnav context <repo/id> --view <view>` only when related semantic context is necessary.
 4. Treat generated paths and signatures as volatile.
 5. Keep IDs stable across moves and renames.
 6. Update semantic fields only when meaning changes.
@@ -53,7 +53,7 @@ The generated instruction tells an agent to:
 10. Run format, check, and generation after semantic changes.
 11. Use `llmnav discover` for source paths and declarations when no credible card is returned, then fall back to broad search.
 
-When a host supports structured tool calls, `llmnav tools --json` returns seven stable provider-neutral definitions in fixed order: `llmnav_query`, `llmnav_show`, `llmnav_context`, `llmnav_check`, `llmnav_explain`, `llmnav_audit`, and `llmnav_discover`. New definitions are appended so the existing stable tool prefix keeps its order. `llmnav_audit` exposes the same unannotated-boundary candidates as `llmnav audit`, filtered by a minimum priority and bounded by a candidate count, so a host that only reads the tool list can still route to the audit workflow. The schemas reject unknown fields and omit the repository root so the trusted host binds scope outside model-generated input.
+When a host supports structured tool calls, `llmnav tools --json` returns ten provider-neutral definitions in fixed order: `llmnav_verification`, `llmnav_history`, `llmnav_query`, `llmnav_resolve`, `llmnav_show`, `llmnav_context`, `llmnav_check`, `llmnav_explain`, `llmnav_audit`, and `llmnav_discover`. Schema 9 inserts resolve before show. Reload the definitions when upgrading. `llmnav_audit` exposes the same unannotated-boundary candidates as `llmnav audit`, filtered by a minimum priority and bounded by a candidate count, so a host that only reads the tool list can still route to the audit workflow. The schemas reject unknown fields and omit the repository root so the trusted host binds scope outside model-generated input.
 
 The protocol does not order an agent to trust a card over source code. It uses the card to choose what source to inspect.
 
@@ -96,6 +96,8 @@ The host selects only the modules relevant to the current task, preserves the de
 
 ## Tool wrappers
 
+Check `capabilities.experimental.llmnav.toolSchemaVersion` in the MCP initialize response before using schema 9. A host can declare the same field in client capabilities to reject incompatible servers during negotiation. Confirm that show and context require `ref` when inspecting tools/list. Pass the selected query ref unchanged, or explicitly choose the current ID with llmnav_resolve. Never downgrade to an ID-only call.
+
 `llmnav mcp` serves the same schema over the Model Context Protocol stdio transport:
 
 ```sh
@@ -115,7 +117,7 @@ Suggested contract:
 ```json
 {
   "schemaVersion": 1,
-  "operations": ["llmnav_query", "llmnav_show", "llmnav_context", "llmnav_check", "llmnav_explain", "llmnav_audit", "llmnav_discover"]
+  "operations": ["llmnav_verification", "llmnav_history", "llmnav_query", "llmnav_resolve", "llmnav_show", "llmnav_context", "llmnav_check", "llmnav_explain", "llmnav_audit", "llmnav_discover"]
 }
 ```
 

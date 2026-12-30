@@ -52,6 +52,7 @@ test("prints provider-neutral tool schemas outside a repository", () => {
     "llmnav_verification",
     "llmnav_history",
     "llmnav_query",
+    "llmnav_resolve",
     "llmnav_show",
     "llmnav_context",
     "llmnav_check",
@@ -59,7 +60,7 @@ test("prints provider-neutral tool schemas outside a repository", () => {
     "llmnav_audit",
     "llmnav_discover",
   ]);
-  assert.ok(output.tools.every(item => item.schemaVersion === 8));
+  assert.ok(output.tools.every(item => item.schemaVersion === 9));
 });
 
 test("generate --full bypasses incremental accelerators", async (context) => {
@@ -100,12 +101,16 @@ test("analyze --json publishes a compiler graph and precise discovery returns us
   assert.equal(run(["generate"]).ok, true);
   const target = run(["discover", "target", "--precise"]).results[0];
   assert.equal(target.source, "compiler");
-  assert.equal(run(["show", target.id]).node.definitions[0].symbol, "target");
+  const selection = () => {
+    const ref = run(["resolve", target.id]);
+    return [ref.repo + "/" + ref.id, "--view", ref.view];
+  };
+  assert.equal(run(["show", ...selection()]).node.definitions[0].symbol, "target");
   const detailed = run(["analyze", "--language", "typescript", "--metadata", "--output", ".llmnav/imports/code.json"]);
   assert.equal(detailed.graph.schemaVersion, 3);
   assert.equal(run(["generate"]).ok, true);
-  const show = run(["show", target.id, "--metadata", "--metadata-budget", "2000"]);
+  const show = run(["show", ...selection(), "--metadata", "--metadata-budget", "2000"]);
   assert.equal(show.metadata.items[0].metadata.typeOrigin, "inferred");
   assert.ok(Buffer.byteLength(JSON.stringify(show.metadata)) <= 2000);
-  assert.equal(run(["show", target.id]).metadata, undefined);
+  assert.equal(run(["show", ...selection()]).metadata, undefined);
 });

@@ -177,10 +177,14 @@ The ranker uses no network calls, embeddings, model API, or hosted service. `--t
 
 Before reading the cache, `query` waits for an active generation lock and then recovers an abandoned transaction if necessary. It never rolls back a live writer or observes an uncommitted cache as authoritative.
 
+## `llmnav resolve`
+
+Run `llmnav resolve <semantic-id> [--json]` to explicitly select a current local or qualified ID. For an existing search result use its selection directly. Text output supplies the qualified ID and the `--view` argument. JSON exposes `{repo,id,view}` on resolve and `ref` on each query hit. A null ref requires regeneration. For show and context, missing or malformed selection arguments exit 2. Stale or unverifiable selections exit 1. See [migration](migration.md).
+
 ## `llmnav show`
 
 ```sh
-llmnav show <semantic-id> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000] [--json]
+llmnav show <repo/id> --view <view> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000] [--json]
 ```
 
 Prints one compact card. Redirected registry IDs resolve to their active target. Qualified and unique external workspace IDs resolve to generated graph definitions when no local card exists. Ambiguous unqualified workspace IDs fail and report the qualified candidates.
@@ -190,7 +194,7 @@ Prints one compact card. Redirected registry IDs resolve to their active target.
 ## `llmnav context`
 
 ```sh
-llmnav context <semantic-id> [--depth <n>] [--budget <tokens>] [--max-edges <n>] [--json]
+llmnav context <repo/id> --view <view> [--depth <n>] [--budget <tokens>] [--max-edges <n>] [--json]
 ```
 
 Resolves redirected IDs, traverses confidence-ordered outgoing and incoming graph edges breadth-first, and emits cards until the approximate token budget is reached. `--max-edges` defaults to 24 and can be set to zero to disable graph edge traversal. When no compatible graph is available, source-card semantic relations remain the fallback.
@@ -259,7 +263,7 @@ Prints the active source specification version, canonical key order, stability v
 llmnav tools [--json]
 ```
 
-Prints the fixed provider-neutral tool definitions for `query`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history` and `verification`. Each definition carries schemaVersion 8; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
+Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history` and `verification`. Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
 
 ## `llmnav mcp`
 

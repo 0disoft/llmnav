@@ -34,6 +34,7 @@ export const authSession = true;
     "llmnav_verification",
     "llmnav_history",
     "llmnav_query",
+    "llmnav_resolve",
     "llmnav_show",
     "llmnav_context",
     "llmnav_check",

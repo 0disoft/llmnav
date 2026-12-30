@@ -9,6 +9,7 @@ rel=workflow>llmnav.index.generate
 stability=contract
 */
 
+import { validNavigationInputs } from "./navigation-ref.js";
 import path from "node:path";
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { loadConfig } from "./config.js";
@@ -90,7 +91,8 @@ export async function doctorProject(root, options = {}) {
   if (!manifest && !manifestRead.error) {
     checks.push(fail("manifest", `${config.generation.cacheDirectory}/manifest.json is missing`));
   } else if (manifest) {
-    let valid = true;
+    let valid = validNavigationInputs(manifest.navigation);
+    if (!valid) checks.push(fail("navigation-ref", "Missing selection evidence. Run llmnav migrate --check and upgrade ID-only show/context clients."));
     const manifestEntries = Object.entries(manifest.files ?? {});
     const manifestChecks = await mapWithConcurrency(manifestEntries, options.ioConcurrency ?? DEFAULT_IO_CONCURRENCY, async ([relativePath, expectedHash]) => {
       const content = await readText(path.join(root, relativePath), null);

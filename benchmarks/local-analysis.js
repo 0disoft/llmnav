@@ -73,9 +73,9 @@ async function observe(entry) {
       generations[mode] = generated.ms;
     }
     const session = await createProjectSession(root);
-    const plain = await timed(() => session.show(target.id));
-    const cold = await timed(() => session.show(target.id, { metadata: true }));
-    const warm = await timed(() => session.show(target.id, { metadata: true }));
+    const plain = await timed(() => session.show(session.resolve(target.id)));
+    const cold = await timed(() => session.show(session.resolve(target.id), { metadata: true }));
+    const warm = await timed(() => session.show(session.resolve(target.id), { metadata: true }));
     await writeFile(path.join(root, entry.file), `${entry.source}\n`);
     const update = await timed(() => analyzeProject(root, { ...options, metadata: true }));
     await writeAnalysis(root, ".llmnav/imports/code.json", update.value);

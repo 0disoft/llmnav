@@ -70,25 +70,27 @@ export async function runPolicyOracle(engine, task) {
       for (const graph of [true, false]) {
         if (!graph) await rm(path.join(root, ".llmnav/cache/graph.json"));
         const session = await createProjectSession(root);
+        const ref = session.resolve("policy.root");
+        const selection = [ref.repo + "/" + ref.id, "--view", ref.view];
         for (const maxEdges of [0, 1, 24]) {
           await check(`${graph ? "graph" : "legacy"} cap ${maxEdges}`, async () => {
-            const expected = await buildContext(root, "policy.root", { maxEdges, depth: 1, budget: 4000 });
+            const expected = await buildContext(root, ref, { maxEdges, depth: 1, budget: 4000 });
             if (maxEdges === 0) assert.deepEqual(expected.included, ["policy.root"]);
             else assert.ok(expected.included.length > 1);
             for (const options of [{}, { session }]) {
-              const actual = await executeAgentOperation(root, "llmnav_context", { id: "policy.root", maxEdges, depth: 1, budget: 4000 }, options);
+              const actual = await executeAgentOperation(root, "llmnav_context", { ref, maxEdges, depth: 1, budget: 4000 }, options);
               assert.equal(actual.ok, true); assert.deepEqual(actual.data, expected);
             }
-            const actual = cli(["context", "policy.root", "--max-edges", String(maxEdges), "--budget", "4000"]);
+            const actual = cli(["context", ...selection, "--max-edges", String(maxEdges), "--budget", "4000"]);
             assert.equal(actual.status, 0); assert.deepEqual(JSON.parse(actual.stdout), expected);
           });
         }
         await check(`${graph ? "graph" : "legacy"} defaults and rejection`, async () => {
-          const result = await executeAgentOperation(root, "llmnav_context", { id: "policy.root" });
+          const result = await executeAgentOperation(root, "llmnav_context", { ref });
           assert.equal(result.ok, true);
-          assert.deepEqual(result.data, await buildContext(root, "policy.root", { maxEdges: 24 }));
-          assert.equal((await executeAgentOperation(root, "llmnav_context", { id: "policy.root", maxEdges: -1 })).ok, false);
-          assert.notEqual(cli(["context", "policy.root", "--max-edges", "invalid"]).status, 0);
+          assert.deepEqual(result.data, await buildContext(root, ref, { maxEdges: 24 }));
+          assert.equal((await executeAgentOperation(root, "llmnav_context", { ref, maxEdges: -1 })).ok, false);
+          assert.notEqual(cli(["context", ...selection, "--max-edges", "invalid"]).status, 0);
         });
       }
     } else throw new Error("Unknown policy task.");

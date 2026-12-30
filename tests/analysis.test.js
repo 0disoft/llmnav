@@ -1,3 +1,4 @@
+import { resolveProjectRef } from "../src/search.js";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
@@ -71,7 +72,7 @@ test("TypeScript binds overloaded implementations to reviewed cards and call edg
   const precise = (await discoverProject(root, "rotate", { precise: true, top: 10 })).results.find(item => item.id === "compiler-fixture/auth.session.rotate");
   assert.equal(precise.source, "compiler");
   assert.equal(precise.line, definitions.find(item => item.id === "auth.session.rotate").line);
-  assert.equal((await showProjectCard(root, "auth.session.rotate")).card.id, "auth.session.rotate");
+  assert.equal((await showProjectCard(root, await resolveProjectRef(root, "auth.session.rotate"))).card.id, "auth.session.rotate");
   const signatureCard = lib.replace(card, "").replace("export function rotate(token: string): string;", `${card}export function rotate(token: string): string;`);
   await writeFile(path.join(root, "lib.mts"), signatureCard);
   const legacy = await analyzeProject(root, { language: "typescript" });
@@ -344,8 +345,8 @@ test("TypeScript resolves renamed imports and shadowed symbols with fresh compil
   const precise = await discoverProject(root, "invoke", { precise: true });
   assert.equal(precise.results[0].source, "compiler");
   assert.equal(precise.results[0].id, `compiler-fixture/${caller.id}`);
-  assert.equal((await showProjectCard(root, precise.results[0].id)).node.definitions[0].symbol, "invoke");
-  assert.ok((await buildContext(root, precise.results[0].id)).included.includes("auth.session.rotate"));
+  assert.equal((await showProjectCard(root, await resolveProjectRef(root, precise.results[0].id))).node.definitions[0].symbol, "invoke");
+  assert.ok((await buildContext(root, await resolveProjectRef(root, precise.results[0].id))).included.includes("auth.session.rotate"));
   await writeFile(path.join(root, "added.cts"), "export const added = true;\n");
   assert.match((await loadGraphInputs(root, config)).diagnostics[0].message, /source set changed/u);
   await rm(path.join(root, "added.cts"));

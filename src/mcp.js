@@ -15,7 +15,7 @@ import { on } from "node:events";
 import path from "node:path";
 import readline from "node:readline";
 import { Transform } from "node:stream";
-import { executeAgentOperation, getAgentToolDefinitions, validateAgentOperationInput } from "./agent-protocol.js";
+import { AGENT_TOOL_SCHEMA_VERSION, executeAgentOperation, getAgentToolDefinitions, validateAgentOperationInput } from "./agent-protocol.js";
 import { createIoError, DEFAULT_REQUEST_TIMEOUT_MS, toErrorPayload, withDeadline } from "./errors.js";
 import { createProjectSession } from "./search.js";
 import { PACKAGE_VERSION } from "./spec.js";
@@ -97,9 +97,13 @@ async function handleMessage(message, root, session, sessionCache, tools, reques
   if (notification) return null;
 
   if (message.method === "initialize") {
+    const requested = message.params?.capabilities?.experimental?.llmnav?.toolSchemaVersion;
+    if (requested !== undefined && requested !== AGENT_TOOL_SCHEMA_VERSION) {
+      return failure(id, INVALID_PARAMS, "Incompatible LLMNav tool schema. Update the host and server together.");
+    }
     return success(id, {
       protocolVersion: MCP_PROTOCOL_VERSION,
-      capabilities: { tools: {} },
+      capabilities: { tools: {}, experimental: { llmnav: { toolSchemaVersion: AGENT_TOOL_SCHEMA_VERSION } } },
       serverInfo: { name: MCP_SERVER_NAME, version: PACKAGE_VERSION },
     });
   }

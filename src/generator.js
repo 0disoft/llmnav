@@ -60,6 +60,7 @@ import {
   renderRepositoryGraph,
 } from "./graph.js";
 import { AGENT_PROTOCOL } from "./agents.js";
+import { navigationInputs } from "./navigation-ref.js";
 import { getAgentToolDefinitions } from "./agent-tools.js";
 import {
   buildPromptPrefixBundle,
@@ -432,6 +433,7 @@ function buildArtifactManifest(project, index, { searchIndex, fileState, searchS
     graphStateSchemaVersion: GRAPH_STATE_SCHEMA_VERSION,
     promptBundleSchemaVersion: PROMPT_BUNDLE_SCHEMA_VERSION,
     searchShardSchemaVersion: searchShards.manifest ? SEARCH_SHARD_SCHEMA_VERSION : null,
+    navigation: navigationInputs(project.config, project.graphInputs ?? [], fileState.files),
     files: contentHashes,
   };
   return manifest;
@@ -551,7 +553,7 @@ function renderAgentContext(repositoryId, modules) {
     `Repository: ${repositoryId}`,
     "",
     "Use `npm exec -- llmnav query \"<task>\" --top 5` before broad directory scans or grep.",
-    "Use `npm exec -- llmnav show <id>` to resolve one semantic card and `npm exec -- llmnav context <id>` for related cards.",
+    "Copy the selection from query or explicitly select with llmnav resolve. Use `npm exec -- llmnav show <repo/id> --view <view>` to resolve one semantic card and `npm exec -- llmnav context <repo/id> --view <view>` for related cards.",
     "Treat paths, line numbers, signatures, imports, and hashes as generated data.",
     "Keep semantic IDs stable across moves and renames.",
     "",

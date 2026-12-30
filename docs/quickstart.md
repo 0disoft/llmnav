@@ -134,8 +134,10 @@ That command fails when generated files, the registry, or the stable order lock 
 
 ```sh
 npx llmnav query "where do replayed refresh tokens revoke their family" --top 5
-npx llmnav show auth.session.rotate
-npx llmnav context auth.session.rotate --depth 1 --budget 2500
+npx llmnav resolve auth.session.rotate
+# Copy the qualified ID and view from the selected result.
+npx llmnav show <repo/id> --view <view>
+npx llmnav context <repo/id> --view <view> --depth 1 --budget 2500
 ```
 
 Queries use the persistent inverted index and do not retokenize every card. If a previous generation was interrupted, the query command restores the last committed cache before reading it.

@@ -13,7 +13,8 @@ stability=contract
 import { discoverProject } from "./discovery.js";
 import { loadProjectGraphInputs } from "./graph-input.js";
 import { scanProject } from "./project.js";
-import { buildContext, queryProject, SemanticIdLookupError, showProjectCard } from "./search.js";
+import { NavigationRefError, validateRef } from "./navigation-ref.js";
+import { buildContext, queryProject, queryWithSource, resolveProjectRef, verifySessionRef, SemanticIdLookupError, showProjectCard } from "./search.js";
 import { countDiagnostics, validateProject } from "./validator.js";
 import { getAgentToolDefinitions } from "./agent-tools.js";
 import { auditProject, explainProjectFile, selectAuditCandidates } from "./audit.js";
@@ -34,6 +35,8 @@ export const AGENT_OPERATION_ERROR_CODES = Object.freeze({
   invalidInput: "LNVAP002",
   notFound: "LNVAP404",
   ambiguous: "LNVAP409",
+  stale: "LNVAP412",
+  unknown: "LNVAP428",
   internal: "LNVAP500",
 });
 
@@ -44,6 +47,7 @@ const OPERATIONS = new Map([
   ["llmnav_history", "history"],
   ["llmnav_query", "query"],
   ["llmnav_discover", "discover"],
+  ["llmnav_resolve", "resolve"],
   ["llmnav_show", "show"],
   ["llmnav_context", "context"],
   ["llmnav_check", "check"],
@@ -57,6 +61,11 @@ const OPERATION_HANDLERS = new Map([
   ["history", async (input, root, options) => ({ data: await getFileHistory(root, input.file, options) })],
   ["query", handleQuery],
   ["discover", handleDiscover],
+  ["resolve", async (input, root, options) => {
+    const ref = options.session ? options.session.resolve(input.id) : await resolveProjectRef(root, input.id, options);
+    if (options.session) await verifySessionRef(root, options.session, ref, options);
+    return { data: ref };
+  }],
   ["show", handleShow],
   ["context", handleContext],
   ["check", handleCheck],
@@ -75,6 +84,10 @@ export async function executeAgentOperation(root, name, input = {}, options = {}
   if (request.failure) return request.failure;
   try {
     throwIfAborted(options.signal);
+    if (request.operation === "show" || request.operation === "context") {
+      input = { ...input, ref: validateRef(input.ref) };
+      if (options.session) await verifySessionRef(root, options.session, input.ref, options);
+    }
     const outcome = await OPERATION_HANDLERS.get(request.operation)(input, root, options);
     throwIfAborted(options.signal);
     if (outcome.failure) {
@@ -82,6 +95,10 @@ export async function executeAgentOperation(root, name, input = {}, options = {}
     }
     return success(request.operation, outcome.data, outcome.ok !== false);
   } catch (error) {
+    if (error instanceof NavigationRefError) {
+      return failure(request.operation, AGENT_OPERATION_ERROR_CODES[error.reason] ?? AGENT_OPERATION_ERROR_CODES.invalidInput, error.message, null,
+        { reason: error.reason, recovery: "Regenerate if necessary, then explicitly select with llmnav_query or llmnav_resolve." });
+    }
     return failure(request.operation, errorCodeFor(error), errorMessage(error), null, toErrorPayload(error));
   }
 }
@@ -103,6 +120,10 @@ function resolveRequest(name, input) {
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
   }
+  if (operation === "show" || operation === "context") {
+    try { validateRef(input.ref); }
+    catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
+  }
   if (operation === "show") {
     try { validateMetadataOptions(input); }
     catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
@@ -122,24 +143,28 @@ async function handleDiscover(input, root, options) {
 async function handleQuery(input, root, options) {
   const task = input.task.trim();
   const top = input.top ?? SEARCH_LIMITS.top.default;
+  if (input.includeSource) {
+    return { data: await queryWithSource(root, task, { ...options, top },
+      (cards, files, check) => packQuerySource(root, cards, input, options, files, check)) };
+  }
   const data = options.session
     ? await options.session.query(task, { top, ...(options.signal ? { signal: options.signal } : {}) })
     : await queryProject(root, task, { ...options, top });
-  return { data: input.includeSource === true ? await packQuerySource(root, data, input, options) : data };
+  return { data };
 }
 
 async function handleShow(input, root, options) {
   options = { ...options, metadata: input.metadata, members: input.members, top: input.top, offset: input.offset, metadataBudget: input.metadataBudget };
   const result = options.session
-    ? await options.session.show(input.id.trim(), options)
-    : await showProjectCard(root, input.id.trim(), options);
+    ? await options.session.show(input.ref, options)
+    : await showProjectCard(root, input.ref, options);
   if (result.card || result.node) return { data: result };
   const state = result.resolvedFrom?.state;
   if (state === "ambiguous") {
     return {
       failure: {
         code: AGENT_OPERATION_ERROR_CODES.ambiguous,
-        message: `Ambiguous semantic ID ${input.id}; qualify or replace it with one candidate.`,
+        message: `Ambiguous semantic ID ${input.ref.id}; qualify or replace it with one candidate.`,
         data: result,
       },
     };
@@ -148,7 +173,7 @@ async function handleShow(input, root, options) {
     return {
       failure: {
         code: AGENT_OPERATION_ERROR_CODES.internal,
-        message: `Registry cycle prevents resolving semantic ID ${input.id}.`,
+        message: `Registry cycle prevents resolving semantic ID ${input.ref.id}.`,
         data: result,
       },
     };
@@ -156,7 +181,7 @@ async function handleShow(input, root, options) {
   return {
     failure: {
       code: AGENT_OPERATION_ERROR_CODES.notFound,
-      message: `Unknown or inactive semantic ID ${input.id}.`,
+      message: `Unknown or inactive semantic ID ${input.ref.id}.`,
       data: result,
     },
   };
@@ -171,8 +196,8 @@ async function handleContext(input, root, options) {
     maxEdges: input.maxEdges ?? SEARCH_LIMITS.maxEdges.default,
   };
   const data = options.session
-    ? await options.session.context(input.id.trim(), contextOptions)
-    : await buildContext(root, input.id.trim(), contextOptions);
+    ? await options.session.context(input.ref, contextOptions)
+    : await buildContext(root, input.ref, contextOptions);
   return { data };
 }
 

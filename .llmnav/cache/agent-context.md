@@ -3,7 +3,7 @@
 Repository: llmnav
 
 Use `npm exec -- llmnav query "<task>" --top 5` before broad directory scans or grep.
-Use `npm exec -- llmnav show <id>` to resolve one semantic card and `npm exec -- llmnav context <id>` for related cards.
+Copy the selection from query or explicitly select with llmnav resolve. Use `npm exec -- llmnav show <repo/id> --view <view>` to resolve one semantic card and `npm exec -- llmnav context <repo/id> --view <view>` for related cards.
 Treat paths, line numbers, signatures, imports, and hashes as generated data.
 Keep semantic IDs stable across moves and renames.
 
@@ -26,7 +26,7 @@ Keep semantic IDs stable across moves and renames.
 * llmnav.project: .llmnav/cache/modules/llmnav.project.txt (3 cards)
 * llmnav.registry: .llmnav/cache/modules/llmnav.registry.txt (1 cards)
 * llmnav.rules: .llmnav/cache/modules/llmnav.rules.txt (1 cards)
-* llmnav.search: .llmnav/cache/modules/llmnav.search.txt (4 cards)
+* llmnav.search: .llmnav/cache/modules/llmnav.search.txt (5 cards)
 * llmnav.source: .llmnav/cache/modules/llmnav.source.txt (2 cards)
 * llmnav.spec: .llmnav/cache/modules/llmnav.spec.txt (1 cards)
 * llmnav.structure: .llmnav/cache/modules/llmnav.structure.txt (14 cards)

@@ -117,7 +117,7 @@ test("serves the stable agent tool schema over JSON-RPC", async (context) => {
   const initialized = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} });
   assert.deepEqual(initialized.result, {
     protocolVersion: MCP_PROTOCOL_VERSION,
-    capabilities: { tools: {} },
+    capabilities: { tools: {}, experimental: { llmnav: { toolSchemaVersion: 9 } } },
     serverInfo: { name: MCP_SERVER_NAME, version: PACKAGE_VERSION },
   });
 
@@ -195,7 +195,7 @@ test("executes agent operations over one stdio session in request order", async 
     { jsonrpc: "2.0", method: "notifications/initialized" },
     { jsonrpc: "2.0", id: 2, method: "tools/list" },
     { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "llmnav_query", arguments: { task: "replayed refresh token", top: 3 } } },
-    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "llmnav_show", arguments: { id: "missing.capability" } } },
+    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "llmnav_resolve", arguments: { id: "missing.capability" } } },
     "{ truncated",
     { jsonrpc: "2.0", id: 5, method: "unknown/method" },
   ]);
@@ -214,7 +214,7 @@ test("executes agent operations over one stdio session in request order", async 
   const missing = JSON.parse(responses[3].result.content[0].text);
   assert.equal(responses[3].result.isError, true);
   assert.equal(missing.error.code, "LNVAP404");
-  assert.equal(missing.operation, "show");
+  assert.equal(missing.operation, "resolve");
 });
 
 test("reuses one index snapshot across calls and picks up regenerated indexes", async (context) => {

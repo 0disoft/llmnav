@@ -10,6 +10,7 @@ rel=workflow>llmnav.graph.generate
 stability=architecture
 */
 
+import { checkLiveSources, NavigationRefError, selectedId, selectionRef, validateRef, validNavigationInputs } from "./navigation-ref.js";
 import path from "node:path";
 import { codeMetadataPage, validateMetadataOptions, withoutCodeMetadata } from "./code-metadata.js";
 import { createBoundedSelection } from "./bounded-selection.js";
@@ -18,7 +19,7 @@ import { loadConfig } from "./config.js";
 import { ID_MATCH_POLICY, SEARCH_LIMITS, SEARCH_RANK } from "./policy.js";
 import { resolveRegistryId, loadRegistry } from "./registry.js";
 import { renderCompactCard } from "./generator.js";
-import { assertNoSymlinkTraversal, approximateTokens, compareText, readJsonSafe, readText, sha256, toPosix, truncateToTokenBudget } from "./util.js";
+import { assertNoSymlinkTraversal, approximateTokens, compareText, readText, sha256, stableJson, toPosix, truncateToTokenBudget } from "./util.js";
 import {
   buildInvertedIndex,
   isCompatibleSearchIndex,
@@ -46,7 +47,7 @@ export class SemanticIdLookupError extends Error {
 export async function loadSearchData(root, options = {}) {
   return withGenerationLock(root, async lock => {
     // Prepared resolvers belong to private snapshots, never caller-owned graphs.
-    const { graphResolver, ...data } = await loadSearchDataLocked(root, lock, options);
+    const { graphResolver, config, identity, navigation, ...data } = await loadSearchDataLocked(root, lock, options);
     return data;
   }, options);
 }
@@ -66,7 +67,9 @@ async function loadSearchDataLocked(root, lock, options = {}) {
   }
   const indexText = await readText(indexPath, null, options);
   const index = parsePrimaryIndex(indexText, config.repositoryId);
-  const lexicon = await readJsonSafe(lexiconPath, { version: 1, aliases: {} }, options);
+  const lexiconText = await readText(lexiconPath, null, options);
+  const parsedLexicon = parseOptionalArtifact(lexiconText);
+  const lexicon = parsedLexicon ?? { version: 1, aliases: {} };
   const cacheRelative = toPosix(config.generation.cacheDirectory).replace(/\/+$/u, "");
   const manifestText = await readText(manifestPath, null, options);
   const manifest = parseSearchManifest(manifestText, config.repositoryId, cacheRelative, indexText);
@@ -93,7 +96,12 @@ async function loadSearchDataLocked(root, lock, options = {}) {
   if (!isCompatibleSearchIndex(searchIndex, index.repositoryId) || !manifestMatches) {
     searchIndex = buildInvertedIndex(index).searchIndex;
   }
-  return { index, lexicon, searchIndex, graph, graphResolver };
+  const navigation = manifest?.navigation;
+  const identity = (lexiconText === null || parsedLexicon !== null) &&
+    validNavigationInputs(navigation) && navigation.configHash === sha256(stableJson(config))
+    ? sha256(stableJson([sha256(indexText), navigation, parsedLexicon, graph ? sha256(graphText) : null]))
+    : null;
+  return { index, lexicon, searchIndex, graph, graphResolver, config, identity, navigation };
 }
 
 function parsePrimaryIndex(indexText, repositoryId) {
@@ -150,9 +158,52 @@ function isUsablePrimaryIndex(index, repositoryId) {
 
 export async function queryProject(root, query, options = {}) {
   throwIfAborted(options.signal);
-  const { index, lexicon, searchIndex, graph } = await loadSearchData(root, options);
-  throwIfAborted(options.signal);
-  return detachSearchResults(queryPreparedIndex(index, searchIndex, query, { ...options, lexicon, graph }));
+  return querySnapshot(await loadProjectSnapshot(root, options), query, options);
+}
+
+const sessionSnapshots = new WeakMap();
+
+function querySnapshot(snapshot, query, options) {
+  const { index, lexicon, searchIndex, graph } = snapshot;
+  const hits = detachSearchResults(queryPreparedIndex(index, searchIndex, query, { ...options, lexicon, graph }));
+  for (const hit of hits) hit.ref = snapshot.view ? selectionRef(snapshot, index.repositoryId, hit.id) : null;
+  return hits;
+}
+
+function resolveSelection(snapshot, id) {
+  if (typeof id !== "string" || !id.trim()) throw new NavigationRefError("invalid");
+  const result = resolveSnapshotCard(snapshot, id.trim());
+  if (result.card) return selectionRef(snapshot, snapshot.index.repositoryId, result.card.id);
+  if (result.node) {
+    const [repo, semanticId] = result.node.key.split("/");
+    return selectionRef(snapshot, repo, semanticId);
+  }
+  const state = result.resolvedFrom?.state;
+  if (state === "ambiguous") throw new SemanticIdLookupError("ambiguous", "Ambiguous semantic ID " + id + ".");
+  if (state === "cycle") throw new SemanticIdLookupError("registry_cycle", "Registry cycle for " + id + ".");
+  throw new SemanticIdLookupError("not_found", "Unknown or inactive semantic ID " + id + ".");
+}
+
+export async function resolveProjectRef(root, id, options = {}) {
+  const snapshot = await loadProjectSnapshot(root, options);
+  const ref = resolveSelection(snapshot, id);
+  await checkLiveSources(root, snapshot, options);
+  return ref;
+}
+
+// Capture the session generation before asynchronous reads. Never mix a concurrent refresh into this result.
+export async function queryWithSource(root, query, options, pack) {
+  const snapshot = options.session ? sessionSnapshots.get(options.session) : await loadProjectSnapshot(root, options);
+  if (!snapshot || snapshot.root !== path.resolve(root)) throw new NavigationRefError("unknown");
+  const hits = querySnapshot(snapshot, query, options);
+  return checkLiveSources(root, snapshot, options, (files, check) => pack(hits, files, check));
+}
+
+export async function verifySessionRef(root, session, ref, options) {
+  const snapshot = sessionSnapshots.get(session);
+  if (!snapshot || snapshot.root !== path.resolve(root)) throw new NavigationRefError("unknown");
+  selectedId(snapshot, ref);
+  await checkLiveSources(root, snapshot, options);
 }
 
 export async function createProjectSession(root, options = {}) {
@@ -165,22 +216,21 @@ export async function createProjectSession(root, options = {}) {
     root,
     ...(withPromptBundle ? { promptBundle: snapshot.promptBundle, generationHash: snapshot.generationHash } : {}),
     query(query, options = {}) {
-      return detachSearchResults(queryPreparedIndex(snapshot.index, snapshot.searchIndex, query, {
-        ...options,
-        lexicon: snapshot.lexicon,
-        graph: snapshot.graph,
-      }));
+      return querySnapshot(snapshot, query, options);
     },
-    show(id, options = {}) {
+    resolve(id) {
+      return resolveSelection(snapshot, id);
+    },
+    show(ref, options = {}) {
       throwIfAborted(options.signal);
-      return structuredClone(showSnapshotCard(snapshot, id, options));
+      return structuredClone(showSnapshotCard(snapshot, selectedId(snapshot, ref), options));
     },
     registrySnapshot() {
       // Clone so a read-only consumer cannot mutate the session's snapshot.
       return structuredClone(snapshot.registry);
     },
-    context(id, options = {}) {
-      return buildSnapshotContext(snapshot, id, options);
+    context(ref, options = {}) {
+      return buildSnapshotContext(snapshot, selectedId(snapshot, ref), options);
     },
     async refresh(refreshOptions = {}) {
       const sequence = ++refreshSequence;
@@ -188,6 +238,7 @@ export async function createProjectSession(root, options = {}) {
       throwIfAborted(refreshOptions.signal);
       if (sequence < publishedRefresh) return session;
       snapshot = next;
+      sessionSnapshots.set(session, snapshot);
       if (withPromptBundle) {
         session.promptBundle = next.promptBundle;
         session.generationHash = next.generationHash;
@@ -196,6 +247,7 @@ export async function createProjectSession(root, options = {}) {
       return session;
     },
   };
+  sessionSnapshots.set(session, snapshot);
   return session;
 }
 
@@ -262,10 +314,11 @@ function idCandidatePositions(prepared, normalizedQuery) {
 
 async function loadProjectSnapshot(root, options = {}) {
   return withGenerationLock(root, async (lock) => {
-    const { index, lexicon, searchIndex, graph, graphResolver } = await loadSearchDataLocked(root, lock, options);
+    const data = await loadSearchDataLocked(root, lock, options);
     const registry = await loadRegistry(root, options);
     const prompt = options.withPromptBundle ? await loadPromptPrefixBundleLocked(root, lock) : null;
-    return { index, lexicon, searchIndex, graph, graphResolver,
+    const view = data.identity && !registry.errors.length ? sha256(stableJson([data.identity, registry.records])) : null;
+    return { ...data, view, root: path.resolve(root), cardsById: indexCardLookup(data.index),
       registry, promptBundle: prompt?.bundle, generationHash: prompt?.generationHash };
   }, options);
 }
@@ -589,9 +642,13 @@ function detachSearchResults(results) {
   });
 }
 
-export async function showProjectCard(root, id, options = {}) {
+export async function showProjectCard(root, input, options = {}) {
+  const ref = validateRef(input);
   validateMetadataOptions(options);
-  return showSnapshotCard(await loadProjectSnapshot(root, options), id, options);
+  const snapshot = await loadProjectSnapshot(root, options);
+  const id = selectedId(snapshot, ref);
+  await checkLiveSources(root, snapshot, options);
+  return showSnapshotCard(snapshot, id, options);
 }
 
 function showSnapshotCard(snapshot, id, options = {}) {
@@ -629,8 +686,12 @@ function resolveSnapshotCard(snapshot, id) {
   return { card, node: card ? null : graphResolution.node, resolvedFrom: graphResolution };
 }
 
-export async function buildContext(root, id, options = {}) {
-  return buildSnapshotContext(await loadProjectSnapshot(root, options), id, options);
+export async function buildContext(root, input, options = {}) {
+  const ref = validateRef(input);
+  const snapshot = await loadProjectSnapshot(root, options);
+  const id = selectedId(snapshot, ref);
+  await checkLiveSources(root, snapshot, options);
+  return buildSnapshotContext(snapshot, id, options);
 }
 
 function buildSnapshotContext(snapshot, id, options = {}) {

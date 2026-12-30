@@ -1,3 +1,4 @@
+import { resolveProjectRef } from "../src/search.js";
 import assert from "node:assert/strict";
 import { access, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -213,7 +214,7 @@ test("resolves redirected IDs when building context", async (context) => {
     path.join(root, ".llmnav", "ids.jsonl"),
     '{"id":"auth.session.rotate","state":"active"}\n{"id":"auth.session.renew","state":"redirect","to":"auth.session.rotate"}\n',
   );
-  const result = await buildContext(root, "auth.session.renew", { depth: -5, budget: 1 });
+  const result = await buildContext(root, await resolveProjectRef(root, "auth.session.renew"), { depth: -5, budget: 1 });
   assert.equal(result.id, "auth.session.rotate");
   assert.equal(result.depth, 0);
   assert.equal(result.budget, 128);

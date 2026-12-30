@@ -9,9 +9,7 @@ stability=contract
 
 import { throwIfAborted } from "./abort.js";
 import { createBoundedSelection } from "./bounded-selection.js";
-import { loadConfig } from "./config.js";
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
-import { collectSourceFiles } from "./files.js";
 import { buildLiteralMask } from "./parser.js";
 import { QUERY_SOURCE_LIMITS } from "./policy.js";
 import { assertNoSymlinkTraversal, compareText, normalizeNewlines, readSourceText, relativePosix, sha256 } from "./util.js";
@@ -39,11 +37,9 @@ export function validateQuerySourceOptions(input) {
   }
 }
 
-export async function packQuerySource(root, cards, input, options = {}) {
+export async function packQuerySource(root, cards, input, options, files, check) {
   validateQuerySourceOptions(input);
   throwIfAborted(options.signal);
-  const { config } = await loadConfig(root, options);
-  const files = await collectSourceFiles(root, config, options.paths ?? [], options);
   const terms = [...new Set(input.sourceTerms.map(term => term.trim()))];
   const budget = input.sourceBudget ?? QUERY_SOURCE_LIMITS.default;
   const compareFiles = (a, b) => b.terms - a.terms || compareText(a.path, b.path);
@@ -53,6 +49,7 @@ export async function packQuerySource(root, cards, input, options = {}) {
     throwIfAborted(options.signal);
     await assertNoSymlinkTraversal(root, file);
     const raw = await readSourceText(file, options);
+    check(file, raw);
     const source = normalizeNewlines(raw);
     const matchedTerms = terms.filter(term => source.includes(term));
     if (!matchedTerms.length) return;
@@ -75,6 +72,7 @@ export async function packQuerySource(root, cards, input, options = {}) {
     throwIfAborted(options.signal);
     await assertNoSymlinkTraversal(root, candidate.file);
     const raw = await readSourceText(candidate.file, options), source = normalizeNewlines(raw);
+    check(candidate.file, raw);
     const found = sourceWindows(source, focused, candidate.file, options.signal);
     return { ...candidate, sourceHash: sha256(raw), skippedWindows: found.skippedWindows,
       windows: found.windows.map(window => {
@@ -109,7 +107,7 @@ export async function packQuerySource(root, cards, input, options = {}) {
       truncated: window.clipped || length < source.length });
     remaining -= bytes;
   }
-  return { cards: cards.map(item => ({ id: item.id, role: item.role, location: item.location,
+  return { cards: cards.map(item => ({ id: item.id, ref: item.ref, role: item.role, location: item.location,
     ...(item.card.invariant?.length ? { invariant: item.card.invariant } : {}),
     ...(item.card.rel?.length ? { rel: item.card.rel } : {}) })),
   excerpts, sourceBytes: budget - remaining, sourceBudget: budget, matchedFiles: counts[0] + counts[1],

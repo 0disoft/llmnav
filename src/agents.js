@@ -19,7 +19,9 @@ export const AGENT_PROTOCOL = `## LLMNav code navigation
 ${START}
 For a known file or exact identifier, start with one bounded source read or targeted text search. Skip semantic navigation when it would only repeat that lookup.
 
-For unclear locations or responsibilities, start with \`npm exec -- llmnav query "<task>" --top 3\`. Use \`npm exec -- llmnav show <id>\` only for missing contract detail, and \`npm exec -- llmnav context <id> --depth 1 --budget 2500\` only for related policy, workflow, fallback, migration, or test contracts.
+For unclear locations or responsibilities, start with \`npm exec -- llmnav query "<task>" --top 3\`. Use \`npm exec -- llmnav show <repo/id> --view <view>\` only for missing contract detail, and \`npm exec -- llmnav context <repo/id> --view <view> --depth 1 --budget 2500\` only for related policy, workflow, fallback, migration, or test contracts.
+
+Copy the selected repository, ID and view from query. For a known ID use llmnav resolve to select the current implementation explicitly. Stop on stale or unknown references and review the change before selecting again.
 
 When the host supports structured tools, load the provider-neutral definitions from \`npm exec -- llmnav tools --json\`. Keep the repository root bound by the host rather than accepting it from model-generated tool input.
 

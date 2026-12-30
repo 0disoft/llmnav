@@ -1,5 +1,30 @@
 # Gradual migration
 
+## 1.0.0-alpha.1 selection preview
+
+The local preview enforces the proposed 1.0 lookup contract. Keep production hosts on the supported 0.x line until replacement calls have shipped there and both compatibility windows have elapsed (one subsequent minor release and 90 days). Do not promote this preview to latest. See [compatibility](compatibility.md) for the additional release gates.
+
+1. Save your dependency lock, host wrapper, tool definitions, managed instructions and any uncommitted edits. Test in a separate checkout. Keep the existing `llmnav/1` cards, ID registry, order, config and schema 1 primary index contract.
+2. Install the preview package and its matching host together. Run `llmnav migrate --check` and inspect generated changes. Run `llmnav migrate --write` after validation. Refresh only the instruction adapters used by the project. Review managed blocks and run `llmnav doctor`. Cache migration cannot rewrite external consumers.
+3. Find old show/context calls in scripts, editor tasks, session wrappers, tool transcripts and prompt templates. Keep the ref returned by the selected query hit. When only an old ID survives, treat the previous choice as unverified. Review the current candidate with `resolve` before making a new selection.
+4. Check schema 9 through `llmnav tools --json` or the MCP initialize capability `experimental.llmnav.toolSchemaVersion`. Check the required ref property on both tools. Reject a missing or incompatible version in the host. Standard MCP clients that omit this optional extension still receive strict input validation. The MCP protocol and operation response versions are unchanged.
+5. Try an unchanged selection, then edit its source and confirm that follow-up fails. Rebuild the generated evidence, review what changed and explicitly select again. Never refresh a view inside a retry loop.
+
+| Consumer | 0.x | Preview |
+| --- | --- | --- |
+| CLI | `show <id>`, `context <id>` | Copy `<repo/id> --view <view>` from query or `resolve <id>` into either command. |
+| ESM | `showProjectCard(root, id)`, `buildContext(root, id)` | Pass the selected hit's ref instead of id. For an intentional current lookup use `await resolveProjectRef(root, id)`. |
+| Session | `session.show(id)`, `session.context(id)` | Keep the ref from session.query or session.resolve. Pass that exact object to show/context even after refresh. |
+| Agent | `{id}` | Use `{ref}` with llmnav_show and llmnav_context. Only llmnav_resolve accepts a bare semantic ID for explicit selection. |
+
+A ref contains repo, id and an opaque view bound to the selection. Views depend on the primary index, effective graph, configuration, lexical aliases, lifecycle records, imported graph inputs and generated source inventory. They contain no wall clock or absolute checkout path. The same content can reproduce the same view. Deleting and recreating byte-identical files cannot be distinguished from leaving them untouched. A view grants no authority. External nodes describe the imported graph only.
+
+A plain query searches the generated snapshot and may yield a null ref when evidence is unavailable. Pure index queries return unbound candidates. Synchronous sessions read their pinned snapshot until refresh. Async show/context, resolve and source-backed queries compare live inputs against the selected inventory. This conservative check reads the entire configured source set and may reject unrelated edits. It is not an atomic guard on a later editor write. Source-backed queries discard all windows on mismatch. Missing evidence requires regeneration. Changed content requires a review. CLI exit codes are 2 for invalid arguments and 1 for unsuccessful lookups. Agent codes are LNVAP002 for invalid input, LNVAP412 for stale selection and LNVAP428 for unverifiable evidence.
+
+### Rollback
+
+Stop the preview server and restore the old package, host, tool definitions, lock and managed instructions together. Keep preview refs separate from old ID-only records. Regenerate the cache using the restored version with `llmnav generate --full`, run `llmnav doctor`, and verify a known query. Restore a saved worktree if necessary. Do not edit generated schema versions by hand.
+
 ## Upgrade to 0.7
 
 No source-card migration is required. Keep every `llmnav/1` comment and the existing `.llmnav/cache/index.json` consumer contract.

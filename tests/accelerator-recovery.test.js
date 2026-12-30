@@ -66,7 +66,7 @@ test("query and session rebuild structurally valid search weights that fail mani
   assert.deepEqual(session.query("refresh token"), expected);
   assert.equal(await readFile(searchPath, "utf8"), corrupted);
   await rm(path.join(root, ".llmnav", "cache", "manifest.json"));
-  assert.deepEqual(await queryProject(root, "refresh token"), expected);
+  assert.deepEqual(await queryProject(root, "refresh token"), expected.map(hit => ({ ...hit, ref: null })));
 });
 
 test("generation discards corrupt search weights before reusing unchanged documents", async (context) => {

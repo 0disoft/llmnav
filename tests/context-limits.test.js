@@ -1,3 +1,4 @@
+import { resolveProjectRef } from "../src/search.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -25,19 +26,19 @@ test("root-only context and show defer graph adjacency until expansion, then reu
   };
   try {
     const session = await createProjectSession(root);
-    assert.equal(session.show("route.part0").card.id, "route.part0");
+    assert.equal(session.show(session.resolve("route.part0")).card.id, "route.part0");
     for (const options of [{ depth: 8, maxEdges: 0 }, { depth: 0, maxEdges: 24 }]) {
-      const direct = await buildContext(root, "route.part0", options);
+      const direct = await buildContext(root, await resolveProjectRef(root, "route.part0"), options);
       assert.deepEqual(direct.included, ["route.part0"]);
       assert.deepEqual(direct.includedEdges, []);
-      assert.deepEqual(session.context("route.part0", options), direct);
+      assert.deepEqual(session.context(session.resolve("route.part0"), options), direct);
     }
     const rootOnlySortedEdges = sortedEdges;
-    const expanded = session.context("route.part0", { maxEdges: 1 });
+    const expanded = session.context(session.resolve("route.part0"), { maxEdges: 1 });
     assert.ok(expanded.included.length > 1);
     assert.equal(expanded.includedEdges.length, 1);
     const afterFirstExpansion = sortedEdges;
-    assert.deepEqual(session.context("route.part0", { maxEdges: 1 }), expanded);
+    assert.deepEqual(session.context(session.resolve("route.part0"), { maxEdges: 1 }), expanded);
     session.query("route.part0");
     context.diagnostic(JSON.stringify({ edges: graph.edges.length, rootOnlySortedEdges,
       firstExpansionSortedEdges: afterFirstExpansion - rootOnlySortedEdges,

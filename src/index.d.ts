@@ -251,12 +251,28 @@ export interface SearchResult {
   card: IndexedCard;
 }
 
+export interface NavigationRef {
+  readonly repo: string;
+  readonly id: string;
+  readonly view: string;
+}
+export class NavigationRefError extends Error {
+  constructor(reason: "invalid" | "unknown" | "stale");
+  readonly reason: "invalid" | "unknown" | "stale";
+  readonly exitCode: 1 | 2;
+}
+export interface ProjectSearchResult extends SearchResult {
+  ref: NavigationRef | null;
+}
+export function resolveProjectRef(root: string, id: string, options?: GenerationLockOptions): Promise<NavigationRef>;
+
 export interface ProjectSession {
   root: string;
-  query(query: string, options?: { top?: number; metrics?: SearchMetrics; signal?: AbortSignalLike }): SearchResult[];
-  show(id: string, options?: ShowOptions): ShowResult;
+  query(query: string, options?: { top?: number; metrics?: SearchMetrics; signal?: AbortSignalLike }): ProjectSearchResult[];
+  resolve(id: string): NavigationRef;
+  show(ref: NavigationRef, options?: ShowOptions): ShowResult;
   registrySnapshot(): Registry;
-  context(id: string, options?: GenerationLockOptions & { depth?: number; budget?: number; maxEdges?: number }): { id: string; depth: number; budget: number; maxEdges: number; included: string[]; includedEdges: string[]; text: string };
+  context(ref: NavigationRef, options?: GenerationLockOptions & { depth?: number; budget?: number; maxEdges?: number }): { id: string; depth: number; budget: number; maxEdges: number; included: string[]; includedEdges: string[]; text: string };
   refresh(options?: GenerationLockOptions): Promise<ProjectSession>;
 }
 
@@ -330,8 +346,8 @@ export interface LlmnavConfig {
 }
 
 export interface AgentToolDefinition {
-  schemaVersion: 8;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover";
+  schemaVersion: 9;
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover";
   description: string;
   inputSchema: {
     type: "object";
@@ -343,10 +359,10 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
-  error: { code: string; message: string } | null;
+  error: { code: string; message: string; data?: unknown } | null;
 }
 
 export interface PromptPrefixPartition {
@@ -814,7 +830,7 @@ export const AUDIT_PRIORITIES: readonly AuditPriority[];
 export const AUDIT_SCHEMA_VERSION: 1;
 export const FILE_EXPLANATION_SCHEMA_VERSION: 1;
 export const AGENT_OPERATION_SCHEMA_VERSION: 1;
-export const AGENT_TOOL_SCHEMA_VERSION: 8;
+export const AGENT_TOOL_SCHEMA_VERSION: 9;
 export const BOUNDARY_KINDS: readonly DetectedBoundary["kind"][];
 export const GRAPH_INPUT_SCHEMA_VERSION: 2;
 export const MIGRATION_REPORT_SCHEMA_VERSION: 1;
@@ -929,7 +945,7 @@ export function mergeActiveIds(registry: Registry, ids: string[]): { records: Re
 export function renderRegistryRecords(records: RegistryRecord[]): string;
 export function loadRegistry(root: string, options?: ReadOptions): Promise<Registry>;
 export function resolveRegistryId(registry: Registry, id: string): { id: string; state: string; [key: string]: unknown };
-export function buildContext(root: string, id: string, options?: GenerationLockOptions & { depth?: number; budget?: number; maxEdges?: number }): Promise<{ id: string; depth: number; budget: number; maxEdges: number; included: string[]; includedEdges: string[]; text: string }>;
+export function buildContext(root: string, ref: NavigationRef, options?: GenerationLockOptions & { depth?: number; budget?: number; maxEdges?: number }): Promise<{ id: string; depth: number; budget: number; maxEdges: number; included: string[]; includedEdges: string[]; text: string }>;
 export function createProjectSession(root: string, options: GenerationLockOptions & { withPromptBundle: true }): Promise<ProjectSessionWithPromptBundle>;
 export function createProjectSession(root: string, options?: GenerationLockOptions & { withPromptBundle?: false }): Promise<ProjectSession>;
 export function loadSearchData(root: string, options?: GenerationLockOptions): Promise<{ index: LlmnavIndex; searchIndex: LlmnavSearchIndex; lexicon: { version?: number; aliases: Record<string, string | string[]> }; graph: RepositoryGraph | null }>;
@@ -937,7 +953,7 @@ export function queryIndex(index: LlmnavIndex, query: string, options?: { signal
 /** Borrows index cards and locations; metrics is an intentional output object. */
 export function queryPreparedIndex(index: LlmnavIndex, searchIndex: LlmnavSearchIndex, query: string, options?: { top?: number; lexicon?: { aliases: Record<string, string | string[]> }; metrics?: SearchMetrics; graph?: RepositoryGraph | null; signal?: AbortSignalLike }): SearchResult[];
 export function queryIndexLegacy(index: LlmnavIndex, query: string, options?: { top?: number; lexicon?: { aliases: Record<string, string | string[]> } }): SearchResult[];
-export function queryProject(root: string, query: string, options?: GenerationLockOptions & { top?: number }): Promise<SearchResult[]>;
+export function queryProject(root: string, query: string, options?: GenerationLockOptions & { top?: number }): Promise<ProjectSearchResult[]>;
 export interface ShowOptions extends GenerationLockOptions {
   /** History is queried separately through getFileHistory, preserving synchronous session show. */
   metadata?: boolean;
@@ -963,7 +979,7 @@ export interface ShowResult {
   resolvedFrom: unknown;
   metadata?: CodeMetadataPage;
 }
-export function showProjectCard(root: string, id: string, options?: ShowOptions): Promise<ShowResult>;
+export function showProjectCard(root: string, ref: NavigationRef, options?: ShowOptions): Promise<ShowResult>;
 export function tokenize(value: string): string[];
 export function normalizeSearchText(value: string): string;
 export function commitGeneratedCache(root: string, cacheDirectory: string, artifacts: Map<string, string>, options?: Record<string, unknown>): Promise<TransactionResult>;

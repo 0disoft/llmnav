@@ -106,8 +106,8 @@ if (PACKAGE_VERSION !== ${JSON.stringify(installedPackage.version)} || SEARCH_IN
 const host = await createLlmnavHost(process.cwd());
 const result = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 const explanation = await host.execute({ name: "llmnav_explain", input: { file: "src/rotate.ts" } });
-const shown = await host.execute({ name: "llmnav_show", input: { id: "auth.session.rotate" } });
-const context = await host.execute({ name: "llmnav_context", input: { id: "auth.session.rotate", maxEdges: 0 } });
+const shown = await host.execute({ name: "llmnav_show", input: { ref: result.data[0].ref } });
+const context = await host.execute({ name: "llmnav_context", input: { ref: result.data[0].ref, maxEdges: 0 } });
 await host.refresh();
 const refreshed = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 if (!result.ok || result.data[0]?.id !== "auth.session.rotate" || !explanation.ok || explanation.data.status !== "candidate" || !shown.ok || shown.data.card?.id !== "auth.session.rotate" || !context.ok || context.data.included.length !== 1 || !refreshed.ok || refreshed.data[0]?.id !== "auth.session.rotate") process.exit(1);`,

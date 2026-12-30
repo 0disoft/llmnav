@@ -113,6 +113,7 @@ export {
   parseLlmnavBlocks,
 } from "./parser.js";
 export { scanProject } from "./project.js";
+export { NavigationRefError } from "./navigation-ref.js";
 export { ensureActiveIds, loadRegistry, mergeActiveIds, renderRegistryRecords, resolveRegistryId } from "./registry.js";
 export {
   buildContext,
@@ -122,6 +123,7 @@ export {
   queryIndexLegacy,
   queryPreparedIndex,
   queryProject,
+  resolveProjectRef,
   showProjectCard,
   tokenize,
 } from "./search.js";

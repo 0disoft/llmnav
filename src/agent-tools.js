@@ -10,7 +10,7 @@ stability=contract
 
 import { AUDIT_LIMITS, DISCOVERY_SOURCE_LIMITS, METADATA_LIMITS, QUERY_SOURCE_LIMITS, SEARCH_LIMITS } from "./policy.js";
 
-export const AGENT_TOOL_SCHEMA_VERSION = 8;
+export const AGENT_TOOL_SCHEMA_VERSION = 9;
 
 // Duplicated from AUDIT_PRIORITIES on purpose: importing the audit module would load
 // repository execution code into the definition-only surface. A contract test keeps them equal.
@@ -32,20 +32,23 @@ const DEFINITIONS = [
     sourceTerms: { type: "array", description: "1..8 case-sensitive literal identifiers or flags to find across source files; no regular expressions. Used with includeSource.", minItems: 1, maxItems: 8, items: { type: "string", minLength: 1, maxLength: 128 } },
     sourceBudget: querySourceBudgetProperty(),
   }, ["task"]),
-  tool("llmnav_show", "Resolve one local or qualified workspace semantic ID.", {
-    id: stringProperty("Semantic ID or repository-qualified semantic ID."),
+  tool("llmnav_resolve", "Explicitly select the current reference for a known ID. Never renew stale refs automatically.", {
+    id: stringProperty("Local or repository-qualified semantic ID."),
+  }, ["id"]),
+  tool("llmnav_show", "Inspect the exact reference selected by query or resolve.", {
+    ref: referenceProperty(),
     metadata: { type: "boolean", description: "Include bounded declaration metadata with its type origins and available precision.", default: false },
     members: { type: "boolean", description: "Page direct members instead of the declaration; requires metadata.", default: false },
     top: integerProperty("Metadata page size.", METADATA_LIMITS.top.minimum, METADATA_LIMITS.top.maximum, METADATA_LIMITS.top.default),
     offset: integerProperty("Metadata page offset.", 0, Number.MAX_SAFE_INTEGER, 0),
     metadataBudget: integerProperty("UTF-8 JSON bytes in the metadata page; excludes the existing show result.", METADATA_LIMITS.bytes.minimum, METADATA_LIMITS.bytes.maximum, METADATA_LIMITS.bytes.default),
-  }, ["id"]),
+  }, ["ref"]),
   tool("llmnav_context", "Build bounded semantic and graph context around one ID.", {
-    id: stringProperty("Semantic ID or repository-qualified semantic ID."),
+    ref: referenceProperty(),
     depth: integerProperty("Maximum graph traversal depth.", SEARCH_LIMITS.depth.minimum, SEARCH_LIMITS.depth.maximum, SEARCH_LIMITS.depth.default),
     budget: integerProperty("Approximate token budget.", SEARCH_LIMITS.budget.minimum, SEARCH_LIMITS.budget.maximum, SEARCH_LIMITS.budget.default),
     maxEdges: integerProperty("Maximum graph edges to inspect and pack.", SEARCH_LIMITS.maxEdges.minimum, SEARCH_LIMITS.maxEdges.maximum, SEARCH_LIMITS.maxEdges.default),
-  }, ["id"]),
+  }, ["ref"]),
   tool("llmnav_check", "Validate semantic cards and configured graph inputs without mutation.", {
     paths: {
       type: "array",
@@ -84,6 +87,17 @@ function tool(name, description, properties, required = []) {
       additionalProperties: false,
       properties,
       required,
+    },
+  };
+}
+
+function referenceProperty() {
+  return {
+    type: "object", additionalProperties: false, required: ["repo", "id", "view"],
+    properties: {
+      repo: stringProperty("Repository from the selected ref."),
+      id: stringProperty("Unqualified ID from the selected ref."),
+      view: { type: "string", pattern: "^[a-f0-9]{64}$", description: "Opaque view from the same ref." },
     },
   };
 }

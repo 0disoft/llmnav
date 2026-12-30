@@ -348,7 +348,7 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "a18aa849695b84d06f88af6c4bd3f2105dcbccfc32f9254c609612b4397cb9de",
+        "body": "7c3a4b7497e4f42d031fb0598ad310b640e82cf3eae49adcce9bb117f022c11d",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
         "structure": "3053c2bc1f7f90fbd706cec759bbf0a1aa2ac261ef4902263d23ea5d4e88b01d"
       },
@@ -393,9 +393,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "fcb7ba60b90d9998c93fdc5d56de5a7694dcddc62d483756229da4be920db19a",
+        "body": "b3caa84896b3ef1777545b40a03a45eac90b3aa88e9af4ed5970415b88a537c3",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "c47d2424b523b517bca23b76cdfc86f6ded00661f3b033aabf4966df587f4a62"
+        "structure": "3c921aae3580be2b34e7bee9c73fd0ad8b758b8fb74277a79fb2439588563715"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -416,6 +416,7 @@
         "./initializer.js",
         "./mcp.js",
         "./migration.js",
+        "./navigation-ref.js",
         "./policy.js",
         "./project.js",
         "./prompt-bundle.js",
@@ -516,9 +517,9 @@
         "agent search decisions"
       ],
       "hashes": {
-        "body": "4fb916facbcb4fb8aa2669546c1edfdf7e36d15a611dd70a31fdedd4a1fe8701",
+        "body": "63a486d6ade84f1d9b58f79ef69b62383c5bf5405361d401bcd36f58de5d0ca8",
         "semantic": "7052622c9732ab29e37c3ab87f848188e931f601684e811e7bb8adef31fbfe85",
-        "structure": "aa3268053c71247ce97d79c75afc0dcdd2c67104a70f35b1691e7e003012be63"
+        "structure": "f53d78ed9683c6119f09a833ed08b61c414f523430291ce471d9d2aca09ba7d1"
       },
       "id": "llmnav.index.generate",
       "imports": [
@@ -534,6 +535,7 @@
         "./graph.js",
         "./incremental.js",
         "./inverted-index.js",
+        "./navigation-ref.js",
         "./parser.js",
         "./project.js",
         "./prompt-bundle.js",
@@ -692,9 +694,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "5be7fee82c28b742d57c18f35ca913f26ea3bee8c07d30124cbfc23fe0fa76c0",
+        "body": "c0c06e7bf67c89f25bc840af8dd0776c6239cd6e8cbccbdfef95eea922d072a4",
         "semantic": "945f325a2ad2abfa71212b02dd952c071d47ed6d3848a16d247afd48dbe5ced6",
-        "structure": "87b476ce795698e809b291f0ea6b6131a38609868458cf6c3dc73a3538b5435a"
+        "structure": "7c503e1c00170df9ab2823cb53bad0659e110dcd8c93b069b8e7d45af71f2500"
       },
       "id": "llmnav.search.query",
       "imports": [
@@ -705,6 +707,7 @@
         "./generator.js",
         "./graph.js",
         "./inverted-index.js",
+        "./navigation-ref.js",
         "./policy.js",
         "./prompt-bundle.js",
         "./registry.js",
@@ -1336,9 +1339,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "929f84421e2d5bac1bcdc1497cef2853f17283a6bd8377fb3a4c5585710864ee",
+        "body": "ae2ffbf35f91dc750c6c1fe10689244220695d9a89626142c709a1a705bad389",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "adf117e971f60f7f802c894b687e2b4a222ca4a0d200519645a6ade6377bc004"
+        "structure": "8cff3cc9924116046c4becb3c105d418b5d16115b0c9dae9156ac32c1bb48416"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
@@ -1350,6 +1353,7 @@
         "./errors.js",
         "./git-history.js",
         "./graph-input.js",
+        "./navigation-ref.js",
         "./policy.js",
         "./project.js",
         "./query-source.js",
@@ -1452,7 +1456,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "8a3d208ce9db5f8e6219ac3336604832b1ea79d22a98917d8c85ef688dad637f",
+        "body": "cd61df3288c9838589e9794576134a52ba7eb8176138c74e5f401e0e67be66b7",
         "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1648,9 +1652,9 @@
         "package publication"
       ],
       "hashes": {
-        "body": "2fe554a09f5ab2794d871d5b26e66ca6a10e5135ec3ff5581999b6a754dfc62e",
+        "body": "3353b00e34532246fa401552088bcdf3f400b0dfe07d6959720a6e9cfa409e13",
         "semantic": "79dcec1cffe55f939095de489e1c4344383086fa5614b85991f7345f2a60ec90",
-        "structure": "ca6bdbb82ad1878125db365ecccbcf94cb604e09ec1817d24fb010c119bb078f"
+        "structure": "f0d3671b4cc09ef9c8e97adbde9cb990a952360705ebc7983fcc30a80215bfe9"
       },
       "id": "llmnav.diagnostics.doctor",
       "imports": [
@@ -1659,6 +1663,7 @@
         "./generator.js",
         "./incremental.js",
         "./inverted-index.js",
+        "./navigation-ref.js",
         "./transaction.js",
         "./util.js",
         "node:path"
@@ -1915,7 +1920,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "749f29ec95e00669ed284f56d3d910a2907ff29d2dc8d293dbb52b68ed3278ab",
+        "body": "efe75b5d89fc2b93897edbdd2735d74e3ca316270312d05a4a0cb25ece61e6ec",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -1963,7 +1968,7 @@
         "model-selected repository roots"
       ],
       "hashes": {
-        "body": "a36750af838111cb0b7d1506397d54d67a76a0f79356016a0c1d519fa783c913",
+        "body": "4dae7784fb585f6d5cdab03456f893b4bbe0e419c95941317673338a4d084a5a",
         "semantic": "7ddc913aae938e8dcdeba2e7c1ba7a102fe88af9a4790c863b5fa8c24b3c9c13",
         "structure": "926240ed9207ce8468e7dd278266c6a22790c021a1ac96ac9aff4bd61e41855a"
       },
@@ -2124,9 +2129,9 @@
         "semantic ID reassignment"
       ],
       "hashes": {
-        "body": "b241fa28810430267b31aa5da3736b2e26a2202ffbe8a8e8dc56cb895e9d4d5a",
+        "body": "3a0bda087ef7159a17628f8f2ac2f2df35aab5f6620efcf74bc0275294fcf80c",
         "semantic": "494a51c075eee00a0da948bbc268d3ca4af5485d1a6739fd415fec556ed2af82",
-        "structure": "20c8daf1062273ed75b053239acac7d96b4e72435bb96b33ab55d21e8bfe7f81"
+        "structure": "a618db70b2328990323ab5a315fe5c25f3a35d8152cf538c15c102bdd854de40"
       },
       "id": "llmnav.project.migrate",
       "imports": [
@@ -2135,6 +2140,7 @@
         "./graph.js",
         "./incremental.js",
         "./inverted-index.js",
+        "./navigation-ref.js",
         "./prompt-bundle.js",
         "./search-shards.js",
         "./transaction.js",
@@ -2239,7 +2245,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "d210ac351f0ac2ce2bdc29ddb0e1f30200d6908bec0d04c261d0bfc5620c40af",
+        "body": "54b90f7b9ddb91c6f25e49465618b860addc8f07e686f07672ee4ac562f66dcf",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -3314,7 +3320,7 @@
         "semantic card validation"
       ],
       "hashes": {
-        "body": "730ed559612502a78cc73aeb725b24078765da6a3d7f443b289b30359e8a94ed",
+        "body": "010282fe740a17c7c314b801adb10325bed12dce30683364d3424ac4b0c7dc16",
         "semantic": "2b513593cd6c5f3deafb6ea660f99d3933b6a3a35e9d0f8d7446486a9fd1ce70",
         "structure": "0205385d879d0aab840627217d31d627d16221d2865f33b8e6c36e0c08b732b7"
       },
@@ -3531,7 +3537,7 @@
         "dependency installation"
       ],
       "hashes": {
-        "body": "c34f38bd529abf0d29960dc45f40d557b7dbea0b4ba4c1c8e6b4e7b1ca121923",
+        "body": "858016f77c8a6cee33b308ae962171e6a936afb71e2eff6e88be4b15266d858d",
         "semantic": "0fe4c1cfbaaa4e474b8bf58de01f9a83b62552a79ca9b3b8cd57baf9a800badd",
         "structure": "51fefbbcc3a3e68152162d0d7e116a4cd5f5285de890c0374d6c5df8139adeb4"
       },
@@ -3846,17 +3852,15 @@
         "semantic contract inference"
       ],
       "hashes": {
-        "body": "9aea6e7c3a1d6013310eb4627ba0ee78338e1854ed33d4dce4adcca0d68e1d3b",
+        "body": "aa8cb6f982d6625eb92046e0c436301832ee92584bd52bec867842231bed1a65",
         "semantic": "8917e58eb39a2c558697a98ddfe7201dc5d5b557649ceae741cb7b1a60608907",
-        "structure": "715bfb70efe40773f5eef38d85c9ed70c8dc9a7d1a01ad0e8a89baaf8b2ef532"
+        "structure": "fe67a116e2cf8eae20a21e8813140eff59b0b1dd066ae6e14be8e004d7732313"
       },
       "id": "llmnav.search.source-pack",
       "imports": [
         "./abort.js",
         "./bounded-selection.js",
         "./concurrency.js",
-        "./config.js",
-        "./files.js",
         "./parser.js",
         "./policy.js",
         "./util.js"
@@ -3885,11 +3889,64 @@
       "role": "Pack live literal source matches beside compact semantic boundaries for a coding task.",
       "scope": "module",
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "search ranking",
+        "repository authorization"
+      ],
+      "hashes": {
+        "body": "a6aae70d86db9b19419f142bd4fcd09f0254cf4eb2c84468c3d385939ac71f40",
+        "semantic": "b989217706a276044645daa8f0dc7ee33abdf8f7490ed461291b6437a4c6cab0",
+        "structure": "7e1f7130a523e6707dbf40bf1f3e72d7bc7a34ab89c5ea6c99598b0b768ad84a"
+      },
+      "id": "llmnav.search.reference",
+      "imports": [
+        "./abort.js",
+        "./concurrency.js",
+        "./files.js",
+        "./graph-input.js",
+        "./spec.js",
+        "./util.js"
+      ],
+      "invariant": [
+        "An unverifiable selection never silently resolves against the latest implementation."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/navigation-ref.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "navigation references",
+        "snapshot identity",
+        "live evidence verification"
+      ],
+      "rel": [
+        "workflow>llmnav.search.query"
+      ],
+      "role": "Bind follow-up navigation to the selected repository snapshot and verify live source evidence.",
+      "scope": "module",
+      "search": [
+        "stale navigation reference",
+        "selection view",
+        "snapshot identity"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "78eb9e35ab5fc614034282a4aa2462afaad778d46100dccfca67c0fbeb1d0c46"
+      "sha256": "3a63c8fea5c62195a97985c8fce5f78eac84700a6e20e914f961d8f620dade70"
     },
     "exportedApi": {
       "count": 5,
@@ -3897,9 +3954,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@0.20.11",
+  "generatedBy": "llmnav@1.0.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "0076cda0377df0768bdf773de90ec2ddff710d503edcab22402efc8114dd1428",
+  "sourceHash": "a8fdcf28493b5aa65cc037ea8d9eb1f5ea0dc75ead3cf019e330245b11bdb9b6",
   "specVersion": "1"
 }

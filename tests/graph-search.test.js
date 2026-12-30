@@ -1,3 +1,4 @@
+import { resolveProjectRef } from "../src/search.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -174,12 +175,12 @@ test("sessions sort graph edges once per snapshot and refresh neighbor results",
     assert.deepEqual(session.query("auth.session.rotate"), first);
     first[0].card.id = "caller.modified";
     first[0].card.rel.length = 0;
-    session.show("auth.session.rotate").card.id = "caller.modified.again";
+    session.show(session.resolve("auth.session.rotate")).card.id = "caller.modified.again";
     assert.equal(session.query("auth.session.rotate")[0].id, "auth.session.rotate");
-    assert.equal(session.show("auth.session.rotate").card.id, "auth.session.rotate");
-    assert.equal(session.show(`${repositoryId}/auth.session.rotate`).card.id, "auth.session.rotate");
-    assert.deepEqual(session.context("auth.session.rotate", { maxEdges: 1 }).included, ["auth.session.rotate", "auth.session.revoke"]);
-    session.context("auth.session.rotate", { maxEdges: 1 });
+    assert.equal(session.show(session.resolve("auth.session.rotate")).card.id, "auth.session.rotate");
+    assert.equal(session.show(session.resolve(`${repositoryId}/auth.session.rotate`)).card.id, "auth.session.rotate");
+    assert.deepEqual(session.context(session.resolve("auth.session.rotate"), { maxEdges: 1 }).included, ["auth.session.rotate", "auth.session.revoke"]);
+    session.context(session.resolve("auth.session.rotate"), { maxEdges: 1 });
     assert.equal(graphSorts, 1);
     assert.equal(graphValidations, initialValidations, "show and context must reuse snapshot validation");
   } finally {
@@ -195,9 +196,9 @@ test("sessions sort graph edges once per snapshot and refresh neighbor results",
   }
   await writeFile(sourcePath, source.replace("rel=workflow>auth.session.revoke", "rel=workflow>auth.session.verify"));
   assert.equal((await generateProject(root)).ok, true);
-  assert.deepEqual(session.context("auth.session.rotate", { maxEdges: 1 }).included, ["auth.session.rotate", "auth.session.revoke"]);
+  assert.deepEqual(session.context(session.resolve("auth.session.rotate"), { maxEdges: 1 }).included, ["auth.session.rotate", "auth.session.revoke"]);
   await session.refresh();
-  assert.deepEqual(session.context("auth.session.rotate", { maxEdges: 1 }).included, ["auth.session.rotate", "auth.session.verify"]);
+  assert.deepEqual(session.context(session.resolve("auth.session.rotate"), { maxEdges: 1 }).included, ["auth.session.rotate", "auth.session.verify"]);
 });
 
 test("packs graph neighbors and edge evidence within explicit bounds", async (context) => {
@@ -222,15 +223,15 @@ test("packs graph neighbors and edge evidence within explicit bounds", async (co
   const generated = await generateProject(root);
   assert.equal(generated.ok, true);
 
-  const packed = await buildContext(root, "auth.session.rotate", { depth: 1, budget: 2500, maxEdges: 1 });
+  const packed = await buildContext(root, await resolveProjectRef(root, "auth.session.rotate"), { depth: 1, budget: 2500, maxEdges: 1 });
   assert.deepEqual(packed.included, ["auth.session.rotate", "auth.session.revoke"]);
   assert.equal(packed.includedEdges.length, 1);
   assert.match(packed.text, /graph graph-context\/auth\.session\.rotate -\[calls confidence=0\.90 provenance=generated-index\]-> graph-context\/auth\.session\.revoke/u);
 
-  const external = await showProjectCard(root, "external.capability");
+  const external = await showProjectCard(root, await resolveProjectRef(root, "external.capability"));
   assert.equal(external.card, null);
   assert.equal(external.node.key, "other/external.capability");
-  const externalContext = await buildContext(root, "other/external.capability", { depth: 0, budget: 500, maxEdges: 0 });
+  const externalContext = await buildContext(root, await resolveProjectRef(root, "other/external.capability"), { depth: 0, budget: 500, maxEdges: 0 });
   assert.deepEqual(externalContext.included, ["other/external.capability"]);
   assert.match(externalContext.text, /def externalCapability src\/external\.ts:7 kind=function/u);
 });
@@ -270,10 +271,10 @@ test("legacy context respects edge limits when the graph is missing or malformed
   for (const malformed of [false, true]) {
     if (malformed) await writeFile(graphPath, "{");
     else await rm(graphPath);
-    assert.deepEqual((await buildContext(root, "auth.session.rotate", { depth: 8, maxEdges: 0 })).included, ["auth.session.rotate"]);
-    assert.equal((await buildContext(root, "auth.session.rotate", { depth: 8, maxEdges: 1 })).included.length, 2);
-    assert.deepEqual((await buildContext(root, "auth.session.revoke", { depth: 8, maxEdges: 0 })).included, ["auth.session.revoke"]);
-    assert.equal((await buildContext(root, "auth.session.revoke", { depth: 8, maxEdges: 1 })).included.length, 2);
+    assert.deepEqual((await buildContext(root, await resolveProjectRef(root, "auth.session.rotate"), { depth: 8, maxEdges: 0 })).included, ["auth.session.rotate"]);
+    assert.equal((await buildContext(root, await resolveProjectRef(root, "auth.session.rotate"), { depth: 8, maxEdges: 1 })).included.length, 2);
+    assert.deepEqual((await buildContext(root, await resolveProjectRef(root, "auth.session.revoke"), { depth: 8, maxEdges: 0 })).included, ["auth.session.revoke"]);
+    assert.equal((await buildContext(root, await resolveProjectRef(root, "auth.session.revoke"), { depth: 8, maxEdges: 1 })).included.length, 2);
   }
 });
 
@@ -301,11 +302,11 @@ test("hash-matched graphs with invalid nodes fall back without breaking navigati
     await writeFile(graphPath, graphText);
     await writeFile(manifestPath, manifestText);
     assert.equal((await loadSearchData(root)).graph, null);
-    assert.deepEqual(await queryProject(root, "rotate"), expected);
+    assert.deepEqual((await queryProject(root, "rotate")).map(({ ref, ...hit }) => hit), expected);
     const session = await createProjectSession(root);
-    assert.deepEqual(session.query("rotate"), expected);
-    assert.equal(session.show("auth.session.rotate").card.id, "auth.session.rotate");
-    const packed = session.context("auth.session.rotate", { depth: 1, maxEdges: 1 });
+    assert.deepEqual((session.query("rotate")).map(({ ref, ...hit }) => hit), expected);
+    assert.equal(session.show(session.resolve("auth.session.rotate")).card.id, "auth.session.rotate");
+    const packed = session.context(session.resolve("auth.session.rotate"), { depth: 1, maxEdges: 1 });
     assert.deepEqual(packed.included, ["auth.session.rotate", "auth.session.revoke"]);
     assert.deepEqual(packed.includedEdges, []);
     assert.equal(await readFile(graphPath, "utf8"), graphText);

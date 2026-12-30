@@ -25,3 +25,10 @@ role Pack live literal source matches beside compact semantic boundaries for a c
 owns literal source windows, shared source byte budget, source coordinates and hashes
 excludes complete change impact inference, source mutation, semantic contract inference
 invariant Source evidence is live, repository-contained and explicitly bounded; omissions never imply absence of dependencies.
+
+@llmnav.search.reference
+role Bind follow-up navigation to the selected repository snapshot and verify live source evidence.
+owns navigation references, snapshot identity, live evidence verification
+excludes search ranking, repository authorization
+invariant An unverifiable selection never silently resolves against the latest implementation.
+rel workflow>llmnav.search.query
