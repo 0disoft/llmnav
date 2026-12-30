@@ -10,11 +10,11 @@ rel=workflow>llmnav.search.reference
 stability=contract
 */
 
-import { receiptDirectories, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
 import { cyclicRegistryIds, registryTargets } from "./registry.js";
 import { withProjectSnapshot } from "./search.js";
-import { compareText, sha256, stableJson } from "./util.js";
+import { compareText, stableJson } from "./util.js";
 
 const LISTS = ["owns", "excludes", "invariant", "effect", "risk", "rel"];
 const HASH = /^[a-f0-9]{64}$/u;
@@ -51,8 +51,8 @@ async function save(root, selection, parent, options) {
 
 export async function readPrevious(root, previous, options) {
   if (typeof previous !== "string") return { ref: previous, receipt: null, contract: null, path: null, bodyHash: null };
-  const text = await readReceiptText(root, directory + "/" + previous + ".json", options, "Selection");
-  if (text === null || sha256(text) !== previous) throw new NavigationRefError("unknown");
+  const text = await readLocalRecordText(root, directory, previous, options, "Selection");
+  if (text === null) throw new NavigationRefError("unknown");
   try {
     const record = JSON.parse(text);
     const value = record.contract;

@@ -11,12 +11,12 @@ stability=contract
 */
 
 import { throwIfAborted } from "./abort.js";
-import { receiptDirectories, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readLocalRecordText, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { checkTest, loadPlan } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe, readPrevious } from "./selection.js";
-import { sha256, stableJson } from "./util.js";
+import { stableJson } from "./util.js";
 import { inspectVerification } from "./verification.js";
 
 const directory = receiptDirectories.handoff;
@@ -65,8 +65,8 @@ export async function importHandoff(root, file, options = {}) {
 }
 
 async function readRecord(root, folder, id, options) {
-  const text = await readReceiptText(root, folder + "/" + handoffId(id) + ".json", options, "Handoff evidence");
-  if (!text || sha256(text) !== id) throw new NavigationRefError("unknown");
+  const text = await readLocalRecordText(root, folder, handoffId(id), options, "Handoff evidence");
+  if (text === null) throw new NavigationRefError("unknown");
   const record = JSON.parse(text);
   if (record?.schemaVersion !== 1) throw new NavigationRefError("unknown");
   return record;

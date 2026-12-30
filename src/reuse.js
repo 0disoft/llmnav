@@ -12,7 +12,7 @@ stability=contract
 */
 
 import { findAttachedDeclaration } from "./declaration.js";
-import { receiptDirectories, evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { parseLlmnavBlocks } from "./parser.js";
 import { withProjectSnapshot } from "./search.js";
@@ -123,8 +123,8 @@ export async function planReuse(root, input, options = {}) {
 }
 
 export async function loadPlan(root, id, options) {
-  const text = await readReceiptText(root, receiptDirectories.plan + "/" + receiptId(id) + ".json", options, "Reuse");
-  if (!text || sha256(text) !== id) throw new NavigationRefError("unknown");
+  const text = await readLocalRecordText(root, receiptDirectories.plan, receiptId(id), options, "Reuse");
+  if (text === null) throw new NavigationRefError("unknown");
   const plan = JSON.parse(text);
   const selection = await readPrevious(root, reuseIntent(plan).selection, options);
   if (plan.schemaVersion !== 1 || stableJson(plan.before?.provider?.ref) !== stableJson(selection.ref)) {

@@ -84,11 +84,18 @@ export async function fingerprintFile(root, file, options = {}) {
   });
 }
 
+export const localRecordPath = (directory, receipt) => directory + "/" + receipt + ".json";
+
+export async function readLocalRecordText(root, directory, receipt, options, label) {
+  const text = await readReceiptText(root, localRecordPath(directory, receipt), options, label);
+  return text && sha256(text) === receipt ? text : null;
+}
+
 export async function saveLocalRecord(root, directory, record, options, label, recordLabel = label + " record") {
   const text = stableStringify(record);
   if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError(recordLabel + " exceeds 1 MiB.");
   const receipt = sha256(text);
-  const file = directory + "/" + receipt + ".json";
+  const file = localRecordPath(directory, receipt);
   const { absolute } = await evidencePath(root, file);
   const prior = await readReceiptText(root, file, options, label);
   if (prior === null) await atomicWrite(root, absolute, text, { ...options, expectedContent: null });

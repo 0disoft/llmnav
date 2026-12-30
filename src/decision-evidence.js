@@ -12,7 +12,7 @@ stability=contract
 
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { bindings, requireIdle } from "./combination.js";
-import { failureDirectory, receiptDirectories, revocationPath, fingerprintFile, readReceiptText } from "./evidence-files.js";
+import { failureDirectory, localRecordPath, receiptDirectories, revocationPath, fingerprintFile, readLocalRecordText } from "./evidence-files.js";
 import { checkLiveSources } from "./navigation-ref.js";
 import { readCombinationSnapshot } from "./search.js";
 import { compareText, sha256, stableJson } from "./util.js";
@@ -27,16 +27,17 @@ export function decisionKey(item) {
   return item.kind + ":" + decisionId(item.receipt);
 }
 
-function fileFor(item) {
-  const folder = item.kind === "failure"
+function directoryFor(item) {
+  return item.kind === "failure"
     ? failureDirectory(decisionId(item.scenario), decisionId(item.view))
     : receiptDirectories[item.kind];
-  return folder + "/" + decisionId(item.receipt) + ".json";
 }
 
 export async function readDecision(root, item, options) {
-  const text = await readReceiptText(root, fileFor(item), options, "Decision");
-  if (!text || sha256(text) !== item.receipt) throw new Error("Missing or modified decision.");
+  const directory = directoryFor(item);
+  const receipt = decisionId(item.receipt);
+  const text = await readLocalRecordText(root, directory, receipt, options, "Decision");
+  if (text === null || receipt !== item.receipt) throw new Error("Missing or modified decision.");
   const row = JSON.parse(text);
   if (row?.schemaVersion !== 1) throw new Error("Unknown decision version.");
   return row;
@@ -86,7 +87,7 @@ export async function traceDecisions(root, items, options, testEvidence) {
       edge(id, key);
       return id;
     };
-    leaf("record", fileFor(item), item.receipt);
+    leaf("record", localRecordPath(directoryFor(item), decisionId(item.receipt)), item.receipt);
     switch (item.kind) {
       case "selection":
         if (row.parentReceipt) parent("selection", row.parentReceipt);

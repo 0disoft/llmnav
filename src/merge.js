@@ -12,12 +12,12 @@ stability=contract
 */
 
 import { compareCardIndexes } from "./changes.js";
-import { receiptDirectories, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
 import { reviewException } from "./exception.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
-import { compareText, sha256, stableJson } from "./util.js";
+import { compareText, stableJson } from "./util.js";
 
 const folder = kind => receiptDirectories[kind === "resolution" ? "merge" : kind];
 function receipt(value) {
@@ -26,8 +26,8 @@ function receipt(value) {
 }
 
 async function read(root, kind, id, options) {
-  const text = await readReceiptText(root, folder(kind) + "/" + receipt(id) + ".json", options, "Merge");
-  if (!text || sha256(text) !== id) return null;
+  const text = await readLocalRecordText(root, folder(kind), receipt(id), options, "Merge");
+  if (text === null) return null;
   const record = JSON.parse(text);
   return record?.schemaVersion === 1 && record.kind === kind ? record : null;
 }

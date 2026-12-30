@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "d3d079458ff9044cccc361cfe97d10be13dd13f88b954cfb1d88d972a266a3cb",
-    ".llmnav/cache/file-state.json": "f4af1c9a386945eeaa72523e5f48a1827731490e7efe61732b04148809f61a85",
+    ".llmnav/cache/cards.jsonl": "d1f45fd8875bdb18a9cdc4905903030584fb7760d340eb8570da8cea734459bb",
+    ".llmnav/cache/file-state.json": "05880625189cc0b1402c223fa7832ee6e36e2a97e52589ed53d1348b73ae7216",
     ".llmnav/cache/graph-state.json": "58762115a81612d721bfaf11cfa937ddcbafa33105085e5e75825184eecbd0ea",
     ".llmnav/cache/graph.json": "d740e75753ef9a96a041da2b3cf8a2ae08d91f01f8bb510e738b2eb6dfbe9f90",
-    ".llmnav/cache/index.json": "98750408a2d80b9eeb00f1eab141ba215f126f5884764b17074229363e9caded",
+    ".llmnav/cache/index.json": "30654153ac7957e954b97b22e2ab029d8f51cb6cfb16c11d1c89e3602e5bc985",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -317,7 +317,7 @@
       ],
       [
         "src/combination.js",
-        "c25ed0ceb2cabe5ea141985b61e27f800be5e22aab72fe913a42185dff4ada7f"
+        "2b8a2b125a90f9e5b20ac2b4d98b81eb3b4bd59dea0a594704176ac5f26f9a25"
       ],
       [
         "src/concurrency.js",
@@ -337,11 +337,11 @@
       ],
       [
         "src/decision-evidence.js",
-        "0c8bba706485590a4e25bc292569ff99b4c264f8e43294d31218160b3922310e"
+        "7454fd4062f817d94feeb21c7bc6c7861cef26767ab4c58c011be99c10c9a1ff"
       ],
       [
         "src/decisions.js",
-        "567871fce481a3141c805bef70baf6025d15ef517505dc692d69610cd15371b9"
+        "4b500db35c7e4640db969c07adeec28805dee0bd9aab689c462ac22f2c880913"
       ],
       [
         "src/declaration.js",
@@ -373,15 +373,15 @@
       ],
       [
         "src/evidence-files.js",
-        "9fb75a76c381a2c93470f5719529fed7de5a1e782b0f88725e728b17984e7d5f"
+        "8098a5fd74727cfe080014825d86996fdf14696c33504517570f7ba41d6425fb"
       ],
       [
         "src/exception.js",
-        "32bb21d0488356f0c2c9d4a5b6a489cf4e8f3fc063d7f6f8a4de10b4a24ec503"
+        "15f51157f2fe850417ee61db1daff538b43d8fb493c49429b3d9ee6bd401fb0e"
       ],
       [
         "src/failure.js",
-        "8f0ab9ea5409c688ef77d3b05383e80ee073c68298eeca7f14d2ed84561b5399"
+        "9f23873a2b6cb9f1666dee43504c6810d231b29d14117332a65874f4cba9eb4a"
       ],
       [
         "src/files.js",
@@ -409,7 +409,7 @@
       ],
       [
         "src/handoff.js",
-        "9e7e624d42b17a52bdadda8d80d75bed4e4ea8cfdb475951fca76615fad5ede9"
+        "bf8ee41ec5c33d3a43d3bc1a55c5432c363f6d73c5040b28217a07663f9b3bab"
       ],
       [
         "src/incremental.js",
@@ -441,7 +441,7 @@
       ],
       [
         "src/merge.js",
-        "d27cce86985856ffed692c8274283ed813ad52c9b05ad5f62c14388d653b630f"
+        "e23b3a2385e0dc1c2e4d82ebb24f6a0e292b97b64e480260f0562c8c17809677"
       ],
       [
         "src/migration.js",
@@ -501,7 +501,7 @@
       ],
       [
         "src/reuse.js",
-        "3db888274a476f7573307d8a61893ff8e4a58dee38c053bde9bbc1370c49f278"
+        "996be50a04ea2665bf3f78f8e3ff3f95c96f231586a4cdc1beac04b36f016428"
       ],
       [
         "src/runtime.js",
@@ -521,7 +521,7 @@
       ],
       [
         "src/selection.js",
-        "c2911b069b46aaec78d05496bfd022cdeb0165ff6e3d90af65217aa2a1d86375"
+        "c8ed8c852327380910ed3f35177e170e1c566005e5d27991a912b2c147e33bc5"
       ],
       [
         "src/spec.d.ts",
@@ -681,7 +681,7 @@
       ],
       [
         "tests/filesystem-safety.test.js",
-        "1291431b09ac27cf3264be112e3d3cceb7c32c295690832327d57f099dc2cbdb"
+        "0d0920200502325a693f0a19ab79b9dd9bc2b26fa9a5011f9afa7eda7f455c76"
       ],
       [
         "tests/git-history.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "008bcef16408ba485cd7703034757313e73aa2abb0f80b8f0013c22f4364f6a4",
+  "sourceHash": "1a1b2d5b4a875059719f42fd4fc1d54da894cad7d7e4cb5adcc4a1ec4b9f4d60",
   "specVersion": "1"
 }

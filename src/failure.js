@@ -11,7 +11,7 @@ stability=contract
 */
 
 import { opendir, stat } from "node:fs/promises";
-import { failureDirectory, failureScenarioDirectory, saveLocalRecord, evidencePath, readReceiptText } from "./evidence-files.js";
+import { failureDirectory, failureScenarioDirectory, saveLocalRecord, evidencePath, readLocalRecordText } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { checkTest, loadPlan, reviewReuse } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
@@ -50,8 +50,8 @@ export async function recordFailure(root, input, options = {}) {
 }
 
 async function inspect(root, snapshot, directory, receipt, proposal, options) {
-  const text = await readReceiptText(root, directory + "/" + receipt + ".json", options, "Failure");
-  if (!text || sha256(text) !== receipt) return "unknown";
+  const text = await readLocalRecordText(root, directory, receipt, options, "Failure");
+  if (text === null) return "unknown";
   const row = JSON.parse(text);
   if (row?.schemaVersion !== 1 || row.provenance !== "caller-reported" || row.scenario !== proposal.scenario ||
     !kinds.includes(row.kind) || ![row.plan, row.verification].every(id => typeof id === "string" && /^[a-f0-9]{64}$/u.test(id))) return "unknown";

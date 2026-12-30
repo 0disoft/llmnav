@@ -11,7 +11,7 @@ rel=workflow>llmnav.evidence.files
 stability=contract
 */
 
-import { receiptDirectories, revocationPath, evidencePath, fingerprintFile, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, revocationPath, evidencePath, fingerprintFile, readLocalRecordText, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { graphFacts } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
@@ -116,8 +116,8 @@ export async function approveException(root, input, options = {}) {
 }
 
 async function readApproval(root, receipt, options) {
-  const text = await readReceiptText(root, directory + "/" + receiptId(receipt) + ".json", options, "Exception");
-  if (!text || sha256(text) !== receipt) throw new NavigationRefError("unknown");
+  const text = await readLocalRecordText(root, directory, receiptId(receipt), options, "Exception");
+  if (text === null) throw new NavigationRefError("unknown");
   const record = JSON.parse(text);
   if (record?.schemaVersion !== 1 || !Array.isArray(record.evidence?.dependencies) ||
     record.evidence.dependencies.length > 32 || expiry(record.expiresAt) <= expiry(record.approvedAt)) throw new NavigationRefError("unknown");

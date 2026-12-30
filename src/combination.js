@@ -14,7 +14,7 @@ stability=contract
 import path from "node:path";
 import { lstat, realpath } from "node:fs/promises";
 import { throwIfAborted } from "./abort.js";
-import { receiptDirectories, evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, selectedId, validateRef } from "./navigation-ref.js";
 import { readCombinationSnapshot } from "./search.js";
 import { describe } from "./selection.js";
@@ -115,8 +115,8 @@ export async function captureCombination(root, input, options = {}) {
 }
 
 async function read(root, directory, id, options) {
-  const text = await readReceiptText(root, directory + "/" + combinationId(id) + ".json", options, "Combination");
-  if (!text || sha256(text) !== id) throw new Error("Missing or modified combination evidence.");
+  const text = await readLocalRecordText(root, directory, combinationId(id), options, "Combination");
+  if (text === null) throw new Error("Missing or modified combination evidence.");
   const record = JSON.parse(text);
   if (record?.schemaVersion !== 1) throw new Error("Unsupported combination record.");
   return record;

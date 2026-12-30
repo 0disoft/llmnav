@@ -4,7 +4,7 @@ import { syncBuiltinESMExports } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { fingerprintFile, readReceiptText } from "../src/evidence-files.js";
+import { fingerprintFile, readLocalRecordText, readReceiptText, saveLocalRecord } from "../src/evidence-files.js";
 import { persistStatHints } from "../src/incremental.js";
 import { generateProject } from "../src/generator.js";
 import { formatProject } from "../src/formatter.js";
@@ -17,6 +17,23 @@ import { toErrorPayload } from "../src/errors.js";
 import { loadConfig } from "../src/config.js";
 import { createMcpServer } from "../src/mcp.js";
 import { DEFAULT_CONFIG } from "../src/spec.js";
+
+test("local records require the exact stored bytes and retain read errors", async context => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-local-record-"));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  const directory = ".llmnav/local/selections";
+  const { receipt } = await saveLocalRecord(root, directory, { schemaVersion: 1 }, {}, "Selection");
+  const file = path.join(root, directory, receipt + ".json");
+  const read = () => readLocalRecordText(root, directory, receipt, {}, "Selection");
+  const original = await readFile(file, "utf8");
+  assert.equal(await read(), original);
+  await writeFile(file, original + " ");
+  assert.equal(await read(), null);
+  await writeFile(file, Buffer.alloc(1024 * 1024 + 1));
+  await assert.rejects(read, /Selection receipt exceeds 1 MiB/u);
+  await rm(file);
+  assert.equal(await read(), null);
+});
 
 test("configuration rejects a control-directory link before reading or exposing outside content", async (context) => {
   const sandbox = await mkdtemp(path.join(os.tmpdir(), "llmnav-config-link-"));
