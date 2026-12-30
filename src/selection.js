@@ -10,16 +10,16 @@ rel=workflow>llmnav.search.reference
 stability=contract
 */
 
-import { evidencePath, readReceiptText } from "./evidence-files.js";
+import { readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
 import { cyclicRegistryIds, registryTargets } from "./registry.js";
 import { withProjectSnapshot } from "./search.js";
-import { atomicWrite, compareText, sha256, stableJson, stableStringify } from "./util.js";
+import { compareText, sha256, stableJson } from "./util.js";
 
 const LISTS = ["owns", "excludes", "invariant", "effect", "risk", "rel"];
 const HASH = /^[a-f0-9]{64}$/u;
 const MAX_CANDIDATES = 64;
-const receiptPath = id => ".llmnav/local/selections/" + id + ".json";
+const directory = ".llmnav/local/selections";
 
 export function validatePrevious(previous) {
   if (typeof previous !== "string") return validateRef(previous);
@@ -46,20 +46,12 @@ export function describe(snapshot, id) {
 
 async function save(root, selection, parent, options) {
   const record = { schemaVersion: 1, ...selection, parentRef: parent?.ref ?? null, parentReceipt: parent?.receipt ?? null };
-  const text = stableStringify(record);
-  if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Selection receipt exceeds 1 MiB.");
-  const receipt = sha256(text);
-  const file = receiptPath(receipt);
-  const { absolute } = await evidencePath(root, file);
-  const existing = await readReceiptText(root, file, options, "Selection");
-  if (existing !== null && existing !== text) throw new NavigationRefError("unknown");
-  if (existing === null) await atomicWrite(root, absolute, text, { ...options, expectedContent: null });
-  return { receipt, record };
+  return saveLocalRecord(root, directory, record, options, "Selection", "Selection receipt");
 }
 
 export async function readPrevious(root, previous, options) {
   if (typeof previous !== "string") return { ref: previous, receipt: null, contract: null, path: null, bodyHash: null };
-  const text = await readReceiptText(root, receiptPath(previous), options, "Selection");
+  const text = await readReceiptText(root, directory + "/" + previous + ".json", options, "Selection");
   if (text === null || sha256(text) !== previous) throw new NavigationRefError("unknown");
   try {
     const record = JSON.parse(text);

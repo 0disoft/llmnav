@@ -50,9 +50,9 @@ export async function fingerprintFile(root, file, options = {}) {
   } finally { await handle.close(); }
 }
 
-export async function saveLocalRecord(root, directory, record, options, label) {
+export async function saveLocalRecord(root, directory, record, options, label, recordLabel = label + " record") {
   const text = stableStringify(record);
-  if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError(label + " record exceeds 1 MiB.");
+  if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError(recordLabel + " exceeds 1 MiB.");
   const receipt = sha256(text);
   const file = directory + "/" + receipt + ".json";
   const { absolute } = await evidencePath(root, file);

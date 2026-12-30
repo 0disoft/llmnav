@@ -164,3 +164,16 @@ test("CLI saves only on an explicit choice and MCP can only review", async t => 
   assert.equal(child.record.ref.id, rotate);
   assert.equal((await readdir(directory)).length, 2);
 });
+
+test("remembering a selection never replaces a conflicting receipt", async t => {
+  const { root, ref, directory } = await fixture(t);
+  const saved = await rememberSelection(root, ref);
+  const file = path.join(directory, saved.receipt + ".json");
+  const originalText = await readFile(file, "utf8");
+  const conflict = originalText.replace("Manage active sessions.", "Changed externally.");
+  assert.notEqual(conflict, originalText);
+  await writeFile(file, conflict);
+  await assert.rejects(rememberSelection(root, ref), { reason: "unknown" });
+  assert.equal(await readFile(file, "utf8"), conflict);
+  assert.deepEqual(await readdir(directory), [saved.receipt + ".json"]);
+});

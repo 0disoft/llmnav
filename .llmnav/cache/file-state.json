@@ -6842,7 +6842,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "969e3a6c1194ac1bc7f0ea2b1af733fc8a6d74239e6a0e45e993a051c2108fd7",
+      "contentHash": "353bb6834d0c624dafe55b494b9094616b674ffd8bcdd35e43007d29567a5407",
       "declarations": [
         null
       ],
@@ -6856,7 +6856,7 @@
       ],
       "path": "src/evidence-files.js",
       "semanticBytes": 472,
-      "sourceBytes": 4124
+      "sourceBytes": 4156
     },
     {
       "blocks": [
@@ -10535,7 +10535,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3c5cd5a5de343be0b7a8a89c04c08a496d947209b2c9c408627fded477c5fbc7",
+      "contentHash": "7dc72552af02a2bb4436f29de6ae2ebd3aad5e674c994b77bdaa43b38d9cc136",
       "declarations": [
         null
       ],
@@ -10548,7 +10548,7 @@
       ],
       "path": "src/selection.js",
       "semanticBytes": 539,
-      "sourceBytes": 6886
+      "sourceBytes": 6379
     },
     {
       "blocks": [],
@@ -12472,7 +12472,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "2af8fb87d20a8fb7961ee3a668e8e147e7a884ba384be94813e9c37ec9a8ef6a",
+      "contentHash": "50f4d6ec85a6698b17d73ae93555d089dab520dbf4c497ee78c0ddc83137140c",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12487,7 +12487,7 @@
       ],
       "path": "tests/selection.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 9830
+      "sourceBytes": 10512
     },
     {
       "blocks": [],
