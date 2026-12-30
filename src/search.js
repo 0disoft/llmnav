@@ -19,7 +19,7 @@ import { loadConfig } from "./config.js";
 import { ID_MATCH_POLICY, SEARCH_LIMITS, SEARCH_RANK } from "./policy.js";
 import { resolveRegistryId, loadRegistry } from "./registry.js";
 import { renderCompactCard } from "./generator.js";
-import { assertNoSymlinkTraversal, approximateTokens, compareText, readText, sha256, stableJson, toPosix, truncateToTokenBudget } from "./util.js";
+import { assertNoSymlinkTraversal, compareText, createTokenBudget, readText, sha256, stableJson, toPosix, truncateToTokenBudget } from "./util.js";
 import {
   buildInvertedIndex,
   isCompatibleSearchIndex,
@@ -776,12 +776,14 @@ function buildGraphContext(index, graph, rootNode, options) {
 
   const rootOutputId = contextNodeId(rootNode, index.repositoryId);
   let output = `llmnav-context/1 root=${rootOutputId} depth=${depth}\n`;
+  let tryAppend = createTokenBudget(output, budget);
   const included = [];
   for (const item of selected) {
     const rendered = `${item.card ? renderCompactCard(item.card) : renderGraphNode(item.node)}\n\n`;
-    if (approximateTokens(output + rendered) > budget) {
+    if (!tryAppend(rendered)) {
       if (included.length === 0) {
         output = truncateToTokenBudget(output + rendered, budget);
+        tryAppend = createTokenBudget(output, budget);
         included.push(contextNodeId(item.node, index.repositoryId));
       }
       break;
@@ -792,7 +794,7 @@ function buildGraphContext(index, graph, rootNode, options) {
   const includedEdges = [];
   for (const edge of selectedEdges) {
     const rendered = renderGraphEdge(edge);
-    if (approximateTokens(output + rendered) > budget) break;
+    if (!tryAppend(rendered)) break;
     output += rendered;
     includedEdges.push(edge.id);
   }
@@ -849,10 +851,11 @@ function buildLegacyContext(index, rootId, options) {
 
   const header = `llmnav-context/1 root=${rootId} depth=${depth}\n`;
   let output = header;
+  const tryAppend = createTokenBudget(output, budget);
   const included = [];
   for (const card of selected) {
     const rendered = `${renderCompactCard(card)}\n\n`;
-    if (approximateTokens(output + rendered) > budget) {
+    if (!tryAppend(rendered)) {
       if (included.length === 0) {
         output = truncateToTokenBudget(output + rendered, budget);
         included.push(card.id);

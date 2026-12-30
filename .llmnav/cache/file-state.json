@@ -10292,7 +10292,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7c8994c047bcd34809a45606dd7a24dc667e05abcca2862b0164774a01bcca4b",
+      "contentHash": "bea9064cf9b1f9c4a1bbda8409df58264fd7443113ace5ee60d419b5ce5eee1b",
       "declarations": [
         null
       ],
@@ -10315,7 +10315,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 42904
+      "sourceBytes": 42992
     },
     {
       "blocks": [
@@ -10766,7 +10766,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "eb916b1377c7fc95235f0fe87e862e008390768c9286fd055fc3dc98856d573d",
+      "contentHash": "49bc19e2ca63ecc207e78f089d0c6cc25e6eb6c925e1c1ebac370d86895c34a9",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -10781,7 +10781,7 @@
       ],
       "path": "src/util.js",
       "semanticBytes": 0,
-      "sourceBytes": 17899
+      "sourceBytes": 18541
     },
     {
       "blocks": [
@@ -11323,11 +11323,12 @@
     },
     {
       "blocks": [],
-      "contentHash": "615629fcddb527e580ecf1f8c596f8775568aa00a0c6051b7524a5e0fc40961c",
+      "contentHash": "678bf5ff989d72d59f4123b6a14684634d69b6b40e10dc1f8eeb3cc4c0af12a6",
       "declarations": [],
       "imports": [
         "../src/initializer.js",
         "../src/search.js",
+        "../src/util.js",
         "node:assert/strict",
         "node:fs/promises",
         "node:os",
@@ -11336,7 +11337,7 @@
       ],
       "path": "tests/context-limits.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 3001
+      "sourceBytes": 5849
     },
     {
       "blocks": [],

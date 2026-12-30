@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "25d7d43449cd156b5feb07cb190edd6d20d27b8eb6d38e8b5c1bed959b701a5f",
-    ".llmnav/cache/cards.jsonl": "aadeba970d0b67e696a7351e8d4021bf488ef67e3a65bc328038ab3035ee6332",
-    ".llmnav/cache/file-state.json": "d073067f1e1b9e39ae1dece4377498bae1ac17ea2ff2722ea63d9cfc0771b0d7",
+    ".llmnav/cache/cards.jsonl": "b671db73afde4fc88b742db0d1a817201a9b84fde702932d6df02667090c83f9",
+    ".llmnav/cache/file-state.json": "7b0c50446da88d42e87da5293bb1ab4ac99590707dba2f6a1f9598e364e9fb16",
     ".llmnav/cache/graph-state.json": "856dbeb495fb3fd77012cf34f4e60515b2c7f1efec92ec7442da7b0e4133561d",
     ".llmnav/cache/graph.json": "362cded30eb3ada3a37a198895c017918be28c5f432974ce3c49cc596d796fb5",
-    ".llmnav/cache/index.json": "d51b35221dd6a0fc9df7a281a62470293291d041db41b8c21cc6e1ad41afd523",
+    ".llmnav/cache/index.json": "c296b7f0ce3c4de8599681edf18ffc0ed62bdad0d9df1f30c82c84c39024464d",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -472,7 +472,7 @@
       ],
       [
         "src/search.js",
-        "7c8994c047bcd34809a45606dd7a24dc667e05abcca2862b0164774a01bcca4b"
+        "bea9064cf9b1f9c4a1bbda8409df58264fd7443113ace5ee60d419b5ce5eee1b"
       ],
       [
         "src/selection.js",
@@ -496,7 +496,7 @@
       ],
       [
         "src/util.js",
-        "eb916b1377c7fc95235f0fe87e862e008390768c9286fd055fc3dc98856d573d"
+        "49bc19e2ca63ecc207e78f089d0c6cc25e6eb6c925e1c1ebac370d86895c34a9"
       ],
       [
         "src/validator.js",
@@ -576,7 +576,7 @@
       ],
       [
         "tests/context-limits.test.js",
-        "615629fcddb527e580ecf1f8c596f8775568aa00a0c6051b7524a5e0fc40961c"
+        "678bf5ff989d72d59f4123b6a14684634d69b6b40e10dc1f8eeb3cc4c0af12a6"
       ],
       [
         "tests/contract-fingerprints.test.js",
@@ -870,6 +870,6 @@
   "searchCardSetHash": "b96282a6093218b28c85c3c51d0d407b8f3785838122e45cfdd85b45b7e0e60f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "9d0c0b98eb2c8eb91f6f1b86e7a3ad93baab95f51e866b9873afe47455bec53f",
+  "sourceHash": "dfb043391c9d620cf159dc444adf8db85c822199c4b28fa4aeda6ad08cb68f02",
   "specVersion": "1"
 }

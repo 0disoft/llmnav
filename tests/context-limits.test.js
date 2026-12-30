@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { initializeProject } from "../src/initializer.js";
+import { approximateTokens, createTokenBudget } from "../src/util.js";
 import { buildContext, createProjectSession } from "../src/search.js";
 
 test("root-only context and show defer graph adjacency until expansion, then reuse it", async context => {
@@ -47,4 +48,59 @@ test("root-only context and show defer graph adjacency until expansion, then reu
     assert.equal(afterFirstExpansion, graph.edges.length);
     assert.equal(sortedEdges, afterFirstExpansion);
   } finally { Array.prototype.sort = originalSort; }
+});
+
+test("incremental budgets match whole-text rounding and leave room after rejected cards", () => {
+  const header = "llmnav-context/1 root=route.part0 depth=1\n";
+  const parts = ["결제🙂", "a", "한", "x".repeat(1000), "graph route\n", "다음\n\n"];
+  for (let budget = approximateTokens(header); budget <= 40; budget++) {
+    const append = createTokenBudget(header, budget);
+    let text = header;
+    for (const part of parts) {
+      const fits = approximateTokens(text + part) <= budget;
+      assert.equal(append(part), fits);
+      if (fits) text += part;
+    }
+  }
+});
+
+test("wide graph and legacy contexts scan text linearly while retaining exact budget boundaries", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-wide-context-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, "src"));
+  await writeFile(path.join(root, "package.json"), '{"name":"wide-context"}\n');
+  await writeFile(path.join(root, "src/routes.js"), Array.from({ length: 101 }, (_, i) =>
+    `/* llmnav/1 symbol\nid=route.part${i}\nrole=Handle route part ${i} 결제 처리 🙂.\n${i ? "rel=workflow>route.part0\n" : ""}stability=contract\n*/\nexport function part${i}(${i ? "" : "parameter".repeat(70)}) {}\n`).join("\n"));
+  assert.equal((await initializeProject(root, { agents: ["none"] })).ok, true);
+  for (const graph of [true, false]) {
+    if (!graph) await rm(path.join(root, ".llmnav/cache/graph.json"));
+    const session = await createProjectSession(root);
+    const ref = session.resolve("route.part0");
+    const pack = budget => session.context(ref, { depth: 1, maxEdges: 100, budget });
+    const original = String.prototype.charCodeAt;
+    let scans = 0;
+    let full;
+    try {
+      String.prototype.charCodeAt = function (index) {
+        scans++;
+        return original.call(this, index);
+      };
+      full = pack(100000);
+    } finally {
+      String.prototype.charCodeAt = original;
+    }
+    assert.equal(full.included.length, 101);
+    assert.equal(full.includedEdges.length, graph ? 100 : 0);
+    assert.ok(scans <= full.text.length * 3, `Scanned ${scans} units for ${full.text.length} output units`);
+    const clipped = pack(128);
+    assert.deepEqual(clipped.included, ["route.part0"]);
+    assert.deepEqual(clipped.includedEdges, []);
+    assert.ok(clipped.text.endsWith("…"));
+    assert.ok(approximateTokens(clipped.text) <= 128);
+    const exact = approximateTokens(full.text + (graph ? "\n" : "\n\n"));
+    assert.deepEqual(pack(exact), { ...full, budget: exact });
+    const shorter = pack(exact - 1);
+    assert.deepEqual(shorter.included, graph ? full.included : full.included.slice(0, -1));
+    assert.deepEqual(shorter.includedEdges, full.includedEdges.slice(0, -1));
+  }
 });

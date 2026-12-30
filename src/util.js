@@ -326,15 +326,37 @@ export function parseInteger(value, fallback) {
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-export function approximateTokens(value) {
+function countAscii(value) {
   let ascii = 0;
   // ASCII is one UTF-16 unit; non-ASCII keeps the existing code-unit estimate,
   // including surrogate pairs. Do not allocate arrays proportional to the text.
   for (let index = 0; index < value.length; index++) {
     if (value.charCodeAt(index) < 128) ascii++;
   }
-  const nonAscii = value.length - ascii;
+  return ascii;
+}
+
+function estimateTokens(ascii, nonAscii) {
   return Math.max(1, Math.ceil(ascii / TOKEN_ESTIMATION.asciiCharactersPerToken + nonAscii / TOKEN_ESTIMATION.nonAsciiCodeUnitsPerToken));
+}
+
+export function approximateTokens(value) {
+  const ascii = countAscii(value);
+  return estimateTokens(ascii, value.length - ascii);
+}
+
+// Round the combined estimate only once. A rejected card must leave room for shorter edges.
+export function createTokenBudget(header, budget) {
+  let ascii = countAscii(header);
+  let nonAscii = header.length - ascii;
+  return function tryAppend(text) {
+    const added = countAscii(text);
+    const nextNonAscii = nonAscii + (text.length - added);
+    if (estimateTokens(ascii + added, nextNonAscii) > budget) return false;
+    ascii += added;
+    nonAscii = nextNonAscii;
+    return true;
+  };
 }
 
 const TRUNCATION_SUFFIX = "\n…";
