@@ -149,3 +149,4 @@ export { countDiagnostics, diagnostic, validateProject } from "./validator.js";
 export { discoverProject } from "./discovery.js";
 
 export { analyzeProject, writeAnalysis } from "./analysis.js";
+export { recordFailure, reviewFailure } from "./failure.js";

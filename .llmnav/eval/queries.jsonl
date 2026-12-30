@@ -47,3 +47,5 @@
 {"query":"review replacement candidates and reselect a split module","expected":["llmnav.selection.review"]}
 {"query":"review module reuse and duplicate implementation evidence","expected":["llmnav.reuse.review"]}
 {"query":"paired reuse evaluation duplicate rate reduction","expected":["llmnav.eval.reuse"]}
+{"query":"repeat failure warning retry previous approach","expected":["llmnav.failure.review"]}
+{"query":"paired failure evaluation relative repeat reduction","expected":["llmnav.eval.failure"]}

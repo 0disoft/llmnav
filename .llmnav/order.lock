@@ -77,3 +77,5 @@ llmnav.search.reference
 llmnav.selection.review
 llmnav.reuse.review
 llmnav.eval.reuse
+llmnav.eval.failure
+llmnav.failure.review

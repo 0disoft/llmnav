@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { analyzeProject, writeAnalysis, generateProject, resolveProjectRef, rememberSelection,
-  captureVerificationSnapshot, recordVerification, planReuse, reviewReuse, recordReuse, executeAgentOperation } from "../src/index.js";
+  captureVerificationSnapshot, recordVerification, planReuse, reviewReuse, recordReuse, recordFailure, reviewFailure, executeAgentOperation } from "../src/index.js";
 
 const provider = "fees.shared";
 const targetId = "fees.checkout";
@@ -172,4 +172,63 @@ test("unversioned graph claims and matching names stay inconclusive, including o
   assert.equal(report.status, "needs-review");
   await assert.rejects(planReuse(root, { selection, targetId, decision: "reuse", reason: "" }), /reason/u);
   await assert.rejects(reviewReuse(root, { plan: "../bad", ref }), /receipt/u);
+});
+
+test("failure warnings bind the exact proposal, pre/post refs and current caller evidence without blocking retries", async t => {
+  const { root, verify, original, cli, write, rebuild, plan: prepare } = await fixture(t);
+  const plan = await prepare();
+  await write("checkout.js", checkout("return amount + 1;"));
+  await rebuild();
+  const ref = await resolveProjectRef(root, targetId);
+  const proposal = { ref, approach: "flat-adjustment", conditions: "amount-10.usd" };
+  const review = patch => reviewFailure(root, { ...proposal, ...patch });
+  const verification = await verify(plan);
+  const input = { ...proposal, plan, verification, kind: "functional" };
+  assert.equal((await review()).status, "no-match");
+  await assert.rejects(recordFailure(root, { ...input, kind: "unknown" }), TypeError);
+  await assert.rejects(recordFailure(root, { ...input, verification: await verify(plan, 11) }), /current failed/);
+  await assert.rejects(recordFailure(root, { ...input, verification: await verify(plan, 37, ["checkout.js"]) }), /current failed/);
+  await assert.rejects(recordFailure(root, { ...input, verification: await verify("0".repeat(64)) }), /current failed/);
+  const args = ["fees/" + targetId, "--view", ref.view, "--approach", proposal.approach, "--conditions", proposal.conditions];
+  const saved = cli("failure-record", ...args, "--kind", input.kind, "--reuse-plan", plan, "--verification", verification);
+  assert.deepEqual(await recordFailure(root, input), saved);
+  assert.deepEqual(saved.record.selectedRef, original);
+  assert.deepEqual(saved.record.targetRef, ref);
+  assert.notEqual(original.view, ref.view);
+  assert.equal(saved.record.provenance, "caller-reported");
+  assert.ok(!JSON.stringify(saved).includes(proposal.conditions));
+  const expected = await review();
+  assert.equal(expected.status, "warning");
+  assert.equal(expected.retryAllowed, true);
+  assert.equal(expected.warnings[0].kind, "functional");
+  assert.equal(expected.warnings[0].decision, "reuse");
+  assert.equal(expected.warnings[0].verification, verification);
+  assert.deepEqual(cli("failure-review", ...args), expected);
+  assert.deepEqual((await executeAgentOperation(root, "llmnav_failure", proposal)).data, expected);
+  for (const invalid of [{ approach: "" }, { conditions: "../temp" }, { record: true }]) {
+    assert.equal((await executeAgentOperation(root, "llmnav_failure", { ...proposal, ...invalid })).error.code, "LNVAP002");
+  }
+  assert.equal((await review({ conditions: "amount-10.krw" })).status, "no-match");
+  assert.equal((await review({ approach: "percentage" })).status, "no-match");
+  assert.equal((await review({ ref: await resolveProjectRef(root, provider) })).status, "no-match");
+  await assert.rejects(review({ ref: original }), { reason: "stale" });
+  const log = plan + "-37.log";
+  await write(log, "changed");
+  assert.equal((await review()).status, "stale");
+  await write(log, "11\n");
+  const environment = { ...input, kind: "environment", conditions: "offline" };
+  await recordFailure(root, environment);
+  assert.equal((await review(environment)).warnings[0].kind, "environment");
+  const file = ".llmnav/local/reuse/failures/" + saved.record.scenario + "/" + ref.view + "/" + saved.receipt + ".json";
+  const record = await readFile(path.join(root, file), "utf8");
+  await write(file, "{}");
+  assert.equal((await review()).status, "unknown");
+  await write(file, record);
+  await write("checkout.js", checkout("return amount * 3 + 7;"));
+  await assert.rejects(review(), { reason: "stale" });
+  await rebuild();
+  const retry = await review({ ref: await resolveProjectRef(root, targetId) });
+  assert.equal(retry.status, "stale");
+  assert.deepEqual(retry.warnings, []);
+  assert.equal(retry.retryAllowed, true);
 });

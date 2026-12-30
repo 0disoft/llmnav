@@ -24,6 +24,7 @@ import { scanProject } from "./project.js";
 import { countDiagnostics, validateProject } from "./validator.js";
 import { formatProject } from "./formatter.js";
 import { generateProject, renderCompactCard } from "./generator.js";
+import { recordFailure, reviewFailure } from "./failure.js";
 import { planReuse, reviewReuse, recordReuse, validateReuseInput } from "./reuse.js";
 import { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
@@ -51,9 +52,11 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
+  "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
+  "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
   snapshot: new Set(["--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
@@ -107,6 +110,18 @@ export async function runCli(argv) {
   const root = rootOption ? path.resolve(rootOption) : await findProjectRoot(process.cwd());
 
   switch (command) {
+    case "failure-record":
+    case "failure-review": {
+      const ids = getPositionals(args);
+      if (ids.length !== 1) throw usageError(command + " requires one target ID.");
+      const proposal = { ref: parseSelection(ids[0], getOption(args, "--view")),
+        approach: getOption(args, "--approach"), conditions: getOption(args, "--conditions") };
+      const result = command === "failure-record" ? await recordFailure(root, { ...proposal,
+        plan: getOption(args, "--reuse-plan"), verification: getOption(args, "--verification"), kind: getOption(args, "--kind") })
+        : await reviewFailure(root, proposal);
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
     case "reuse-plan":
     case "reuse-review":
       return runReuse(command, root, args);
@@ -750,6 +765,8 @@ Usage
   llmnav resolve <semantic-id>
   llmnav show <repo/id> --view <view> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000]
   llmnav history <file> [--json]
+  llmnav failure-record <repo/id> --view <view> --approach <key> --conditions <key> --kind <functional|environment> --reuse-plan <id> --verification <id>
+  llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
   llmnav snapshot <file>... [--reuse-plan <id>] [--complete-inputs] [--output <snapshot.json>] [--json]

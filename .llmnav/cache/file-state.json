@@ -317,6 +317,114 @@
       "sourceBytes": 1342
     },
     {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "automatic failure classification",
+              "release approval"
+            ],
+            "id": "llmnav.eval.failure",
+            "invariant": [
+              "A zero baseline cannot establish relative improvement and changed implementations are scored separately."
+            ],
+            "owns": [
+              "repeat rate denominators",
+              "blocked retry counts"
+            ],
+            "rel": [
+              "workflow>llmnav.failure.review"
+            ],
+            "risk": [],
+            "role": "Measure repeated failures and blocked valid retries in paired reviewed tasks.",
+            "scope": "module",
+            "search": [
+              "paired failure evaluation",
+              "relative repeat reduction"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 465,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.failure"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Measure repeated failures and blocked valid retries in paired reviewed tasks."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "repeat rate denominators|blocked retry counts"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic failure classification|release approval"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "paired failure evaluation|relative repeat reduction"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "A zero baseline cannot establish relative improvement and changed implementations are scored separately."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.failure.review"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/failure-evaluation.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.failure\nrole=Measure repeated failures and blocked valid retries in paired reviewed tasks.\nowns=repeat rate denominators|blocked retry counts\nexcludes=automatic failure classification|release approval\nsearch=paired failure evaluation|relative repeat reduction\ninvariant=A zero baseline cannot establish relative improvement and changed implementations are scored separately.\nrel=workflow>llmnav.failure.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "f1173501e446108cde8c3559b513429a588bd174a991bd5631c73b98fbffccb5",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/failure-evaluation.js",
+      "semanticBytes": 465,
+      "sourceBytes": 2285
+    },
+    {
       "blocks": [],
       "contentHash": "145303a07f30bc56477414d1f0dc4bd802a974d14653ab779b5377d1e54bc4f6",
       "declarations": [],
@@ -2034,7 +2142,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "6bb334e381900dd9d671489c2e7176b9639470a2f2d400f72883bf60108b00dc",
+      "contentHash": "189cd0870ef8d764b179e0b15c0c7dc19b64b877c2f9a82017b9d10832a200c4",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2045,7 +2153,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 11704
+      "sourceBytes": 11913
     },
     {
       "blocks": [],
@@ -3408,7 +3516,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "94393471454ef61bf4ea91bdf67cd7e4fc48766f02b5166db3dfde36e1a8d5fe",
+      "contentHash": "a14edd5c4ee84fe56ac926ded76ccaa07f5ecb4367374b82770111f243363d01",
       "declarations": [
         null
       ],
@@ -3419,6 +3527,7 @@
         "./code-metadata.js",
         "./discovery.js",
         "./errors.js",
+        "./failure.js",
         "./git-history.js",
         "./graph-input.js",
         "./navigation-ref.js",
@@ -3433,7 +3542,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 13948
+      "sourceBytes": 14219
     },
     {
       "blocks": [
@@ -3526,7 +3635,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a05e354eb6ab6dc6c0f759e45d7c58c4cb46db6cb8cf5a850af035d43d8b282c",
+      "contentHash": "9e9617c36a7d81ccb6d8fce1d873e585b734c389c6a574c7440317d689746b7b",
       "declarations": [
         null
       ],
@@ -3535,7 +3644,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 7918
+      "sourceBytes": 8275
     },
     {
       "blocks": [
@@ -3625,7 +3734,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ab84b21f0e428b0ad8304d676e557a8005e1e00d9b70cc4f80e28bd6877d6168",
+      "contentHash": "72211e9806b8fddfef508f512abd42010afbe518a7704461f83043ae2d70e371",
       "declarations": [
         null
       ],
@@ -3635,7 +3744,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 7898
+      "sourceBytes": 8124
     },
     {
       "blocks": [],
@@ -4222,7 +4331,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "24c39c2fa7b97a30e839da46448eb60a7a58b956255633e31888b8b07981b3d8",
+      "contentHash": "9edbec3b3bbffc7ccab2e6f47bd69eb188a2168c5dde3fe3e796ea0f14dbfd28",
       "declarations": [
         null
       ],
@@ -4235,6 +4344,7 @@
         "./editor.js",
         "./evaluation.js",
         "./evidence-files.js",
+        "./failure.js",
         "./files.js",
         "./formatter.js",
         "./generator.js",
@@ -4260,7 +4370,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 34893
+      "sourceBytes": 36160
     },
     {
       "blocks": [
@@ -5454,6 +5564,129 @@
           "card": {
             "effect": [],
             "excludes": [
+              "retry enforcement",
+              "failure inference",
+              "test execution"
+            ],
+            "id": "llmnav.failure.review",
+            "invariant": [
+              "Only an exact proposal with live plan-bound failure evidence can warn and retries remain allowed."
+            ],
+            "owns": [
+              "failure applicability",
+              "reproduction conditions",
+              "environment and functional failures"
+            ],
+            "rel": [
+              "workflow>llmnav.reuse.review",
+              "workflow>llmnav.evidence.verification"
+            ],
+            "risk": [],
+            "role": "Review whether a caller-reported failed approach still applies to a proposed retry.",
+            "scope": "module",
+            "search": [
+              "repeat failure warning",
+              "retry previous approach",
+              "failure conditions"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 557,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.failure.review"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Review whether a caller-reported failed approach still applies to a proposed retry."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "failure applicability|reproduction conditions|environment and functional failures"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "retry enforcement|failure inference|test execution"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "repeat failure warning|retry previous approach|failure conditions"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Only an exact proposal with live plan-bound failure evidence can warn and retries remain allowed."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.reuse.review"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.evidence.verification"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/failure.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.failure.review\nrole=Review whether a caller-reported failed approach still applies to a proposed retry.\nowns=failure applicability|reproduction conditions|environment and functional failures\nexcludes=retry enforcement|failure inference|test execution\nsearch=repeat failure warning|retry previous approach|failure conditions\ninvariant=Only an exact proposal with live plan-bound failure evidence can warn and retries remain allowed.\nrel=workflow>llmnav.reuse.review\nrel=workflow>llmnav.evidence.verification\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "738c47e41fce50282fe700a820699923c0534be0c291e8130d9b7c5fcb1a1ba5",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./abort.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js",
+        "node:fs/promises"
+      ],
+      "path": "src/failure.js",
+      "semanticBytes": 557,
+      "sourceBytes": 5764
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "source parsing",
               "generated artifact selection"
             ],
@@ -6271,18 +6504,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "d3fd05b4e24d60379a9e81e67f3cdbc591e5b4543c04cfa004054193279979f9",
+      "contentHash": "cb647c5ef07a1b4d96d9e493485300308d88bc28431e97fc8254bed980e13529",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 45137
+      "sourceBytes": 46034
     },
     {
       "blocks": [],
-      "contentHash": "6503511806e1a729e2e5330130b492c4d9aef64c094438d7955c51576c2afbc4",
+      "contentHash": "5469b0f3c81c4d0a11e083d06716e24c05694b6749c47a0b55371eb9e692c3d7",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -6300,6 +6533,7 @@
         "./editor.js",
         "./errors.js",
         "./evaluation.js",
+        "./failure.js",
         "./files.js",
         "./formatter.js",
         "./generator.js",
@@ -6330,7 +6564,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4602
+      "sourceBytes": 4663
     },
     {
       "blocks": [
@@ -6788,7 +7022,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "130cf2d3e68d4e4dd0628cfc4cd48564aa56645571ef8291d2ff39e10b923d05",
+      "contentHash": "32b0b3d2b43c1886cfa55ddba94aa3875025840029601b4b350c21a9f63a03de",
       "declarations": [
         null
       ],
@@ -6810,7 +7044,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17646
+      "sourceBytes": 17664
     },
     {
       "blocks": [
@@ -8055,7 +8289,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "da7bd500fc205fa86e664c58395b4a3791914c96eaf3dd6d014efcc8c51f2338",
+      "contentHash": "f1feba841a9c1bbb5fa495f9d9c89fd9dfb93d5e433d0bc617d6ea694c49c322",
       "declarations": [
         null
       ],
@@ -8072,7 +8306,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 12510
+      "sourceBytes": 12531
     },
     {
       "blocks": [
@@ -8743,7 +8977,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "0e7cb1b718b8feed07a7ddeaa469891fe66e4250cdecabaf6270e56a13c045a1",
+      "contentHash": "219f5308d660e7327a4dba0e7063b77a723a0a0816dacc4842692c9252bd9789",
       "declarations": [
         null
       ],
@@ -9276,7 +9510,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "cc2c031785cc710d3ed18ebce575d5203b035378095fe4e0143cb555f1a75d06",
+      "contentHash": "2afb148893ba9e44622192ea68fa002b87811f0788c82111478d067690854544",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9291,7 +9525,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12882
+      "sourceBytes": 12904
     },
     {
       "blocks": [],
@@ -9384,7 +9618,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c91c58a0fdb9cfb117664cd6740afcf3f693d335cc2bb9ba67b80baaff6fd56d",
+      "contentHash": "52df4eee0b6bb28f784597b686867f22b8c436e04e720b86fce47214c4429b68",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -9399,7 +9633,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5633
+      "sourceBytes": 5655
     },
     {
       "blocks": [],
@@ -9628,6 +9862,19 @@
       "path": "tests/errors.test.js",
       "semanticBytes": 0,
       "sourceBytes": 6448
+    },
+    {
+      "blocks": [],
+      "contentHash": "33bcb8c684790471ca688e71450da09c45f64bee5704e62e31780d3b3d8a01bf",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/failure-evaluation.js",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "path": "tests/failure-evaluation.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 1194
     },
     {
       "blocks": [],
@@ -9975,7 +10222,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "816c8150e79b4b154aff5be0d54197ea581fec47a7289b4ad93cb6f2af1133c1",
+      "contentHash": "a9fd6522c44b4b7b6c51647a0213a8fdd3226741b49eeb0aaea71fe4b9b8e2d9",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9998,7 +10245,7 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39464
+      "sourceBytes": 39482
     },
     {
       "blocks": [],
@@ -10168,7 +10415,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "e069999306c43fb43a0ceff0a9ce0e92eef26a973421d42a22d4e0d9847ecae7",
+      "contentHash": "c80d32273fce7919413e530957736301e85171c4fe9398f7c109a51b2ec2cc5e",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -10184,7 +10431,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4852
+      "sourceBytes": 4874
     },
     {
       "blocks": [],
@@ -10311,7 +10558,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "adca5dc127c7ffea4f8f24a2f8d1fa2c0196d8b854096dabf92474d20454e86e",
+      "contentHash": "566a4e61352b70012846c98c6c120e4651ce33b78c35273abbe5e8004b6be74a",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -10325,7 +10572,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 11311
+      "sourceBytes": 15101
     },
     {
       "blocks": [],

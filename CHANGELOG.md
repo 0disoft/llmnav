@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.3.0-alpha.1] — Unreleased
+
+* Link reviewed functional and environment failures to reuse plans, target views and caller-reported test results. Add local failure-record, failure-review and the optional read-only llmnav_failure tool. Retries remain allowed.
+* Score repeated failures and blocked corrected retries separately in paired evaluations.
+
 ## [1.2.0-alpha.1] — Unreleased
 
 * Compare an explicit pre-edit choice with the resulting target ref, compiler calls and plan-bound verification evidence. Report possible copied bodies separately. Local CLI and ESM recording is opt-in. The additive llmnav_reuse tool only reviews.

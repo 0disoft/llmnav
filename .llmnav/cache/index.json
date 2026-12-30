@@ -348,7 +348,7 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "ab84b21f0e428b0ad8304d676e557a8005e1e00d9b70cc4f80e28bd6877d6168",
+        "body": "72211e9806b8fddfef508f512abd42010afbe518a7704461f83043ae2d70e371",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
         "structure": "3053c2bc1f7f90fbd706cec759bbf0a1aa2ac261ef4902263d23ea5d4e88b01d"
       },
@@ -393,9 +393,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "24c39c2fa7b97a30e839da46448eb60a7a58b956255633e31888b8b07981b3d8",
+        "body": "9edbec3b3bbffc7ccab2e6f47bd69eb188a2168c5dde3fe3e796ea0f14dbfd28",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "f31fabfb1062fdea1f998b1802cb25c8fd97faec1740a3250912f31824f0f082"
+        "structure": "390474f3c2efa43ed1c3884380058408ec84fc0963400b2ee53bc05d78274d7f"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -407,6 +407,7 @@
         "./editor.js",
         "./evaluation.js",
         "./evidence-files.js",
+        "./failure.js",
         "./files.js",
         "./formatter.js",
         "./generator.js",
@@ -1341,9 +1342,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "94393471454ef61bf4ea91bdf67cd7e4fc48766f02b5166db3dfde36e1a8d5fe",
+        "body": "a14edd5c4ee84fe56ac926ded76ccaa07f5ecb4367374b82770111f243363d01",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "793e30c83b3e7bb605310c2a8d18efbd29471a0d7d5d2e5eff843aa851f0eab2"
+        "structure": "f41310e0805a31548058dc03a4bfeae38d7f5f5ecdf8e8ef4b1d20b354e77a13"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
@@ -1353,6 +1354,7 @@
         "./code-metadata.js",
         "./discovery.js",
         "./errors.js",
+        "./failure.js",
         "./git-history.js",
         "./graph-input.js",
         "./navigation-ref.js",
@@ -1460,7 +1462,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "a05e354eb6ab6dc6c0f759e45d7c58c4cb46db6cb8cf5a850af035d43d8b282c",
+        "body": "9e9617c36a7d81ccb6d8fce1d873e585b734c389c6a574c7440317d689746b7b",
         "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1924,7 +1926,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "0e7cb1b718b8feed07a7ddeaa469891fe66e4250cdecabaf6270e56a13c045a1",
+        "body": "219f5308d660e7327a4dba0e7063b77a723a0a0816dacc4842692c9252bd9789",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2249,7 +2251,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "130cf2d3e68d4e4dd0628cfc4cd48564aa56645571ef8291d2ff39e10b923d05",
+        "body": "32b0b3d2b43c1886cfa55ddba94aa3875025840029601b4b350c21a9f63a03de",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -4008,7 +4010,7 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "da7bd500fc205fa86e664c58395b4a3791914c96eaf3dd6d014efcc8c51f2338",
+        "body": "f1feba841a9c1bbb5fa495f9d9c89fd9dfb93d5e433d0bc617d6ea694c49c322",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
         "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
       },
@@ -4108,11 +4110,116 @@
         "forbidden reuse rate"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "automatic failure classification",
+        "release approval"
+      ],
+      "hashes": {
+        "body": "f1173501e446108cde8c3559b513429a588bd174a991bd5631c73b98fbffccb5",
+        "semantic": "bf4265e619feeb38e318061f99db2e4528dd446aca44d0bcdbfd1d79d0341e73",
+        "structure": "0c8552a139761de360080c8f4167e58f71bba8942af1812c7d3c8cec6604beb9"
+      },
+      "id": "llmnav.eval.failure",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "invariant": [
+        "A zero baseline cannot establish relative improvement and changed implementations are scored separately."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/failure-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "repeat rate denominators",
+        "blocked retry counts"
+      ],
+      "rel": [
+        "workflow>llmnav.failure.review"
+      ],
+      "role": "Measure repeated failures and blocked valid retries in paired reviewed tasks.",
+      "scope": "module",
+      "search": [
+        "paired failure evaluation",
+        "relative repeat reduction"
+      ],
+      "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "retry enforcement",
+        "failure inference",
+        "test execution"
+      ],
+      "hashes": {
+        "body": "738c47e41fce50282fe700a820699923c0534be0c291e8130d9b7c5fcb1a1ba5",
+        "semantic": "c508bb3f8d37021ceb8f7210073cbbd68abfe15177be28350de6350c262aa5b9",
+        "structure": "cc0176b5a541b522cb6a8f1eca797a283523953f9d0b20c6657dc823b575726e"
+      },
+      "id": "llmnav.failure.review",
+      "imports": [
+        "./abort.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./util.js",
+        "node:fs/promises"
+      ],
+      "invariant": [
+        "Only an exact proposal with live plan-bound failure evidence can warn and retries remain allowed."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/failure.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "failure applicability",
+        "reproduction conditions",
+        "environment and functional failures"
+      ],
+      "rel": [
+        "workflow>llmnav.reuse.review",
+        "workflow>llmnav.evidence.verification"
+      ],
+      "role": "Review whether a caller-reported failed approach still applies to a proposed retry.",
+      "scope": "module",
+      "search": [
+        "repeat failure warning",
+        "retry previous approach",
+        "failure conditions"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "ff89d41ed5154ed12d21ca4cea934144ec1677dc07731203039c0f75f5404ea7"
+      "sha256": "9a4fa97d29fceb7fe8b026985e701f2f665946119595056c5808b3e7a5c9e04b"
     },
     "exportedApi": {
       "count": 5,
@@ -4120,9 +4227,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.2.0-alpha.1",
+  "generatedBy": "llmnav@1.3.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "5d88e0215f28654aa75157cad32afec4793a6fe7bf0296d800f76f9bdac21d46",
+  "sourceHash": "6dddc5b8e7738eda8950cb630549b8ceb0b83294811b402997af0b676a63f670",
   "specVersion": "1"
 }

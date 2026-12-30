@@ -81,6 +81,11 @@ const DEFINITIONS = [
     selection: stringProperty("Historical selection receipt when no plan exists."),
     verification: stringProperty("Verification receipt bound to this plan."),
   }, ["ref"]),
+  tool("llmnav_failure", "Review prior failed attempts for this exact proposal. Distinguish environment from functional warnings. Never block retries.", {
+    ref: referenceProperty(),
+    approach: stringProperty("Non-secret approach key."),
+    conditions: stringProperty("Non-secret reproduction scenario key."),
+  }, ["ref", "approach", "conditions"]),
 ];
 
 export function getAgentToolDefinitions() {

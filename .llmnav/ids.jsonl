@@ -77,3 +77,5 @@
 {"id":"llmnav.selection.review","state":"active"}
 {"id":"llmnav.reuse.review","state":"active"}
 {"id":"llmnav.eval.reuse","state":"active"}
+{"id":"llmnav.eval.failure","state":"active"}
+{"id":"llmnav.failure.review","state":"active"}

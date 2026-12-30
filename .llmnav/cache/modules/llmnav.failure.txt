@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.failure
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.failure.review
+role Review whether a caller-reported failed approach still applies to a proposed retry.
+owns failure applicability, reproduction conditions, environment and functional failures
+excludes retry enforcement, failure inference, test execution
+invariant Only an exact proposal with live plan-bound failure evidence can warn and retries remain allowed.
+rel workflow>llmnav.reuse.review, workflow>llmnav.evidence.verification

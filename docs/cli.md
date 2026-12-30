@@ -201,6 +201,15 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+## `llmnav failure-record` and `llmnav failure-review`
+
+```sh
+llmnav failure-record <repo/id> --view <view> --approach <key> --conditions <key> --kind <functional|environment> --reuse-plan <id> --verification <id>
+llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
+```
+
+Both commands print JSON. A warning exits zero. See [recording and reviewing failures](failure.md).
+
 ## `llmnav reuse-plan` and `llmnav reuse-review`
 
 ```sh

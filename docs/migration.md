@@ -166,3 +166,7 @@ When an old name redirects to one capability:
 ```
 
 Never assign a retired ID to unrelated new code.
+
+## 1.2 to 1.3
+
+Failure links are opt-in and local. Never infer a rule from earlier receipts. Check for `llmnav_failure` in the schema 9 tool list before use. To roll back, stop recording and reviewing failure links. Keep original selections, plans and verification receipts intact. See [failure review](failure.md).

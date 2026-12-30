@@ -30,7 +30,7 @@ function receiptId(value) {
   return value;
 }
 
-async function persist(root, kind, record, options) {
+export async function persist(root, kind, record, options) {
   const text = stableStringify(record);
   if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Reuse record exceeds 1 MiB.");
   const receipt = sha256(text);
@@ -135,7 +135,7 @@ export async function planReuse(root, input, options = {}) {
   });
 }
 
-async function loadPlan(root, id, options) {
+export async function loadPlan(root, id, options) {
   const text = await readReceiptText(root, DIRECTORY + "plans/" + receiptId(id) + ".json", options, "Reuse");
   if (!text || sha256(text) !== id) throw new NavigationRefError("unknown");
   const plan = JSON.parse(text);
@@ -146,7 +146,7 @@ async function loadPlan(root, id, options) {
   return plan;
 }
 
-async function checkTest(root, id, plan, after, options) {
+export async function checkTest(root, id, plan, after, options) {
   if (!id) return { id: null, status: "missing" };
   const status = await getVerification(root, id, { signal: options.signal, details: true, metadataBudget: 64000,
     context: { reusePlan: plan } });

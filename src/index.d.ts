@@ -261,6 +261,24 @@ export class NavigationRefError extends Error {
   readonly reason: "invalid" | "unknown" | "stale";
   readonly exitCode: 1 | 2;
 }
+export interface FailureProposal { ref: NavigationRef; approach: string; conditions: string }
+export interface FailureRecord {
+  schemaVersion: 1;
+  provenance: "caller-reported";
+  scenario: string;
+  kind: "functional" | "environment";
+  plan: string;
+  verification: string;
+  selectedRef: NavigationRef;
+  targetRef: NavigationRef;
+}
+export function recordFailure(root: string, input: FailureProposal & Pick<FailureRecord, "plan" | "verification" | "kind">,
+  options?: GenerationLockOptions): Promise<{ receipt: string; record: FailureRecord }>;
+export function reviewFailure(root: string, input: FailureProposal, options?: GenerationLockOptions): Promise<{
+  schemaVersion: 1; advisory: true; retryAllowed: true; status: "warning" | "no-match" | "stale" | "unknown";
+  warnings: (FailureRecord & { receipt: string; decision: ReuseIntent["decision"] })[];
+}>;
+
 export interface ReuseIntent {
   selection: string;
   targetId: string;
@@ -421,7 +439,7 @@ export interface LlmnavConfig {
 
 export interface AgentToolDefinition {
   schemaVersion: 9;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse";
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure";
   description: string;
   inputSchema: {
     type: "object";
@@ -433,7 +451,7 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
   error: { code: string; message: string; data?: unknown } | null;

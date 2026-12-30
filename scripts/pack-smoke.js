@@ -109,6 +109,8 @@ const result = await host.execute({ name: "llmnav_query", input: { task: "replay
 const { receipt } = await rememberSelection(process.cwd(), result.data[0].ref);
 const { receipt: plan } = await planReuse(process.cwd(), { selection: receipt, targetId: "auth.session.rotate", decision: "extend", reason: "Review rotation." });
 const reuse = await host.execute({ name: "llmnav_reuse", input: { plan, ref: result.data[0].ref } });
+const retry = await host.execute({ name: "llmnav_failure", input: { ref: result.data[0].ref, approach: "rotate", conditions: "expired" } });
+if (!retry.ok || retry.data.status !== "no-match") process.exit(1);
 if (!reuse.ok || reuse.data.status !== "no-change") process.exit(1);
 const reviewed = await host.execute({ name: "llmnav_reselect", input: { receipt } });
 if (!reviewed.ok || reviewed.data.candidates[0]?.ref.view !== result.data[0].ref.view) process.exit(1);

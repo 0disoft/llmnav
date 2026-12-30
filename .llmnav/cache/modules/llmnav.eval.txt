@@ -59,3 +59,10 @@ owns paired reuse denominators, duplicate reduction, forbidden reuse regression
 excludes automatic patch grading, release authorization
 invariant Missing cohorts and a zero duplicate baseline cannot establish relative improvement.
 rel workflow>llmnav.reuse.review
+
+@llmnav.eval.failure
+role Measure repeated failures and blocked valid retries in paired reviewed tasks.
+owns repeat rate denominators, blocked retry counts
+excludes automatic failure classification, release approval
+invariant A zero baseline cannot establish relative improvement and changed implementations are scored separately.
+rel workflow>llmnav.failure.review

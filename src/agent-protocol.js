@@ -10,6 +10,7 @@ rel=workflow>llmnav.audit.coverage
 stability=contract
 */
 
+import { reviewFailure, validateProposal } from "./failure.js";
 import { reviewReuse, validateReuseInput } from "./reuse.js";
 import { reviewSelection, validatePrevious } from "./selection.js";
 import { discoverProject } from "./discovery.js";
@@ -49,6 +50,7 @@ const OPERATIONS = new Map([
   ["llmnav_history", "history"],
   ["llmnav_query", "query"],
   ["llmnav_discover", "discover"],
+  ["llmnav_failure", "failure"],
   ["llmnav_reuse", "reuse"],
   ["llmnav_reselect", "reselect"],
   ["llmnav_resolve", "resolve"],
@@ -70,6 +72,7 @@ const OPERATION_HANDLERS = new Map([
     if (options.session) await verifySessionRef(root, options.session, ref, options);
     return { data: ref };
   }],
+  ["failure", async (input, root, options) => ({ data: await reviewFailure(root, input, options) })],
   ["reuse", async (input, root, options) => ({ data: await reviewReuse(root, input, options) })],
   ["reselect", async (input, root, options) => ({ data: await reviewSelection(root, input.receipt ?? input.ref, options) })],
   ["show", handleShow],
@@ -126,8 +129,8 @@ function resolveRequest(name, input) {
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
   }
-  if (operation === "reuse") {
-    try { validateReuseInput(input); }
+  if (operation === "reuse" || operation === "failure") {
+    try { (operation === "reuse" ? validateReuseInput : validateProposal)(input); }
     catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
   }
   if (operation === "reselect") {

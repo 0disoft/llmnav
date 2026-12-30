@@ -437,6 +437,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "4ecab4bcfb53eec755d134216727725020cad8faa3ce322df500d1e4d7e33162",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.failure.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "4a8b99e65fd35f1e9af502d233e4cc143cbe58d5cf5beb5b2b4fd60167b76de8",
       "kind": "imports",
       "provenance": {
@@ -965,6 +979,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
+      "id": "77aa6a928e64e288e7801d13a8768b827fed99e203350ac1de347712e48695b7",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.failure.review"
     },
     {
       "confidence": 0.85,
@@ -1583,6 +1611,20 @@
       "to": "llmnav/llmnav.rules.validate"
     },
     {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.failure",
+      "id": "4176364a5173df339e6614c6db3666121601fe6b763f5439079138351fc5d055",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/failure-evaluation.js",
+        "source": "benchmarks/failure-evaluation.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.failure.review"
+    },
+    {
       "confidence": 0.85,
       "from": "llmnav/llmnav.eval.local-analysis",
       "id": "a49c79299b550a0b978a6317d4abf62b775de34276b7d883ddfd254271b6ab38",
@@ -2127,6 +2169,118 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.support.concurrency"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "0bd140c65f71acda0b32aca5fd24cb6b41a7b9a82e583650fbb22514bd438b93",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "f13fa56313b50c2a01fbaff6c46625be6a267737ae9b01ee2fead0d4c85d6553",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "d0e8c2ee025ca8c0b7d9ea7e0c1d189f5a0d2504de7727a06505fee105341484",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "26fa196d5c0174b8793a0980c90ba3cc5125464f58de7e21356d5cb4e7a94a7c",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "6e30be67e083f6bcf7214f437c0899685534c778fee1bc88f87c651131189022",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "79ef143b0c975b6945291fae86c44cfd39e9bad757d3e35dde80875ef671e880",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "8297cacea3f3d0130ae2e23c2dd4146059bd12ea02c962573531c141419e0f2e",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.failure.review",
+      "id": "7a17068def8686063cc5fd38d71465d4c3a6a346eb3e94f5dc48f2c0a995f7c3",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/failure.js",
+        "source": "src/failure.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
     },
     {
       "confidence": 1,
@@ -5493,6 +5647,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.eval.failure",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/failure-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Measure repeated failures and blocked valid retries in paired reviewed tasks.",
+      "semanticId": "llmnav.eval.failure",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.eval.local-analysis",
       "location": {
         "declarationLine": null,
@@ -5730,6 +5906,28 @@
       "repositoryId": "llmnav",
       "role": "Store caller-reported validation receipts and compare their declared inputs with current files.",
       "semanticId": "llmnav.evidence.verification",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.failure.review",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/failure.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Review whether a caller-reported failed approach still applies to a proposed retry.",
+      "semanticId": "llmnav.failure.review",
       "unresolved": false
     },
     {
@@ -6703,11 +6901,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "2333d3a42f614e78ff30848510b548872f2f52ec7892f11959a974609c9924cc",
+  "sourceHash": "5aee856d77136b7785be9b9e46963ff70a8561224acbb62151eeb419aca8020e",
   "stats": {
-    "edgeCount": 350,
+    "edgeCount": 361,
     "importedIndexCount": 0,
-    "nodeCount": 79,
+    "nodeCount": 81,
     "unresolvedNodeCount": 0
   }
 }
