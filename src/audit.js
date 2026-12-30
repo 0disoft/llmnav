@@ -9,6 +9,7 @@ rel=workflow>llmnav.project.scan
 stability=contract
 */
 
+import { lstat } from "node:fs/promises";
 import path from "node:path";
 import { throwIfAborted } from "./abort.js";
 import { detectBoundaries } from "./boundaries.js";
@@ -16,7 +17,7 @@ import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { moduleKeyForFile, resolveGoImportModule } from "./module-resolution.js";
 import { scanProject } from "./project.js";
 import { AUDIT_LIMITS, AUDIT_REPRESENTATIVE, AUDIT_SCORING } from "./policy.js";
-import { compareText, outputMatchesInput, readJsonSafe, toPosix } from "./util.js";
+import { assertNoSymlinkTraversal, compareText, outputMatchesInput, readJsonSafe, toPosix } from "./util.js";
 
 export const AUDIT_SCHEMA_VERSION = 1;
 export const AUDIT_PRIORITIES = Object.freeze(["high", "medium", "low"]);
@@ -469,7 +470,19 @@ async function collectWorkspacePackageEntrypoints(root, fileByPath, options) {
   const packageJsons = await mapWithConcurrency(
     directories,
     options.ioConcurrency ?? DEFAULT_IO_CONCURRENCY,
-    (directory) => readJsonSafe(path.join(root, directory, "package.json"), null),
+    async directory => {
+      const relative = path.posix.join(directory, "package.json");
+      const file = path.join(root, relative);
+      await assertNoSymlinkTraversal(root, file, relative);
+      let info;
+      try { info = await lstat(file); }
+      catch (error) {
+        if (error.code === "ENOENT") return null;
+        throw error;
+      }
+      if (!info.isFile()) throw new Error(relative + " must be a regular file.");
+      return readJsonSafe(file, null, options);
+    },
   );
   const entrypoints = new Set();
   for (const [index, directory] of directories.entries()) {

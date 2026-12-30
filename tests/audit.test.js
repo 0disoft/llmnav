@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -292,6 +292,31 @@ test("explains card coverage, audit scores, omissions, and unscanned files", asy
   assert.equal(missing.status, "not-scanned");
   assert.equal(missing.moduleKey, null);
   await assert.rejects(() => explainProjectFile(root, "../outside.js"), /inside the repository root/u);
+});
+
+test("audit and explain reject linked workspace manifests before reading them", async t => {
+  const sandbox = await mkdtemp(path.join(os.tmpdir(), "llmnav-audit-manifest-"));
+  t.after(() => rm(sandbox, { recursive: true, force: true }));
+  const root = path.join(sandbox, "repo");
+  await mkdir(path.join(root, "packages", "app"), { recursive: true });
+  await writeFile(path.join(root, "packages/app/main.js"), "export const value = 1;");
+  const outside = path.join(sandbox, "manifest.json");
+  await writeFile(outside, '{"main":"main.js"}');
+  for (const directory of ["", "packages/app"]) {
+    const manifest = path.join(root, directory, "package.json");
+    await symlink(outside, manifest, "file");
+    let reads = 0;
+    const io = { readFile: async (file, ...args) => {
+      if (file === manifest) reads++;
+      return readFile(file, ...args);
+    } };
+    await assert.rejects(auditProject(root, { io }), /traverses symbolic link/u);
+    await assert.rejects(explainProjectFile(root, "packages/app/main.js", { io }), /traverses symbolic link/u);
+    assert.equal(reads, 0);
+    await rm(manifest);
+  }
+  await mkdir(path.join(root, "package.json"));
+  await assert.rejects(auditProject(root), /must be a regular file/u);
 });
 
 test("audit CLI emits stable JSON and supports fail-on thresholds", async (context) => {

@@ -2044,9 +2044,9 @@
         "semantic role generation"
       ],
       "hashes": {
-        "body": "5adddb32a106eefde58602cdb9f364f4380e58cbb4a86d16916ba2d7d2ae3311",
+        "body": "544946b920ef36a1a8e496a643ca9e064d23d757c155f4700f3ae55699b7b2e5",
         "semantic": "47c79f36d71a39ad0b795700686fce0f12733568534f1a69dca05cc3cc8348c7",
-        "structure": "dadebd4777277877a18dfc53ddf5c741022f38159a84c18b7a153dadfe9b5e77"
+        "structure": "47397f6b5657174b5265d9b9137c389f03a044695579d70814ab47b6143c7e6a"
       },
       "id": "llmnav.audit.coverage",
       "imports": [
@@ -2057,6 +2057,7 @@
         "./policy.js",
         "./project.js",
         "./util.js",
+        "node:fs/promises",
         "node:path"
       ],
       "invariant": [
@@ -5350,6 +5351,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "e5dd19464d81a3e4164ee9f3f82c4451325d44b085507ab0a23a58f5d5af2c39",
+  "sourceHash": "b4a0294ee7e689c85026e598ea560fe1d402d0fc27ddb1b5d7c562ce33f6a6dd",
   "specVersion": "1"
 }

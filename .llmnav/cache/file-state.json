@@ -4837,7 +4837,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "5adddb32a106eefde58602cdb9f364f4380e58cbb4a86d16916ba2d7d2ae3311",
+      "contentHash": "544946b920ef36a1a8e496a643ca9e064d23d757c155f4700f3ae55699b7b2e5",
       "declarations": [
         null
       ],
@@ -4849,11 +4849,12 @@
         "./policy.js",
         "./project.js",
         "./util.js",
+        "node:fs/promises",
         "node:path"
       ],
       "path": "src/audit.js",
       "semanticBytes": 577,
-      "sourceBytes": 28570
+      "sourceBytes": 29047
     },
     {
       "blocks": [
@@ -12065,7 +12066,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "eb2f22f8209f1820b757e7dc7b0bb2eb608a2b22acfddad0b029963ded299eb7",
+      "contentHash": "de3aca45ee03eb8a1f0c1f482f7960d67d1223009a7f0b6ebe4ef1c03e4c3693",
       "declarations": [],
       "imports": [
         "../src/audit.js",
@@ -12080,7 +12081,7 @@
       ],
       "path": "tests/audit.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 19875
+      "sourceBytes": 21124
     },
     {
       "blocks": [],
