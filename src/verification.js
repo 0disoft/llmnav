@@ -38,6 +38,10 @@ export async function recordVerification(root, input, options = {}) {
   if (!["passed", "failed", "unknown"].includes(input.outcome)) throw new TypeError("Verification outcome must be passed, failed or unknown.");
   const files = input.evidence ?? [];
   if (!Array.isArray(files) || files.length > 32 || files.some(file => typeof file !== "string")) throw new TypeError("Evidence must name at most 32 repository files.");
+  // Pin this run before evidence I/O yields to callers reusing the request.
+  const snapshot = structuredClone(input.snapshot);
+  const command = [...input.command];
+  const outcome = input.outcome;
   const evidence = [];
   for (const file of [...new Set(files)].sort()) {
     const { relative } = await evidencePath(root, file);
@@ -46,10 +50,10 @@ export async function recordVerification(root, input, options = {}) {
     evidence.push({ path: relative, sha256: hash });
   }
   const finishedAt = now(options);
-  if (Date.parse(finishedAt) < Date.parse(input.snapshot.capturedAt)) throw new TypeError("Verification completion precedes its snapshot.");
-  const receipt = { schemaVersion: 1, provenance: "caller-reported", snapshot: structuredClone(input.snapshot), command: [...input.command],
-    outcome: input.outcome, startedAt: input.snapshot.capturedAt, finishedAt, evidence,
-    recordingSourceMatch: await sourceMatch(root, input.snapshot.sourceHashes, options) };
+  if (Date.parse(finishedAt) < Date.parse(snapshot.capturedAt)) throw new TypeError("Verification completion precedes its snapshot.");
+  const receipt = { schemaVersion: 1, provenance: "caller-reported", snapshot, command, outcome,
+    startedAt: snapshot.capturedAt, finishedAt, evidence,
+    recordingSourceMatch: await sourceMatch(root, snapshot.sourceHashes, options) };
   const text = stableStringify(receipt), id = sha256(text), file = `${DIRECTORY}/${id}.json`;
   if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Verification receipt exceeds 1 MiB.");
   const { absolute } = await evidencePath(root, file);

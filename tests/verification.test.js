@@ -49,6 +49,25 @@ test("incomplete scope and inputs changed during validation never become current
   assert.equal(wire.data.outcome, "passed");
   assert.equal(wire.data.receipt, undefined);
 });
+test("reusing a request during evidence I/O cannot replace a failed run with a passing one", async t => {
+  const root = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["source.ts"], { completeInputs: true });
+  const input = { snapshot: structuredClone(snapshot), command: ["test"], outcome: "failed", evidence: ["test.log"] };
+  const pending = recordVerification(root, input);
+  input.command[0] = "other";
+  input.outcome = "passed";
+  input.snapshot.sourceHashes["source.ts"] = "0".repeat(64);
+  input.evidence.length = 0;
+  const { id, receipt } = await pending;
+  assert.deepEqual(receipt.snapshot, snapshot);
+  assert.deepEqual(receipt.command, ["test"]);
+  assert.equal(receipt.outcome, "failed");
+  assert.equal(receipt.recordingSourceMatch, "matches");
+  const stored = await getVerification(root, id, { details: true });
+  assert.equal(stored.applicability, "matches");
+  assert.deepEqual(stored.receipt, receipt);
+});
+
 test("parallel immutable receipts retain all results, detect tampering and reject unsafe inputs", async context => {
   const root = await fixture(context);
   const snapshot = await captureVerificationSnapshot(root, ["source.ts"]);
