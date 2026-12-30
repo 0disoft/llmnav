@@ -4,6 +4,7 @@ import { syncBuiltinESMExports } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { fingerprintFile, readReceiptText } from "../src/evidence-files.js";
 import { persistStatHints } from "../src/incremental.js";
 import { generateProject } from "../src/generator.js";
 import { formatProject } from "../src/formatter.js";
@@ -105,6 +106,48 @@ test("a truncated configuration cannot replace the repository identity or genera
   await writeFile(control("config.json"), config);
   assert.equal((await generateProject(root, { check: true })).ok, true);
   assert.equal((await loadSearchData(root)).index.repositoryId, "original-project");
+});
+
+test("evidence reads retain both I/O failures and close each handle exactly once", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-evidence-causes-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, "evidence"), "ok");
+  const readFailure = Object.assign(new Error("read failed"), { code: "EIO" });
+  const closeFailure = Object.assign(new Error("close failed"), { code: "EBADF" });
+  const original = fs.open;
+  let failRead = true, closes = 0;
+  const mock = t.mock.method(fs, "open", async (...args) => {
+    const handle = await original(...args);
+    return {
+      stat: () => handle.stat(),
+      read: async (...params) => {
+        if (failRead) throw readFailure;
+        return handle.read(...params);
+      },
+      close: async () => { closes++; await handle.close(); throw closeFailure; },
+    };
+  });
+  syncBuiltinESMExports();
+  try {
+    for (const read of [fingerprintFile, readReceiptText]) {
+      failRead = true;
+      await assert.rejects(read(root, "evidence", {}), error => {
+        assert.ok(error instanceof AggregateError);
+        assert.equal(error.cause, readFailure);
+        assert.deepEqual(error.errors, [readFailure, closeFailure]);
+        const payload = JSON.stringify(toErrorPayload(error));
+        assert.match(payload, /EIO/u);
+        assert.match(payload, /EBADF/u);
+        return true;
+      });
+      failRead = false;
+      await assert.rejects(read(root, "evidence", {}), error => error === closeFailure);
+    }
+    assert.equal(closes, 4);
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
 
 test("write, close, and temporary cleanup failures retain every original error", async (context) => {

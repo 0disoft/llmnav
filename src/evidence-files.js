@@ -43,13 +43,28 @@ export async function evidencePath(root, file) {
   return { absolute, relative: relative.split(path.sep).join("/") };
 }
 
-export async function fingerprintFile(root, file, options = {}) {
+async function readEvidenceFile(root, file, options, read) {
   throwIfAborted(options.signal);
   const { absolute } = await evidencePath(root, file);
   let handle;
   try { handle = await open(absolute, "r"); }
   catch (error) { if (error.code === "ENOENT") return null; throw error; }
+  let result;
   try {
+    result = await read(handle);
+  } catch (cause) {
+    try { await handle.close(); }
+    catch (closeError) {
+      throw new AggregateError([cause, closeError], "Evidence read and file closure both failed.", { cause });
+    }
+    throw cause;
+  }
+  await handle.close();
+  return result;
+}
+
+export async function fingerprintFile(root, file, options = {}) {
+  return readEvidenceFile(root, file, options, async handle => {
     const before = await handle.stat();
     if (!before.isFile()) throw new TypeError("Evidence inputs must be regular files.");
     const hash = createHash("sha256"), chunk = Buffer.alloc(64 * 1024);
@@ -66,7 +81,7 @@ export async function fingerprintFile(root, file, options = {}) {
     if (before.size !== after.size || before.mtimeMs !== after.mtimeMs || before.ctimeMs !== after.ctimeMs) throw new Error(`Evidence input changed while hashing: ${file}`);
     throwIfAborted(options.signal);
     return hash.digest("hex");
-  } finally { await handle.close(); }
+  });
 }
 
 export async function saveLocalRecord(root, directory, record, options, label, recordLabel = label + " record") {
@@ -82,12 +97,7 @@ export async function saveLocalRecord(root, directory, record, options, label, r
 }
 
 export async function readReceiptText(root, file, options, label = "Verification") {
-  throwIfAborted(options.signal);
-  const { absolute } = await evidencePath(root, file);
-  let handle;
-  try { handle = await open(absolute, "r"); }
-  catch (error) { if (error.code === "ENOENT") return null; throw error; }
-  try {
+  return readEvidenceFile(root, file, options, async handle => {
     const chunks = []; let size = 0;
     for (;;) {
       throwIfAborted(options.signal);
@@ -99,5 +109,5 @@ export async function readReceiptText(root, file, options, label = "Verification
       chunks.push(chunk.subarray(0, bytesRead));
     }
     return Buffer.concat(chunks).toString("utf8");
-  } finally { await handle.close(); }
+  });
 }

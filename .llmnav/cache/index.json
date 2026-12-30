@@ -3413,7 +3413,7 @@
         "secret content storage"
       ],
       "hashes": {
-        "body": "3683910ac371e6061497c2ad4a0ddd7ddbb412fd8920c74b034b2ceeb735c4b2",
+        "body": "9fb75a76c381a2c93470f5719529fed7de5a1e782b0f88725e728b17984e7d5f",
         "semantic": "93f2edf7b7e0247311ed3845b4a739e91b491a9a99f8332e030ea0835e66da06",
         "structure": "096599db1fc31f388085d896652c7baf06cd9a822c63c7aed30dfe58d01504d5"
       },
@@ -5354,6 +5354,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "dd8e301b1b12eae8ac105dadf6ad642b9d0e09bb96eaa2e5be517ed73cd830e0",
+  "sourceHash": "1f4ea125392c03e0e792ca70a1877a3958ed7ebc7028709d39eb3760fa7f9acc",
   "specVersion": "1"
 }

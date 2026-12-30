@@ -7254,7 +7254,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3683910ac371e6061497c2ad4a0ddd7ddbb412fd8920c74b034b2ceeb735c4b2",
+      "contentHash": "9fb75a76c381a2c93470f5719529fed7de5a1e782b0f88725e728b17984e7d5f",
       "declarations": [
         null
       ],
@@ -7268,7 +7268,7 @@
       ],
       "path": "src/evidence-files.js",
       "semanticBytes": 495,
-      "sourceBytes": 4973
+      "sourceBytes": 5176
     },
     {
       "blocks": [
@@ -12517,11 +12517,12 @@
     },
     {
       "blocks": [],
-      "contentHash": "9dd3f5a34d87fc8fbdb2736de8703f072c39b5b848bbcb3658162657f61ef6b4",
+      "contentHash": "1291431b09ac27cf3264be112e3d3cceb7c32c295690832327d57f099dc2cbdb",
       "declarations": [],
       "imports": [
         "../src/config.js",
         "../src/errors.js",
+        "../src/evidence-files.js",
         "../src/formatter.js",
         "../src/generator.js",
         "../src/incremental.js",
@@ -12541,7 +12542,7 @@
       ],
       "path": "tests/filesystem-safety.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 20689
+      "sourceBytes": 22409
     },
     {
       "blocks": [],
