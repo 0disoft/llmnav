@@ -11,9 +11,9 @@ stability=contract
 */
 
 import { opendir, stat } from "node:fs/promises";
-import { evidencePath, readReceiptText } from "./evidence-files.js";
+import { failureDirectory, failureScenarioDirectory, saveLocalRecord, evidencePath, readReceiptText } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
-import { checkTest, loadPlan, persist, reviewReuse } from "./reuse.js";
+import { checkTest, loadPlan, reviewReuse } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { sha256, stableJson } from "./util.js";
@@ -42,7 +42,7 @@ export async function recordFailure(root, input, options = {}) {
   if (review.test.status !== "failed") throw new TypeError("Expected a current failed verification bound to this plan and both sources.");
   const record = { schemaVersion: 1, provenance: "caller-reported", scenario, kind, plan, verification,
     selectedRef: review.selectedRef, targetRef: target };
-  return persist(root, "failures/" + scenario + "/" + target.view, record, options);
+  return saveLocalRecord(root, failureDirectory(scenario, target.view), record, options, "Reuse");
 }
 
 async function inspect(root, snapshot, directory, receipt, proposal, options) {
@@ -64,8 +64,8 @@ async function inspect(root, snapshot, directory, receipt, proposal, options) {
 
 export async function reviewFailure(root, input, options = {}) {
   const proposal = validateProposal(input);
-  const parent = ".llmnav/local/reuse/failures/" + proposal.scenario;
-  const directory = parent + "/" + proposal.target.view;
+  const parent = failureScenarioDirectory(proposal.scenario);
+  const directory = failureDirectory(proposal.scenario, proposal.target.view);
   return withProjectSnapshot(root, options, async snapshot => {
     describe(snapshot, selectedId(snapshot, proposal.target));
     await checkLiveSources(root, snapshot, options);
@@ -109,7 +109,7 @@ export async function reviewFailure(root, input, options = {}) {
 // Replay one recorded scenario without recovering the caller's raw proposal keys.
 export async function replayFailure(root, id, row, options) {
   const target = validateRef(row.targetRef);
-  const directory = ".llmnav/local/reuse/failures/" + row.scenario + "/" + target.view;
+  const directory = failureDirectory(row.scenario, target.view);
   return withProjectSnapshot(root, options, async snapshot => {
     describe(snapshot, selectedId(snapshot, target));
     await checkLiveSources(root, snapshot, options);

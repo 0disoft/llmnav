@@ -12,28 +12,28 @@ stability=contract
 */
 
 import { compareCardIndexes } from "./changes.js";
-import { readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { reviewException } from "./exception.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { compareText, sha256, stableJson } from "./util.js";
 
-const folder = ".llmnav/local/merges/";
+const folder = kind => receiptDirectories[kind === "resolution" ? "merge" : kind];
 function receipt(value) {
   if (typeof value !== "string" || !/^[a-f0-9]{64}$/u.test(value)) throw new TypeError("Expected a merge receipt ID.");
   return value;
 }
 
 async function read(root, kind, id, options) {
-  const text = await readReceiptText(root, folder + kind + "/" + receipt(id) + ".json", options, "Merge");
+  const text = await readReceiptText(root, folder(kind) + "/" + receipt(id) + ".json", options, "Merge");
   if (!text || sha256(text) !== id) return null;
   const record = JSON.parse(text);
   return record?.schemaVersion === 1 && record.kind === kind ? record : null;
 }
 
 function save(root, kind, data, options) {
-  return saveLocalRecord(root, folder + kind, { schemaVersion: 1, kind, ...data }, options, "Merge");
+  return saveLocalRecord(root, folder(kind), { schemaVersion: 1, kind, ...data }, options, "Merge");
 }
 
 function capture(snapshot, ref) {

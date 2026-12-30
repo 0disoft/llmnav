@@ -12,16 +12,11 @@ stability=contract
 
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { bindings, requireIdle } from "./combination.js";
-import { fingerprintFile, readReceiptText } from "./evidence-files.js";
+import { failureDirectory, receiptDirectories, revocationPath, fingerprintFile, readReceiptText } from "./evidence-files.js";
 import { checkLiveSources } from "./navigation-ref.js";
 import { readCombinationSnapshot } from "./search.js";
 import { compareText, sha256, stableJson } from "./util.js";
 
-const folders = {
-  verification: "verifications", selection: "selections", plan: "reuse/plans", reuse: "reuse/reports",
-  handoff: "handoffs", exception: "exceptions", merge: "merges/resolution", branch: "merges/branch",
-  base: "merges/base", combination: "combinations/results", inputs: "combinations/inputs",
-};
 const hash = value => sha256(stableJson(value));
 export function decisionId(value) {
   if (typeof value !== "string" || !/^[a-f0-9]{64}$/u.test(value)) throw new TypeError("Expected a decision receipt ID.");
@@ -33,8 +28,10 @@ export function decisionKey(item) {
 }
 
 function fileFor(item) {
-  const folder = item.kind === "failure" ? "reuse/failures/" + decisionId(item.scenario) + "/" + decisionId(item.view) : folders[item.kind];
-  return ".llmnav/local/" + folder + "/" + decisionId(item.receipt) + ".json";
+  const folder = item.kind === "failure"
+    ? failureDirectory(decisionId(item.scenario), decisionId(item.view))
+    : receiptDirectories[item.kind];
+  return folder + "/" + decisionId(item.receipt) + ".json";
 }
 
 export async function readDecision(root, item, options) {
@@ -127,7 +124,7 @@ export async function traceDecisions(root, items, options) {
       case "exception":
         leaf("view");
         leaf("validity", row.approvedAt, row.expiresAt);
-        leaf("marker", ".llmnav/local/exceptions/revoked/" + item.receipt + ".json");
+        leaf("marker", revocationPath(item.receipt));
         for (const input of row.evidence.dependencies) leaf("file", input.path);
         break;
       case "merge":

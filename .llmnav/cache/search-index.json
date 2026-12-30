@@ -97,7 +97,7 @@
     "llmnav.support.runtime",
     "llmnav.syntax.parse"
   ],
-  "cardSetHash": "6e099fb77f7d0c8bd26f6c109d6be0de4fb909d219aa5691f1f5ae9235089649",
+  "cardSetHash": "1e63d1253205defa879fb0c7401fee505463e9fa022aabd4a6b050ab4cc95e7a",
   "documentCount": 96,
   "documents": [
     [
@@ -641,12 +641,13 @@
       ]
     ],
     [
-      "624be30847496a84866ce0e42b76fac293f34938d8955562a4e03abd6dfd2741",
+      "8f17f552dad1635968d9f22b2f97a0895b63f5ca07a4df10bb2ff342a2db8ff6",
       [
         "hash explicitly selected repository files for local provenance without retaining their contents.",
         "local evidence file hashing",
         "repository fingerprints",
         "evidence paths remain inside the repository and open handles close after errors or cancellation.",
+        "decision receipt paths",
         "evidence path containment",
         "bounded byte fingerprints",
         "file handle lifetime"
@@ -8735,6 +8736,13 @@
         ]
       ],
       [
+        43,
+        [
+          3,
+          1
+        ]
+      ],
+      [
         58,
         [
           2,
@@ -20635,6 +20643,8 @@
       [
         43,
         [
+          3,
+          1,
           5,
           1
         ]
@@ -22328,6 +22338,13 @@
       ],
       [
         34,
+        [
+          3,
+          1
+        ]
+      ],
+      [
+        43,
         [
           3,
           1

@@ -11,7 +11,7 @@ rel=workflow>llmnav.evidence.files
 stability=contract
 */
 
-import { evidencePath, fingerprintFile, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, revocationPath, evidencePath, fingerprintFile, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { graphFacts } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
@@ -19,7 +19,7 @@ import { describe } from "./selection.js";
 import { RELATION_KINDS } from "./spec.js";
 import { atomicWrite, sha256, stableJson } from "./util.js";
 
-const directory = ".llmnav/local/exceptions";
+const directory = receiptDirectories.exception;
 const digest = value => sha256(stableJson(value));
 const time = options => new Date((options.now ?? Date.now)()).toISOString();
 
@@ -127,11 +127,10 @@ async function readApproval(root, receipt, options) {
   return record;
 }
 
-const marker = receipt => directory + "/revoked/" + receipt + ".json";
 
 export async function revokeException(root, receipt, options = {}) {
   await readApproval(root, receipt, options);
-  const file = marker(receipt);
+  const file = revocationPath(receipt);
   const { absolute } = await evidencePath(root, file);
   if (await readReceiptText(root, file, options) === null) {
     await atomicWrite(root, absolute, JSON.stringify({ receipt, revokedAt: time(options) }) + "\n", { ...options, expectedContent: null });
@@ -148,7 +147,7 @@ export async function reviewException(root, input, options = {}) {
     pair.provider.id !== record.provider.id || pair.relation !== record.relation) return result("scope-mismatch");
   return withProjectSnapshot(root, options, async snapshot => {
     const current = await observe(root, snapshot, pair, record.evidence.dependencies.map(item => item.path), options);
-    if (await readReceiptText(root, marker(receipt), options) !== null) return result("revoked");
+    if (await readReceiptText(root, revocationPath(receipt), options) !== null) return result("revoked");
     const now = time(options);
     if (now >= record.expiresAt) return result("expired");
     if (now < record.approvedAt || !current) return result("unverified");

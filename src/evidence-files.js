@@ -1,7 +1,7 @@
 /* llmnav/1 module
 id=llmnav.evidence.files
 role=Hash explicitly selected repository files for local provenance without retaining their contents.
-owns=evidence path containment|bounded byte fingerprints|file handle lifetime
+owns=decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime
 excludes=semantic card validation|secret content storage
 search=local evidence file hashing|repository fingerprints
 invariant=Evidence paths remain inside the repository and open handles close after errors or cancellation.
@@ -14,6 +14,25 @@ import { createHash } from "node:crypto";
 import { throwIfAborted } from "./abort.js";
 import { NavigationRefError } from "./navigation-ref.js";
 import { assertNoSymlinkTraversal, atomicWrite, sha256, stableStringify } from "./util.js";
+
+const local = ".llmnav/local";
+export const receiptDirectories = Object.freeze({
+  verification: local + "/verifications",
+  selection: local + "/selections",
+  plan: local + "/reuse/plans",
+  reuse: local + "/reuse/reports",
+  handoff: local + "/handoffs",
+  exception: local + "/exceptions",
+  merge: local + "/merges/resolution",
+  branch: local + "/merges/branch",
+  base: local + "/merges/base",
+  combination: local + "/combinations/results",
+  inputs: local + "/combinations/inputs",
+});
+
+export const failureScenarioDirectory = scenario => local + "/reuse/failures/" + scenario;
+export const failureDirectory = (scenario, view) => failureScenarioDirectory(scenario) + "/" + view;
+export const revocationPath = receipt => receiptDirectories.exception + "/revoked/" + receipt + ".json";
 
 export async function evidencePath(root, file) {
   if (typeof file !== "string" || !file || /[\x00-\x1f]/u.test(file) || file.includes("\\") || path.isAbsolute(file) || /^[A-Za-z]:/u.test(file) || file.split("/").includes("..")) throw new TypeError("Evidence requires a safe repository-relative file path.");

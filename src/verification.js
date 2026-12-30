@@ -11,11 +11,11 @@ stability=contract
 
 import path from "node:path";
 import { mkdir } from "node:fs/promises";
-import { evidencePath, fingerprintFile, readReceiptText } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, fingerprintFile, readReceiptText } from "./evidence-files.js";
 import { atomicWrite, sha256, stableStringify } from "./util.js";
 import { mapWithConcurrency } from "./concurrency.js";
 
-const DIRECTORY = ".llmnav/local/verifications";
+const DIRECTORY = receiptDirectories.verification;
 const HASH = /^[a-f0-9]{64}$/u;
 const environment = () => ({ node: process.version, platform: process.platform, arch: process.arch });
 const now = options => new Date((options.now ?? Date.now)()).toISOString();

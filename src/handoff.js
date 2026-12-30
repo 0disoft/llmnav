@@ -11,7 +11,7 @@ stability=contract
 */
 
 import { throwIfAborted } from "./abort.js";
-import { readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { checkTest, loadPlan } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
@@ -19,7 +19,7 @@ import { describe, readPrevious } from "./selection.js";
 import { sha256, stableJson } from "./util.js";
 import { inspectVerification } from "./verification.js";
 
-const directory = ".llmnav/local/handoffs";
+const directory = receiptDirectories.handoff;
 const hash = /^[a-f0-9]{64}$/u;
 
 export function handoffId(id) {
@@ -73,7 +73,7 @@ async function readRecord(root, folder, id, options) {
 }
 
 async function fromReport(root, snapshot, id, options) {
-  const report = await readRecord(root, ".llmnav/local/reuse/reports", id, options);
+  const report = await readRecord(root, receiptDirectories.reuse, id, options);
   if (!["reuse-supported", "extension-supported", "separate-implementation"].includes(report.status) ||
     report.test?.status !== "passed") return { reason: "unsupported-report" };
   const plan = await loadPlan(root, handoffId(report.plan), options);

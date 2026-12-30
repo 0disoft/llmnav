@@ -14,14 +14,13 @@ stability=contract
 import path from "node:path";
 import { lstat, realpath } from "node:fs/promises";
 import { throwIfAborted } from "./abort.js";
-import { evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, selectedId, validateRef } from "./navigation-ref.js";
 import { readCombinationSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { compareText, sha256, stableJson } from "./util.js";
 import { captureVerificationSnapshot, inspectVerification } from "./verification.js";
 
-const directory = ".llmnav/local/combinations/";
 const digest = value => sha256(stableJson(value));
 
 export function combinationId(id) {
@@ -111,12 +110,12 @@ export async function captureCombination(root, input, options = {}) {
     { completeInputs: true, signal: options.signal });
   if (stableJson(snapshot.sourceHashes) !== stableJson(consumer(record).sourceHashes) ||
     stableJson(await observe(root, rows, options)) !== stableJson(record)) throw new Error("Combination changed during capture.");
-  const { receipt: combination } = await saveLocalRecord(root, directory + "inputs", record, options, "Combination");
+  const { receipt: combination } = await saveLocalRecord(root, receiptDirectories.inputs, record, options, "Combination");
   return { combination, snapshot: { ...snapshot, context: { combination } } };
 }
 
-async function read(root, kind, id, options) {
-  const text = await readReceiptText(root, directory + kind + "/" + combinationId(id) + ".json", options, "Combination");
+async function read(root, directory, id, options) {
+  const text = await readReceiptText(root, directory + "/" + combinationId(id) + ".json", options, "Combination");
   if (!text || sha256(text) !== id) throw new Error("Missing or modified combination evidence.");
   const record = JSON.parse(text);
   if (record?.schemaVersion !== 1) throw new Error("Unsupported combination record.");
@@ -124,7 +123,7 @@ async function read(root, kind, id, options) {
 }
 
 async function verify(root, combination, verification, options) {
-  const record = await read(root, "inputs", combination, options);
+  const record = await read(root, receiptDirectories.inputs, combination, options);
   const rows = members({ completeInputs: true, members: record.members.map(({ role, ref, sourceHashes }) =>
     ({ role, ref, files: Object.keys(sourceHashes) })) });
   const expected = stableJson(record);
@@ -142,7 +141,7 @@ export async function recordCombination(root, input, options = {}) {
   const combination = combinationId(input.combination);
   const verification = combinationId(input.verification);
   if (!await verify(root, combination, verification, options)) throw new TypeError("Expected matching joint inputs and a passing verification.");
-  return saveLocalRecord(root, directory + "results", { schemaVersion: 1, combination, verification,
+  return saveLocalRecord(root, receiptDirectories.combination, { schemaVersion: 1, combination, verification,
     provenance: "caller-reported" }, options, "Combination");
 }
 
@@ -150,7 +149,7 @@ export async function reviewCombination(root, id, options = {}) {
   const receipt = combinationId(id);
   const unknown = { schemaVersion: 1, receipt, advisory: true, status: "unknown", applicable: false, members: [] };
   try {
-    const result = await read(root, "results", receipt, options);
+    const result = await read(root, receiptDirectories.combination, receipt, options);
     if (result.provenance !== "caller-reported") return unknown;
     const current = await verify(root, result.combination, combinationId(result.verification), options);
     return current ? { schemaVersion: 1, receipt, advisory: true, status: "matches", applicable: true,

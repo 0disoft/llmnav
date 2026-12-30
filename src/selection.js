@@ -10,7 +10,7 @@ rel=workflow>llmnav.search.reference
 stability=contract
 */
 
-import { readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
 import { cyclicRegistryIds, registryTargets } from "./registry.js";
 import { withProjectSnapshot } from "./search.js";
@@ -19,7 +19,7 @@ import { compareText, sha256, stableJson } from "./util.js";
 const LISTS = ["owns", "excludes", "invariant", "effect", "risk", "rel"];
 const HASH = /^[a-f0-9]{64}$/u;
 const MAX_CANDIDATES = 64;
-const directory = ".llmnav/local/selections";
+const directory = receiptDirectories.selection;
 
 export function validatePrevious(previous) {
   if (typeof previous !== "string") return validateRef(previous);

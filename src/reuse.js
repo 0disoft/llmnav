@@ -12,7 +12,7 @@ stability=contract
 */
 
 import { findAttachedDeclaration } from "./declaration.js";
-import { evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { parseLlmnavBlocks } from "./parser.js";
 import { withProjectSnapshot } from "./search.js";
@@ -22,16 +22,11 @@ import { normalizeNewlines, readSourceText, sha256, stableJson } from "./util.js
 import { inspectVerification } from "./verification.js";
 
 const HASH = /^[0-9a-f]{64}$/u;
-const DIRECTORY = ".llmnav/local/reuse/";
 const compiler = /^llmnav-(?:javascript|typescript|go)@1;/u;
 
 function receiptId(value) {
   if (typeof value !== "string" || !HASH.test(value)) throw new TypeError("Expected a local receipt ID.");
   return value;
-}
-
-export function persist(root, kind, record, options) {
-  return saveLocalRecord(root, DIRECTORY + kind, record, options, "Reuse");
 }
 
 function intent(input) {
@@ -123,12 +118,12 @@ export async function planReuse(root, input, options = {}) {
     const before = await observe(root, snapshot, providerId, plan.targetId, options);
     if (!before.provider || stableJson(before.provider.contract) !== stableJson(selected.contract) ||
       before.provider.bodyHash !== selected.bodyHash || before.provider.path !== selected.path) throw new NavigationRefError("unknown");
-    return persist(root, "plans", { schemaVersion: 1, ...plan, before }, options);
+    return saveLocalRecord(root, receiptDirectories.plan, { schemaVersion: 1, ...plan, before }, options, "Reuse");
   });
 }
 
 export async function loadPlan(root, id, options) {
-  const text = await readReceiptText(root, DIRECTORY + "plans/" + receiptId(id) + ".json", options, "Reuse");
+  const text = await readReceiptText(root, receiptDirectories.plan + "/" + receiptId(id) + ".json", options, "Reuse");
   if (!text || sha256(text) !== id) throw new NavigationRefError("unknown");
   const plan = JSON.parse(text);
   const selection = await readPrevious(root, intent(plan).selection, options);
@@ -203,7 +198,7 @@ async function compare(root, input, options, record) {
     const report = { schemaVersion: 1, advisory: true, plan: id ?? null, selection: plan?.selection ?? selection,
       decision: plan?.decision ?? null, eligibility: plan?.eligibility ?? "unknown", reason: plan?.reason ?? null,
       selectedRef: previous.ref, before: plan?.before ?? null, after, test, ...assessment };
-    return record ? persist(root, "reports", report, options) : report;
+    return record ? saveLocalRecord(root, receiptDirectories.reuse, report, options, "Reuse") : report;
   });
 }
 

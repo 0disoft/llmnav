@@ -7,7 +7,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { createDecisionCache, buildDecisionIndex, captureVerificationSnapshot, executeAgentOperation, recordVerification,
   revalidateDecisions } from "../src/index.js";
-import { affectedKeys } from "../src/decision-evidence.js";
+import { affectedKeys, readDecision, traceDecisions } from "../src/decision-evidence.js";
 import { saveLocalRecord } from "../src/evidence-files.js";
 
 async function fixture(t) {
@@ -196,4 +196,27 @@ test("host-only cache options reach MCP and agent input cannot change cache scop
   assert.equal(sampled.cache.sampled, true);
   assert.equal(sampled.shadowCount, 3);
   assert.equal(sampled.cache.reused, 3);
+});
+
+test("decision replay reads the existing receipt layout and tracks the original revocation marker", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-receipt-layout-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const scenario = "a".repeat(64), view = "b".repeat(64);
+  const folders = {
+    verification: "verifications", selection: "selections", plan: "reuse/plans", reuse: "reuse/reports",
+    handoff: "handoffs", exception: "exceptions", merge: "merges/resolution", branch: "merges/branch",
+    base: "merges/base", combination: "combinations/results", inputs: "combinations/inputs",
+    failure: "reuse/failures/" + scenario + "/" + view,
+  };
+  for (const [kind, folder] of Object.entries(folders)) {
+    const record = { schemaVersion: 1, kind, evidence: { dependencies: [] } };
+    const { receipt } = await saveLocalRecord(root, ".llmnav/local/" + folder, record, {}, "Fixture");
+    const item = { kind, receipt, ...(kind === "failure" && { scenario, view }) };
+    assert.deepEqual(await readDecision(root, item, {}), record);
+    if (kind === "exception") {
+      const { inputs } = await traceDecisions(root, [item], {});
+      assert.deepEqual(Object.values(inputs).filter(([type]) => type === "marker"),
+        [["marker", ".llmnav/local/exceptions/revoked/" + receipt + ".json"]]);
+    }
+  }
 });

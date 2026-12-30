@@ -5484,7 +5484,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "39e4c30b2fdd76bfab97de5ccc5b3d9062bfa1476c169e892737176a7ae36470",
+      "contentHash": "c25ed0ceb2cabe5ea141985b61e27f800be5e22aab72fe913a42185dff4ada7f",
       "declarations": [
         null
       ],
@@ -5501,7 +5501,7 @@
       ],
       "path": "src/combination.js",
       "semanticBytes": 649,
-      "sourceBytes": 9027
+      "sourceBytes": 9048
     },
     {
       "blocks": [
@@ -6035,7 +6035,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4c898210c1c995f02ea9ef0d5592462864489632ae065826682fc4914d0633b2",
+      "contentHash": "9027a02ecd335e47e721f8fe9963f9ed1cd458db34dd4069b97b670bb81998fd",
       "declarations": [
         null
       ],
@@ -6049,7 +6049,7 @@
       ],
       "path": "src/decision-evidence.js",
       "semanticBytes": 561,
-      "sourceBytes": 8733
+      "sourceBytes": 8430
     },
     {
       "blocks": [
@@ -6860,6 +6860,7 @@
               "Evidence paths remain inside the repository and open handles close after errors or cancellation."
             ],
             "owns": [
+              "decision receipt paths",
               "evidence path containment",
               "bounded byte fingerprints",
               "file handle lifetime"
@@ -6875,7 +6876,7 @@
             "stability": "architecture",
             "unknown": []
           },
-          "end": 472,
+          "end": 495,
           "endLine": 9,
           "entries": [
             {
@@ -6894,7 +6895,7 @@
               "key": "owns",
               "line": 4,
               "order": 2,
-              "value": "evidence path containment|bounded byte fingerprints|file handle lifetime"
+              "value": "decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime"
             },
             {
               "key": "excludes",
@@ -6925,7 +6926,7 @@
           "indent": "",
           "newline": "\n",
           "prefix": null,
-          "raw": "/* llmnav/1 module\nid=llmnav.evidence.files\nrole=Hash explicitly selected repository files for local provenance without retaining their contents.\nowns=evidence path containment|bounded byte fingerprints|file handle lifetime\nexcludes=semantic card validation|secret content storage\nsearch=local evidence file hashing|repository fingerprints\ninvariant=Evidence paths remain inside the repository and open handles close after errors or cancellation.\nstability=architecture\n*/",
+          "raw": "/* llmnav/1 module\nid=llmnav.evidence.files\nrole=Hash explicitly selected repository files for local provenance without retaining their contents.\nowns=decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime\nexcludes=semantic card validation|secret content storage\nsearch=local evidence file hashing|repository fingerprints\ninvariant=Evidence paths remain inside the repository and open handles close after errors or cancellation.\nstability=architecture\n*/",
           "scope": "module",
           "specVersion": "1",
           "start": 0,
@@ -6934,7 +6935,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "353bb6834d0c624dafe55b494b9094616b674ffd8bcdd35e43007d29567a5407",
+      "contentHash": "3683910ac371e6061497c2ad4a0ddd7ddbb412fd8920c74b034b2ceeb735c4b2",
       "declarations": [
         null
       ],
@@ -6947,8 +6948,8 @@
         "node:path"
       ],
       "path": "src/evidence-files.js",
-      "semanticBytes": 472,
-      "sourceBytes": 4156
+      "semanticBytes": 495,
+      "sourceBytes": 4973
     },
     {
       "blocks": [
@@ -7062,7 +7063,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "041e870036f25b855a9b0a7f93b16fb37c9e353287eff148c4177154396da117",
+      "contentHash": "32bb21d0488356f0c2c9d4a5b6a489cf4e8f3fc063d7f6f8a4de10b4a24ec503",
       "declarations": [
         null
       ],
@@ -7077,7 +7078,7 @@
       ],
       "path": "src/exception.js",
       "semanticBytes": 623,
-      "sourceBytes": 8124
+      "sourceBytes": 8107
     },
     {
       "blocks": [
@@ -7184,7 +7185,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "33fece199425fbb15a5d57fb619380972c11d2c6a68090c5f1af2ee95ab35b25",
+      "contentHash": "b813f1e2a4106c8bfe29d871514b73a8d601eed34040c239db87b19e9a640aad",
       "declarations": [
         null
       ],
@@ -7200,7 +7201,7 @@
       ],
       "path": "src/failure.js",
       "semanticBytes": 557,
-      "sourceBytes": 6318
+      "sourceBytes": 6375
     },
     {
       "blocks": [
@@ -8019,7 +8020,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "e41165f49c43307471f2a9062680ceeabdeaaf4af812312d9d66702ee9e9f4da",
+      "contentHash": "662ee73af0307b5720726213c4041b5532f1c33a7361b96ade0cd0cd206dce5d",
       "declarations": [
         null
       ],
@@ -8035,7 +8036,7 @@
       ],
       "path": "src/handoff.js",
       "semanticBytes": 584,
-      "sourceBytes": 7346
+      "sourceBytes": 7363
     },
     {
       "blocks": [
@@ -8809,7 +8810,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "93a17daa250c4a2a32938369750921a30632a779c0dce2c0a5a04fb7bd407bbe",
+      "contentHash": "34757505a6a25556e3bb4a214facc1d84945f421d606adb99c80533599c87c8c",
       "declarations": [
         null
       ],
@@ -8824,7 +8825,7 @@
       ],
       "path": "src/merge.js",
       "semanticBytes": 663,
-      "sourceBytes": 8762
+      "sourceBytes": 8823
     },
     {
       "blocks": [
@@ -10070,7 +10071,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "2475cd8210b27c8d314e21fceae5c193340aa9d636c6a55afefbd55cfa23b0f5",
+      "contentHash": "e6f3a224a06dc4572e62c0b29a4e059ae51b1858a7154ec0e89e5dab5d322894",
       "declarations": [
         null
       ],
@@ -10087,7 +10088,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 12012
+      "sourceBytes": 11930
     },
     {
       "blocks": [
@@ -10628,7 +10629,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7dc72552af02a2bb4436f29de6ae2ebd3aad5e674c994b77bdaa43b38d9cc136",
+      "contentHash": "c2911b069b46aaec78d05496bfd022cdeb0165ff6e3d90af65217aa2a1d86375",
       "declarations": [
         null
       ],
@@ -10641,7 +10642,7 @@
       ],
       "path": "src/selection.js",
       "semanticBytes": 539,
-      "sourceBytes": 6379
+      "sourceBytes": 6401
     },
     {
       "blocks": [],
@@ -11194,7 +11195,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "08bd270e69ba0ea1685642466b15c9d4f9076a74f1d794fd80785d66164cbd10",
+      "contentHash": "9a34ee6246a957899d47e484c024d005d0fed0cc916f91b0268273f532859545",
       "declarations": [
         null
       ],
@@ -11207,7 +11208,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 9739
+      "sourceBytes": 9761
     },
     {
       "blocks": [],
@@ -11579,7 +11580,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "d4617315cdf2adb530c6998fcc298e2e38639dbcd6c0b0d91734e11365683891",
+      "contentHash": "865a2bd0756c36eab8ff1b6ffb017b336e185860afdadff9fedd554df1c23e7e",
       "declarations": [],
       "imports": [
         "../src/decision-cache.js",
@@ -11597,7 +11598,7 @@
       ],
       "path": "tests/decisions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 10990
+      "sourceBytes": 12379
     },
     {
       "blocks": [],

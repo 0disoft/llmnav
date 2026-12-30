@@ -3400,8 +3400,8 @@
         "secret content storage"
       ],
       "hashes": {
-        "body": "353bb6834d0c624dafe55b494b9094616b674ffd8bcdd35e43007d29567a5407",
-        "semantic": "5c5ec8849efac5594f57652fd430321d253306711d484238dd41ef8af2c19599",
+        "body": "3683910ac371e6061497c2ad4a0ddd7ddbb412fd8920c74b034b2ceeb735c4b2",
+        "semantic": "93f2edf7b7e0247311ed3845b4a739e91b491a9a99f8332e030ea0835e66da06",
         "structure": "096599db1fc31f388085d896652c7baf06cd9a822c63c7aed30dfe58d01504d5"
       },
       "id": "llmnav.evidence.files",
@@ -3430,6 +3430,7 @@
         "visibility": null
       },
       "owns": [
+        "decision receipt paths",
         "evidence path containment",
         "bounded byte fingerprints",
         "file handle lifetime"
@@ -3502,7 +3503,7 @@
         "semantic card validation"
       ],
       "hashes": {
-        "body": "08bd270e69ba0ea1685642466b15c9d4f9076a74f1d794fd80785d66164cbd10",
+        "body": "9a34ee6246a957899d47e484c024d005d0fed0cc916f91b0268273f532859545",
         "semantic": "5255b6e6382452bacdf57e95725b8fa39cb862a1ada3663339a1ca7ca845b172",
         "structure": "54cfcbb60b2dfb5b4b5858e0c68b290d78d7dbfab0e402b0aa4b7b1a3493964e"
       },
@@ -3970,7 +3971,7 @@
         "source edits"
       ],
       "hashes": {
-        "body": "7dc72552af02a2bb4436f29de6ae2ebd3aad5e674c994b77bdaa43b38d9cc136",
+        "body": "c2911b069b46aaec78d05496bfd022cdeb0165ff6e3d90af65217aa2a1d86375",
         "semantic": "f888ae7219fad1124e1dab486157405e3a8fffc95d129736d56cc2abb4ec80e6",
         "structure": "b968893a0fa9de24a6dbde9a7fe3e759865858c564360762e5ad52f2615f3571"
       },
@@ -4024,7 +4025,7 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "2475cd8210b27c8d314e21fceae5c193340aa9d636c6a55afefbd55cfa23b0f5",
+        "body": "e6f3a224a06dc4572e62c0b29a4e059ae51b1858a7154ec0e89e5dab5d322894",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
         "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
       },
@@ -4181,7 +4182,7 @@
         "test execution"
       ],
       "hashes": {
-        "body": "33fece199425fbb15a5d57fb619380972c11d2c6a68090c5f1af2ee95ab35b25",
+        "body": "b813f1e2a4106c8bfe29d871514b73a8d601eed34040c239db87b19e9a640aad",
         "semantic": "c508bb3f8d37021ceb8f7210073cbbd68abfe15177be28350de6350c262aa5b9",
         "structure": "cc0176b5a541b522cb6a8f1eca797a283523953f9d0b20c6657dc823b575726e"
       },
@@ -4288,7 +4289,7 @@
         "test execution"
       ],
       "hashes": {
-        "body": "e41165f49c43307471f2a9062680ceeabdeaaf4af812312d9d66702ee9e9f4da",
+        "body": "662ee73af0307b5720726213c4041b5532f1c33a7361b96ade0cd0cd206dce5d",
         "semantic": "3554ae17c77774ec77ee1a9f801344fc35a14b0bbe96475b46004118f6e87f8d",
         "structure": "007d2776374a915ac66ae442f7c97d2c78f1f63af11ba618e540379d31ff43ea"
       },
@@ -4395,7 +4396,7 @@
         "automatic successor approval"
       ],
       "hashes": {
-        "body": "041e870036f25b855a9b0a7f93b16fb37c9e353287eff148c4177154396da117",
+        "body": "32bb21d0488356f0c2c9d4a5b6a489cf4e8f3fc063d7f6f8a4de10b4a24ec503",
         "semantic": "510ddfcb09a7cd9a66fc0fdc43a7b6b499c79ab6325931e75ccd55628d4ee79a",
         "structure": "e555281a16be350d5cf1b05184b62f4b8721b793ad479f6f038d74c12e01490d"
       },
@@ -4500,7 +4501,7 @@
         "approval transfer"
       ],
       "hashes": {
-        "body": "93a17daa250c4a2a32938369750921a30632a779c0dce2c0a5a04fb7bd407bbe",
+        "body": "34757505a6a25556e3bb4a214facc1d84945f421d606adb99c80533599c87c8c",
         "semantic": "d4673ba6fa450cccee0672f7048d1401d894e0a3f56545f9a49bdd72c76204b6",
         "structure": "72fd40d28dbf1680f060788b939f89b7ee9d2a885f040da7cf27042a70f9f086"
       },
@@ -4557,7 +4558,7 @@
         "automatic approval from graph names"
       ],
       "hashes": {
-        "body": "39e4c30b2fdd76bfab97de5ccc5b3d9062bfa1476c169e892737176a7ae36470",
+        "body": "c25ed0ceb2cabe5ea141985b61e27f800be5e22aab72fe913a42185dff4ada7f",
         "semantic": "b65b4f6b2f9a603022acbcd0a64e36148cfff00a3052f1e9658757e1afca3e02",
         "structure": "f13edc5efebda4027b126d5e5e68db5453799293333a8f9e558f245418694cc9"
       },
@@ -4667,7 +4668,7 @@
         "validation result caching"
       ],
       "hashes": {
-        "body": "4c898210c1c995f02ea9ef0d5592462864489632ae065826682fc4914d0633b2",
+        "body": "9027a02ecd335e47e721f8fe9963f9ed1cd458db34dd4069b97b670bb81998fd",
         "semantic": "86bec5470c1fabed0c138528a024470b617e9a1ed9a9d9316cf3be3afdf13bce",
         "structure": "dbfa284d7741ff8c0a9bed1c33ca3d592bed9f1e985e544e9efee3ad0a0d7b8a"
       },
@@ -5042,6 +5043,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "90413318b11b934014763da89955efe4797fb1dc04f135efbc172d990b12bb12",
+  "sourceHash": "1f012f6632736fdf5fd6d0bdf4cc71880a17fd1c3c720c01ccce1008b0bdc484",
   "specVersion": "1"
 }
