@@ -3512,7 +3512,7 @@
         "semantic card validation"
       ],
       "hashes": {
-        "body": "f4941423bf34046577b0350fb54abef4bd7eb213f5ee7edb19369ee2aa8be357",
+        "body": "12a95610ec46ae49433a2a44f3839575b82c45792a1dcc57a523b7640b8ac310",
         "semantic": "5255b6e6382452bacdf57e95725b8fa39cb862a1ada3663339a1ca7ca845b172",
         "structure": "54cfcbb60b2dfb5b4b5858e0c68b290d78d7dbfab0e402b0aa4b7b1a3493964e"
       },
@@ -5349,6 +5349,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "bd2963f5ddca585811b75979e79999516dc208cd6eac30ed3ed02380040baa27",
+  "sourceHash": "0683fc49ccef9e40e4860519425845d420b81d84804424711a65c6493c2b4c5a",
   "specVersion": "1"
 }

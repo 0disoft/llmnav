@@ -4,6 +4,7 @@ import path from "node:path";
 import os from "node:os";
 import test from "node:test";
 import { captureVerificationSnapshot, recordVerification, getVerification } from "../src/verification.js";
+import { sha256, stableStringify } from "../src/util.js";
 import { executeAgentOperation } from "../src/agent-protocol.js";
 
 async function fixture(context) {
@@ -32,6 +33,21 @@ test("verification separates caller-reported outcomes from source, context and e
   await rm(path.join(root, "test.log"));
   assert.equal((await getVerification(root, id, options)).evidenceMatch, "stale");
 });
+test("missing argv slots cannot create or validate a passing receipt", async t => {
+  const root = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["source.ts"], { completeInputs: true });
+  const input = { snapshot, outcome: "passed", evidence: ["test.log"] };
+  const command = Array(2);
+  command[0] = "node";
+  await assert.rejects(recordVerification(root, { ...input, command }), /non-empty argv/u);
+  const valid = await recordVerification(root, { ...input, command: ["node", "--test"] });
+  assert.equal((await getVerification(root, valid.id)).applicability, "matches");
+  const legacy = stableStringify({ ...valid.receipt, command: ["node", null] });
+  const id = sha256(legacy);
+  await writeFile(path.join(root, path.dirname(valid.path), id + ".json"), legacy);
+  await assert.rejects(getVerification(root, id), /non-empty argv/u);
+});
+
 test("concurrent lookups keep their original context and detail choice when sharing options", async t => {
   const root = await fixture(t);
   const snapshot = await captureVerificationSnapshot(root, ["source.ts"], { completeInputs: true, context: { env: "prod" } });

@@ -34,15 +34,22 @@ export async function captureVerificationSnapshot(root, paths, options = {}) {
     sourceHashes: Object.fromEntries(files.map((file, i) => [file, hashes[i]])), environment: environment(), context: snapshotContext };
 }
 
+function verificationCommand(input) {
+  if (Array.isArray(input) && input.length > 0 && input.length <= 100) {
+    const command = [...input];
+    if (command.every(value => typeof value === "string" && value.length > 0 && value.length <= 4000 && !/\x00/u.test(value))) return command;
+  }
+  throw new TypeError("Verification command must be a non-empty argv array.");
+}
+
 export async function recordVerification(root, input, options = {}) {
   validateSnapshot(input?.snapshot);
-  if (!Array.isArray(input.command) || !input.command.length || input.command.length > 100 || input.command.some(value => typeof value !== "string" || !value || value.length > 4000 || /\x00/u.test(value))) throw new TypeError("Verification command must be a non-empty argv array.");
+  const command = verificationCommand(input.command);
   if (!["passed", "failed", "unknown"].includes(input.outcome)) throw new TypeError("Verification outcome must be passed, failed or unknown.");
   const files = input.evidence ?? [];
   if (!Array.isArray(files) || files.length > 32 || files.some(file => typeof file !== "string")) throw new TypeError("Evidence must name at most 32 repository files.");
   // Pin this run before evidence I/O yields to callers reusing the request.
   const snapshot = structuredClone(input.snapshot);
-  const command = [...input.command];
   const outcome = input.outcome;
   const evidence = [];
   for (const file of [...new Set(files)].sort()) {
@@ -111,6 +118,7 @@ async function sourceMatch(root, hashes, options) {
 }
 export function validateVerificationRecord(receipt) {
   validateSnapshot(receipt.snapshot);
+  verificationCommand(receipt.command);
   if (receipt.schemaVersion !== 1 || receipt.provenance !== "caller-reported" || !["passed", "failed", "unknown"].includes(receipt.outcome) || receipt.startedAt !== receipt.snapshot.capturedAt || typeof receipt.finishedAt !== "string" || receipt.finishedAt.length > 32 || !Number.isFinite(Date.parse(receipt.finishedAt)) || !["matches", "stale"].includes(receipt.recordingSourceMatch) || !Array.isArray(receipt.evidence) || receipt.evidence.length > 32 || receipt.evidence.some(item => typeof item.path !== "string" || !HASH.test(item.sha256))) throw new TypeError("Invalid verification receipt.");
 }
 
