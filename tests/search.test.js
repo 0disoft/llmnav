@@ -154,6 +154,19 @@ test("caller-owned indexes reflect card edits, additions, and removals", () => {
   assert.equal(queryIndex(mutable, "qzxgamma").length, 0);
 });
 
+test("legacy relation expansion follows removal and replacement in a caller-owned index", () => {
+  const input = { cards: [
+    { id: "shop.order", role: "Checkout", rel: ["workflow>shop.tax"] },
+    { id: "shop.tax", role: "Old tax rule" },
+  ] };
+  const roles = () => queryIndexLegacy(input, "checkout").map(hit => hit.role);
+  assert.deepEqual(roles(), ["Checkout", "Old tax rule"]);
+  input.cards.pop();
+  assert.deepEqual(roles(), ["Checkout"]);
+  input.cards.push({ id: "shop.tax", role: "New tax rule" });
+  assert.deepEqual(roles(), ["Checkout", "New tax rule"]);
+});
+
 test("prepared queries do not retain stale token offsets for caller-owned search indexes", () => {
   const mutable = structuredClone(index);
   const { searchIndex } = buildInvertedIndex(mutable);

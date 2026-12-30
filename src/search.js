@@ -642,6 +642,7 @@ export function queryIndexLegacy(index, query, options = {}) {
     if (score > 0) results.push({ card, score, reasons: [...new Set(reasons)].slice(0, SEARCH_RANK.reasonLimit) });
   }
 
+  const cardsById = new Map(index.cards.map(card => [card.id, card]));
   const byId = new Map(results.map((result) => [result.card.id, result]));
   const seeds = [...results].sort((left, right) => right.score - left.score).slice(0, SEARCH_RANK.seedCount);
   for (const seed of seeds) {
@@ -649,7 +650,7 @@ export function queryIndexLegacy(index, query, options = {}) {
       const separator = relation.indexOf(">");
       if (separator <= 0) continue;
       const target = relation.slice(separator + 1);
-      const targetCard = indexCardLookup(index).get(target) ?? null;
+      const targetCard = cardsById.get(target);
       if (!targetCard) continue;
       const existing = byId.get(target);
       const bonus = seed.score * SEARCH_RANK.relationBonusFactor;
