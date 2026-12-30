@@ -239,3 +239,47 @@ test("decision replay reads the existing receipt layout and tracks the original 
     }
   }
 });
+
+test("replay detects a replaced shared receipt and a changed log between passes", async t => {
+  const { createDecisionWorkload } = await import("../benchmarks/decision-revalidation.js");
+  const parent = await mkdtemp(path.join(os.tmpdir(), "llmnav-shared-"));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  const repositories = ["shop", "tax"].map(repo => ({ repo, root: path.join(parent, repo), identity: "org/" + repo }));
+  const root = repositories[0].root;
+  const items = await createDecisionWorkload(root, { shared: true, repositories });
+  const scope = await buildDecisionIndex(root, items, { repositories });
+  assert.equal(scope.complete, true);
+  const report = items.find(item => item.kind === "reuse");
+  const file = path.join(root, ".llmnav/local/reuse/reports", report.receipt + ".json");
+  const original = await readFile(file);
+  const log = path.join(root, "run.log");
+  const decisionCache = createDecisionCache({ sampleEvery: 1 });
+  const options = { repositories, decisionCache, cacheScope };
+  await revalidateDecisions(root, scope.receipt, options);
+  async function duringSample(change) {
+    let reads = 0;
+    const io = { async readFile(name, ...args) {
+      const text = await readFile(name, ...args);
+      // The provider is visited first by the input stamps, then by the independent replay.
+      if (name === path.join(parent, "tax/lib.js") && ++reads === 2) await change();
+      return text;
+    } };
+    const result = await revalidateDecisions(root, scope.receipt, { ...options, io });
+    assert.ok(reads >= 2);
+    assert.equal(result.mode, "full");
+    assert.deepEqual(result.checks, (await revalidateDecisions(root, scope.receipt, { mode: "full", repositories })).checks);
+    return result;
+  }
+  const changed = await duringSample(() => writeFile(log, "invalidated"));
+  assert.equal(changed.reason, "unstable");
+  assert.ok(changed.checks.every(check => !["matches", "complete", "reuse-supported"].includes(check.status)));
+  await writeFile(log, "synthetic evidence");
+  const replaced = await duringSample(async () => {
+    await rm(file);
+    await writeFile(file, Buffer.alloc(original.length, 32));
+  });
+  assert.equal(replaced.reason, "incomplete");
+  assert.equal(replaced.checks.find(check => check.kind === "reuse").status, "unknown");
+  await writeFile(file, original);
+  assert.deepEqual((await revalidateDecisions(root, scope.receipt, options)).checks, scope.checks);
+});

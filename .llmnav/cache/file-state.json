@@ -535,6 +535,26 @@
       "sourceBytes": 4233
     },
     {
+      "blocks": [],
+      "contentHash": "7884a81ac5c115e234dc76b805c3b935062a0edd78ea9e033383d09f719879ae",
+      "declarations": [],
+      "imports": [
+        "../src/decisions.js",
+        "./decision-revalidation.js",
+        "node:assert/strict",
+        "node:fs",
+        "node:fs/promises",
+        "node:module",
+        "node:os",
+        "node:path",
+        "node:timers/promises",
+        "node:url"
+      ],
+      "path": "benchmarks/decision-reads.js",
+      "semanticBytes": 0,
+      "sourceBytes": 4510
+    },
+    {
       "blocks": [
         {
           "card": {
@@ -631,12 +651,13 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "630b3e27342f0b97c98f593c89865db9fa2f848562d312f2cf95d5b84e3e0672",
+      "contentHash": "7c98305702092979282ebbd4b9ea9cf1ba0558c71c2fc8a2d33f0f634762738f",
       "declarations": [
         null
       ],
       "imports": [
         "../src/decisions.js",
+        "../src/index.js",
         "../src/verification.js",
         "node:fs/promises",
         "node:os",
@@ -645,7 +666,7 @@
       ],
       "path": "benchmarks/decision-revalidation.js",
       "semanticBytes": 496,
-      "sourceBytes": 2993
+      "sourceBytes": 6442
     },
     {
       "blocks": [],
@@ -12024,7 +12045,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "bae251b8a49bf7f75961cfdc35b12303248640eabf25895118067c4eea4d727a",
+      "contentHash": "b60154f5e3f949ab1e990db95deb7dd295677aeedcbf0b9b65468598379b10a1",
       "declarations": [],
       "imports": [
         "../benchmarks/combination-evaluation.js",
@@ -12040,7 +12061,7 @@
       ],
       "path": "tests/combination.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 13252
+      "sourceBytes": 15287
     },
     {
       "blocks": [],
@@ -12148,9 +12169,10 @@
     },
     {
       "blocks": [],
-      "contentHash": "af25e43587cc11efc108d59dbc4b60dc9626e85e694b61124fa6f892360affd8",
+      "contentHash": "9cd9a9fc32f6d8a0b2a707e54149d3354253d81acb2e7ccfc29c3846200bb9d2",
       "declarations": [],
       "imports": [
+        "../benchmarks/decision-revalidation.js",
         "../src/decision-cache.js",
         "../src/decision-evidence.js",
         "../src/evidence-files.js",
@@ -12166,7 +12188,7 @@
       ],
       "path": "tests/decisions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 14252
+      "sourceBytes": 16706
     },
     {
       "blocks": [],

@@ -212,3 +212,38 @@ test("one-sided rollback remains unknown until the entire tested state returns",
   results[2].applicable = false;
   assert.equal(evaluateCombinations(results).missedRestorations, 1);
 });
+
+test("joint replay isolates host authority, cancellation and a provider lock acquired mid-read", async t => {
+  const { at, root, input, options, verify } = await fixture(t);
+  const { combination, snapshot } = await captureCombination(root, input, options);
+  const result = await recordCombination(root, { combination, verification: await verify(snapshot) }, options);
+  const scope = await buildDecisionIndex(root, [{ kind: "combination", receipt: result.receipt }], options);
+  const cacheScope = { principal: "reader", authority: "trusted", environment: "test" };
+  const decisionCache = createDecisionCache({ sampleEvery: 1 });
+  const run = extra => revalidateDecisions(root, scope.receipt, { ...options, decisionCache, cacheScope, ...extra });
+  assert.equal((await run()).checks[0].status, "matches");
+  assert.equal((await run({ cacheScope: { ...cacheScope, authority: "other" } })).cache.reused, 0);
+  const restricted = await run({ repositories: options.repositories.filter(item => item.repo !== "tax") });
+  assert.equal(restricted.mode, "full");
+  assert.equal(restricted.checks[0].status, "unknown");
+  const inject = change => {
+    let reads = 0;
+    return { async readFile(name, ...args) {
+      const text = await readFile(name, ...args);
+      if (name === at("tax", "api.mjs") && ++reads === 2) await change();
+      return text;
+    } };
+  };
+  const controller = new AbortController();
+  const reason = new Error("stop joint replay");
+  await assert.rejects(run({ io: inject(() => controller.abort(reason)), signal: controller.signal }), error => error === reason);
+  const lock = at("tax", ".llmnav/generation.lock");
+  const blocked = await run({ io: inject(() => writeFile(lock, "busy", { flag: "wx" })) });
+  assert.equal(blocked.mode, "full");
+  assert.equal(blocked.checks[0].status, "unknown");
+  assert.equal(await readFile(lock, "utf8"), "busy");
+  await rm(lock);
+  const recovered = await run();
+  assert.equal(recovered.cache.sampled, true);
+  assert.deepEqual(recovered.checks, scope.checks);
+});

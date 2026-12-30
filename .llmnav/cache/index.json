@@ -4792,13 +4792,14 @@
         "execution time targets"
       ],
       "hashes": {
-        "body": "630b3e27342f0b97c98f593c89865db9fa2f848562d312f2cf95d5b84e3e0672",
+        "body": "7c98305702092979282ebbd4b9ea9cf1ba0558c71c2fc8a2d33f0f634762738f",
         "semantic": "c61ed82b89b1b43422cd3a4a4adf56432124427105d0d37e06831bae16d431a0",
-        "structure": "35d36cce644dd439dfc3d5603eca3470cae4df259a97c2179f50eacf715cb4e0"
+        "structure": "c747bd0a6650f08e0b997d8886cb8c8f0d796e436bd5959eead769f16176e6d5"
       },
       "id": "llmnav.eval.decisions",
       "imports": [
         "../src/decisions.js",
+        "../src/index.js",
         "../src/verification.js",
         "node:fs/promises",
         "node:os",
@@ -5288,6 +5289,6 @@
   "generatedBy": "llmnav@1.17.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "0a704c4f641cfed22d47bef268daa98456aaff6c34d8f87032e9292bde2d33ad",
+  "sourceHash": "d5e0b518fddff0e35f07d06bdcf681005bd5d79ec7cd9b74f92cfecc9282885d",
   "specVersion": "1"
 }
