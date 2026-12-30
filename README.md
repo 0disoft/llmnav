@@ -1,6 +1,6 @@
 # LLMNav
 
-This checkout previews 1.9.0-alpha.1. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+LLMNav 1.9.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 
@@ -26,18 +26,18 @@ The result gives an agent a stable boundary ID, a current location, and the reas
 
 ## Install
 
-Install the preview by exact version. It uses the npm `next` tag. An unversioned registry install can select a 0.x client that does not accept these commands. See the [release review](docs/1.x-release-review.md).
+Use the current release for new projects. If your host still passes bare IDs to `show` or `context`, pin `llmnav@0.20.11` until you complete the [migration](docs/migration.md).
 
 With npm:
 
 ```sh
-npm install --save-dev llmnav@1.9.0-alpha.1
+npm install --save-dev llmnav
 ```
 
 With Bun:
 
 ```sh
-bun add --dev llmnav@1.9.0-alpha.1
+bun add --dev llmnav
 ```
 
 Use `npx llmnav ...` or `bunx llmnav ...` for the commands below. Run `npx llmnav --version` and check that it matches the installed version.

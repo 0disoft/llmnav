@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.9.0] — 2026-12-30
+
+* Publish the 1.9.0-alpha.1 feature set on the default npm channel. No runtime API changes since that build.
+* **Breaking change from 0.x** — pass the selected view with follow-up lookups and upgrade host tools to schema 9. See the [migration guide](docs/migration.md) before upgrading.
+
 ## [1.9.0-alpha.1] — 2026-12-30
 
 * Check live session views before async follow-ups and source excerpts. Diagnose ID-only script and managed instruction calls during migration and doctor checks.

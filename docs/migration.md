@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.9.0
+
+From 1.9.0-alpha.1, update the package and regenerate the cache. From 0.x, migrate the host and CLI together using the selection steps below. Pin `llmnav@0.20.11` if you still depend on ID-only calls. The following sections trace the changes introduced during development.
+
 ## 1.2 reuse preview
 
 No card, registry, selection receipt or primary-index conversion is needed. Regenerate with the preview. Older patches can only be observed with a previous selection, never credited as planned work. To roll back, disable the optional reuse tool, preserve the local reuse folder, restore 1.1 and regenerate. See [reuse review](reuse.md).
@@ -20,15 +24,15 @@ To roll back, stop calling the selection commands and disable the optional revie
 
 ## 1.0.0-alpha.1 selection preview
 
-The local preview enforces the proposed 1.0 lookup contract. Keep production hosts on the supported 0.x line until replacement calls have shipped there and both compatibility windows have elapsed (one subsequent minor release and 90 days). Do not promote this preview to latest. See [compatibility](compatibility.md) for the additional release gates.
+LLMNav 1.9.0 requires a selected view on follow-up lookups. Keep a working 0.x environment available for rollback.
 
 1. Save your dependency lock, host wrapper, tool definitions, managed instructions and any uncommitted edits. Test in a separate checkout. Keep the existing `llmnav/1` cards, ID registry, order, config and schema 1 primary index contract.
-2. Install the preview package and its matching host together. Run `llmnav migrate --check` and inspect generated changes. Run `llmnav migrate --write` after validation. Refresh only the instruction adapters used by the project. Review managed blocks and run `llmnav doctor`. Cache migration cannot rewrite external consumers.
+2. Install `llmnav@1.9.0` and its matching host together. Run `llmnav migrate --check` and inspect generated changes. Run `llmnav migrate --write` after validation. Refresh only the instruction adapters used by the project. Review managed blocks and run `llmnav doctor`. Cache migration cannot rewrite external consumers.
 3. Find old show/context calls in scripts, editor tasks, session wrappers, tool transcripts and prompt templates. Keep the ref returned by the selected query hit. When only an old ID survives, treat the previous choice as unverified. Review the current candidate with `resolve` before making a new selection.
 4. Check schema 9 through `llmnav tools --json` or the MCP initialize capability `experimental.llmnav.toolSchemaVersion`. Check the required ref property on both tools. Reject a missing or incompatible version in the host. Standard MCP clients that omit this optional extension still receive strict input validation. The MCP protocol and operation response versions are unchanged.
 5. Try an unchanged selection, then edit its source and confirm that follow-up fails. Rebuild the generated evidence, review what changed and explicitly select again. Never refresh a view inside a retry loop.
 
-| Consumer | 0.x | Preview |
+| Consumer | 0.x | 1.9.0 |
 | --- | --- | --- |
 | CLI | `show <id>`, `context <id>` | Copy `<repo/id> --view <view>` from query or `resolve <id>` into either command. |
 | ESM | `showProjectCard(root, id)`, `buildContext(root, id)` | Pass the selected hit's ref instead of id. For an intentional current lookup use `await resolveProjectRef(root, id)`. |
@@ -41,7 +45,7 @@ A plain query searches the generated snapshot and may yield a null ref when evid
 
 ### Rollback
 
-Stop the preview server and restore the old package, host, tool definitions, lock and managed instructions together. Keep preview refs separate from old ID-only records. Regenerate the cache using the restored version with `llmnav generate --full`, run `llmnav doctor`, and verify a known query. Restore a saved worktree if necessary. Do not edit generated schema versions by hand.
+Stop the 1.x server and restore the old package, host, tool definitions, lock and managed instructions together. Keep 1.x refs separate from old ID-only records. Regenerate the cache using the restored version with `llmnav generate --full`, run `llmnav doctor`, and verify a known query. Restore a saved worktree if necessary. Do not edit generated schema versions by hand.
 
 ## Upgrade to 0.7
 

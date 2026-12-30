@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "ea8348c4077bd76e256e66d6764b46e15b077304efd252d25c9b028944622b0e",
-    ".llmnav/cache/cards.jsonl": "455eff3b32b105839ba7ece7def492fa2eb5e18daf776e8edde457efa234b016",
-    ".llmnav/cache/file-state.json": "14ab80fe95ef39af5e6351789c1082debbff9cc195ca2bd71bd886757eedf73a",
+    ".llmnav/cache/cards.jsonl": "46320d4139221338122269b4bb64c7dde7315056e1f9e55f811d5f4bc8a6878f",
+    ".llmnav/cache/file-state.json": "9ca93bed46afd2ee2fa0d10ef9c3bac5c1e4cc09588c7120b1a33a15c5971f55",
     ".llmnav/cache/graph-state.json": "b69277e98edfad22aaced5a019fde8b46b97325783980b17863900810c5e8f53",
     ".llmnav/cache/graph.json": "080d0fc729d32a86431feca851dd7d5cd7b003f8c0bdb99d986197121d98ef2b",
-    ".llmnav/cache/index.json": "a17e93d1b74e5742496be864148f4c13f7bb2003a2a58a512ec835ed9d14fab4",
+    ".llmnav/cache/index.json": "4ecd2cd6c850a3bfc869b4cf8c219a78157094e2b08766235c02ce4fe74d2846",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -492,7 +492,7 @@
       ],
       [
         "src/spec.js",
-        "8b0bdd6b3f29520f34fa8996419f47a88f7b45eb6aac6172454cd245db94d77f"
+        "edd223550e1b81170e477d1fe5ee282f5adfdec200af429c6b437af8dcaa867b"
       ],
       [
         "src/tokenizer.js",
@@ -878,6 +878,6 @@
   "searchCardSetHash": "1e63d1253205defa879fb0c7401fee505463e9fa022aabd4a6b050ab4cc95e7a",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "1f012f6632736fdf5fd6d0bdf4cc71880a17fd1c3c720c01ccce1008b0bdc484",
+  "sourceHash": "1e3ae63b4e6617630b17c53edc03928f5e07cd309d9e6fa7a95fd66d81f4b24b",
   "specVersion": "1"
 }

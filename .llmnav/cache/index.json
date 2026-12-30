@@ -1938,7 +1938,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "8b0bdd6b3f29520f34fa8996419f47a88f7b45eb6aac6172454cd245db94d77f",
+        "body": "edd223550e1b81170e477d1fe5ee282f5adfdec200af429c6b437af8dcaa867b",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -5040,9 +5040,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.9.0-alpha.1",
+  "generatedBy": "llmnav@1.9.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "1f012f6632736fdf5fd6d0bdf4cc71880a17fd1c3c720c01ccce1008b0bdc484",
+  "sourceHash": "1e3ae63b4e6617630b17c53edc03928f5e07cd309d9e6fa7a95fd66d81f4b24b",
   "specVersion": "1"
 }
