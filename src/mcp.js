@@ -15,7 +15,7 @@ import { on } from "node:events";
 import path from "node:path";
 import readline from "node:readline";
 import { Transform } from "node:stream";
-import { AGENT_TOOL_SCHEMA_VERSION, executeAgentOperation, getAgentToolDefinitions, validateAgentOperationInput } from "./agent-protocol.js";
+import { AGENT_TOOL_SCHEMA_VERSION, executeAgentOperation, getAgentToolDefinitions, requiresProjectSession, validateAgentOperationInput } from "./agent-protocol.js";
 import { createIoError, DEFAULT_REQUEST_TIMEOUT_MS, toErrorPayload, withDeadline } from "./errors.js";
 import { createProjectSession } from "./search.js";
 import { PACKAGE_VERSION } from "./spec.js";
@@ -37,9 +37,6 @@ const INTERNAL_ERROR = -32603;
 // Artifacts a prepared session depends on; the stamp decides when it reloads.
 // The registry is included because active-ID merges rewrite it without a generation.
 const SESSION_CACHE_FILES = ["manifest.json", "index.json", "search-index.json", "graph.json"];
-
-// Review reloads current registry and source under its own lock, without auto-generation.
-const SESSION_INDEPENDENT_TOOLS = new Set(["llmnav_discover", "llmnav_history", "llmnav_verification", "llmnav_reselect", "llmnav_reuse", "llmnav_failure", "llmnav_resume", "llmnav_exception", "llmnav_merge", "llmnav_combination", "llmnav_revalidate"]);
 
 export function createMcpServer(options = {}) {
   const root = options.root;
@@ -129,8 +126,8 @@ async function callTool(id, params, root, session, sessionCache, requestTimeoutM
     const operation = Promise.resolve().then(async () => {
       const invalid = validateAgentOperationInput(params.name, input);
       if (invalid !== null) return invalid;
-      const activeSession = SESSION_INDEPENDENT_TOOLS.has(params.name)
-        ? null : await resolveSession(session, sessionCache, controller.signal);
+      const activeSession = requiresProjectSession(params.name)
+        ? await resolveSession(session, sessionCache, controller.signal) : null;
       throwIfAborted(controller.signal);
       return executeAgentOperation(root, params.name, input, {
         ...(activeSession === null ? {} : { session: activeSession }),
@@ -296,7 +293,7 @@ function toMcpTool(definition, autoGenerate) {
     // Session-independent reads never auto-generate an index. Other operations can write generated
     // cache files only when the host explicitly opts into automatic generation.
     annotations: {
-      readOnlyHint: !autoGenerate || SESSION_INDEPENDENT_TOOLS.has(definition.name),
+      readOnlyHint: !autoGenerate || !requiresProjectSession(definition.name),
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: false,

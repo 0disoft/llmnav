@@ -2,7 +2,13 @@
 
 ## Preview host
 
-Use the [matching 1.10.0 package](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies all three options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
+Use the [matching 1.11.0 package](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies all three options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
+
+### Session policy
+
+The packaged host loads its project session and prompt bundle at startup. MCP prepares a shared project session on demand after validating the input. With automatic generation enabled, only project-session tools can trigger cache generation. Independent tools keep their read-only hint and bypass that preparation.
+
+When adding a tool, declare its operation key, session policy and input schema in `src/agent-tools.js`. Bind its handler and any specialized validation in `src/agent-protocol.js`. The public name is `llmnav_` followed by the operation key. Session policy stays internal. Check the CLI and TypeScript declarations separately.
 
 ## Explicit initialization
 

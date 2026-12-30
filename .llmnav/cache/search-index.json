@@ -98,7 +98,7 @@
     "llmnav.support.runtime",
     "llmnav.syntax.parse"
   ],
-  "cardSetHash": "de851215940f67ddd6d29a304435b335751ef8788bfa2c54180794481033e6b2",
+  "cardSetHash": "ed640f8517dd69085187e1d06fdac8b4f6ba6162b03bac385f8b3d77f6c21d89",
   "documentCount": 97,
   "documents": [
     [
@@ -270,7 +270,7 @@
       ]
     ],
     [
-      "80e8c9f72d67bcbd6f0736db5eb1ac56b1d445dea38fc7d701d0909a00f8fbda",
+      "685f582a8b3362674c047e681fce46d8d4eddb745f3c17acd3088257267d6828",
       [
         "publish stable provider-neutral tool definitions without loading repository execution code.",
         "agent tool definitions",
@@ -279,7 +279,9 @@
         "provider neutral schema",
         "agent tool names",
         "tool input schemas",
-        "tool order"
+        "tool order",
+        "operation keys",
+        "session requirements"
       ]
     ],
     [
@@ -16151,6 +16153,13 @@
         ]
       ],
       [
+        14,
+        [
+          3,
+          1
+        ]
+      ],
+      [
         18,
         [
           5,
@@ -19703,6 +19712,8 @@
       [
         14,
         [
+          3,
+          1,
           4,
           1
         ]
@@ -23922,6 +23933,15 @@
     ],
     [
       [
+        14,
+        [
+          3,
+          1
+        ]
+      ]
+    ],
+    [
+      [
         59,
         [
           5,
@@ -26594,6 +26614,13 @@
         [
           2,
           1,
+          3,
+          1
+        ]
+      ],
+      [
+        14,
+        [
           3,
           1
         ]
@@ -32602,6 +32629,7 @@
     "requested",
     "requesting",
     "requests",
+    "requirements",
     "requires",
     "reselect",
     "reselection",

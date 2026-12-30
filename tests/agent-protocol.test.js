@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -10,6 +10,8 @@ import {
 } from "../src/agent-protocol.js";
 import { AUDIT_PRIORITIES, auditProject } from "../src/audit.js";
 import { initializeProject } from "../src/initializer.js";
+import { createMcpServer } from "../src/mcp.js";
+import { sha256 } from "../src/util.js";
 import { createProjectSession } from "../src/search.js";
 
 test("operation cancellation prevents dispatch and reaches session handlers", async () => {
@@ -58,6 +60,65 @@ test("publishes stable provider-neutral tool definitions", () => {
 
   definitions[0].description = "mutated consumer copy";
   assert.notEqual(getAgentToolDefinitions()[0].description, definitions[0].description);
+});
+
+test("schema 9 definitions and invalid-input envelopes match the 1.10.0 wire contract", async () => {
+  const definitions = getAgentToolDefinitions();
+  assert.equal(sha256(JSON.stringify(definitions)), "dac9564a16239098ba94aab243c9e08a1a36e5ce9916f565f4fd6944c36b6b1a");
+  for (const { name } of definitions) {
+    assert.deepEqual(await executeAgentOperation(".", name, { root: "." }), {
+      schemaVersion: 1, operation: name.slice("llmnav_".length), ok: false, data: null,
+      error: { code: "LNVAP002", message: "Unknown input field(s): root." },
+    });
+  }
+});
+
+test("MCP validates before preparing one shared session and bypasses it for independent reads", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-tool-policy-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createProject(root);
+  const ref = (await executeAgentOperation(root, "llmnav_resolve", { id: "auth.session.rotate" })).data;
+  const receipt = "0".repeat(64);
+  const task = "refresh token", file = "src/rotate.ts";
+  let loads = 0;
+  const server = createMcpServer({ root, autoGenerate: true, createSession(...args) {
+    loads++;
+    return createProjectSession(...args);
+  } });
+  async function call(operation, input) {
+    const response = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/call",
+      params: { name: "llmnav_" + operation, arguments: input } });
+    const result = JSON.parse(response.result.content[0].text);
+    assert.equal(result.operation, operation);
+    assert.equal(result.schemaVersion, 1);
+    return result;
+  }
+  for (const [key, input] of Object.entries({ query: { task, includeSource: true }, show: { ref, members: true },
+    reselect: { ref, receipt }, reuse: { ref }, resume: { receipt: "invalid" } })) {
+    assert.equal((await call(key, input)).error.code, "LNVAP002", key);
+  }
+  assert.equal(loads, 0);
+  const independent = {
+    discover: { task }, history: { file }, verification: { id: receipt }, reselect: { ref },
+    reuse: { ref, selection: receipt }, failure: { ref, approach: "fix", conditions: "test" },
+    resume: { receipt }, exception: { receipt, consumer: ref, provider: { ...ref, id: "auth.other" }, relation: "calls" },
+    merge: { left: receipt, right: "1".repeat(64), ref }, combination: { receipt }, revalidate: { receipt },
+  };
+  const files = () => readdir(path.join(root, ".llmnav"), { recursive: true }).then(names => names.sort());
+  const before = await files();
+  for (const [key, input] of Object.entries(independent)) {
+    const result = await call(key, input);
+    assert.notEqual(result.error?.code, "LNVAP002", key);
+    assert.equal(loads, 0, key);
+  }
+  assert.deepEqual(await files(), before);
+  const project = { query: { task }, resolve: { id: ref.id }, show: { ref }, context: { ref }, check: {}, explain: { file }, audit: {} };
+  assert.deepEqual(Object.keys({ ...independent, ...project }).sort(),
+    getAgentToolDefinitions().map(d => d.name.slice("llmnav_".length)).sort());
+  for (const [key, input] of Object.entries(project)) {
+    assert.equal((await call(key, input)).ok, true, key);
+    assert.equal(loads, 1, key);
+  }
 });
 
 test("executes bounded operations through one deterministic envelope", async (context) => {

@@ -1349,7 +1349,7 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "b71d37d816bd09d5a45934d04574b09be41f8872d942352949c712643dfe6815",
+        "body": "d55a80272c835687dc3bcca8107b0d5bcae5664808124d1de14288027bded942",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
         "structure": "7ea55cb3aba4b2365f3e97cc3194c776ab80ee41a5a2f62cb35b538b46e2ad0b"
       },
@@ -1473,8 +1473,8 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "7e68321b958c658bf02b26ebaa49da8df3b872bad3f443ab4147dbed3920e5c4",
-        "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
+        "body": "151c792046000e300d06eee3370fe5105916436cade9913c5cb9e8a73b3d46d4",
+        "semantic": "ea4a5af13db1b73b21b0c34f0a0ce6b10b050e9e013c350cc8c0dcbbbae02bbb",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
       "id": "llmnav.agent.tool-schema",
@@ -1497,7 +1497,9 @@
       "owns": [
         "agent tool names",
         "tool input schemas",
-        "tool order"
+        "tool order",
+        "operation keys",
+        "session requirements"
       ],
       "rel": [
         "workflow>llmnav.agent.protocol"
@@ -1938,7 +1940,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "0cb8e1e4a96fc9328b8f581eb37017f967b563560cd38b5a746184c8ca95fcf7",
+        "body": "ea4f50e9da15eda0943e4b2b4185d1c8dee9358c710d22bb13229f3ae7795cf6",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2264,7 +2266,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "d97c5b6082902134ff24ae5075458b8a1e293c2414bf5b2f12e444f3e7f6b737",
+        "body": "ba6e443ae55a0ce0c2db43cf551fb2e5f581bcd96df9385e514bba7175d0744d",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -5096,9 +5098,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.10.0",
+  "generatedBy": "llmnav@1.11.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "aab6556845fa3db0588d00e047b4cb64002268839c9ea0ca0ef9edba2cfd8bc1",
+  "sourceHash": "ec7e23d520c46e6d97aa4335c070269d6636b8ebddde85d5538be20e804de599",
   "specVersion": "1"
 }

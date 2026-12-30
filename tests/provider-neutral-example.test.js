@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -57,6 +57,14 @@ export const authSession = true;
   ]);
   assert.equal(host.selectPromptPartitions(["auth.session"]).at(-1).id, "module:auth.session");
   assert.throws(() => host.selectPromptPartitions(["missing.module"]), /Unknown prompt module/u);
+  const manifest = () => readdir(path.join(root, ".llmnav"), { recursive: true }).then(files => files.sort());
+  const beforeReview = await manifest();
+  const selected = await host.execute({ name: "llmnav_resolve", input: { id: "auth.session" } });
+  assert.equal(selected.ok, true);
+  const review = await host.execute({ name: "llmnav_reselect", input: { ref: selected.data } });
+  assert.equal(review.ok, true);
+  assert.equal(review.operation, "reselect");
+  assert.deepEqual(await manifest(), beforeReview);
   const initialGenerationHash = host.generationHash;
   assert.match(initialGenerationHash, /^[0-9a-f]{64}$/u);
 

@@ -23,7 +23,7 @@ import { discoverProject } from "./discovery.js";
 import { checkProject } from "./check.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, queryWithSource, resolveProjectRef, verifySessionRef, SemanticIdLookupError, showProjectCard } from "./search.js";
-import { getAgentToolDefinitions } from "./agent-tools.js";
+import { getAgentToolContracts } from "./agent-tools.js";
 import { auditProject, explainProjectFile, selectAuditCandidates } from "./audit.js";
 import { AUDIT_LIMITS, SEARCH_LIMITS } from "./policy.js";
 import { toErrorPayload } from "./errors.js";
@@ -47,31 +47,8 @@ export const AGENT_OPERATION_ERROR_CODES = Object.freeze({
   internal: "LNVAP500",
 });
 
-const DEFINITIONS = getAgentToolDefinitions();
-
-const OPERATIONS = new Map([
-  ["llmnav_verification", "verification"],
-  ["llmnav_history", "history"],
-  ["llmnav_query", "query"],
-  ["llmnav_discover", "discover"],
-  ["llmnav_revalidate", "revalidate"],
-  ["llmnav_combination", "combination"],
-  ["llmnav_merge", "merge"],
-  ["llmnav_exception", "exception"],
-  ["llmnav_resume", "resume"],
-  ["llmnav_failure", "failure"],
-  ["llmnav_reuse", "reuse"],
-  ["llmnav_reselect", "reselect"],
-  ["llmnav_resolve", "resolve"],
-  ["llmnav_show", "show"],
-  ["llmnav_context", "context"],
-  ["llmnav_check", "check"],
-  ["llmnav_explain", "explain"],
-  ["llmnav_audit", "audit"],
-]);
-
 // resolveRequest owns validation; handlers only execute work and report failure kinds.
-const OPERATION_HANDLERS = new Map([
+const OPERATIONS = bindOperations([
   ["verification", async (input, root, options) => ({ data: await getVerification(root, input.id, { ...options, details: input.details, metadataBudget: input.metadataBudget }) })],
   ["history", async (input, root, options) => ({ data: await getFileHistory(root, input.file, options) })],
   ["query", handleQuery],
@@ -98,6 +75,25 @@ const OPERATION_HANDLERS = new Map([
   ["audit", handleAudit],
 ]);
 
+function bindOperations(entries) {
+  const handlers = new Map(entries);
+  if (handlers.size !== entries.length) throw new Error("Duplicate agent operation handler.");
+  const operations = new Map();
+  for (const { operation, definition, requiresSession } of getAgentToolContracts()) {
+    const handler = handlers.get(operation);
+    if (operations.has(definition.name)) throw new Error("Duplicate agent tool: " + definition.name);
+    if (typeof handler !== "function") throw new Error("Missing agent handler: " + operation);
+    operations.set(definition.name, { operation, inputSchema: definition.inputSchema, requiresSession, handler });
+    handlers.delete(operation);
+  }
+  if (handlers.size) throw new Error("Unregistered agent handlers: " + [...handlers.keys()].join(", "));
+  return operations;
+}
+
+export function requiresProjectSession(name) {
+  return OPERATIONS.get(name).requiresSession;
+}
+
 // Transports can reject invalid input before preparing repository state.
 // Execution revalidates caller-owned arguments after asynchronous preparation.
 export function validateAgentOperationInput(name, input = {}) {
@@ -113,7 +109,7 @@ export async function executeAgentOperation(root, name, input = {}, options = {}
       input = { ...input, ref: validateRef(input.ref) };
       if (options.session) await verifySessionRef(root, options.session, input.ref, options);
     }
-    const outcome = await OPERATION_HANDLERS.get(request.operation)(input, root, options);
+    const outcome = await request.handler(input, root, options);
     throwIfAborted(options.signal);
     if (outcome.failure) {
       return failure(request.operation, outcome.failure.code, outcome.failure.message, outcome.failure.data ?? null);
@@ -129,9 +125,8 @@ export async function executeAgentOperation(root, name, input = {}, options = {}
 }
 
 function resolveRequest(name, input) {
-  const canonicalName = String(name);
-  const operation = OPERATIONS.get(canonicalName);
-  if (!operation) {
+  const contract = OPERATIONS.get(String(name));
+  if (!contract) {
     return {
       failure: failure(
         "unknown",
@@ -140,8 +135,8 @@ function resolveRequest(name, input) {
       ),
     };
   }
-  const definition = DEFINITIONS.find((item) => item.name === canonicalName);
-  const validationError = validateInput(definition.inputSchema, input);
+  const { operation, inputSchema } = contract;
+  const validationError = validateInput(inputSchema, input);
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
   }
@@ -180,7 +175,7 @@ function resolveRequest(name, input) {
     try { validateQuerySourceOptions(input); }
     catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
   }
-  return { operation };
+  return contract;
 }
 
 async function handleDiscover(input, root, options) {

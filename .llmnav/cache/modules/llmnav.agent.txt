@@ -21,7 +21,7 @@ rel workflow>llmnav.agent.tool-schema, workflow>llmnav.agent.install, workflow>l
 
 @llmnav.agent.tool-schema
 role Publish stable provider-neutral tool definitions without loading repository execution code.
-owns agent tool names, tool input schemas, tool order
+owns agent tool names, tool input schemas, tool order, operation keys, session requirements
 excludes operation execution, provider SDK transport, repository scope
 rel workflow>llmnav.agent.protocol
 

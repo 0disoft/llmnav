@@ -4304,7 +4304,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b71d37d816bd09d5a45934d04574b09be41f8872d942352949c712643dfe6815",
+      "contentHash": "d55a80272c835687dc3bcca8107b0d5bcae5664808124d1de14288027bded942",
       "declarations": [
         null
       ],
@@ -4334,7 +4334,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 15297
+      "sourceBytes": 15404
     },
     {
       "blocks": [
@@ -4351,7 +4351,9 @@
             "owns": [
               "agent tool names",
               "tool input schemas",
-              "tool order"
+              "tool order",
+              "operation keys",
+              "session requirements"
             ],
             "rel": [
               "workflow>llmnav.agent.protocol"
@@ -4368,7 +4370,7 @@
             "stability": "contract",
             "unknown": []
           },
-          "end": 411,
+          "end": 447,
           "endLine": 9,
           "entries": [
             {
@@ -4387,7 +4389,7 @@
               "key": "owns",
               "line": 4,
               "order": 2,
-              "value": "agent tool names|tool input schemas|tool order"
+              "value": "agent tool names|tool input schemas|tool order|operation keys|session requirements"
             },
             {
               "key": "excludes",
@@ -4418,7 +4420,7 @@
           "indent": "",
           "newline": "\n",
           "prefix": null,
-          "raw": "/* llmnav/1 module\nid=llmnav.agent.tool-schema\nrole=Publish stable provider-neutral tool definitions without loading repository execution code.\nowns=agent tool names|tool input schemas|tool order\nexcludes=operation execution|provider SDK transport|repository scope\nsearch=agent tool definitions|tool JSON schema|stable tool prefix|provider neutral schema\nrel=workflow>llmnav.agent.protocol\nstability=contract\n*/",
+          "raw": "/* llmnav/1 module\nid=llmnav.agent.tool-schema\nrole=Publish stable provider-neutral tool definitions without loading repository execution code.\nowns=agent tool names|tool input schemas|tool order|operation keys|session requirements\nexcludes=operation execution|provider SDK transport|repository scope\nsearch=agent tool definitions|tool JSON schema|stable tool prefix|provider neutral schema\nrel=workflow>llmnav.agent.protocol\nstability=contract\n*/",
           "scope": "module",
           "specVersion": "1",
           "start": 0,
@@ -4427,7 +4429,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7e68321b958c658bf02b26ebaa49da8df3b872bad3f443ab4147dbed3920e5c4",
+      "contentHash": "151c792046000e300d06eee3370fe5105916436cade9913c5cb9e8a73b3d46d4",
       "declarations": [
         null
       ],
@@ -4435,8 +4437,8 @@
         "./policy.js"
       ],
       "path": "src/agent-tools.js",
-      "semanticBytes": 411,
-      "sourceBytes": 9750
+      "semanticBytes": 447,
+      "sourceBytes": 10394
     },
     {
       "blocks": [
@@ -8790,7 +8792,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d97c5b6082902134ff24ae5075458b8a1e293c2414bf5b2f12e444f3e7f6b737",
+      "contentHash": "ba6e443ae55a0ce0c2db43cf551fb2e5f581bcd96df9385e514bba7175d0744d",
       "declarations": [
         null
       ],
@@ -8812,7 +8814,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17890
+      "sourceBytes": 17555
     },
     {
       "blocks": [
@@ -10875,7 +10877,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "0cb8e1e4a96fc9328b8f581eb37017f967b563560cd38b5a746184c8ca95fcf7",
+      "contentHash": "ea4f50e9da15eda0943e4b2b4185d1c8dee9358c710d22bb13229f3ae7795cf6",
       "declarations": [
         null
       ],
@@ -11408,13 +11410,15 @@
     },
     {
       "blocks": [],
-      "contentHash": "d690bb7707dc2d2992cf07eefcb1883c4ed441898a10db8271ec6df47f9304a1",
+      "contentHash": "b1d97cfff9bbc4cd5156935d01774cba1bf65d557332ffded1f6cd25722b50d3",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
         "../src/audit.js",
         "../src/initializer.js",
+        "../src/mcp.js",
         "../src/search.js",
+        "../src/util.js",
         "node:assert/strict",
         "node:fs/promises",
         "node:os",
@@ -11423,7 +11427,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 13020
+      "sourceBytes": 16286
     },
     {
       "blocks": [],
@@ -12455,7 +12459,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c909ac05f0d9080dd2a88ffcf70bfaff39c1d7a04a0bdcd8b93fdd4b7150c3f8",
+      "contentHash": "07b5f5e2c5b536616eb45b0e9109c554e847ab9ab601454203d4cdf5110197d4",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -12471,7 +12475,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4990
+      "sourceBytes": 5512
     },
     {
       "blocks": [],

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.11.0] — 2026-12-31
+
+* Bind tool schemas, operation keys and MCP session requirements together. Reject duplicate or missing handlers at startup. The 18 public tool definitions, tool schema 9 and operation envelope 1 remain unchanged.
+
 ## [1.10.0] — 2026-12-31
 
 * Add a [paired reuse pilot](docs/reuse.md) for independent patch review, forbidden calls and repeated session work. Retain legacy 0.20.11 evaluation arrays. Runtime APIs and schemas are unchanged.
