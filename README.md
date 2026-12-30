@@ -68,12 +68,14 @@ Already know the file and identifier? A direct read or exact text search is usua
 | A known ID | `llmnav resolve <id>` | Current selection with its view |
 | A choice to review in a later session | `llmnav remember <repo/id> --view <view>` | A local receipt for the selected contract |
 | Reuse confirmed checks in a dedicated host | `llmnav mcp --decision-cache` | [Isolation, rollback and measurements](docs/decision-cache.md) |
-| Find decisions affected by changed evidence | `llmnav decision-index` then `llmnav revalidate` | [Selective checks and full comparison](docs/revalidation.md) |
+| Find decisions affected by changed evidence | `llmnav decision-index` then `llmnav revalidate --explain` | [Selective checks and full comparison](docs/revalidation.md) |
 | Verify a consumer and providers together | `llmnav combination-review` | [Host bindings and tested versions](docs/combination.md) |
 | Compare parallel implementations after a merge | `llmnav merge-review --file merge.json` | [Branch receipts and explicit decisions](docs/merge.md) |
 | Review a design exception | `llmnav exception-review --file review.json` | [Scope, expiry and revocation](docs/exception.md) |
-| Resume interrupted work | `llmnav handoff` then `llmnav resume` | [Step evidence, review and pending work](docs/handoff.md) |
+| Resume interrupted work | `llmnav handoff` then `llmnav resume <receipt> --summary` | [Step evidence, review and pending work](docs/handoff.md) |
 | Retrying a failed approach | `llmnav failure-record` after review, then `llmnav failure-review` | [Failure evidence and retry conditions](docs/failure.md) |
+| Find providers before editing | `llmnav reuse-candidates <target-id> "<task>"` | [Candidate evidence](docs/reuse.md) |
+| Review possible duplicate implementations | `llmnav duplicates` | [Limits and options](docs/cli.md#llmnav-duplicates) |
 | Evidence that an edit reused a selected module | `llmnav reuse-plan` before editing, then `llmnav reuse-review` | [Call changes, duplicate leads and applicable tests](docs/reuse.md) |
 | A module that moved, split or changed | `llmnav reselect <receipt>` | [Current candidates and contract changes](docs/cli.md#llmnav-reselect) |
 | A selected reference | `llmnav show <repo/id> --view <view>` | Its role, rules, and generated location |

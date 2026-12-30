@@ -6,6 +6,8 @@ The npm package follows Semantic Versioning. The `llmnav/N` source protocol is v
 
 ## [1.19.0] — 2026-12-31
 
+* Keep unavailable optional reviews separate from handoff completion, check live evidence last and validate both forms of resume options.
+* Keep explicit exclusion searches out of reuse recommendations and skip the optional phrase index below 1,000 cards.
 * Add opt-in [handoff summaries](docs/handoff.md) with live checks, historical lookup and explicit evidence links. Original receipts, default resume output and MCP schema 9 are unchanged. The 1.18 optimization did not meet its performance gate.
 
 ## [1.17.0] — 2026-12-31

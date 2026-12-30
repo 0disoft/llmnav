@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "bf6891625b383da3b97f20357db178d1a53a22fefc8c2a9429fb7a5f4fc43505",
-    ".llmnav/cache/file-state.json": "34ea4f6294b8aac87fc99d568f0f859a7ac190c2ff652d235a85c71cfa0f70da",
+    ".llmnav/cache/cards.jsonl": "f22505009d0ead4ef120bca9c6fba2b8b684257aa1e6f0c4a45285a2325a3b3e",
+    ".llmnav/cache/file-state.json": "e4812f674e3f341c1f9acd2abe5347125388038383062a747b425243a2bacdfa",
     ".llmnav/cache/graph-state.json": "9ef3d4830797c5f7a488e7788a001f5f2f184f209dc4b759880ce7d3aa8753c4",
     ".llmnav/cache/graph.json": "c01b59eaa401929b29502c30e0cb8b6cba9e6f4eff0464ffd4baed08da80dd9e",
-    ".llmnav/cache/index.json": "dc155dd5e0fd61bda682ffe27afc88dc047f85627812a7e12fad1435433fb892",
+    ".llmnav/cache/index.json": "77d9500941e47b4c1a17df9c83c524a116132efe7226a34fabb3324421d493f9",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -309,7 +309,7 @@
       ],
       [
         "src/cli.js",
-        "e473b2fb597037ac2cb92a34eb874e92259e22cec965fc3be9bbb44388ada606"
+        "9f6789c8ba9ada9d34d52e4c05925dc65fc5e48e86aae41c1f16905cd1b0b3a2"
       ],
       [
         "src/code-metadata.js",
@@ -341,7 +341,7 @@
       ],
       [
         "src/decisions.js",
-        "fa1ed36ad22763ddbe2fd77d998adf6f16d33c76103eba23addb1c6e6d7fd52c"
+        "aba0211395ae4d6118fb4512194117c25d0f251b08501f0415621b681e41f15f"
       ],
       [
         "src/declaration.js",
@@ -493,7 +493,7 @@
       ],
       [
         "src/resume-summary.js",
-        "53919a526e6baea7ddfae180b370f976967efabbf0ddcb61f122ef36bb9acb7d"
+        "2f663a8d6d32326082f988ebd5ec16e9da866ac02bd3791d9c1e6fa4d62d802c"
       ],
       [
         "src/reuse-candidates.js",
@@ -721,7 +721,7 @@
       ],
       [
         "tests/handoff.test.js",
-        "d31e8605833828cb2cb3e6cf945041f9e44ea66c587a2fae82dd2d476b9b2e96"
+        "b5a0448815d892eca82e2a5af1271f244c4838dfb3e3290f8dbb7223e247bbd9"
       ],
       [
         "tests/helpers/query-benchmark-worker.js",
@@ -769,7 +769,7 @@
       ],
       [
         "tests/merge.test.js",
-        "1577f4552bdfef3305a03b69c75bcd12b631ee081a5c5e6ae7adf6263a5c0ffb"
+        "74939525ff70e29587dddbb9d801cef91b3aabade938bc80c81490c5bd5d0ac2"
       ],
       [
         "tests/migration.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "109c73576acf31567527764a88f3fefdab53c74e47ea9db9b87b784f0c0a4783",
+  "sourceHash": "bcc033642ca55e41745257fe0d5327c2e2aed7d7574fe3a00ee2ba3a51b24e8f",
   "specVersion": "1"
 }

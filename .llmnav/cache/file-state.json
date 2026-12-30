@@ -5392,7 +5392,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "e473b2fb597037ac2cb92a34eb874e92259e22cec965fc3be9bbb44388ada606",
+      "contentHash": "9f6789c8ba9ada9d34d52e4c05925dc65fc5e48e86aae41c1f16905cd1b0b3a2",
       "declarations": [
         null
       ],
@@ -5440,7 +5440,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 48637
+      "sourceBytes": 48817
     },
     {
       "blocks": [
@@ -6343,7 +6343,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "fa1ed36ad22763ddbe2fd77d998adf6f16d33c76103eba23addb1c6e6d7fd52c",
+      "contentHash": "aba0211395ae4d6118fb4512194117c25d0f251b08501f0415621b681e41f15f",
       "declarations": [
         null
       ],
@@ -6363,7 +6363,7 @@
       ],
       "path": "src/decisions.js",
       "semanticBytes": 595,
-      "sourceBytes": 13176
+      "sourceBytes": 13267
     },
     {
       "blocks": [
@@ -10520,7 +10520,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "53919a526e6baea7ddfae180b370f976967efabbf0ddcb61f122ef36bb9acb7d",
+      "contentHash": "2f663a8d6d32326082f988ebd5ec16e9da866ac02bd3791d9c1e6fa4d62d802c",
       "declarations": [
         null
       ],
@@ -10539,7 +10539,7 @@
       ],
       "path": "src/resume-summary.js",
       "semanticBytes": 555,
-      "sourceBytes": 6786
+      "sourceBytes": 7782
     },
     {
       "blocks": [
@@ -12694,7 +12694,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "d31e8605833828cb2cb3e6cf945041f9e44ea66c587a2fae82dd2d476b9b2e96",
+      "contentHash": "b5a0448815d892eca82e2a5af1271f244c4838dfb3e3290f8dbb7223e247bbd9",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12708,7 +12708,7 @@
       ],
       "path": "tests/handoff.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 9240
+      "sourceBytes": 10413
     },
     {
       "blocks": [],
@@ -12909,12 +12909,13 @@
     },
     {
       "blocks": [],
-      "contentHash": "1577f4552bdfef3305a03b69c75bcd12b631ee081a5c5e6ae7adf6263a5c0ffb",
+      "contentHash": "74939525ff70e29587dddbb9d801cef91b3aabade938bc80c81490c5bd5d0ac2",
       "declarations": [],
       "imports": [
         "../src/index.js",
         "node:assert/strict",
         "node:child_process",
+        "node:fs",
         "node:fs/promises",
         "node:os",
         "node:path",
@@ -12923,7 +12924,7 @@
       ],
       "path": "tests/merge.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 10740
+      "sourceBytes": 11253
     },
     {
       "blocks": [],

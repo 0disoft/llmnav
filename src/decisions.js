@@ -102,11 +102,13 @@ async function run(root, items, options) {
   return checks;
 }
 
+export class RevalidationRecordError extends Error {}
+
 async function load(root, kind, id, options) {
   const text = await readReceiptText(root, directory + kind + "/" + decisionId(id) + ".json", options, "Revalidation");
-  if (!text || sha256(text) !== id) throw new Error("Missing or corrupt revalidation " + kind + ".");
+  if (!text || sha256(text) !== id) throw new RevalidationRecordError("Missing or corrupt revalidation " + kind + ".");
   const record = JSON.parse(text);
-  if (record.schemaVersion !== 1) throw new Error("Unsupported revalidation record.");
+  if (record.schemaVersion !== 1) throw new RevalidationRecordError("Unsupported revalidation record.");
   return record;
 }
 

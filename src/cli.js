@@ -246,12 +246,14 @@ export async function runCli(argv) {
     }
     case "resume": {
       const ids = getPositionals(args);
-      if (ids.length !== 1) throw usageError("resume requires one handoff receipt.");
+      if (ids.length !== 1) throw usageError("Use resume <receipt> or resume <repo/id> --view <view> --summary.");
       const summary = hasFlag(args, "--summary");
       const view = getOption(args, "--view");
       const file = getOption(args, "--file");
-      if (!summary && (file || view || hasFlag(args, "--repositories"))) throw usageError("Use --summary for lookup or additional evidence.");
-      if (view && (file || hasFlag(args, "--repositories"))) throw usageError("Select a handoff receipt before supplying evidence.");
+      const bindings = getOption(args, "--repositories");
+      if (!summary && (file || view || bindings)) throw usageError("Use --summary for lookup or additional evidence.");
+      if (view && (file || bindings)) throw usageError("Select a handoff receipt before supplying evidence.");
+      if (summary && !view && ids[0].includes("/")) throw usageError("Supply --view from the same query or resolve result as <repo/id>.");
       const result = !summary ? await resumeHandoff(root, ids[0]) :
         view ? await findHandoffSummaries(root, parseSelection(ids[0], view)) :
           await summarizeHandoff(root, ids[0], { evidence: file ? await readCommandJson(root, file, "--file") : {},

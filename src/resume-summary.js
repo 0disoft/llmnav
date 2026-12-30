@@ -13,10 +13,10 @@ stability=contract
 import { throwIfAborted } from "./abort.js";
 import { reviewCombination } from "./combination.js";
 import { readDecision } from "./decision-evidence.js";
-import { revalidateDecisions } from "./decisions.js";
+import { RevalidationRecordError, revalidateDecisions } from "./decisions.js";
 import { reviewException } from "./exception.js";
-import { reviewFailure } from "./failure.js";
-import { resumeHandoff } from "./handoff.js";
+import { reviewFailure, validateProposal } from "./failure.js";
+import { handoffId, normalizeHandoffSteps, resumeHandoff } from "./handoff.js";
 import { reviewMerge } from "./merge.js";
 import { NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
 import { withProjectSnapshot } from "./search.js";
@@ -32,6 +32,17 @@ async function originalRefs(root, step, options) {
   } catch {
     throwIfAborted(options.signal);
     return step;
+  }
+}
+
+async function optionalReview(operation, signal) {
+  try {
+    return await operation();
+  } catch (error) {
+    throwIfAborted(signal);
+    if (error instanceof RevalidationRecordError ||
+      (error instanceof NavigationRefError && error.reason !== "invalid")) return null;
+    throw error;
   }
 }
 
@@ -68,38 +79,46 @@ function reviewAction(step) {
 }
 
 export async function summarizeHandoff(root, receipt, options = {}) {
+  handoffId(receipt);
   const { evidence = {} } = options;
   if (!evidence || typeof evidence !== "object" || Array.isArray(evidence) ||
     Object.keys(evidence).some(key => !["scope", "failure", "merge", "combination"].includes(key))) {
     throw new TypeError("Expected optional scope, failure, merge or combination evidence.");
   }
-  const result = await resumeHandoff(root, receipt, options);
-  const steps = [];
-  for (const step of result.steps) steps.push(await originalRefs(root, step, options));
-  const targets = ref => steps.some(step => same(step.targetRef ?? step.ref, ref));
+
   const summary = { schemaVersion: 1, advisory: true, receipt, complete: [], review: [], next: [],
     guidance: [], warnings: [], merge: null, combination: null, unavailable: [] };
   if (evidence.scope !== undefined) {
-    const checked = await revalidateDecisions(root, evidence.scope, { ...options, mode: "compare", explain: true, readOnly: true, decisionCache: undefined });
+    const checked = await optionalReview(() => revalidateDecisions(root, evidence.scope, {
+      ...options, mode: "compare", explain: true, readOnly: true, decisionCache: undefined,
+    }), options.signal);
     const key = "handoff:" + receipt;
-    if (![...checked.checks, ...checked.skipped].some(item => item.kind === "handoff" && item.receipt === receipt)) {
+    if (!checked || ![...checked.checks, ...checked.skipped].some(item => item.kind === "handoff" && item.receipt === receipt)) {
       summary.unavailable.push("scope");
     } else {
       summary.guidance = checked.guidance.filter(row => row.decisions.includes(key))
         .map(({ input, action }) => ({ scope: checked.receipt, input, action }));
     }
   }
+  const linked = [];
+  if (evidence.failure !== undefined || evidence.merge !== undefined || evidence.combination !== undefined) {
+    const row = await readDecision(root, { kind: "handoff", receipt }, options);
+    for (const step of normalizeHandoffSteps(row.steps)) linked.push(await originalRefs(root, step, options));
+  }
+  const targets = ref => linked.some(step => same(step.targetRef ?? step.ref, ref));
   if (evidence.failure !== undefined) {
     const proposal = evidence.failure;
     if (!proposal || Object.keys(proposal).some(key => !["ref", "approach", "conditions"].includes(key))) throw new TypeError("Invalid failure proposal.");
-    if (targets(validateRef(proposal.ref))) {
-      const checked = await reviewFailure(root, proposal, options);
-      if (checked.status === "warning") summary.warnings = checked.warnings;
-      if (["stale", "unknown"].includes(checked.status)) summary.unavailable.push("failure");
+    if (targets(validateProposal(proposal).target)) {
+      const checked = await optionalReview(() => reviewFailure(root, proposal, options), options.signal);
+      if (checked?.status === "warning") summary.warnings = checked.warnings;
+      if (!checked || ["stale", "unknown"].includes(checked.status)) summary.unavailable.push("failure");
     } else summary.unavailable.push("failure");
   }
   if (evidence.merge !== undefined) {
-    if (targets(validateRef(evidence.merge?.ref))) summary.merge = await mergeEvidence(root, evidence.merge, options);
+    if (targets(validateRef(evidence.merge?.ref))) {
+      summary.merge = await optionalReview(() => mergeEvidence(root, evidence.merge, options), options.signal);
+    }
     if (!summary.merge) summary.unavailable.push("merge");
   }
   if (evidence.combination !== undefined) {
@@ -108,13 +127,16 @@ export async function summarizeHandoff(root, receipt, options = {}) {
       summary.combination = checked;
     } else summary.unavailable.push("combination");
   }
-  for (const [index, step] of steps.entries()) {
+  // Read live completion evidence last. An optional review may span a source or log change.
+  const result = await resumeHandoff(root, receipt, options);
+  for (const [index, checked] of result.steps.entries()) {
+    const step = linked[index] ? { ...linked[index], ...checked } : await originalRefs(root, checked, options);
     const item = { position: index + 1, ...step };
     const merge = summary.merge;
     if (step.status === "pending") summary.next.push(item);
     else if (merge && same(step.targetRef ?? step.ref, merge.ref) && merge.exceptions.some(entry => entry.status !== "applicable")) {
       summary.review.push({ ...item, status: "review", reason: "exception-review", action: "human-review" });
-    } else if (step.status === "review") summary.review.push({ ...item, action: reviewAction(result.steps[index]) });
+    } else if (step.status === "review") summary.review.push({ ...item, action: reviewAction(checked) });
     else summary.complete.push(item);
   }
   throwIfAborted(options.signal);

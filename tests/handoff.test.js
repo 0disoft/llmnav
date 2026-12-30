@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -81,6 +81,16 @@ test("a new process preserves verified steps, detects partial rollback and reche
   assert.deepEqual(first.next.map(step => step.position), [4]);
   assert.deepEqual(first.complete[0].selectedRef, before);
   assert.deepEqual(first.complete[0].targetRef, ref);
+  const unavailable = await summarizeHandoff(root, saved.receipt, { evidence: { scope: "f".repeat(64) } });
+  assert.deepEqual(unavailable.unavailable, ["scope"]);
+  assert.deepEqual(unavailable.complete, first.complete);
+  await assert.rejects(summarizeHandoff(root, saved.receipt, { evidence: { scope: "../bad" } }), TypeError);
+  for (const args of [[saved.receipt], ["shop/shop.fee", "--summary", "--view", ref.view]]) {
+    const invalid = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/llmnav.js", import.meta.url)),
+      "resume", ...args, "--repositories=/missing.json"], { cwd: root, encoding: "utf8" });
+    assert.equal(invalid.status, 2);
+    assert.match(invalid.stderr, /summary|Select a handoff/u);
+  }
   const lookup = cli("resume", "shop/shop.fee", "--view", ref.view, "--summary");
   assert.deepEqual(lookup, await findHandoffSummaries(root, ref));
   assert.deepEqual(lookup.summaries, [first]);
@@ -100,6 +110,12 @@ test("a new process preserves verified steps, detects partial rollback and reche
   assert.deepEqual(await statuses(), ["review", "review", "review", "pending"]);
   assert.deepEqual(summary().complete, []);
   assert.equal(summary().review[0].action, "refresh-view");
+  const failure = { ref, approach: "adjustment", conditions: "rate-2" };
+  const stale = await summarizeHandoff(root, saved.receipt, { evidence: { failure } });
+  assert.deepEqual(stale.unavailable, ["failure"]);
+  assert.deepEqual(stale.warnings, []);
+  assert.deepEqual(stale.complete, []);
+  await assert.rejects(summarizeHandoff(root, saved.receipt, { evidence: { failure: { ...failure, ref: {} } } }), { reason: "invalid" });
   assert.equal(git("branch", "--show-current").trim(), "base");
   git("checkout", "-q", "work");
   await generateProject(root);

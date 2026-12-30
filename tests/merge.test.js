@@ -2,6 +2,7 @@ import { recordHandoff, summarizeHandoff, rememberSelection, recordVerification,
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -95,6 +96,13 @@ test("clean Git merge exposes parallel implementations, provider and exception d
   assert.deepEqual(current.merge.findings, report.findings);
   assert.equal(current.merge.exceptions[0].status, "applicable");
   assert.equal(current.complete.length, 1);
+  const duringReview = await summary(() => {
+    writeFileSync(path.join(root, "branch.log"), "withdrawn");
+    return Date.parse("2026-12-31T00:00:00Z");
+  });
+  assert.deepEqual(duringReview.complete, []);
+  assert.equal(duringReview.review[0].action, "rerun-tests");
+  await write("branch.log", "test output");
   const expired = await summary(() => Date.parse("2100-01-01T00:00:00Z"));
   assert.equal(expired.merge.exceptions[0].status, "expired");
   assert.equal(expired.review[0].action, "human-review");
@@ -110,6 +118,10 @@ test("clean Git merge exposes parallel implementations, provider and exception d
   await assert.rejects(resolveMerge(root, decision), { reason: "stale" });
   await generate();
   await assert.rejects(reviewMerge(root, input), { reason: "stale" });
+  const stale = await summary();
+  assert.equal(stale.merge, null);
+  assert.deepEqual(stale.unavailable, ["merge"]);
+  assert.deepEqual(stale.complete, []);
   const updated = await reviewMerge(root, { ...input, ref: await ref("north") });
   assert.equal(updated.right.state, "changed");
   assert.ok(!updated.findings.includes("possible-duplicate"));
