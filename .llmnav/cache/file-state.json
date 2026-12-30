@@ -9067,7 +9067,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7e7e21bb1b7043e75ee885c09137a0b157d56df07ccbc44612900d035c66c71e",
+      "contentHash": "2761a8e3720df1af4ceebfa2a6874c69abe17728dfaabdb8a22d164b6ca295ac",
       "declarations": [
         null
       ],
@@ -9078,7 +9078,7 @@
       ],
       "path": "src/parser.js",
       "semanticBytes": 336,
-      "sourceBytes": 21565
+      "sourceBytes": 21708
     },
     {
       "blocks": [
@@ -12043,7 +12043,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "88075fc269ca608134aeded587263b0c236e2fa0eaf4ab2d76ecd934b3aa4106",
+      "contentHash": "1132aad65889e370a4bf852aa6f2cf10bfcabbd082b21a1e0f6cf0e2d6bcf44a",
       "declarations": [],
       "imports": [
         "../src/declaration.js",
@@ -12054,7 +12054,7 @@
       ],
       "path": "tests/parser.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 21108
+      "sourceBytes": 22534
     },
     {
       "blocks": [],

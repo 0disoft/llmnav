@@ -396,3 +396,37 @@ test("classifies nested HTML marker openings without rescanning parsed intervals
   assert.equal(blocks.length, 1);
   assert.ok(elapsedMs < 3_000, `nested-marker parse took ${elapsedMs.toFixed(1)}ms`);
 });
+
+test("unannotated files skip per-character line indexing", () => {
+  const source = 'const message = "계산 결과";\n'.repeat(10_000);
+  const original = String.prototype.charCodeAt;
+  let visits = 0;
+  try {
+    String.prototype.charCodeAt = function (index) {
+      if (this === source) visits++;
+      return original.call(this, index);
+    };
+    assert.deepEqual(parseLlmnavBlocks(source, "totals.ts"), []);
+  } finally {
+    String.prototype.charCodeAt = original;
+  }
+  assert.equal(visits, 0);
+});
+
+test("marker screening preserves mixed-case openings, literal masking and malformed card diagnostics", () => {
+  const prefix = " ".repeat(8192);
+  for (const [file, open, line, close] of [
+    ["api.js", "/*", "", "*/"], ["api.html", "<!--", "", "-->"],
+    ["api.ts", "//", "// ", "// /llmnav"], ["api.py", "#", "# ", "# /llmnav"],
+    ["api.sql", "--", "-- ", "-- /llmnav"],
+  ]) {
+    const body = prefix + open + " LlMNaV/1 module\r\n" + line + "id=api.total\r\n";
+    const valid = parseLlmnavBlocks(body + close, file);
+    assert.deepEqual(valid.map(block => block.card.id), ["api.total"], file);
+    assert.deepEqual(valid[0].syntaxErrors, [], file);
+    const invalid = parseLlmnavBlocks(body, file);
+    assert.equal(invalid.length, 1, file);
+    assert.ok(invalid[0].syntaxErrors.length > 0, file);
+  }
+  assert.deepEqual(parseLlmnavBlocks('const example = "/* LLMNAV/1 module */";', "api.js"), []);
+});

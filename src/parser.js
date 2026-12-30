@@ -48,6 +48,8 @@ export function parseLlmnavBlocks(source, filePath = "<memory>") {
   if (Buffer.byteLength(source) > MAX_SOURCE_BYTES) {
     throw new Error(`${filePath} exceeds the ${MAX_SOURCE_BYTES}-byte parser byte limit.`);
   }
+  // All supported openings, including unterminated cards, require this case-insensitive marker.
+  if (!/llmnav\/1/iu.test(source)) return [];
   const literalMask = buildLiteralMask(source, filePath);
   const lineStarts = buildLineStarts(source);
   const commentPlacement = createCommentPlacement(source, lineStarts);
