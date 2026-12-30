@@ -372,7 +372,10 @@ export function queryPreparedIndex(index, searchIndex, query, options = {}) {
   throwIfAborted(options.signal);
   const top = boundedInteger(options.top, SEARCH_LIMITS.top.default, SEARCH_LIMITS.top.minimum, SEARCH_LIMITS.top.maximum);
   const excluded = queryExcludedScope(index, query, top);
-  if (excluded !== null) return excluded;
+  if (excluded !== null) {
+    initializeQueryMetrics(options.metrics, 0, 0, true);
+    return excluded;
+  }
   const lexicon = options.lexicon ?? { aliases: {} };
   const metrics = options.metrics ?? null;
   const normalizedQuery = normalizeSearchText(query);
@@ -404,7 +407,7 @@ export function queryPreparedIndex(index, searchIndex, query, options = {}) {
   return rankedSearchResults(resultsById, top);
 }
 
-function initializeQueryMetrics(metrics, queryTokenCount, cardCount, cached) {
+function initializeQueryMetrics(metrics, queryTokenCount, cardCount, skipPreparation) {
   if (!metrics) return;
   metrics.queryTokens = queryTokenCount;
   metrics.documentTokenizations = 0;
@@ -412,9 +415,9 @@ function initializeQueryMetrics(metrics, queryTokenCount, cardCount, cached) {
   metrics.phraseDocumentsScanned = 0;
   metrics.idDocumentsScanned = 0;
   metrics.graphEdgesVisited = 0;
-  metrics.idNormalizations = cached ? 0 : cardCount;
-  metrics.lookupBuilds = cached ? 0 : 2;
-  metrics.graphValidations = cached ? 0 : 1;
+  metrics.idNormalizations = skipPreparation ? 0 : cardCount;
+  metrics.lookupBuilds = skipPreparation ? 0 : 2;
+  metrics.graphValidations = skipPreparation ? 0 : 1;
 }
 
 // Latin aliases name words; CJK aliases may occur inside an unsegmented sentence.

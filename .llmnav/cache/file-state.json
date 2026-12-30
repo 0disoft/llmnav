@@ -11212,7 +11212,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "193b12d4e60f804ecea7a0b0e3079547bbfb4c0df968c5b72f738e66f0bd28bc",
+      "contentHash": "3e7816e0fa62f3c3996e27d0834c13f98290802c685e946096c62679cf8edcd3",
       "declarations": [
         null
       ],
@@ -11236,7 +11236,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 43914
+      "sourceBytes": 44017
     },
     {
       "blocks": [
@@ -13331,7 +13331,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "3411f9c41034321ec3458d309356c6665fa3ac10cc24e67a7061c33fedae2dc2",
+      "contentHash": "706af6674dd8f97a04080d1b71e465a009c33b03e077f7227be495163639e2e2",
       "declarations": [],
       "imports": [
         "../src/inverted-index.js",
@@ -13346,7 +13346,7 @@
       ],
       "path": "tests/search.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 17006
+      "sourceBytes": 17780
     },
     {
       "blocks": [],

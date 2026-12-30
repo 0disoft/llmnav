@@ -283,6 +283,22 @@ test("excluded scope requires an explicit excludes query and never seeds relatio
   }
 });
 
+test("excluded scope clears prior scoring counters even when the term is empty", () => {
+  const input = { cards: [{ id: "shop.order", role: "Checkout", excludes: ["billing"] }] };
+  const { searchIndex } = buildInvertedIndex(input);
+  const metrics = {};
+  for (const term of ["billing", ""]) {
+    queryIndex(input, "checkout", { metrics });
+    assert.ok(metrics.postingVisits > 0);
+    const hits = queryPreparedIndex(input, searchIndex, "excludes: " + term, { metrics });
+    assert.equal(hits.length, term ? 1 : 0);
+    assert.deepEqual(metrics, {
+      queryTokens: 0, documentTokenizations: 0, postingVisits: 0, phraseDocumentsScanned: 0,
+      idDocumentsScanned: 0, graphEdgesVisited: 0, idNormalizations: 0, lookupBuilds: 0, graphValidations: 0,
+    });
+  }
+});
+
 test("session phrase candidates preserve ties, field boundaries and Unicode across refresh", async t => {
   const { mkdtemp, mkdir, writeFile, rm } = await import("node:fs/promises");
   const { tmpdir } = await import("node:os");
