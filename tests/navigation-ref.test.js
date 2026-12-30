@@ -58,6 +58,25 @@ test("same selection survives regeneration but not a changed implementation, ID 
   assert.throws(() => a.context(ref), { reason: "stale" });
 });
 
+test("async session tools reject registry drift even when the source files are unchanged", async t => {
+  const { root } = await fixture(t);
+  const session = await createProjectSession(root);
+  const ref = session.resolve("store.read");
+  const registry = path.join(root, ".llmnav/ids.jsonl");
+  await writeFile(registry, await readFile(registry, "utf8") + '\n{"id":"store.old","state":"redirect","to":"store.read"}\n');
+  assert.equal(session.show(ref).card.id, ref.id);
+  for (const [tool, input] of [
+    ["show", { ref }], ["context", { ref }], ["resolve", { id: ref.id }],
+    ["query", { task: "persistent", includeSource: true, sourceTerms: ["records"] }],
+  ]) {
+    const result = await executeAgentOperation(root, "llmnav_" + tool, input, { session });
+    assert.equal(result.error.data.reason, "stale", tool);
+    assert.equal(result.data, null);
+  }
+  await session.refresh();
+  assert.equal((await executeAgentOperation(root, "llmnav_show", { ref: session.resolve(ref.id) }, { session })).ok, true);
+});
+
 test("registry and lexicon participate in identity and missing evidence cannot certify a ref", async t => {
   const { root } = await fixture(t);
   const ref = await resolveProjectRef(root, "store.read");

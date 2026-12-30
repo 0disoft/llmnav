@@ -11,6 +11,7 @@ rel=workflow>llmnav.index.transaction
 stability=contract
 */
 
+import { clientWarnings } from "./agents.js";
 import { validNavigationInputs } from "./navigation-ref.js";
 import path from "node:path";
 import { loadConfig } from "./config.js";
@@ -28,6 +29,7 @@ export const MIGRATION_REPORT_SCHEMA_VERSION = 1;
 export async function migrateProject(root, options = {}) {
   const write = options.write === true;
   const { config } = await loadConfig(root);
+  const warnings = await clientWarnings(root);
   const before = await inspectGeneratedFormats(root, config);
   const lockOptions = {
     ...options.lockOptions,
@@ -71,6 +73,7 @@ export async function migrateProject(root, options = {}) {
       applied: false,
       changedFiles: plan.changedFiles,
       formats: before,
+      clientWarnings: warnings,
       diagnostics: plan.diagnostics,
       transaction: plan.transaction,
     };
@@ -85,6 +88,7 @@ export async function migrateProject(root, options = {}) {
     changedFiles: plan.changedFiles,
     formats: after,
     previousFormats: before,
+    clientWarnings: warnings,
     diagnostics: applied.diagnostics,
     transaction: applied.transaction,
   };

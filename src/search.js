@@ -191,17 +191,25 @@ export async function resolveProjectRef(root, id, options = {}) {
   return ref;
 }
 
+// Synchronous session calls stay pinned. Host operations also need current lifecycle and configuration evidence.
+async function currentSessionSnapshot(root, session, options) {
+  const pinned = sessionSnapshots.get(session);
+  if (!pinned?.view || pinned.root !== path.resolve(root)) throw new NavigationRefError("unknown");
+  const current = await loadProjectSnapshot(root, options);
+  if (!current.view) throw new NavigationRefError("unknown");
+  if (current.view !== pinned.view) throw new NavigationRefError("stale");
+  return pinned;
+}
+
 // Capture the session generation before asynchronous reads. Never mix a concurrent refresh into this result.
 export async function queryWithSource(root, query, options, pack) {
-  const snapshot = options.session ? sessionSnapshots.get(options.session) : await loadProjectSnapshot(root, options);
-  if (!snapshot || snapshot.root !== path.resolve(root)) throw new NavigationRefError("unknown");
+  const snapshot = options.session ? await currentSessionSnapshot(root, options.session, options) : await loadProjectSnapshot(root, options);
   const hits = querySnapshot(snapshot, query, options);
   return checkLiveSources(root, snapshot, options, (files, check) => pack(hits, files, check));
 }
 
 export async function verifySessionRef(root, session, ref, options) {
-  const snapshot = sessionSnapshots.get(session);
-  if (!snapshot || snapshot.root !== path.resolve(root)) throw new NavigationRefError("unknown");
+  const snapshot = await currentSessionSnapshot(root, session, options);
   selectedId(snapshot, ref);
   await checkLiveSources(root, snapshot, options);
 }

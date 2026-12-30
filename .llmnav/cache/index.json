@@ -348,13 +348,14 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "8f6a2640857829e62aacf7c9f2dbe71ce09dd9c7996b201e5a9e44dd3fd165e9",
+        "body": "4ea18f9af9058c8fdbbe6b0cb60177864d6e2c7db55ccbe1d0700ecebec216d6",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
-        "structure": "3053c2bc1f7f90fbd706cec759bbf0a1aa2ac261ef4902263d23ea5d4e88b01d"
+        "structure": "62e268ed9d2dd21c68421c28b2731d9a84ff0f7a1b1bcd17b9bde4f90f1e7cc1"
       },
       "id": "llmnav.agent.install",
       "imports": [
         "./util.js",
+        "node:fs/promises",
         "node:path"
       ],
       "location": {
@@ -393,7 +394,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "2b4bdaa450ccb9c0fc50ba98ceff274690aff32388d10112796dba182805d74f",
+        "body": "61c3c4758db10617e63c7a123390f34eb376183b41a54225cfb4a853f5ca8056",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "fcd22f50a55b67ceac804decd76ea01704714f494c3b2e5d9b51ae2549db40fa"
       },
@@ -703,7 +704,7 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "3e70422d5efb01074930e95ee28b163e31c9e433082ab902abe142103c5460c3",
+        "body": "7c8994c047bcd34809a45606dd7a24dc667e05abcca2862b0164774a01bcca4b",
         "semantic": "945f325a2ad2abfa71212b02dd952c071d47ed6d3848a16d247afd48dbe5ced6",
         "structure": "7c503e1c00170df9ab2823cb53bad0659e110dcd8c93b069b8e7d45af71f2500"
       },
@@ -1474,7 +1475,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "1659cc148635f5133fc5b547d81a49936873d83a4170eda35231404311fbdc06",
+        "body": "7e68321b958c658bf02b26ebaa49da8df3b872bad3f443ab4147dbed3920e5c4",
         "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1670,12 +1671,13 @@
         "package publication"
       ],
       "hashes": {
-        "body": "3353b00e34532246fa401552088bcdf3f400b0dfe07d6959720a6e9cfa409e13",
+        "body": "53dbd17d748578ffe41508b01ad0bedfe3ff8106736c106b1421822046ea07be",
         "semantic": "79dcec1cffe55f939095de489e1c4344383086fa5614b85991f7345f2a60ec90",
-        "structure": "f0d3671b4cc09ef9c8e97adbde9cb990a952360705ebc7983fcc30a80215bfe9"
+        "structure": "a92fb905478d24e43a9785449064901753ce97c843ee7b477e773f974cc3408d"
       },
       "id": "llmnav.diagnostics.doctor",
       "imports": [
+        "./agents.js",
         "./concurrency.js",
         "./config.js",
         "./generator.js",
@@ -1986,7 +1988,7 @@
         "model-selected repository roots"
       ],
       "hashes": {
-        "body": "abbec8bdae8ec456c970df2ded87e496432065cff7ed858ef8ded80ad1eaf3ba",
+        "body": "d85e956ab43f6d84b8da7926c341052fcee9b886244ac1fc7e1b67857c096dbd",
         "semantic": "7ddc913aae938e8dcdeba2e7c1ba7a102fe88af9a4790c863b5fa8c24b3c9c13",
         "structure": "926240ed9207ce8468e7dd278266c6a22790c021a1ac96ac9aff4bd61e41855a"
       },
@@ -2147,12 +2149,13 @@
         "semantic ID reassignment"
       ],
       "hashes": {
-        "body": "3a0bda087ef7159a17628f8f2ac2f2df35aab5f6620efcf74bc0275294fcf80c",
+        "body": "af77c0f77ffa31710e13c7661a0df29c5da786eaa1524440e0b518fad363da09",
         "semantic": "494a51c075eee00a0da948bbc268d3ca4af5485d1a6739fd415fec556ed2af82",
-        "structure": "a618db70b2328990323ab5a315fe5c25f3a35d8152cf538c15c102bdd854de40"
+        "structure": "fa99b022b0065274f88208af05f66e629660a4af2228263596730583fb2802e6"
       },
       "id": "llmnav.project.migrate",
       "imports": [
+        "./agents.js",
         "./config.js",
         "./generator.js",
         "./graph.js",
@@ -4939,7 +4942,7 @@
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "4764773a12f66e004d5142894cd478eabf7a7cbeb31a202988f0a6015bb87d8f"
+      "sha256": "1ae82625a06e062de4f672a8a066ba46f350ba18d2c75849e594f9494da9bc40"
     },
     "exportedApi": {
       "count": 5,
@@ -4950,6 +4953,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "8da60e84e268bee7266ef02dc399c43b952d92862d4640e1cbf21560963e8be2",
+  "sourceHash": "87004190f74d83c9da1e7fb0e07889d04be2c2fa5d6459698af74bf592965d1c",
   "specVersion": "1"
 }

@@ -1,5 +1,9 @@
 # Agent integration
 
+## Preview host
+
+Use the [matching preview archive](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies all three options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
+
 ## Explicit initialization
 
 Installing an npm package must not unexpectedly edit the host repository. LLMNav therefore performs no `postinstall` mutation.

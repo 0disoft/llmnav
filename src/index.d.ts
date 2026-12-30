@@ -992,6 +992,7 @@ export interface MigrationResult {
   changedFiles: string[];
   formats: MigrationFormatRecord[];
   previousFormats?: MigrationFormatRecord[];
+  clientWarnings?: string[];
   diagnostics: Diagnostic[];
   transaction: TransactionResult;
 }

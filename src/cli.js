@@ -149,7 +149,7 @@ export async function runCli(argv) {
     case "decision-index": {
       const file = getOption(args, "--file");
       if (!file || getPositionals(args).length) throw usageError("decision-index requires --file.");
-      const items = JSON.parse(await readReceiptText(root, file, {}, "Decision list"));
+      const items = await readCommandJson(root, file, "--file");
       const result = await buildDecisionIndex(root, items, { repositories: await hostRepositories(args) });
       console.log(JSON.stringify(result, null, 2));
       return 0;
@@ -157,8 +157,12 @@ export async function runCli(argv) {
     case "revalidate": {
       const ids = getPositionals(args);
       if (ids.length !== 1) throw usageError("revalidate requires one decision scope receipt.");
+      const mode = getOption(args, "--mode") ?? "compare";
+      if (!["compare", "incremental", "full"].includes(mode)) {
+        throw usageError("Use --mode compare, incremental or full. For cached replay use llmnav mcp --decision-cache.");
+      }
       const result = await revalidateDecisions(root, ids[0], {
-        repositories: await hostRepositories(args), mode: getOption(args, "--mode"),
+        repositories: await hostRepositories(args), mode,
       });
       console.log(JSON.stringify(result, null, 2));
       return 0;
@@ -173,7 +177,7 @@ export async function runCli(argv) {
       if (command === "combination-snapshot") {
         const file = getOption(args, "--file"), output = getOption(args, "--output");
         if (!file || !output) throw usageError("combination-snapshot requires --file and --output.");
-        const input = JSON.parse(await readReceiptText(root, file, {}, "Combination"));
+        const input = await readCommandJson(root, file, "--file");
         const { combination, snapshot } = await captureCombination(root, input, options);
         const destination = await evidencePath(root, output);
         await atomicWrite(root, destination.absolute, JSON.stringify(snapshot, null, 2) + "\n");
@@ -197,7 +201,7 @@ export async function runCli(argv) {
     case "merge-resolve": {
       const file = getOption(args, "--file");
       if (!file || getPositionals(args).length) throw usageError(command + " requires --file.");
-      const input = JSON.parse(await readReceiptText(root, file, {}, "Merge"));
+      const input = await readCommandJson(root, file, "--file");
       const run = { "merge-branch": recordBranchChoice, "merge-review": reviewMerge, "merge-resolve": resolveMerge };
       console.log(JSON.stringify(await run[command](root, input), null, 2));
       return 0;
@@ -209,7 +213,7 @@ export async function runCli(argv) {
       if (!file || getPositionals(args).length) throw usageError(command + " requires --file.");
       const operation = command === "exception-approve" ? approveException : reviewException;
       const result = command === "exception-import" ? await importHandoff(root, file) :
-        await operation(root, JSON.parse(await readReceiptText(root, file, {}, "Exception")));
+        await operation(root, await readCommandJson(root, file, "--file"));
       console.log(JSON.stringify(result, null, 2));
       return 0;
     }
@@ -223,7 +227,7 @@ export async function runCli(argv) {
       const file = getOption(args, "--file");
       if (!file || getPositionals(args).length) throw usageError("handoff requires --file <steps.json> or --file <list.md> --markdown.");
       const result = hasFlag(args, "--markdown") ? await importHandoff(root, file) :
-        await recordHandoff(root, JSON.parse(await readReceiptText(root, file, {}, "Handoff")));
+        await recordHandoff(root, await readCommandJson(root, file, "--file"));
       console.log(JSON.stringify(result, null, 2));
       return 0;
     }
@@ -619,6 +623,7 @@ async function runMigrate(root, args, json) {
   if (json) {
     console.log(JSON.stringify(result, null, 2));
   } else {
+    for (const message of result.clientWarnings) console.error("Warning: " + message);
     for (const format of result.formats) {
       console.log(`${format.status} ${format.id}: ${format.path}${format.detail ? ` (${format.detail})` : ""}`);
     }
@@ -748,9 +753,19 @@ async function hostRepositories(args) {
   const file = getOption(args, "--repositories");
   if (!file) return undefined;
   if (!path.isAbsolute(file)) throw usageError("--repositories requires an absolute host-controlled path.");
-  const text = await readReceiptText(path.dirname(file), path.basename(file), {}, "Host binding");
-  if (!text) throw usageError("Missing host repository list.");
-  return JSON.parse(text);
+  const list = await readCommandJson(path.dirname(file), path.basename(file), "--repositories");
+  if (!Array.isArray(list)) throw usageError("--repositories requires a JSON array of host bindings.");
+  return list;
+}
+
+async function readCommandJson(root, file, option) {
+  const text = await readReceiptText(root, file, {}, option);
+  if (text === null) throw usageError(option + " input file not found: " + file);
+  let value;
+  try { value = JSON.parse(text); }
+  catch { throw usageError(option + " requires valid JSON in " + file + "."); }
+  if (!value || typeof value !== "object") throw usageError(option + " requires a JSON object or array in " + file + ".");
+  return value;
 }
 
 async function runMcp(args) {

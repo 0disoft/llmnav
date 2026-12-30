@@ -3,6 +3,10 @@
   "audit": {
     "dispositions": [
       {
+        "path": "src/bounded-selection.js",
+        "reason": "This internal heap only retains a stable top-k for caller-supplied comparators. Search, query-source and discovery own ranking and evidence policy. Stable tie handling is tested in tests/bounded-selection.test.js."
+      },
+      {
         "path": "src/index.js",
         "reason": "The package entrypoint only re-exports reviewed modules. Runtime behavior and selection or reuse policy live in the defining modules, with export alignment checked by tests/type-surface.test.js."
       },

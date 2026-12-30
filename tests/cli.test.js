@@ -8,6 +8,23 @@ import { fileURLToPath } from "node:url";
 import { runCli } from "../src/cli.js";
 import { initializeProject } from "../src/initializer.js";
 
+test("decision commands identify missing or malformed inputs without leaking the JSON payload", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-cli-input-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const run = args => runCli([...args, "--root", root]);
+  await assert.rejects(run(["revalidate", "a".repeat(64), "--mode", "cached"]),
+    { exitCode: 2, message: /mcp --decision-cache/u });
+  for (const command of ["decision-index", "merge-review", "exception-review", "handoff", "combination-snapshot"]) {
+    const args = [command, "--file", "input.json"];
+    if (command === "combination-snapshot") args.push("--output", "out.json");
+    const file = path.join(root, "input.json");
+    await assert.rejects(run(args), { exitCode: 2, message: /not found: input.json/u });
+    await writeFile(file, "{private data");
+    await assert.rejects(run(args), { exitCode: 2, message: /^--file requires valid JSON in input\.json\.$/u });
+    await rm(file);
+  }
+});
+
 test("rejects unknown command options", async () => {
   await assert.rejects(() => runCli(["query", "refresh token", "--tp", "5"]), /Unknown option --tp/u);
 });

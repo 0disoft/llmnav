@@ -43,7 +43,7 @@ const DEFINITIONS = [
     offset: integerProperty("Metadata page offset.", 0, Number.MAX_SAFE_INTEGER, 0),
     metadataBudget: integerProperty("UTF-8 JSON bytes in the metadata page; excludes the existing show result.", METADATA_LIMITS.bytes.minimum, METADATA_LIMITS.bytes.maximum, METADATA_LIMITS.bytes.default),
   }, ["ref"]),
-  tool("llmnav_context", "Build bounded semantic and graph context around one ID.", {
+  tool("llmnav_context", "Build bounded semantic and graph context for the exact ref from query or resolve.", {
     ref: referenceProperty(),
     depth: integerProperty("Maximum graph traversal depth.", SEARCH_LIMITS.depth.minimum, SEARCH_LIMITS.depth.maximum, SEARCH_LIMITS.depth.default),
     budget: integerProperty("Approximate token budget.", SEARCH_LIMITS.budget.minimum, SEARCH_LIMITS.budget.maximum, SEARCH_LIMITS.budget.default),
@@ -103,7 +103,7 @@ const DEFINITIONS = [
   tool("llmnav_combination", "Recheck a jointly tested combination of host-bound repositories. Unknown evidence never supports reuse.", {
     receipt: stringProperty("Local combination result receipt."),
   }, ["receipt"]),
-  tool("llmnav_revalidate", "Compare affected decisions with a full replay of a saved scope. Skipped decisions are not new approvals.", {
+  tool("llmnav_revalidate", "Recheck a saved scope. Default comparison uses full replay. Hosts may enable cached checks with sampled replay. Skipped decisions never grant approval.", {
     receipt: stringProperty("Local decision scope receipt."),
   }, ["receipt"]),
 ];

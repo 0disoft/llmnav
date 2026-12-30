@@ -2019,6 +2019,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.diagnostics.doctor",
+      "id": "664b8a613a2dccb2ed57668a80130bb02818c7f3bdde3156175751f2d24c6ce4",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/doctor.js",
+        "source": "src/doctor.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.agent.install"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.diagnostics.doctor",
       "id": "664f3537ba967653645fb82f153bb1d4543232d5bd7c833818d01bf8835635ae",
       "kind": "imports",
       "provenance": {
@@ -4297,6 +4311,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.project.migrate",
+      "id": "0dc6f7029b6c3d6415d52f57838f8387ca2791b9c014860eb62b261fd23863b3",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/migration.js",
+        "source": "src/migration.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.agent.install"
     },
     {
       "confidence": 0.85,
@@ -8363,9 +8391,9 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "e73411a5eb9cf2856775851c664b9426fa80de150faf36485fd9fcb24d44490c",
+  "sourceHash": "30660663c1f2231352da3406eae4b94df3aee2fd12a131b5f1db41558e4b16f7",
   "stats": {
-    "edgeCount": 445,
+    "edgeCount": 447,
     "importedIndexCount": 0,
     "nodeCount": 94,
     "unresolvedNodeCount": 0

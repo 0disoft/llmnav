@@ -3,10 +3,37 @@ import { mkdtemp, readFile, rename, rm, symlink, writeFile } from "node:fs/promi
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { doctorProject } from "../src/doctor.js";
 import { runCli } from "../src/cli.js";
 import { initializeProject } from "../src/initializer.js";
 import { migrateProject } from "../src/migration.js";
 import { SOURCE_INDEXER_VERSION } from "../src/incremental.js";
+
+test("client diagnostics isolate old commands and leave user files untouched", async t => {
+  const root = await createProject(t, "clients");
+  const manifest = path.join(root, "package.json");
+  const instructions = path.join(root, "AGENTS.md");
+  const old = "llmnav show migrate.clients && llmnav context repo/id --view abc";
+  const current = "llmnav show repo/id --view abc";
+  const pkg = JSON.stringify({ name: "migrate-clients", scripts: { review: old } });
+  await writeFile(manifest, pkg);
+  await writeFile(instructions, "<!-- llmnav:start -->\nllmnav context <id>\n<!-- llmnav:end -->");
+  const canonical = path.join(root, ".llmnav/AGENT_INSTRUCTIONS.md");
+  const installed = await readFile(canonical, "utf8");
+  await writeFile(canonical, "<!-- llmnav:start -->llmnav show <id><!-- llmnav:end -->");
+  assert.equal((await migrateProject(root)).clientWarnings.length, 3);
+  await writeFile(canonical, installed);
+  const check = await migrateProject(root);
+  assert.equal(check.clientWarnings.length, 2);
+  assert.match(check.clientWarnings[0], /package.json.*--view/u);
+  assert.match(check.clientWarnings[1], /AGENTS.md/u);
+  assert.equal((await doctorProject(root)).checks.filter(item => item.name === "navigation-client" && !item.ok).length, 2);
+  assert.deepEqual((await migrateProject(root, { write: true })).clientWarnings, check.clientWarnings);
+  assert.equal(await readFile(manifest, "utf8"), pkg);
+  await writeFile(manifest, JSON.stringify({ scripts: { review: current } }));
+  await writeFile(instructions, old + "\n<!-- llmnav:start -->" + current + "<!-- llmnav:end -->");
+  assert.deepEqual((await migrateProject(root)).clientWarnings, []);
+});
 
 test("migration check reports incompatible generated formats without writing", async (context) => {
   const root = await createProject(context, "check");

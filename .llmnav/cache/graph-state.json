@@ -539,7 +539,7 @@
           "to": "llmnav/llmnav.search.query"
         }
       ],
-      "inputHash": "c03147fe3bbe1e5c6b959a32882c43ab84f05248d6c3ee17667d0c4310ea19ea",
+      "inputHash": "8a6538c5fd4532817200c9f28708cd406b9a4f5953d1b847ec731a11a5c2849b",
       "key": "card:llmnav/llmnav.agent.install",
       "nodes": [
         {
@@ -3929,6 +3929,20 @@
         {
           "confidence": 0.85,
           "from": "llmnav/llmnav.diagnostics.doctor",
+          "id": "664b8a613a2dccb2ed57668a80130bb02818c7f3bdde3156175751f2d24c6ce4",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/doctor.js",
+            "source": "src/doctor.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.agent.install"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.diagnostics.doctor",
           "id": "664f3537ba967653645fb82f153bb1d4543232d5bd7c833818d01bf8835635ae",
           "kind": "imports",
           "provenance": {
@@ -4039,9 +4053,18 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "f86c255e90b1b95af06f04f1eaa5823207cc339842523aed3762cef29958fa9d",
+      "inputHash": "3fb94bafee8689ede9b04bffb584e0ea846f63257697f2e946e0e1548afa36ba",
       "key": "card:llmnav/llmnav.diagnostics.doctor",
       "nodes": [
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.agent.install",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.agent.install"
+        },
         {
           "definitions": [],
           "external": false,
@@ -4127,7 +4150,7 @@
           "semanticId": "llmnav.support.concurrency"
         }
       ],
-      "outputHash": "0289f47aa2fe1d3452ea79d6533e14ef55707c21b9e7d974fd065d801ed72eb3"
+      "outputHash": "91a655f28155961543dcc2091f11e19104c91b66f2ade49884a12436924e6ad7"
     },
     {
       "edges": [
@@ -8458,6 +8481,20 @@
         {
           "confidence": 0.85,
           "from": "llmnav/llmnav.project.migrate",
+          "id": "0dc6f7029b6c3d6415d52f57838f8387ca2791b9c014860eb62b261fd23863b3",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/migration.js",
+            "source": "src/migration.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.agent.install"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.project.migrate",
           "id": "177ce702fc7fa61f036b2317be30d53c08cf6279cf1b2ea2e71acffbd4021267",
           "kind": "imports",
           "provenance": {
@@ -8610,9 +8647,18 @@
           "to": "llmnav/llmnav.search.reference"
         }
       ],
-      "inputHash": "0225bd7a537646e405749118663852d446e2f2ad2742a2d2dff5aedf10108d32",
+      "inputHash": "c36c39c005e312819d78cab1a1e00c438c11907ebb2735d7a74d77b19be5e8ce",
       "key": "card:llmnav/llmnav.project.migrate",
       "nodes": [
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.agent.install",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.agent.install"
+        },
         {
           "definitions": [],
           "external": false,
@@ -8716,7 +8762,7 @@
           "semanticId": "llmnav.search.reference"
         }
       ],
-      "outputHash": "fdd8adcb63b8b92dad94c622c5ca4919ca011a9f8c3f0fb19084a1a5ea587f54"
+      "outputHash": "89ac5a61ced5f8a0084eb9645bfd579977d8dcf66eae904a237a03eb63982151"
     },
     {
       "edges": [

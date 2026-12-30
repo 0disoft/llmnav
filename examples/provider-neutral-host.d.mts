@@ -1,6 +1,8 @@
 import type {
   AgentOperationResult,
   AgentToolDefinition,
+  DecisionCacheOptions,
+  RepositoryBinding,
   PromptPrefixBundle,
   PromptPrefixPartition,
 } from "llmnav";
@@ -14,5 +16,5 @@ export interface LlmnavHost {
   refresh(): Promise<LlmnavHost>;
 }
 
-export function createLlmnavHost(root: string): Promise<LlmnavHost>;
+export function createLlmnavHost(root: string, options?: DecisionCacheOptions & { repositories?: RepositoryBinding[] }): Promise<LlmnavHost>;
 export function selectPromptPartitions(bundle: PromptPrefixBundle, moduleIds?: string[]): PromptPrefixPartition[];

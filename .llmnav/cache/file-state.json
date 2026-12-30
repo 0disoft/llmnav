@@ -2229,7 +2229,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "abbec8bdae8ec456c970df2ded87e496432065cff7ed858ef8ded80ad1eaf3ba",
+      "contentHash": "d85e956ab43f6d84b8da7926c341052fcee9b886244ac1fc7e1b67857c096dbd",
       "declarations": [
         null
       ],
@@ -2238,7 +2238,7 @@
       ],
       "path": "examples/provider-neutral-host.mjs",
       "semanticBytes": 566,
-      "sourceBytes": 2747
+      "sourceBytes": 2906
     },
     {
       "blocks": [
@@ -2814,7 +2814,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "e1fe021fbf3c03a340db9c7f6e0df3d5b4a5380bf3d863f1f4509e4cc76bac70",
+      "contentHash": "ebc08e04e7d4334d7068eaa17000b9479fecf63f9de90c9bcab490c048c86520",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2825,11 +2825,11 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 13882
+      "sourceBytes": 14386
     },
     {
       "blocks": [],
-      "contentHash": "ed39fe45bede6989ba17cb558d55ef1241ba36c489e6f569ad5aa985837eea91",
+      "contentHash": "5619cdefd9a751ea3167ff7728773e4462995d32a7bccece5dd81bad1de7e06a",
       "declarations": [],
       "imports": [
         "../src/spec.js",
@@ -2837,7 +2837,7 @@
       ],
       "path": "scripts/release-check.js",
       "semanticBytes": 0,
-      "sourceBytes": 3271
+      "sourceBytes": 3702
     },
     {
       "blocks": [],
@@ -4313,7 +4313,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "1659cc148635f5133fc5b547d81a49936873d83a4170eda35231404311fbdc06",
+      "contentHash": "7e68321b958c658bf02b26ebaa49da8df3b872bad3f443ab4147dbed3920e5c4",
       "declarations": [
         null
       ],
@@ -4322,7 +4322,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 9677
+      "sourceBytes": 9750
     },
     {
       "blocks": [
@@ -4412,17 +4412,18 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "8f6a2640857829e62aacf7c9f2dbe71ce09dd9c7996b201e5a9e44dd3fd165e9",
+      "contentHash": "4ea18f9af9058c8fdbbe6b0cb60177864d6e2c7db55ccbe1d0700ecebec216d6",
       "declarations": [
         null
       ],
       "imports": [
         "./util.js",
+        "node:fs/promises",
         "node:path"
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 9264
+      "sourceBytes": 10677
     },
     {
       "blocks": [],
@@ -5009,7 +5010,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "2b4bdaa450ccb9c0fc50ba98ceff274690aff32388d10112796dba182805d74f",
+      "contentHash": "61c3c4758db10617e63c7a123390f34eb376183b41a54225cfb4a853f5ca8056",
       "declarations": [
         null
       ],
@@ -5054,7 +5055,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 44447
+      "sourceBytes": 45158
     },
     {
       "blocks": [
@@ -6311,11 +6312,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3353b00e34532246fa401552088bcdf3f400b0dfe07d6959720a6e9cfa409e13",
+      "contentHash": "53dbd17d748578ffe41508b01ad0bedfe3ff8106736c106b1421822046ea07be",
       "declarations": [
         null
       ],
       "imports": [
+        "./agents.js",
         "./concurrency.js",
         "./config.js",
         "./generator.js",
@@ -6328,7 +6330,7 @@
       ],
       "path": "src/doctor.js",
       "semanticBytes": 485,
-      "sourceBytes": 6299
+      "sourceBytes": 6446
     },
     {
       "blocks": [
@@ -7941,14 +7943,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "04008a4567cd90bbb9facd5f8275176c7baae3c556b0a6d3f7acb121c3a01a84",
+      "contentHash": "d0d5155812819fc291c540f48d309b5f945cb6e509386855eb3343e974b0ba86",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 53689
+      "sourceBytes": 53718
     },
     {
       "blocks": [],
@@ -8729,11 +8731,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3a0bda087ef7159a17628f8f2ac2f2df35aab5f6620efcf74bc0275294fcf80c",
+      "contentHash": "af77c0f77ffa31710e13c7661a0df29c5da786eaa1524440e0b518fad363da09",
       "declarations": [
         null
       ],
       "imports": [
+        "./agents.js",
         "./config.js",
         "./generator.js",
         "./graph.js",
@@ -8748,7 +8751,7 @@
       ],
       "path": "src/migration.js",
       "semanticBytes": 567,
-      "sourceBytes": 8703
+      "sourceBytes": 8858
     },
     {
       "blocks": [
@@ -10289,7 +10292,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3e70422d5efb01074930e95ee28b163e31c9e433082ab902abe142103c5460c3",
+      "contentHash": "7c8994c047bcd34809a45606dd7a24dc667e05abcca2862b0164774a01bcca4b",
       "declarations": [
         null
       ],
@@ -10312,7 +10315,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 42511
+      "sourceBytes": 42904
     },
     {
       "blocks": [
@@ -11190,7 +11193,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "d429175751e83603c3804851cce569f7c316c7d6192e28287f5a6f190a6730d4",
+      "contentHash": "190b5d76d5347499d16e1659390a043606ef9f6ca7dad57289d56f713fa5645c",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -11205,7 +11208,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5771
+      "sourceBytes": 6780
     },
     {
       "blocks": [],
@@ -11523,7 +11526,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "7548aae8ca18cb6c81feaeda6afb7abc5a43e8f6d4903a94f8e0582280dfafed",
+      "contentHash": "e4586ea7fe4d0ceff2595025731deb8a5383554d94165f275b04eecc82bb1299",
       "declarations": [],
       "imports": [
         "../src/config.js",
@@ -11540,7 +11543,7 @@
       ],
       "path": "tests/file-selection.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 9155
+      "sourceBytes": 9481
     },
     {
       "blocks": [],
@@ -11956,10 +11959,11 @@
     },
     {
       "blocks": [],
-      "contentHash": "4091cc7f4e16bf1eee76ce2e7669985c47b5473296bc56256ba3b31598522a17",
+      "contentHash": "0c33763fa454edcec680b97646e5abb0a307d40e4d14d204475a8797f18bbf0f",
       "declarations": [],
       "imports": [
         "../src/cli.js",
+        "../src/doctor.js",
         "../src/incremental.js",
         "../src/initializer.js",
         "../src/migration.js",
@@ -11971,7 +11975,7 @@
       ],
       "path": "tests/migration.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5428
+      "sourceBytes": 7154
     },
     {
       "blocks": [],
@@ -12004,7 +12008,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "a2a926cb6f252749697a36495eed7a9bd9030fd56d58cd164242db32b6e8c95e",
+      "contentHash": "5fd7f927975f61804e42cc34c17a4ab9281fcd8dad4d5001a2aceb3777f2569d",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12019,7 +12023,7 @@
       ],
       "path": "tests/navigation-ref.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7112
+      "sourceBytes": 8132
     },
     {
       "blocks": [],

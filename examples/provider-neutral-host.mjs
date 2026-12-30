@@ -18,6 +18,8 @@ import {
 export async function createLlmnavHost(root, { repositories, decisionCache, cacheScope } = {}) {
   const toolDefinitions = getAgentToolDefinitions();
   if (!toolDefinitions.some(tool => tool.name === "llmnav_resolve") ||
+    !["llmnav_show", "llmnav_context"].every(name =>
+      toolDefinitions.some(tool => tool.name === name && tool.inputSchema?.required?.includes("ref"))) ||
     !toolDefinitions.every(tool => tool.schemaVersion === 9)) {
     throw new Error("This host requires LLMNav tool schema 9. Upgrade the host and package together.");
   }

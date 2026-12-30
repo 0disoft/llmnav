@@ -201,6 +201,8 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+JSON inputs for decision, combination, merge, exception and handoff commands must be readable repository files. Missing files and malformed JSON produce a usage error (exit 2). Use `--repositories` with a separate absolute path to a host-controlled JSON array. The one-shot `revalidate` command accepts only compare, incremental or full. Use a dedicated `mcp --decision-cache` process for repeated cached requests.
+
 ## Decision revalidation
 
 ```sh

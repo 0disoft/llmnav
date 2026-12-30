@@ -8,6 +8,7 @@ rel=workflow>llmnav.search.query
 stability=architecture
 */
 
+import { stat } from "node:fs/promises";
 import path from "node:path";
 import { assertNoSymlinkTraversal, atomicWrite, readText } from "./util.js";
 
@@ -65,16 +66,45 @@ export async function validateAgentInstructions(root, adapters = ["agents"]) {
   await planAgentInstructions(root, adapters);
 }
 
+const targets = {
+  agents: ["AGENTS.md", "# Repository instructions"],
+  claude: ["CLAUDE.md", "# Claude Code instructions"],
+  copilot: [".github/copilot-instructions.md", "# GitHub Copilot instructions"],
+  cursor: [".cursor/rules/llmnav.mdc", null],
+};
+
+// Inspect bounded, known client entry points without copying command text or executing scripts.
+export async function clientWarnings(root) {
+  const warnings = [];
+  const legacy = text => typeof text === "string" && text.split(/[&#|;\x60\r\n]/u).some(command =>
+    /\bllmnav\s+(?:show|context)\s+\S/u.test(command) && !/--view(?:\s+|=)\S/u.test(command));
+  for (const file of ["package.json", ".llmnav/AGENT_INSTRUCTIONS.md", ...Object.values(targets).map(([name]) => name)]) {
+    const target = path.join(root, file);
+    try {
+      await assertNoSymlinkTraversal(root, target, file);
+      const info = await stat(target);
+      if (!info.isFile() || info.size > 1024 * 1024) {
+        warnings.push(file + " requires manual client inspection (expected a regular file up to 1 MiB).");
+        continue;
+      }
+      const text = await readText(target);
+      const commands = file === "package.json" ? Object.values(JSON.parse(text)?.scripts ?? {}) :
+        text.split(START).slice(1).map(part => part.split(END)[0]);
+      if (commands.some(legacy)) {
+        warnings.push(file + " contains a possible ID-only lookup. Copy <repo/id> --view <view> from query or resolve. Update the client manually.");
+      }
+    } catch (error) {
+      if (error.code !== "ENOENT") warnings.push(file + " could not be inspected. Check show/context clients manually.");
+    }
+  }
+  return warnings;
+}
+
 async function planAgentInstructions(root, adapters) {
   const selected = normalizeAgentAdapters(adapters);
   const planned = [];
-  const markdown = {
-    agents: ["AGENTS.md", "# Repository instructions"],
-    claude: ["CLAUDE.md", "# Claude Code instructions"],
-    copilot: [".github/copilot-instructions.md", "# GitHub Copilot instructions"],
-  };
   for (const adapter of selected) {
-    const [displayPath, title] = adapter === "cursor" ? [".cursor/rules/llmnav.mdc", null] : markdown[adapter];
+    const [displayPath, title] = targets[adapter];
     const target = path.join(root, displayPath);
     await assertNoSymlinkTraversal(root, target, displayPath);
     const existing = await readText(target, "");

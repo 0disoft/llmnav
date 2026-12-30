@@ -12,6 +12,12 @@ Keep `.llmnav/local/` out of version control. Save the returned receipt ID in th
 
 To roll back, stop calling the selection commands and disable the optional review tool. Preserve or move the local selections directory for later use. Restore the 1.0 preview and regenerate its cache. No source, registry or verification receipt rewrite is necessary. The original ref still fails when stale. Removing a selection record prevents further comparison using that receipt.
 
+## 기존 호출 진단
+
+`llmnav migrate --check --json`의 `clientWarnings`는 package.json 스크립트와 관리 블록 안의 `--view` 없는 show/context 호출을 찾아요. AGENTS.md, CLAUDE.md, Copilot, Cursor와 .llmnav/AGENT_INSTRUCTIONS.md를 확인해요. 파일당 1 MiB까지 읽고 링크는 따라가지 않아요. 경고에는 실행문이나 파일 내용을 싣지 않아요.
+
+`required`와 `ok`는 생성 파일의 이관 상태를 나타내요. `--write`도 클라이언트 코드를 수정하지 않아요. 경고가 남으면 `doctor`의 `navigation-client` 항목이 실패해요. 동적으로 조립하는 호출, 외부 호스트와 ESM 소비자는 실제 입력으로 별도 검사하세요.
+
 ## 1.0.0-alpha.1 selection preview
 
 The local preview enforces the proposed 1.0 lookup contract. Keep production hosts on the supported 0.x line until replacement calls have shipped there and both compatibility windows have elapsed (one subsequent minor release and 90 days). Do not promote this preview to latest. See [compatibility](compatibility.md) for the additional release gates.

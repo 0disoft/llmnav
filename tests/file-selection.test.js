@@ -11,6 +11,10 @@ import { scanProject } from "../src/project.js";
 import { escapeRegExp, matchesAnyGlob, toPosix } from "../src/util.js";
 
 test("runtime glob matching agrees with the compatibility regexp on bounded inputs", () => {
+  for (const [pattern, expected] of [["?", true], ["??", false], ["😀", true]]) {
+    assert.equal(legacyGlobToRegExp(pattern).test("/😀"), expected);
+    assert.equal(matchesAnyGlob("/😀", [pattern]), expected);
+  }
   function words(alphabet, depth) {
     let layer = [""];
     const result = [...layer];
@@ -174,6 +178,7 @@ function legacyGlobToRegExp(glob) {
       pattern += escapeRegExp(character);
     }
   }
-  pattern += "$";
+  // Equivalent absolute end assertion. Node 26 can miscompile /(?:^|\/)[^/]$/u on "/😀".
+  pattern += "(?![\\s\\S])";
   return new RegExp(pattern, "u");
 }
