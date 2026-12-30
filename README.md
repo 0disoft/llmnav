@@ -1,6 +1,6 @@
 # LLMNav
 
-This checkout previews 1.1.0-alpha.1. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+This checkout previews 1.2.0-alpha.1. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 
@@ -63,6 +63,7 @@ Already know the file and identifier? A direct read or exact text search is usua
 | A business responsibility captured in cards | `llmnav query "<task>" --top 3` | Ranked semantic boundaries |
 | A known ID | `llmnav resolve <id>` | Current selection with its view |
 | A choice to review in a later session | `llmnav remember <repo/id> --view <view>` | A local receipt for the selected contract |
+| Evidence that an edit reused a selected module | `llmnav reuse-plan` before editing, then `llmnav reuse-review` | [Call changes, duplicate leads and applicable tests](docs/reuse.md) |
 | A module that moved, split or changed | `llmnav reselect <receipt>` | [Current candidates and contract changes](docs/cli.md#llmnav-reselect) |
 | A selected reference | `llmnav show <repo/id> --view <view>` | Its role, rules, and generated location |
 | Missing policy or workflow context | `llmnav context <repo/id> --view <view> --depth 1 --budget 2500` | A bounded bundle of related boundaries |

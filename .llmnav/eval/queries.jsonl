@@ -45,3 +45,5 @@
 {"query":"pack live literal source windows alongside compact semantic cards","expected":["llmnav.search.source-pack"]}
 {"query":"stale navigation reference selection view","expected":["llmnav.search.reference"]}
 {"query":"review replacement candidates and reselect a split module","expected":["llmnav.selection.review"]}
+{"query":"review module reuse and duplicate implementation evidence","expected":["llmnav.reuse.review"]}
+{"query":"paired reuse evaluation duplicate rate reduction","expected":["llmnav.eval.reuse"]}

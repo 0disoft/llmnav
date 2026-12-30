@@ -33,7 +33,7 @@ function contract(card) {
   return result;
 }
 
-function describe(snapshot, id) {
+export function describe(snapshot, id) {
   const card = snapshot.cardsById.get(id);
   if (!card || snapshot.registry.byId.get(id)?.state !== "active") throw new NavigationRefError("unknown");
   return {
@@ -57,7 +57,7 @@ async function save(root, selection, parent, options) {
   return { receipt, record };
 }
 
-async function readPrevious(root, previous, options) {
+export async function readPrevious(root, previous, options) {
   if (typeof previous !== "string") return { ref: previous, receipt: null, contract: null, path: null, bodyHash: null };
   const text = await readReceiptText(root, receiptPath(previous), options, "Selection");
   if (text === null || sha256(text) !== previous) throw new NavigationRefError("unknown");

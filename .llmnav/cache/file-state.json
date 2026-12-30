@@ -889,6 +889,116 @@
       "sourceBytes": 14075
     },
     {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "automatic patch grading",
+              "release authorization"
+            ],
+            "id": "llmnav.eval.reuse",
+            "invariant": [
+              "Missing cohorts and a zero duplicate baseline cannot establish relative improvement."
+            ],
+            "owns": [
+              "paired reuse denominators",
+              "duplicate reduction",
+              "forbidden reuse regression"
+            ],
+            "rel": [
+              "workflow>llmnav.reuse.review"
+            ],
+            "risk": [],
+            "role": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.",
+            "scope": "module",
+            "search": [
+              "paired reuse evaluation",
+              "duplicate rate reduction",
+              "forbidden reuse rate"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 477,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.reuse"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "paired reuse denominators|duplicate reduction|forbidden reuse regression"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic patch grading|release authorization"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "paired reuse evaluation|duplicate rate reduction|forbidden reuse rate"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Missing cohorts and a zero duplicate baseline cannot establish relative improvement."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.reuse.review"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/reuse-evaluation.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.reuse\nrole=Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.\nowns=paired reuse denominators|duplicate reduction|forbidden reuse regression\nexcludes=automatic patch grading|release authorization\nsearch=paired reuse evaluation|duplicate rate reduction|forbidden reuse rate\ninvariant=Missing cohorts and a zero duplicate baseline cannot establish relative improvement.\nrel=workflow>llmnav.reuse.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "51d39f31ccf490bf713fc0b73c91fbf608b31200f9ef6944045fea5fc9f03c4a",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/reuse-evaluation.js",
+      "semanticBytes": 477,
+      "sourceBytes": 2914
+    },
+    {
       "blocks": [],
       "contentHash": "427208feeebd14f681c38c5e0096c33fef3d507f9a622adf7954ab62375880f6",
       "declarations": [],
@@ -1924,7 +2034,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "4233fadcd81ee6c8e03f4989584e903204c54776dd04ab78a5bcb816ac0186df",
+      "contentHash": "6bb334e381900dd9d671489c2e7176b9639470a2f2d400f72883bf60108b00dc",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -1935,7 +2045,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 11359
+      "sourceBytes": 11704
     },
     {
       "blocks": [],
@@ -3298,7 +3408,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7d8dfbed389318683c8193c7915e3d9c66690b3cd7aa33ade721a3d0a725f037",
+      "contentHash": "94393471454ef61bf4ea91bdf67cd7e4fc48766f02b5166db3dfde36e1a8d5fe",
       "declarations": [
         null
       ],
@@ -3315,6 +3425,7 @@
         "./policy.js",
         "./project.js",
         "./query-source.js",
+        "./reuse.js",
         "./search.js",
         "./selection.js",
         "./validator.js",
@@ -3322,7 +3433,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 13566
+      "sourceBytes": 13948
     },
     {
       "blocks": [
@@ -3415,7 +3526,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "614ad9c42d5b7b8cd257cc0653d496aa1a980237d06ee03b153b36260366c871",
+      "contentHash": "a05e354eb6ab6dc6c0f759e45d7c58c4cb46db6cb8cf5a850af035d43d8b282c",
       "declarations": [
         null
       ],
@@ -3424,7 +3535,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 7504
+      "sourceBytes": 7918
     },
     {
       "blocks": [
@@ -3514,7 +3625,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "be481f3f84ec197b9a9d798ad250488187880e3bd72f13a566db91bc92b1167f",
+      "contentHash": "ab84b21f0e428b0ad8304d676e557a8005e1e00d9b70cc4f80e28bd6877d6168",
       "declarations": [
         null
       ],
@@ -3524,7 +3635,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 7660
+      "sourceBytes": 7898
     },
     {
       "blocks": [],
@@ -4111,7 +4222,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "939c4fc261319256abc61b6edea96dcf864f6f40cbc7a8c9dd156ea1dd805471",
+      "contentHash": "24c39c2fa7b97a30e839da46448eb60a7a58b956255633e31888b8b07981b3d8",
       "declarations": [
         null
       ],
@@ -4137,6 +4248,7 @@
         "./policy.js",
         "./project.js",
         "./prompt-bundle.js",
+        "./reuse.js",
         "./sarif.js",
         "./search.js",
         "./selection.js",
@@ -4148,7 +4260,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 33027
+      "sourceBytes": 34893
     },
     {
       "blocks": [
@@ -5914,7 +6026,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "6238c4146d0ed862da45538355d30608f34d058a338a42f7b65a43d5895a9cec",
+      "contentHash": "f8482fd3ceb6ed8ee70cb63061d5c316c71f45093e37e25d5316e0ccf9dcc95f",
       "declarations": [
         null
       ],
@@ -5931,7 +6043,7 @@
       ],
       "path": "src/graph-input.js",
       "semanticBytes": 525,
-      "sourceBytes": 10851
+      "sourceBytes": 11049
     },
     {
       "blocks": [
@@ -6159,18 +6271,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "bb86299ce68f66f76ee49cf8bea793b09b52104051c3dbc3fcd22653979da737",
+      "contentHash": "d3fd05b4e24d60379a9e81e67f3cdbc591e5b4543c04cfa004054193279979f9",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 43098
+      "sourceBytes": 45137
     },
     {
       "blocks": [],
-      "contentHash": "c89ddb652723d6f2457e7cd2956e6364aae718f6ba48ef590580ac72c132c030",
+      "contentHash": "6503511806e1a729e2e5330130b492c4d9aef64c094438d7955c51576c2afbc4",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -6204,6 +6316,7 @@
         "./prompt-bundle.js",
         "./read-operation.js",
         "./registry.js",
+        "./reuse.js",
         "./runtime.js",
         "./sarif.js",
         "./search-shards.js",
@@ -6217,7 +6330,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4536
+      "sourceBytes": 4602
     },
     {
       "blocks": [
@@ -6675,7 +6788,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "aa1f2345db455e2ccd60302269c6dd42b473edefe41544eb963d4306186ab698",
+      "contentHash": "130cf2d3e68d4e4dd0628cfc4cd48564aa56645571ef8291d2ff39e10b923d05",
       "declarations": [
         null
       ],
@@ -6697,7 +6810,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17630
+      "sourceBytes": 17646
     },
     {
       "blocks": [
@@ -7048,7 +7161,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a6aae70d86db9b19419f142bd4fcd09f0254cf4eb2c84468c3d385939ac71f40",
+      "contentHash": "e9f4235fba2c376f04a9d21de65a498183bbe36a46cf37b8c3fade8c5de02d48",
       "declarations": [
         null
       ],
@@ -7062,7 +7175,7 @@
       ],
       "path": "src/navigation-ref.js",
       "semanticBytes": 483,
-      "sourceBytes": 4353
+      "sourceBytes": 4380
     },
     {
       "blocks": [
@@ -7836,6 +7949,137 @@
           "card": {
             "effect": [],
             "excludes": [
+              "automatic patch enforcement",
+              "test execution",
+              "semantic equivalence proofs"
+            ],
+            "id": "llmnav.reuse.review",
+            "invariant": [
+              "Imports and caller claims alone never establish a new call to the selected implementation."
+            ],
+            "owns": [
+              "reuse plans",
+              "patch evidence",
+              "duplicate implementation review"
+            ],
+            "rel": [
+              "workflow>llmnav.selection.review",
+              "workflow>llmnav.evidence.verification",
+              "workflow>llmnav.graph.generate"
+            ],
+            "risk": [],
+            "role": "Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.",
+            "scope": "module",
+            "search": [
+              "review module reuse",
+              "duplicate implementation evidence",
+              "implementation decision"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 621,
+          "endLine": 12,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.reuse.review"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "reuse plans|patch evidence|duplicate implementation review"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic patch enforcement|test execution|semantic equivalence proofs"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "review module reuse|duplicate implementation evidence|implementation decision"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Imports and caller claims alone never establish a new call to the selected implementation."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.selection.review"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.evidence.verification"
+            },
+            {
+              "key": "rel",
+              "line": 10,
+              "order": 8,
+              "value": "workflow>llmnav.graph.generate"
+            },
+            {
+              "key": "stability",
+              "line": 11,
+              "order": 9,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/reuse.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.reuse.review\nrole=Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.\nowns=reuse plans|patch evidence|duplicate implementation review\nexcludes=automatic patch enforcement|test execution|semantic equivalence proofs\nsearch=review module reuse|duplicate implementation evidence|implementation decision\ninvariant=Imports and caller claims alone never establish a new call to the selected implementation.\nrel=workflow>llmnav.selection.review\nrel=workflow>llmnav.evidence.verification\nrel=workflow>llmnav.graph.generate\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "da7bd500fc205fa86e664c58395b4a3791914c96eaf3dd6d014efcc8c51f2338",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./declaration.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./parser.js",
+        "./search.js",
+        "./selection.js",
+        "./spec.js",
+        "./util.js",
+        "./verification.js"
+      ],
+      "path": "src/reuse.js",
+      "semanticBytes": 621,
+      "sourceBytes": 12510
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "filesystem access",
               "generation policy"
             ],
@@ -8369,7 +8613,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f9a19b2f1e3486b8cfd0a828d150a81df1fb843ffb243eb58caf9b688aaf560a",
+      "contentHash": "3c5cd5a5de343be0b7a8a89c04c08a496d947209b2c9c408627fded477c5fbc7",
       "declarations": [
         null
       ],
@@ -8382,7 +8626,7 @@
       ],
       "path": "src/selection.js",
       "semanticBytes": 539,
-      "sourceBytes": 6872
+      "sourceBytes": 6886
     },
     {
       "blocks": [],
@@ -8499,7 +8743,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "cc94245d6bd181dfba96cf11a15d1e0f4a6bb29d01b048d621f59cbb589fdbe0",
+      "contentHash": "0e7cb1b718b8feed07a7ddeaa469891fe66e4250cdecabaf6270e56a13c045a1",
       "declarations": [
         null
       ],
@@ -9032,7 +9276,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b51933af62deca7795fc50f76ce769463132c326ddd184758e314e8a55661d74",
+      "contentHash": "cc2c031785cc710d3ed18ebce575d5203b035378095fe4e0143cb555f1a75d06",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9047,7 +9291,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12862
+      "sourceBytes": 12882
     },
     {
       "blocks": [],
@@ -9140,7 +9384,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "557bb43a8aa006287aa068e404592b7708596dd6b9a84b01457a53076a3f6046",
+      "contentHash": "c91c58a0fdb9cfb117664cd6740afcf3f693d335cc2bb9ba67b80baaff6fd56d",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -9155,7 +9399,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5613
+      "sourceBytes": 5633
     },
     {
       "blocks": [],
@@ -9731,7 +9975,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "75eb146c684ca64fb2f52538407a8eea9717527fbea7aaabbecd9fe54f5d1e78",
+      "contentHash": "816c8150e79b4b154aff5be0d54197ea581fec47a7289b4ad93cb6f2af1133c1",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9754,7 +9998,7 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39448
+      "sourceBytes": 39464
     },
     {
       "blocks": [],
@@ -9924,7 +10168,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "069ff56d8147ff3fe0ba5b41c9627a36c444ec44e465bac7b2a378e2fe5c037d",
+      "contentHash": "e069999306c43fb43a0ceff0a9ce0e92eef26a973421d42a22d4e0d9847ecae7",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -9940,7 +10184,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4832
+      "sourceBytes": 4852
     },
     {
       "blocks": [],
@@ -10051,6 +10295,37 @@
       "path": "tests/release-tag.test.js",
       "semanticBytes": 0,
       "sourceBytes": 1074
+    },
+    {
+      "blocks": [],
+      "contentHash": "9bdef1fba3f7657b6357738f42c413bccfdc81013450260f4791d2feb98ede70",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/reuse-evaluation.js",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "path": "tests/reuse-evaluation.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 1488
+    },
+    {
+      "blocks": [],
+      "contentHash": "adca5dc127c7ffea4f8f24a2f8d1fa2c0196d8b854096dabf92474d20454e86e",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/reuse.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 11311
     },
     {
       "blocks": [],

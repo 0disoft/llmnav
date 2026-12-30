@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.2.0-alpha.1] — Unreleased
+
+* Compare an explicit pre-edit choice with the resulting target ref, compiler calls and plan-bound verification evidence. Report possible copied bodies separately. Local CLI and ESM recording is opt-in. The additive llmnav_reuse tool only reviews.
+* Add paired evaluation of independently reviewed outcomes. No default enforcement or performance claim.
+
 ## [1.1.0-alpha.1] — Unreleased
 
 * Add opt-in local selection receipts and explicit review of renamed, split, merged and retired modules. CLI and ESM can record a reviewed choice. MCP and provider-neutral hosts gain a read-only reselect tool. Existing schema 9 inputs and the operation envelope remain unchanged.

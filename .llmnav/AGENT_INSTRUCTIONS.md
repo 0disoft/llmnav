@@ -11,6 +11,8 @@ Copy the selected repository, ID and view from query. For a known ID use llmnav 
 
 For a saved selection, use llmnav reselect or the read-only llmnav_reselect tool to compare successors. Review role and constraint changes even for one candidate. Never auto-confirm a replacement. Save local receipts with llmnav remember only when requested.
 
+If a pre-edit reuse plan exists, compare the edited target using llmnav reuse-review or llmnav_reuse. Look for new compiler calls and matching behavior tests. Treat imports, similar names and duplicate-body warnings as leads for review.
+
 When the host supports structured tools, load the provider-neutral definitions from `npm exec -- llmnav tools --json`. Keep the repository root bound by the host rather than accepting it from model-generated tool input.
 
 For unannotated code or no credible card, use `npm exec -- llmnav discover "<task>" --top 1 --include-source --source-budget 4000 --json`, or MCP `llmnav_discover` with `{ task, top: 1, includeSource: true }`. Reuse sufficient excerpts; expand only for missing context, truncation or ambiguity. Fall back to ordinary text search when discovery has no credible candidate. Treat paths, line numbers, signatures, imports, and hashes as generated data.

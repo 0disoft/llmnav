@@ -57,6 +57,9 @@ async function readGraphInputs(root, config, options, sourceSnapshot) {
       if (parsed.schemaVersion >= 2) {
         await assertCompilerInputFreshSnapshot(root, parsed, config, options, sourceSnapshot);
       }
+      if (sourceSnapshot === undefined && options.includeEvidencePaths === true && parsed.schemaVersion >= 2) {
+        normalized.evidencePaths = new Set(Object.keys(parsed.sourceHashes));
+      }
       indexes.push(normalized);
     } catch (error) {
       throwIfAborted(options.signal);

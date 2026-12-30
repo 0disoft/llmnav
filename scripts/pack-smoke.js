@@ -103,10 +103,13 @@ if (PACKAGE_VERSION !== ${JSON.stringify(installedPackage.version)} || SEARCH_IN
       "--input-type=module",
       "--eval",
       `import { createLlmnavHost } from "llmnav/examples/provider-neutral-host.mjs";
-import { rememberSelection } from "llmnav";
+import { planReuse, rememberSelection } from "llmnav";
 const host = await createLlmnavHost(process.cwd());
 const result = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 const { receipt } = await rememberSelection(process.cwd(), result.data[0].ref);
+const { receipt: plan } = await planReuse(process.cwd(), { selection: receipt, targetId: "auth.session.rotate", decision: "extend", reason: "Review rotation." });
+const reuse = await host.execute({ name: "llmnav_reuse", input: { plan, ref: result.data[0].ref } });
+if (!reuse.ok || reuse.data.status !== "no-change") process.exit(1);
 const reviewed = await host.execute({ name: "llmnav_reselect", input: { receipt } });
 if (!reviewed.ok || reviewed.data.candidates[0]?.ref.view !== result.data[0].ref.view) process.exit(1);
 const explanation = await host.execute({ name: "llmnav_explain", input: { file: "src/rotate.ts" } });

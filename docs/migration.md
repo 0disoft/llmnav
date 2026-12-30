@@ -1,5 +1,9 @@
 # Gradual migration
 
+## 1.2 reuse preview
+
+No card, registry, selection receipt or primary-index conversion is needed. Regenerate with the preview. Older patches can only be observed with a previous selection, never credited as planned work. To roll back, disable the optional reuse tool, preserve the local reuse folder, restore 1.1 and regenerate. See [reuse review](reuse.md).
+
 ## 1.1 selection history preview
 
 Regenerate the cache after upgrading. Keep `.llmnav/ids.jsonl` and the existing source cards intact. The selection commands only read lifecycle records. Existing 1.0 refs work as review inputs. A ref alone cannot restore an earlier role or constraint. To retain that evidence for future work, use `remember` while the ref still matches the current card.

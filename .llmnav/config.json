@@ -3,12 +3,22 @@
   "audit": {
     "dispositions": [
       {
+        "path": "src/index.js",
+        "reason": "The package entrypoint only re-exports reviewed modules. Runtime behavior and selection or reuse policy live in the defining modules, with export alignment checked by tests/type-surface.test.js."
+      },
+      {
         "path": "tests/audit.test.js",
         "reason": "This non-production module embeds multi-language artifact, command, and schema fixtures but owns no runtime navigation responsibility."
       }
     ]
   },
   "coverageRules": [
+    {
+      "match": ["src/reuse.js"],
+      "name": "review implementation reuse against patch and test evidence",
+      "requiredFields": ["owns", "invariant"],
+      "scope": "module"
+    },
     {
       "match": ["src/selection.js"],
       "name": "explicit selection history and replacement review",
@@ -28,7 +38,7 @@
       "scope": "module"
     },
     {
-      "match": ["benchmarks/real-navigation.js", "benchmarks/serena-navigation.js", "benchmarks/model-coding.js", "benchmarks/code-metadata.js", "benchmarks/local-analysis.js", "benchmarks/policy-coding.js"],
+      "match": ["benchmarks/real-navigation.js", "benchmarks/serena-navigation.js", "benchmarks/model-coding.js", "benchmarks/code-metadata.js", "benchmarks/local-analysis.js", "benchmarks/policy-coding.js", "benchmarks/reuse-evaluation.js"],
       "name": "real-source retrieval evaluation",
       "requiredFields": ["owns", "invariant"],
       "scope": "module"

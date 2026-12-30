@@ -348,7 +348,7 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "be481f3f84ec197b9a9d798ad250488187880e3bd72f13a566db91bc92b1167f",
+        "body": "ab84b21f0e428b0ad8304d676e557a8005e1e00d9b70cc4f80e28bd6877d6168",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
         "structure": "3053c2bc1f7f90fbd706cec759bbf0a1aa2ac261ef4902263d23ea5d4e88b01d"
       },
@@ -393,9 +393,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "939c4fc261319256abc61b6edea96dcf864f6f40cbc7a8c9dd156ea1dd805471",
+        "body": "24c39c2fa7b97a30e839da46448eb60a7a58b956255633e31888b8b07981b3d8",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "4ee4f6c6fabec0d318a28285e6f58855b2b1529286d4322b1a41459c3c98ac11"
+        "structure": "f31fabfb1062fdea1f998b1802cb25c8fd97faec1740a3250912f31824f0f082"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -420,6 +420,7 @@
         "./policy.js",
         "./project.js",
         "./prompt-bundle.js",
+        "./reuse.js",
         "./sarif.js",
         "./search.js",
         "./selection.js",
@@ -1229,7 +1230,7 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "6238c4146d0ed862da45538355d30608f34d058a338a42f7b65a43d5895a9cec",
+        "body": "f8482fd3ceb6ed8ee70cb63061d5c316c71f45093e37e25d5316e0ccf9dcc95f",
         "semantic": "fbf73eefe742fc4c906eefd0cea01f7a698e500b2cba3472b5642647af792373",
         "structure": "3619722ba008f8a5f27b47f6595341b531a014900d9d4d5a672b5bc3742e9b6f"
       },
@@ -1340,9 +1341,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "7d8dfbed389318683c8193c7915e3d9c66690b3cd7aa33ade721a3d0a725f037",
+        "body": "94393471454ef61bf4ea91bdf67cd7e4fc48766f02b5166db3dfde36e1a8d5fe",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "f4e4b08618ed080da348b2dd39d1ab14663bede705e02c6fe567162db4f8c804"
+        "structure": "793e30c83b3e7bb605310c2a8d18efbd29471a0d7d5d2e5eff843aa851f0eab2"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
@@ -1358,6 +1359,7 @@
         "./policy.js",
         "./project.js",
         "./query-source.js",
+        "./reuse.js",
         "./search.js",
         "./selection.js",
         "./validator.js",
@@ -1458,7 +1460,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "614ad9c42d5b7b8cd257cc0653d496aa1a980237d06ee03b153b36260366c871",
+        "body": "a05e354eb6ab6dc6c0f759e45d7c58c4cb46db6cb8cf5a850af035d43d8b282c",
         "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1922,7 +1924,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "cc94245d6bd181dfba96cf11a15d1e0f4a6bb29d01b048d621f59cbb589fdbe0",
+        "body": "0e7cb1b718b8feed07a7ddeaa469891fe66e4250cdecabaf6270e56a13c045a1",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2247,7 +2249,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "aa1f2345db455e2ccd60302269c6dd42b473edefe41544eb963d4306186ab698",
+        "body": "130cf2d3e68d4e4dd0628cfc4cd48564aa56645571ef8291d2ff39e10b923d05",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -3898,7 +3900,7 @@
         "repository authorization"
       ],
       "hashes": {
-        "body": "a6aae70d86db9b19419f142bd4fcd09f0254cf4eb2c84468c3d385939ac71f40",
+        "body": "e9f4235fba2c376f04a9d21de65a498183bbe36a46cf37b8c3fade8c5de02d48",
         "semantic": "b989217706a276044645daa8f0dc7ee33abdf8f7490ed461291b6437a4c6cab0",
         "structure": "7e1f7130a523e6707dbf40bf1f3e72d7bc7a34ab89c5ea6c99598b0b768ad84a"
       },
@@ -3952,7 +3954,7 @@
         "source edits"
       ],
       "hashes": {
-        "body": "f9a19b2f1e3486b8cfd0a828d150a81df1fb843ffb243eb58caf9b688aaf560a",
+        "body": "3c5cd5a5de343be0b7a8a89c04c08a496d947209b2c9c408627fded477c5fbc7",
         "semantic": "f888ae7219fad1124e1dab486157405e3a8fffc95d129736d56cc2abb4ec80e6",
         "structure": "b968893a0fa9de24a6dbde9a7fe3e759865858c564360762e5ad52f2615f3571"
       },
@@ -3997,11 +3999,120 @@
         "remember selection"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "automatic patch enforcement",
+        "test execution",
+        "semantic equivalence proofs"
+      ],
+      "hashes": {
+        "body": "da7bd500fc205fa86e664c58395b4a3791914c96eaf3dd6d014efcc8c51f2338",
+        "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
+        "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
+      },
+      "id": "llmnav.reuse.review",
+      "imports": [
+        "./declaration.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./parser.js",
+        "./search.js",
+        "./selection.js",
+        "./spec.js",
+        "./util.js",
+        "./verification.js"
+      ],
+      "invariant": [
+        "Imports and caller claims alone never establish a new call to the selected implementation."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/reuse.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "reuse plans",
+        "patch evidence",
+        "duplicate implementation review"
+      ],
+      "rel": [
+        "workflow>llmnav.selection.review",
+        "workflow>llmnav.evidence.verification",
+        "workflow>llmnav.graph.generate"
+      ],
+      "role": "Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.",
+      "scope": "module",
+      "search": [
+        "review module reuse",
+        "duplicate implementation evidence",
+        "implementation decision"
+      ],
+      "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "automatic patch grading",
+        "release authorization"
+      ],
+      "hashes": {
+        "body": "51d39f31ccf490bf713fc0b73c91fbf608b31200f9ef6944045fea5fc9f03c4a",
+        "semantic": "b656b192c2a485af1b62ec235bc34623725eb11d708c2d5534827a7185b31933",
+        "structure": "77859f04b6cb043e17983780ca7bd735c1d47423a2dacd4a45f6807a938467b0"
+      },
+      "id": "llmnav.eval.reuse",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "invariant": [
+        "Missing cohorts and a zero duplicate baseline cannot establish relative improvement."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/reuse-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "paired reuse denominators",
+        "duplicate reduction",
+        "forbidden reuse regression"
+      ],
+      "rel": [
+        "workflow>llmnav.reuse.review"
+      ],
+      "role": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.",
+      "scope": "module",
+      "search": [
+        "paired reuse evaluation",
+        "duplicate rate reduction",
+        "forbidden reuse rate"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "3172223e703134c3c2f721cdae34506150b3c5bfafd9f2ce7a130ae59bb2b6a1"
+      "sha256": "ff89d41ed5154ed12d21ca4cea934144ec1677dc07731203039c0f75f5404ea7"
     },
     "exportedApi": {
       "count": 5,
@@ -4009,9 +4120,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.1.0-alpha.1",
+  "generatedBy": "llmnav@1.2.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "72df58fecf1a1986a97b6afb0f796e2ba25e23e111aacfe352cc91528b8bc77e",
+  "sourceHash": "5d88e0215f28654aa75157cad32afec4793a6fe7bf0296d800f76f9bdac21d46",
   "specVersion": "1"
 }

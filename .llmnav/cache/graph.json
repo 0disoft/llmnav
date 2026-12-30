@@ -465,6 +465,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "5ab2d270bff5ad80db63224da781cdd2bc1cf1355967fc9eabb061e6960c2c42",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "8d860f0d37c3b328d1ec0d2a0b92bcf5b59b4faf5be3a66915a898db68d0e7ad",
       "kind": "imports",
       "provenance": {
@@ -1049,6 +1063,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.project.scan"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
+      "id": "863445c3def40b8e8ab29f98389b1b7af72f2b44f75cbebd3db5451c6ef45a2d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
     },
     {
       "confidence": 0.85,
@@ -1973,6 +2001,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.structure.compiler-process"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.reuse",
+      "id": "f5fbd202fd9b01c3e60218a42638f851691d0d5806a39b02697f431938872f99",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/reuse-evaluation.js",
+        "source": "benchmarks/reuse-evaluation.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.reuse.review"
     },
     {
       "confidence": 0.85,
@@ -3261,6 +3303,160 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "b0989bb799eb427284b5802a5ed15471b5aa08e8c0f3b732efdfb201467c9596",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.declaration.extract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "a87222a0b312c9bba7e387d77109e0427f297e948ab9919553c0238f16ba380f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "727e7e5d6091a6fb153edfd97e66573b71c56c82c9341b90bc066b0ce8b60df4",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "043bd04294323abcbe4825f04a73290737c518a73b76121bcea957c5e6be8666",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "39ef0edecce502d6e7d627cb9aa626ff8f7dd8b6d30d635cf75239f9c50cdf20",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.graph.generate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "569b5aa274f6fc3a73c02e7f230d865de7cd9655e61d62631f902265abef63f1",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "eeb4f178dc78cd9e97c71620a01fff725e6563745f394ce0bab6352da1d14acd",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "7536c5b436f2d2c0560aac76ad08eb0a44c290f68235acaba085fc398857ff57",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "1712a1d02793299c4ca1a6addb9725f4c6a107b4cf6f567826af3f02966afc68",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "c62cccb06c5b1f3b0a9aaa78a9a4496c9fe45732a87a5bb3fe4ba2f8a1d71fd7",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "2687fc7ec73361d3bfe4a688310d897883d67ccf467c7a1ea2bbe5aa894615cc",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.syntax.parse"
     },
     {
       "confidence": 0.85,
@@ -5429,6 +5625,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.eval.reuse",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/reuse-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Score paired human-reviewed reuse outcomes against the 0.20.11 baseline.",
+      "semanticId": "llmnav.eval.reuse",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.eval.serena-navigation",
       "location": {
         "declarationLine": null,
@@ -5776,6 +5994,28 @@
       "repositoryId": "llmnav",
       "role": "Validate and evolve semantic ID lifecycle records across active, redirect, replaced, and retired states.",
       "semanticId": "llmnav.registry.ids",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.reuse.review",
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/reuse.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.",
+      "semanticId": "llmnav.reuse.review",
       "unresolved": false
     },
     {
@@ -6463,11 +6703,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "8acc4320097aa59b1ed533f333be85655f8c36d846f1772eae453c8003eb3cb9",
+  "sourceHash": "2333d3a42f614e78ff30848510b548872f2f52ec7892f11959a974609c9924cc",
   "stats": {
-    "edgeCount": 336,
+    "edgeCount": 350,
     "importedIndexCount": 0,
-    "nodeCount": 77,
+    "nodeCount": 79,
     "unresolvedNodeCount": 0
   }
 }

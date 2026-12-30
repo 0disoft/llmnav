@@ -75,3 +75,5 @@
 {"id":"llmnav.search.source-pack","state":"active"}
 {"id":"llmnav.search.reference","state":"active"}
 {"id":"llmnav.selection.review","state":"active"}
+{"id":"llmnav.reuse.review","state":"active"}
+{"id":"llmnav.eval.reuse","state":"active"}

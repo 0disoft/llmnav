@@ -75,3 +75,5 @@ llmnav.eval.policy-coding
 llmnav.search.source-pack
 llmnav.search.reference
 llmnav.selection.review
+llmnav.reuse.review
+llmnav.eval.reuse

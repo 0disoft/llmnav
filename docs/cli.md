@@ -201,6 +201,17 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+## `llmnav reuse-plan` and `llmnav reuse-review`
+
+```sh
+llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
+llmnav snapshot <files...> --reuse-plan <plan> --complete-inputs --output <snapshot.json>
+llmnav reuse-review <repo/id> --view <view> --reuse-plan <plan> [--verification <receipt>] [--record]
+llmnav reuse-review <repo/id> --view <view> --selection <receipt> [--record]
+```
+
+Use the current selection receipt before editing. After editing, refresh the compiler analysis and index, then explicitly resolve the target. Snapshot only complete test inputs with the complete flag. Attach the resulting snapshot and test log via record-verification. The plan ID becomes the verification context. Historical observations use the last form. A successful review exits zero even for warnings. Only --record persists a report. See [the detailed workflow](reuse.md).
+
 ## `llmnav show`
 
 ```sh
@@ -283,7 +294,7 @@ Prints the active source specification version, canonical key order, stability v
 llmnav tools [--json]
 ```
 
-Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history`, `verification` and `reselect`. Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
+Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history`, `verification`, `reselect` and `reuse`. Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
 
 ## `llmnav mcp`
 

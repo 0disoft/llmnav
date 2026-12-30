@@ -24,6 +24,7 @@ import { scanProject } from "./project.js";
 import { countDiagnostics, validateProject } from "./validator.js";
 import { formatProject } from "./formatter.js";
 import { generateProject, renderCompactCard } from "./generator.js";
+import { planReuse, reviewReuse, recordReuse, validateReuseInput } from "./reuse.js";
 import { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, resolveProjectRef, showProjectCard } from "./search.js";
@@ -50,10 +51,12 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
-  snapshot: new Set(["--root", "--json", "--output", "--complete-inputs"]),
+  "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
+  "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
+  snapshot: new Set(["--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
   "record-verification": new Set(["--root", "--json", "--file"]),
   verification: new Set(["--root", "--json", "--details", "--metadata-budget"]),
   history: new Set(["--root", "--json"]),
@@ -104,8 +107,15 @@ export async function runCli(argv) {
   const root = rootOption ? path.resolve(rootOption) : await findProjectRoot(process.cwd());
 
   switch (command) {
+    case "reuse-plan":
+    case "reuse-review":
+      return runReuse(command, root, args);
     case "snapshot": {
-      const snapshot = await captureVerificationSnapshot(root, getPositionals(args), { completeInputs: hasFlag(args, "--complete-inputs") });
+      const reusePlan = getOption(args, "--reuse-plan");
+      if (reusePlan && !/^[0-9a-f]{64}$/u.test(reusePlan)) throw usageError("Expected a reuse plan receipt.");
+      const snapshot = await captureVerificationSnapshot(root, getPositionals(args), {
+        completeInputs: hasFlag(args, "--complete-inputs"), context: reusePlan ? { reusePlan } : {},
+      });
       const output = getOption(args, "--output");
       if (output) await atomicWrite(root, (await evidencePath(root, output)).absolute, `${JSON.stringify(snapshot, null, 2)}\n`);
       console.log(JSON.stringify(output ? { path: output, sourceCount: Object.keys(snapshot.sourceHashes).length } : snapshot, null, json ? 2 : 0));
@@ -329,6 +339,23 @@ async function runDiscover(root, args, json) {
 
 function formatRef(ref) {
   return ref.repo + "/" + ref.id + " --view " + ref.view;
+}
+
+async function runReuse(command, root, args) {
+  const ids = getPositionals(args);
+  if (ids.length !== 1) throw usageError(command + " requires one target ID.");
+  const selection = getOption(args, "--selection");
+  let result;
+  if (command === "reuse-plan") {
+    result = await planReuse(root, { selection, targetId: ids[0], decision: getOption(args, "--decision"),
+      eligibility: getOption(args, "--eligibility"), reason: getOption(args, "--reason") });
+  } else {
+    const ref = parseSelection(ids[0], getOption(args, "--view"));
+    const input = validateReuseInput({ ref, selection, plan: getOption(args, "--reuse-plan"), verification: getOption(args, "--verification") });
+    result = await (hasFlag(args, "--record") ? recordReuse : reviewReuse)(root, input);
+  }
+  console.log(JSON.stringify(result, null, 2));
+  return 0;
 }
 
 function parseSelection(qualified, view) {
@@ -723,7 +750,9 @@ Usage
   llmnav resolve <semantic-id>
   llmnav show <repo/id> --view <view> [--metadata] [--members] [--top 10] [--offset 0] [--metadata-budget 4000]
   llmnav history <file> [--json]
-  llmnav snapshot <file>... [--complete-inputs] [--output <snapshot.json>] [--json]
+  llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
+  llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
+  llmnav snapshot <file>... [--reuse-plan <id>] [--complete-inputs] [--output <snapshot.json>] [--json]
   llmnav record-verification --file <manifest.json> [--json]
   llmnav verification <receipt-id> [--details] [--metadata-budget 4000] [--json]
   llmnav context <repo/id> --view <view> [--depth ${SEARCH_LIMITS.depth.default}] [--budget ${SEARCH_LIMITS.budget.default}] [--max-edges ${SEARCH_LIMITS.maxEdges.default}]

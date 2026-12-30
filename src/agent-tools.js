@@ -75,6 +75,12 @@ const DEFINITIONS = [
     receipt: stringProperty("Local selection receipt ID from remember or reselect."),
     ref: referenceProperty(),
   }),
+  tool("llmnav_reuse", "Review patch evidence without writing or enforcing. Provide a plan and optional verification, or a historical selection.", {
+    ref: referenceProperty(),
+    plan: stringProperty("Pre-edit reuse plan receipt."),
+    selection: stringProperty("Historical selection receipt when no plan exists."),
+    verification: stringProperty("Verification receipt bound to this plan."),
+  }, ["ref"]),
 ];
 
 export function getAgentToolDefinitions() {

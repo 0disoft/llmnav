@@ -411,9 +411,27 @@ Review uses the latest generated snapshot and checks live inputs. It traverses r
 
 The additive schema 9 tool `llmnav_reselect` accepts exactly one of `{receipt}` or `{ref}`. It always previews and never writes receipts. Only the CLI and trusted ESM caller can save and confirm. All existing show/context checks remain in force.
 
+## Reuse review
+
+```js
+import { planReuse, reviewReuse, recordReuse } from "llmnav";
+
+const { receipt: plan } = await planReuse(root, {
+  selection: saved.receipt, targetId: "fees.checkout", decision: "reuse",
+  eligibility: "eligible", reason: "Apply the existing standard fee policy."
+});
+// Edit, refresh analysis, regenerate and explicitly select the new target.
+// Capture test inputs with context: { reusePlan: plan } and record the outcome.
+const input = { plan, ref: targetRef, verification: testReceipt.id };
+const report = await reviewReuse(root, input);
+const recorded = await recordReuse(root, input);
+```
+
+Recording rechecks the inputs. Keep the returned receipt and record. For an older patch use `{selection: saved.receipt, ref: targetRef}` without a plan or verification. See [evidence limits and rollback](reuse.md). These APIs never invoke commands from receipts.
+
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of eleven schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of twelve schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";

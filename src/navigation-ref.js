@@ -85,6 +85,7 @@ export async function checkLiveSources(root, snapshot, options, readWindows) {
       await assertNoSymlinkTraversal(root, file);
       check(file, await readSourceText(file, options));
     }, { signal: options.signal });
+    return inputs.indexes;
   } catch (error) {
     throwIfAborted(options.signal);
     if (error instanceof NavigationRefError) throw error;

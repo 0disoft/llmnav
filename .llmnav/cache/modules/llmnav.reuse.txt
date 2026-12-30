@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.reuse
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.reuse.review
+role Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.
+owns reuse plans, patch evidence, duplicate implementation review
+excludes automatic patch enforcement, test execution, semantic equivalence proofs
+invariant Imports and caller claims alone never establish a new call to the selected implementation.
+rel workflow>llmnav.selection.review, workflow>llmnav.evidence.verification, workflow>llmnav.graph.generate

@@ -60,6 +60,7 @@ test("prints provider-neutral tool schemas outside a repository", () => {
     "llmnav_audit",
     "llmnav_discover",
     "llmnav_reselect",
+    "llmnav_reuse",
   ]);
   assert.ok(output.tools.every(item => item.schemaVersion === 9));
 });

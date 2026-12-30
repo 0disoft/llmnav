@@ -53,7 +53,7 @@ The generated instruction tells an agent to:
 10. Run format, check, and generation after semantic changes.
 11. Use `llmnav discover` for source paths and declarations when no credible card is returned, then fall back to broad search.
 
-When a host supports structured tool calls, `llmnav tools --json` returns eleven provider-neutral definitions in fixed order: `llmnav_verification`, `llmnav_history`, `llmnav_query`, `llmnav_resolve`, `llmnav_show`, `llmnav_context`, `llmnav_check`, `llmnav_explain`, `llmnav_audit`, `llmnav_discover`, and `llmnav_reselect`. Schema 9 inserts resolve before show. Reload the definitions when upgrading. `llmnav_audit` exposes the same unannotated-boundary candidates as `llmnav audit`, filtered by a minimum priority and bounded by a candidate count, so a host that only reads the tool list can still route to the audit workflow. The schemas reject unknown fields and omit the repository root so the trusted host binds scope outside model-generated input.
+When a host supports structured tool calls, `llmnav tools --json` returns twelve provider-neutral definitions in fixed order: `llmnav_verification`, `llmnav_history`, `llmnav_query`, `llmnav_resolve`, `llmnav_show`, `llmnav_context`, `llmnav_check`, `llmnav_explain`, `llmnav_audit`, `llmnav_discover`, `llmnav_reselect`, and `llmnav_reuse`. Schema 9 inserts resolve before show. Reload the definitions when upgrading. `llmnav_audit` exposes the same unannotated-boundary candidates as `llmnav audit`, filtered by a minimum priority and bounded by a candidate count, so a host that only reads the tool list can still route to the audit workflow. The schemas reject unknown fields and omit the repository root so the trusted host binds scope outside model-generated input.
 
 The protocol does not order an agent to trust a card over source code. It uses the card to choose what source to inspect.
 
@@ -98,6 +98,10 @@ The host selects only the modules relevant to the current task, preserves the de
 
 Look for `llmnav_reselect` in tools/list. Earlier schema 9 servers lack this optional tool. Pass either a local receipt ID in `receipt` or the previous `ref`. If the tool is unavailable, stop and request review in a compatible host. The tool reads the current generated snapshot independently of the cached session and does not trigger automatic generation. Never substitute the first candidate for a previous decision. See [selection history](api.md#selection-history).
 
+## Reviewing implementation choices
+
+Check tools/list for the optional schema 9 `llmnav_reuse` tool. Pass `{ref, plan, verification}` with the post-edit target ref, or `{ref, selection}` for historical observation. It reads the current graph and local receipts without automatic regeneration or recording. The host controls any save or policy decision. Review the evidence, especially unknown or stale tests and potential duplication. A supported result does not prove runtime execution.
+
 ## Tool wrappers
 
 Check `capabilities.experimental.llmnav.toolSchemaVersion` in the MCP initialize response before using schema 9. A host can declare the same field in client capabilities to reject incompatible servers during negotiation. Confirm that show and context require `ref` when inspecting tools/list. Pass the selected query ref unchanged, or explicitly choose the current ID with llmnav_resolve. Never downgrade to an ID-only call.
@@ -121,7 +125,7 @@ Suggested contract:
 ```json
 {
   "schemaVersion": 1,
-  "operations": ["llmnav_verification", "llmnav_history", "llmnav_query", "llmnav_resolve", "llmnav_show", "llmnav_context", "llmnav_check", "llmnav_explain", "llmnav_audit", "llmnav_discover", "llmnav_reselect"]
+  "operations": ["llmnav_verification", "llmnav_history", "llmnav_query", "llmnav_resolve", "llmnav_show", "llmnav_context", "llmnav_check", "llmnav_explain", "llmnav_audit", "llmnav_discover", "llmnav_reselect", "llmnav_reuse"]
 }
 ```
 
