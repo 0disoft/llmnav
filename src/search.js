@@ -914,7 +914,9 @@ function contextNodeId(node, localRepositoryId) {
 
 function applyGraphBonuses(index, graph, seeds, byId, resultsById, metrics) {
   if (seeds.length === 0) return;
-  const adjacency = buildGraphAdjacency(graph);
+  const seedKeys = sessionGraphAdjacencyCache.has(graph) ? null :
+    new Set(seeds.map(seed => `${index.repositoryId}/${seed.card.id}`));
+  const adjacency = buildGraphAdjacency(graph, seedKeys);
   for (const seed of seeds) {
     const key = `${index.repositoryId}/${seed.card.id}`;
     for (const entry of adjacency.get(key) ?? []) {
@@ -947,11 +949,12 @@ function applyLegacyRelationBonuses(seeds, byId, resultsById) {
   }
 }
 
-function buildGraphAdjacency(graph) {
+function buildGraphAdjacency(graph, seedKeys = null) {
   const cached = sessionGraphAdjacencyCache.get(graph);
   if (cached) return cached;
   const adjacency = new Map();
-  for (const edge of [...graph.edges].sort(compareGraphEdgesForTraversal)) {
+  const edges = seedKeys ? graph.edges.filter(edge => seedKeys.has(edge.from) || seedKeys.has(edge.to)) : [...graph.edges];
+  for (const edge of edges.sort(compareGraphEdgesForTraversal)) {
     appendGraphNeighbor(adjacency, edge.from, { neighbor: edge.to, direction: "out", edge });
     appendGraphNeighbor(adjacency, edge.to, { neighbor: edge.from, direction: "in", edge });
   }

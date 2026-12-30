@@ -129,6 +129,25 @@ test("adds confidence-weighted graph neighbors without replacing lexical seeds",
   assert.equal(withGraph[0].id, "auth.session.rotate");
   assert.ok(withGraph.some((item) => item.id === "auth.session.revoke" && item.reasons.includes("graph-out:calls@0.75")));
   assert.equal(metrics.graphEdgesVisited, 1);
+  const [outbound] = graph.edges;
+  const inbound = { ...outbound, id: "inbound", from: outbound.to, to: outbound.from };
+  const unrelated = Array.from({ length: 200 }, (_, i) => ({
+    ...outbound, id: "other-" + i, from: "graph-search/other." + i, to: outbound.to,
+  }));
+  const expanded = { ...graph, edges: [inbound, ...unrelated, outbound] };
+  const originalSort = Array.prototype.sort;
+  let unrelatedSorted = false;
+  try {
+    Array.prototype.sort = function (compare) {
+      if (this.includes(unrelated[0])) unrelatedSorted = true;
+      return originalSort.call(this, compare);
+    };
+    const hits = queryPreparedIndex(index, searchIndex, "rotate refresh credential", { graph: expanded, metrics });
+    assert.equal(metrics.graphEdgesVisited, 2);
+    assert.ok(hits[1].reasons.includes("graph-in:calls@0.75"));
+    assert.ok(hits[1].reasons.includes("graph-out:calls@0.75"));
+    assert.equal(unrelatedSorted, false);
+  } finally { Array.prototype.sort = originalSort; }
   graph.edges[0].confidence = 0;
   const changedGraph = queryPreparedIndex(index, searchIndex, "rotate refresh credential", { top: 5, graph });
   assert.equal(changedGraph.some((item) => item.id === "auth.session.revoke"), false);
