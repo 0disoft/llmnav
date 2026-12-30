@@ -60,15 +60,17 @@ export async function recordBranchChoice(root, input, options = {}) {
   const ref = validateRef(input.ref);
   const provider = input.provider === undefined ? null : validateRef(input.provider);
   if (provider && (provider.repo !== ref.repo || provider.id === ref.id)) throw new TypeError("Expected a distinct local provider.");
-  const parent = await read(root, "base", base, options);
-  if (!parent || parent.selection.ref.repo !== ref.repo) throw new NavigationRefError("unknown");
   let exception = null;
   if (input.exception != null) {
     if (Object.keys(input.exception).some(key => !["receipt", "relation"].includes(key))) throw new TypeError("Unexpected exception fields.");
     const { receipt: id, relation } = input.exception;
-    const result = await reviewException(root, { receipt: id, relation, consumer: ref, provider }, options);
-    if (!result.applicable) throw new TypeError("The branch exception is not applicable.");
     exception = { receipt: id, relation };
+  }
+  const parent = await read(root, "base", base, options);
+  if (!parent || parent.selection.ref.repo !== ref.repo) throw new NavigationRefError("unknown");
+  if (exception) {
+    const result = await reviewException(root, { ...exception, consumer: ref, provider }, options);
+    if (!result.applicable) throw new TypeError("The branch exception is not applicable.");
   }
   return withProjectSnapshot(root, options, async snapshot => {
     await checkLiveSources(root, snapshot, options);

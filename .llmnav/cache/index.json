@@ -4510,7 +4510,7 @@
         "approval transfer"
       ],
       "hashes": {
-        "body": "34757505a6a25556e3bb4a214facc1d84945f421d606adb99c80533599c87c8c",
+        "body": "d27cce86985856ffed692c8274283ed813ad52c9b05ad5f62c14388d653b630f",
         "semantic": "d4673ba6fa450cccee0672f7048d1401d894e0a3f56545f9a49bdd72c76204b6",
         "structure": "72fd40d28dbf1680f060788b939f89b7ee9d2a885f040da7cf27042a70f9f086"
       },
@@ -5349,6 +5349,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "76a4945735a383b34600f5c2320e25b8c5a0b94ae08a38a27aa21ca634010372",
+  "sourceHash": "f1caec350dd995c637655578e588a7531e9d263a282631f79024801791bc93dc",
   "specVersion": "1"
 }

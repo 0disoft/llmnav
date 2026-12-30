@@ -9130,7 +9130,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "34757505a6a25556e3bb4a214facc1d84945f421d606adb99c80533599c87c8c",
+      "contentHash": "d27cce86985856ffed692c8274283ed813ad52c9b05ad5f62c14388d653b630f",
       "declarations": [
         null
       ],
@@ -9145,7 +9145,7 @@
       ],
       "path": "src/merge.js",
       "semanticBytes": 663,
-      "sourceBytes": 8823
+      "sourceBytes": 8837
     },
     {
       "blocks": [
@@ -12909,7 +12909,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "36f052f43ad48af342a20f4eda84c6019d1d8789387ccb11ae6889e7ed4250c7",
+      "contentHash": "c3689277c2f73aba3d7fbc4f8bbbd0366bbe85644ee159a21ea7534eabcedac4",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12924,7 +12924,7 @@
       ],
       "path": "tests/merge.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 11743
+      "sourceBytes": 12264
     },
     {
       "blocks": [],

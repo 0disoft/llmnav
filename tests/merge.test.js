@@ -168,6 +168,15 @@ test("independent responsibilities remain separate and revoked approvals cannot 
   const provider = await ref("fee"), consumer = await ref("round");
   const { receipt } = await approveException(root, { consumer, provider, relation: "workflow",
     reviewer: "qa", reason: "Temporary", expiresAt: "2100-01-01T00:00:00Z" });
+  const request = { base, ref: consumer, provider, exception: { receipt, relation: "workflow" } };
+  const pending = recordBranchChoice(root, request);
+  request.exception.receipt = "a".repeat(64);
+  request.exception = null;
+  const saved = await pending;
+  assert.deepEqual(saved.record.exception, { receipt, relation: "workflow" });
+  const withoutException = await recordBranchChoice(root, request);
+  assert.equal(withoutException.record.exception, null);
+  assert.notEqual(saved.receipt, withoutException.receipt);
   await revokeException(root, receipt);
   const choice = { base, ref: consumer, provider };
   await assert.rejects(recordBranchChoice(root, { ...choice, exception: { receipt, relation: "workflow" } }), /not applicable/);
