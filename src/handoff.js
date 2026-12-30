@@ -30,7 +30,7 @@ export function handoffId(id) {
 export function normalizeHandoffSteps(steps) {
   if (!Array.isArray(steps) || !steps.length || steps.length > 32) throw new TypeError("Supply 1 to 32 handoff steps.");
   const seen = new Set();
-  return steps.map(step => {
+  return Array.from(steps, step => {
     if (typeof step?.title !== "string" || !step.title.trim() || step.title.length > 240 || /[\x00-\x1f]/u.test(step.title)) {
       throw new TypeError("Expected a short single-line step title.");
     }

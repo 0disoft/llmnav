@@ -8336,7 +8336,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ffefc1b152bc27ce1bfeff597f49bbe0a8d6b85b914432dc3fa3ca2b02e8a8ce",
+      "contentHash": "9e7e624d42b17a52bdadda8d80d75bed4e4ea8cfdb475951fca76615fad5ede9",
       "declarations": [
         null
       ],
@@ -8352,7 +8352,7 @@
       ],
       "path": "src/handoff.js",
       "semanticBytes": 584,
-      "sourceBytes": 7406
+      "sourceBytes": 7414
     },
     {
       "blocks": [
@@ -12694,7 +12694,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b5a0448815d892eca82e2a5af1271f244c4838dfb3e3290f8dbb7223e247bbd9",
+      "contentHash": "c926fe957157143427f21ae0344fb85f8684ee3d66b53b7901a221f0630b05c2",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12708,7 +12708,7 @@
       ],
       "path": "tests/handoff.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 10413
+      "sourceBytes": 10982
     },
     {
       "blocks": [],

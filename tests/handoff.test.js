@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -42,6 +42,16 @@ async function fixture(t) {
   };
   return { root, write, git, cli, selection, ref, verify, before };
 }
+
+test("missing step slots are rejected before writing an unreadable handoff", async t => {
+  const { root } = await fixture(t);
+  const steps = Array(2);
+  steps[1] = { title: "Second" };
+  await assert.rejects(async () => recordHandoff(root, steps), /step title/u);
+  const { receipt } = await recordHandoff(root, [{ title: "First" }, steps[1]]);
+  assert.deepEqual(await readdir(path.join(root, ".llmnav/local/handoffs")), [receipt + ".json"]);
+  assert.deepEqual((await resumeHandoff(root, receipt)).steps.map(step => step.title), ["First", "Second"]);
+});
 
 test("handoff coverage survives a verification larger than the public detail budget", async t => {
   const { root, write, selection, ref, verify } = await fixture(t);
