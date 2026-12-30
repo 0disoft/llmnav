@@ -109,7 +109,7 @@ const COMMAND_OPTIONS = Object.freeze({
   explain: new Set(["--root", "--json"]),
   spec: new Set(["--root", "--json"]),
   tools: new Set(["--json"]),
-  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache"]),
+  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache", "--phrase-candidates"]),
   bundle: new Set(["--root", "--json"]),
   editor: new Set(["--json"]),
   help: new Set(["--root", "--json"]),
@@ -810,7 +810,7 @@ async function runMcp(args) {
     decisionCache: createDecisionCache(),
     cacheScope: { principal: "stdio-client", authority: "dedicated-server", environment: "local" },
   } : {};
-  return serveMcpStdio({ root, ...cache, repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
+  return serveMcpStdio({ root, ...cache, phraseCandidates: hasFlag(args, "--phrase-candidates"), repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
 }
 
 async function runBundle(root, json) {
@@ -975,7 +975,7 @@ Usage
   llmnav explain <file>
   llmnav spec
   llmnav tools [--json]
-  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache]
+  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates]
   llmnav bundle [--json]
   llmnav editor vscode
 

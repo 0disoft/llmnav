@@ -394,7 +394,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "e92e2345ec68c0d7e9fe4c9eb94e84f483ed0bca49ecc9b93785fdc6c3cc4526",
+        "body": "1b9e0f022fbcc826cbabc1ad9bab556cab325960059ad3f7241cd9e4081f3bcc",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "217489cb29490e695b72d380a3b02187d6daaa48d9fe90d8111dc443fe1b65f9"
       },
@@ -709,9 +709,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "eebdf919fd7951cb8b23e74c6b79e00434f6766bd4834ea8345a24339550ada9",
+        "body": "b51116686afb37418e2a085b584322f6db3c8aa21cb45aff5415f4f2ecadc86c",
         "semantic": "945f325a2ad2abfa71212b02dd952c071d47ed6d3848a16d247afd48dbe5ced6",
-        "structure": "c9206acd2d32b7da14a60cd4e74cf18e8b8f17c1acdee2887855495f3e89b833"
+        "structure": "87ffcee29c31067f1b91bc88100ea5e13b6cd12441dd6ec0d8609716469f0a75"
       },
       "id": "llmnav.search.query",
       "imports": [
@@ -723,6 +723,7 @@
         "./graph.js",
         "./inverted-index.js",
         "./navigation-ref.js",
+        "./phrase-candidates.js",
         "./policy.js",
         "./prompt-bundle.js",
         "./registry.js",
@@ -1945,7 +1946,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "dc84869671327bcf0450f15df79053bda4a1c56622e63adf700b0dc6d5db8fc0",
+        "body": "84c965447b47d29fa0f79e3957bab283c59ed0e36be938b8ea3369d72005bf54",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2271,7 +2272,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "ba6e443ae55a0ce0c2db43cf551fb2e5f581bcd96df9385e514bba7175d0744d",
+        "body": "68a01fa8e3d55502ba75c1cccb1cb730d7762fdc7c63559f4cef45aa4d26dd74",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -5284,9 +5285,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.15.0",
+  "generatedBy": "llmnav@1.16.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "1cfbbd90dcd2f72b4522019e1e39e5d6dac989ba55d89cb1721b23e48eae075b",
+  "sourceHash": "785b36041a8203e639a5aa5b2355f65af4c9fef125bfe6707bf93507e8ff6f45",
   "specVersion": "1"
 }

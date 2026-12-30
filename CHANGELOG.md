@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.16.0] — 2026-12-31
+
+* Opt in with `llmnav mcp --phrase-candidates` or `createProjectSession(root, { phraseCandidates: true })` to narrow repeated exact phrase searches in project sessions with bounded in-memory candidate lists. Ranking and generated index formats are unchanged.
+
 ## [1.15.0] — 2026-12-31
 
 * Add [duplicates](docs/cli.md#llmnav-duplicates) and `reviewDuplicates` for advisory change-scoped exact body comparisons. Python ranges require an explicit interpreter. Reuse decisions and MCP contracts are unchanged.

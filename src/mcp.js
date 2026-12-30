@@ -51,6 +51,7 @@ export function createMcpServer(options = {}) {
       signal: options.signal,
       scheduler: options.scheduler,
       autoGenerate: options.autoGenerate,
+      phraseCandidates: options.phraseCandidates,
     })
     : null;
   const tools = getAgentToolDefinitions().map(definition => toMcpTool(definition, options.autoGenerate === true));
@@ -231,7 +232,7 @@ export function createSessionCache(root, dependencies = {}) {
     const previousStamp = stamp;
     const nextStamp = await abortable(readStamp(root, undefined, { signal }), signal);
     throwIfAborted(signal);
-    const next = previous ?? await createSession(root, { signal });
+    const next = previous ?? await createSession(root, { signal, phraseCandidates: dependencies.phraseCandidates === true });
     if (previous !== null && nextStamp !== previousStamp) await previous.refresh({ signal });
     // A late completion from an abandoned load cannot publish its snapshot.
     throwIfAborted(signal);

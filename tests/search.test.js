@@ -269,3 +269,61 @@ test("excluded scope requires an explicit excludes query and never seeds relatio
     assert.equal(search(input, "Verify billing")[0].id, "security.login");
   }
 });
+
+test("session phrase candidates preserve ties, field boundaries and Unicode across refresh", async t => {
+  const { mkdtemp, mkdir, writeFile, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { createProjectSession } = await import("../src/search.js");
+  const root = await mkdtemp(join(tmpdir(), "llmnav-phrases-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cache = join(root, ".llmnav", "cache");
+  await mkdir(cache, { recursive: true });
+  await writeFile(join(root, ".llmnav", "config.json"), '{"repositoryId":"synthetic"}');
+  const cards = Array.from({ length: 1000 }, (_, i) => ({
+    id: "test.item" + (1000 - i), role: "common phrase", search: ["split", "bound"], rel: [],
+  }));
+  cards[2].search.push("ＡＢ🙂한글검색ababa", "ababa");
+  cards[8].search.push("ＡＢ🙂한글검색ababa");
+  const save = () => writeFile(join(cache, "index.json"), JSON.stringify({ schemaVersion: 1, repositoryId: "synthetic", cards }));
+  await save();
+  const full = await createProjectSession(root, { phraseCandidates: false });
+  const session = await createProjectSession(root, { phraseCandidates: true });
+  const metrics = {};
+  const check = query => assert.deepEqual(session.query(query, { metrics }), full.query(query));
+  for (let i = 0; i < 7; i++) check("ababa");
+  assert.equal(metrics.phraseDocumentsScanned, cards.length);
+  for (const query of ["ababa", "ＡＢ🙂한글", "글검색a", "한글검색", "🙂한글"]) {
+    check(query);
+    assert.equal(metrics.phraseDocumentsScanned, 2);
+  }
+  for (const query of ["splitbound", "lit bou", "missing", "ababaXababa"]) check(query);
+  check("common");
+  assert.equal(metrics.phraseDocumentsScanned, cards.length);
+  check("abc");
+  assert.equal(metrics.phraseDocumentsScanned, 0);
+  cards[42].search.push("ababa");
+  await save();
+  await session.refresh();
+  await full.refresh();
+  check("ababa");
+  assert.equal(metrics.phraseDocumentsScanned, cards.length);
+  for (let i = 0; i < 7; i++) check("ababa");
+  assert.equal(metrics.phraseDocumentsScanned, 3);
+});
+
+test("phrase index discards interrupted builds and falls back at the allocation limit", async () => {
+  const { createPhraseCandidates } = await import("../src/phrase-candidates.js");
+  const documents = Array.from({ length: 10 }, (_, i) => ["", ["word" + i]]);
+  const limited = createPhraseCandidates(3 * 65536 * 4);
+  const lookup = createPhraseCandidates();
+  for (let i = 0; i < 7; i++) {
+    assert.equal(limited(documents, "word1"), null);
+    assert.equal(lookup(documents, "word1"), null);
+  }
+  assert.equal(limited(documents, "word1"), null);
+  assert.equal(limited(documents, "word2"), null);
+  let checks = 0;
+  assert.throws(() => lookup(documents, "word1", { get aborted() { return ++checks > 12; } }), { name: "AbortError" });
+  assert.deepEqual([...lookup(documents, "word1")], [1]);
+});

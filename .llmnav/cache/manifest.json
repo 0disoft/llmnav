@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "f31dee787cdc587a97965dbcaa562c81713a836ffe999fb5955171cdac5266ee",
-    ".llmnav/cache/cards.jsonl": "32532c3f94bce8ff2c85eed603204d9def81dfc0689f56fca8af9517cc13782f",
-    ".llmnav/cache/file-state.json": "d8077f57314ef636893628334d7a06d04c971263e1d16bee788a64a82ec29ca2",
-    ".llmnav/cache/graph-state.json": "17bfd9ef75d2c001b498e3939c5b3afc6bc66a5a180a63c2c2e87356f3a2fc04",
+    ".llmnav/cache/cards.jsonl": "9ef6682489031c6d2ca2a8528500ea00b8926e516c5615645987e3b6a05e6ae9",
+    ".llmnav/cache/file-state.json": "b90e1cf87bcaafdd3c5e18f8eeef138efd5d3b99bd6c9dfba1d21a40272c77fa",
+    ".llmnav/cache/graph-state.json": "8d5c5824c460ab9bb8fb518b190ac1e24e3dfc70d1dc5d0cce866aa680d88a59",
     ".llmnav/cache/graph.json": "203aabfac005d2d27dcba9be0873e873d4f61bc79027632d8d4398816f8bb687",
-    ".llmnav/cache/index.json": "fba0498cbb92f5c8437220dcad14b3bbb9278c3261a448516615113b537ab4e7",
+    ".llmnav/cache/index.json": "f527e96f1f83ae14938916df2fde2d2719e11c5a865084483f29a53ccd13b827",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -138,6 +138,10 @@
       [
         "benchmarks/navigation.js",
         "cf4efb37e8c6fbde4e7081476f649485f08f39465235dce11219dd5cebf30bc8"
+      ],
+      [
+        "benchmarks/phrase-search.js",
+        "1e7befd74612202e449962a418397d4cfb1ecda463ebf73fcb4bc69ae90dc892"
       ],
       [
         "benchmarks/policy-cases.js",
@@ -301,7 +305,7 @@
       ],
       [
         "src/cli.js",
-        "e92e2345ec68c0d7e9fe4c9eb94e84f483ed0bca49ecc9b93785fdc6c3cc4526"
+        "1b9e0f022fbcc826cbabc1ad9bab556cab325960059ad3f7241cd9e4081f3bcc"
       ],
       [
         "src/code-metadata.js",
@@ -409,7 +413,7 @@
       ],
       [
         "src/index.d.ts",
-        "a0bb5ff295a1aa967179f507a270bf056aa5e8390cac5195224da6a2402c5331"
+        "024211d71f3724d23f6762d37a3e26a495a1a784d79c3efc934e586cf8d0d915"
       ],
       [
         "src/index.js",
@@ -429,7 +433,7 @@
       ],
       [
         "src/mcp.js",
-        "ba6e443ae55a0ce0c2db43cf551fb2e5f581bcd96df9385e514bba7175d0744d"
+        "68a01fa8e3d55502ba75c1cccb1cb730d7762fdc7c63559f4cef45aa4d26dd74"
       ],
       [
         "src/merge.js",
@@ -450,6 +454,10 @@
       [
         "src/parser.js",
         "2761a8e3720df1af4ceebfa2a6874c69abe17728dfaabdb8a22d164b6ca295ac"
+      ],
+      [
+        "src/phrase-candidates.js",
+        "bd5e8ec9e65e29a730ae9d0209f5217c497a841eb17a694b0dbf1ab0b46b8941"
       ],
       [
         "src/policy.js",
@@ -501,7 +509,7 @@
       ],
       [
         "src/search.js",
-        "eebdf919fd7951cb8b23e74c6b79e00434f6766bd4834ea8345a24339550ada9"
+        "b51116686afb37418e2a085b584322f6db3c8aa21cb45aff5415f4f2ecadc86c"
       ],
       [
         "src/selection.js",
@@ -513,7 +521,7 @@
       ],
       [
         "src/spec.js",
-        "dc84869671327bcf0450f15df79053bda4a1c56622e63adf700b0dc6d5db8fc0"
+        "84c965447b47d29fa0f79e3957bab283c59ed0e36be938b8ea3369d72005bf54"
       ],
       [
         "src/tokenizer.js",
@@ -745,7 +753,7 @@
       ],
       [
         "tests/mcp.test.js",
-        "dee774a0b679eec61256dd85cf4edb3f2d6f412c4cc04764a4cfe79ae7b5d88d"
+        "0deb2c5429a8858e56629f9e2bc3d53cc18730a9796af0c04d5e3392465f7113"
       ],
       [
         "tests/merge-evaluation.test.js",
@@ -853,7 +861,7 @@
       ],
       [
         "tests/search.test.js",
-        "33a794c6ff83a274af63110c6d5423f8f6c1ebde6ae646be1b2e6d0f6cd84557"
+        "9dcbf697c5759ad430af9c2412d9613a5e50be774c8335a80b217617351d28f8"
       ],
       [
         "tests/selection.test.js",
@@ -911,6 +919,6 @@
   "searchCardSetHash": "9cd6b89742f0f6d64fee5dbbad12b2771bc7e337d68931d88939b0e69c1e8b85",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "1cfbbd90dcd2f72b4522019e1e39e5d6dac989ba55d89cb1721b23e48eae075b",
+  "sourceHash": "785b36041a8203e639a5aa5b2355f65af4c9fef125bfe6707bf93507e8ff6f45",
   "specVersion": "1"
 }

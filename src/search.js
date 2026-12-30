@@ -14,6 +14,7 @@ import { checkLiveSources, NavigationRefError, selectedId, selectionRef, validat
 import path from "node:path";
 import { codeMetadataPage, validateMetadataOptions, withoutCodeMetadata } from "./code-metadata.js";
 import { createBoundedSelection } from "./bounded-selection.js";
+import { createPhraseCandidates } from "./phrase-candidates.js";
 import { throwIfAborted } from "./abort.js";
 import { loadConfig } from "./config.js";
 import { ID_MATCH_POLICY, SEARCH_LIMITS, SEARCH_RANK } from "./policy.js";
@@ -266,7 +267,11 @@ async function loadSessionSnapshot(root, options = {}) {
   // Only session-owned graphs are cached: public query inputs may be mutable.
   // Register ownership now; build adjacency only when a query or context traverses it.
   if (snapshot.graph) sessionGraphAdjacencyCache.set(snapshot.graph, null);
-  sessionSearchMetadataCache.set(snapshot.index, prepareSearchMetadata(snapshot.index, snapshot.lexicon, snapshot.graph, true, snapshot.graphResolver.compatible));
+  const metadata = prepareSearchMetadata(snapshot.index, snapshot.lexicon, snapshot.graph, true, snapshot.graphResolver.compatible);
+  if (options.phraseCandidates === true) {
+    metadata.phraseCandidates = createPhraseCandidates();
+  }
+  sessionSearchMetadataCache.set(snapshot.index, metadata);
   preparedSearchIndexCache.set(snapshot.searchIndex, prepareCompactSearchIndex(snapshot.searchIndex));
   return snapshot;
 }
@@ -388,7 +393,7 @@ export function queryPreparedIndex(index, searchIndex, query, options = {}) {
     if (card) addScore(resultsById, card, SEARCH_RANK.alias, reasons);
   }
   scoreTokenPostings(index.cards.length, searchIndex, queryTokens, byId, resultsById, metrics, options.signal);
-  scoreExactPhrases(searchIndex, normalizedQuery, byId, resultsById, metrics, options.signal);
+  scoreExactPhrases(searchIndex, normalizedQuery, prepared, resultsById, metrics, options.signal);
 
   const seeds = selectSearchSeeds(resultsById, cardOrder);
   if (prepared.graphCompatible) {
@@ -509,9 +514,11 @@ function scoreFieldVector(vector, idf) {
   return score;
 }
 
-function scoreExactPhrases(searchIndex, normalizedQuery, byId, resultsById, metrics, signal) {
+function scoreExactPhrases(searchIndex, normalizedQuery, { byId, phraseCandidates }, resultsById, metrics, signal) {
   if (normalizedQuery.length < SEARCH_RANK.exactPhraseMinimumQueryLength) return;
-  for (const [cardIndex, document] of searchIndex.documents.entries()) {
+  const candidates = phraseCandidates?.(searchIndex.documents, normalizedQuery, signal);
+  for (const cardIndex of candidates ?? searchIndex.documents.keys()) {
+    const document = searchIndex.documents[cardIndex];
     throwIfAborted(signal);
     if (metrics) metrics.phraseDocumentsScanned += 1;
     const phrases = Array.isArray(document) && Array.isArray(document[1]) ? document[1] : [];

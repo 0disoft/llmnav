@@ -1230,8 +1230,8 @@ export function renderRegistryRecords(records: RegistryRecord[]): string;
 export function loadRegistry(root: string, options?: ReadOptions): Promise<Registry>;
 export function resolveRegistryId(registry: Registry, id: string): { id: string; state: string; [key: string]: unknown };
 export function buildContext(root: string, ref: NavigationRef, options?: GenerationLockOptions & { depth?: number; budget?: number; maxEdges?: number }): Promise<{ id: string; depth: number; budget: number; maxEdges: number; included: string[]; includedEdges: string[]; text: string }>;
-export function createProjectSession(root: string, options: GenerationLockOptions & { withPromptBundle: true }): Promise<ProjectSessionWithPromptBundle>;
-export function createProjectSession(root: string, options?: GenerationLockOptions & { withPromptBundle?: false }): Promise<ProjectSession>;
+export function createProjectSession(root: string, options: GenerationLockOptions & { phraseCandidates?: boolean; withPromptBundle: true }): Promise<ProjectSessionWithPromptBundle>;
+export function createProjectSession(root: string, options?: GenerationLockOptions & { phraseCandidates?: boolean; withPromptBundle?: false }): Promise<ProjectSession>;
 export function loadSearchData(root: string, options?: GenerationLockOptions): Promise<{ index: LlmnavIndex; searchIndex: LlmnavSearchIndex; lexicon: { version?: number; aliases: Record<string, string | string[]> }; graph: RepositoryGraph | null }>;
 export function queryIndex(index: LlmnavIndex, query: string, options?: { signal?: AbortSignalLike; top?: number; lexicon?: { aliases: Record<string, string | string[]> }; invertedIndex?: LlmnavSearchIndex; metrics?: SearchMetrics; graph?: RepositoryGraph | null }): SearchResult[];
 /** Borrows index cards and locations; metrics is an intentional output object. */

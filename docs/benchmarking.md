@@ -241,3 +241,19 @@ Only measured lexical failures justify adding a more complex retrieval layer.
 With development dependencies installed, run `node benchmarks/duplicate-controls.js` from the repository checkout. The TypeScript parser selects 50 distinct JavaScript function bodies from this repository. For each, the benchmark creates a renamed exact copy and a similar variant with a changed literal, operator or call target. The originals form a generated baseline in an isolated directory. The functions are never executed.
 
 The result reports the corpus digest, number of comparisons, correct source matches, warnings on variants, precision and recall. These constructed controls test exact matching. They do not measure real-world duplicate intent. The release target of 90% precision and 70% recall on at least 50 independently reviewed copies and 50 independently reviewed near misses still requires a separate labeled sample.
+
+## Session phrase search
+
+Run `node benchmarks/phrase-search.js` from the checkout. Each fixture runs in separate Node processes with filtering off and on. The benchmark checks ordered IDs, scores and reasons by digest, including warmup and extra common, short and multilingual probes. It reports first query and maximum warmup latency separately from repeated p95 (milliseconds), process peak RSS (KiB), and document visits in the timed queries. Session loading is outside query timing but included in peak RSS.
+
+Opt in only for long-lived sessions with sparse phrases. Four-unit windows use the existing normalized UTF-16 fields. A hash collision can add candidates, but each candidate must still match within one field. Buckets covering more than a quarter of the documents are ignored. With no selective bucket or if typed arrays would exceed 16 MiB, the session scans normally. The eighth qualifying query builds the lists synchronously. Refresh drops them.
+
+Local Node 24.24.0 Linux observations, median of three runs per mode. Synthetic queries look up 100 distinct operation codes. The 100-card checkout uses 76 mixed evaluation queries.
+
+| Cards | Full p95 (ms) | Filtered p95 (ms) | Filtered maximum warmup (ms) | Largest paired peak RSS increase |
+| --- | ---: | ---: | ---: | ---: |
+| 100 | 1.19 | 1.22 | 5.45 | 0.03% |
+| 5,000 | 0.99 | 0.034 | 26.13 | 9.98% |
+| 50,000 | 21.38 | 0.047 | 174.13 | 0.53% |
+
+All paired result digests matched. The first query does not build the filter, but one 50,000-card pair measured 24.55 ms versus 27.17 ms (+10.7%). First-query variation exceeded the 5% rollout threshold. The option remains off by default. Short sessions may never recover the build cost. These timings do not measure transport, token usage or end-to-end coding tasks.

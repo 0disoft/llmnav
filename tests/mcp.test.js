@@ -767,3 +767,14 @@ test("MCP auto-generation rejects stale compiler configuration dependencies and 
   await writeFile(graphPath, JSON.stringify(graph));
   await callTool(server, 7, "llmnav_query", { task: "refresh token" });
 });
+
+test("MCP session cache forwards phrase filtering only on request", async () => {
+  for (const phraseCandidates of [undefined, true]) {
+    const cache = createSessionCache(".", {
+      phraseCandidates,
+      sessionStamp: async () => "fixed",
+      createSession: async (_root, options) => ({ enabled: options.phraseCandidates }),
+    });
+    assert.equal((await cache.current()).enabled, phraseCandidates === true);
+  }
+});
