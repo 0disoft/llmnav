@@ -451,8 +451,16 @@ export async function recoverGenerationTransaction(root, options = {}) {
     const configuredCacheDirectory = projectRelativePath(options.cacheDirectory, "cacheDirectory");
     await assertNoSymlinkTraversal(root, path.join(root, configuredCacheDirectory), configuredCacheDirectory);
   }
-  const journal = await readJson(journalPath, null);
-  if (!journal) return { recovered: false, action: "none" };
+  let journal;
+  try {
+    journal = await readJson(journalPath);
+  } catch (error) {
+    if (error.code === "ENOENT") return { recovered: false, action: "none" };
+    if (error instanceof SyntaxError) {
+      throw new SyntaxError("Malformed generation transaction journal at .llmnav/generation-transaction.json.", { cause: error });
+    }
+    throw error;
+  }
   validateJournal(root, journal, options.cacheDirectory);
 
   const cachePath = path.join(root, journal.cacheDirectory);

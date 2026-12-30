@@ -470,6 +470,34 @@ test("recovery rejects journal paths outside the owning transaction directory", 
   assert.equal(await readFile(sentinelPath, "utf8"), "must-stay\n");
 });
 
+test("damaged journals block reads and regeneration until the interrupted swap can be recovered", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-damaged-journal-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createProject(root);
+  const journal = path.join(root, ".llmnav/generation-transaction.json");
+  const index = path.join(root, ".llmnav/cache/index.json");
+  const original = await readFile(index, "utf8");
+  const source = path.join(root, "src/reserve.ts");
+  await writeFile(source, (await readFile(source, "utf8")).replace("generation job", "scheduled generation job"));
+  await assert.rejects(generateProject(root, { failpoint: "abort:after-new-installed" }), TransactionAbortError);
+  const pending = await readFile(journal, "utf8");
+  const backup = path.join(root, JSON.parse(pending).backupDirectory, "index.json");
+  const installed = await readFile(index, "utf8");
+  assert.notEqual(installed, original);
+  for (const damaged of ["", "null", "false", "0", '""', "{"]) {
+    await writeFile(journal, damaged);
+    await assert.rejects(queryProject(root, "reserve credits"), /transaction journal/u);
+    await assert.rejects(generateProject(root), /transaction journal/u);
+    assert.equal(await readFile(journal, "utf8"), damaged);
+    assert.equal(await readFile(backup, "utf8"), original);
+    assert.equal(await readFile(index, "utf8"), installed);
+  }
+  await writeFile(journal, pending);
+  await queryProject(root, "reserve credits");
+  assert.equal(await readFile(index, "utf8"), original);
+  await assert.rejects(access(journal), { code: "ENOENT" });
+});
+
 test("missing committed cache restores matching control files even after a partial recovery", async t => {
   for (const interrupt of [false, true]) {
     const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-recover-controls-"));
