@@ -13,7 +13,7 @@ const provider = "fees.shared";
 const targetId = "fees.checkout";
 const calculation = "return amount * 3 + 7;";
 const card = (id, role) => "/* llmnav/1 symbol\nid=" + id + "\nrole=" + role + "\nstability=contract\n*/\n";
-const library = body => card(provider, "Calculate standard order charges.") + "export function fee(amount) { " + body + " }\n";
+const library = (body, role = "Calculate standard order charges.") => card(provider, role) + "export function fee(amount) { " + body + " }\n";
 const checkout = (body, imports = "") => imports + card(targetId, "Calculate checkout charges.") +
   "export function checkout(amount) { " + body + " }\n";
 
@@ -291,5 +291,36 @@ test("reuse plans distinguish a new call from an edit around an existing call", 
     assert.equal(report.signals.providerChanged, false);
     assert.equal(report.signals.addedCall, previousCalls === 0);
     assert.equal(report.status, expected);
+  }
+});
+
+test("a changed provider contract blocks reuse and extension despite a passing call", async t => {
+  const { root, plan, write, rebuild, verify } = await fixture(t);
+  const reuse = await plan();
+  const extend = await plan({ decision: "extend", reason: "Handle zero-value orders." });
+  await write("checkout.js", checkout("return fee(amount);", "import { fee } from './lib.js';\n"));
+
+  for (const [id, body, expected] of [
+    [reuse, calculation, "reuse-supported"],
+    [extend, "if (amount === 0) return 0; " + calculation, "extension-supported"],
+  ]) {
+    const review = async role => {
+      await write("lib.js", library(body, role));
+      await rebuild();
+      const ref = await resolveProjectRef(root, targetId);
+      const report = await reviewReuse(root, { plan: id, ref, verification: await verify(id) });
+      assert.equal(report.test.status, "passed");
+      assert.equal(report.signals.addedCall, true);
+      assert.equal(report.signals.providerChanged, id === extend);
+      return report;
+    };
+    const stable = await review();
+    assert.equal(stable.status, expected);
+    const role = "Calculate wholesale order charges only.";
+    const changed = await review(role);
+    assert.deepEqual(changed.after.provider.contract, { ...stable.before.provider.contract, role });
+    assert.equal(changed.after.provider.bodyHash, stable.after.provider.bodyHash);
+    assert.equal(changed.after.target.bodyHash, stable.after.target.bodyHash);
+    assert.equal(changed.status, "needs-review");
   }
 });
