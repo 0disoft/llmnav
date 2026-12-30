@@ -261,6 +261,21 @@ export class NavigationRefError extends Error {
   readonly reason: "invalid" | "unknown" | "stale";
   readonly exitCode: 1 | 2;
 }
+export type DecisionRef = { receipt: string } & (
+  { kind: "failure"; scenario: string; view: string } |
+  { kind: "verification" | "reuse" | "handoff" | "exception" | "merge" | "combination" }
+);
+export type DecisionCheck = DecisionRef & { status: string; digest: string };
+export type DecisionOptions = GenerationLockOptions & { repositories?: RepositoryBinding[]; now?: () => number };
+export type RevalidationMode = "compare" | "incremental" | "full";
+export function buildDecisionIndex(root: string, items: DecisionRef[], options?: DecisionOptions): Promise<{
+  receipt: string; index: string | null; complete: boolean; checks: DecisionCheck[];
+}>;
+export function revalidateDecisions(root: string, receipt: string, options?: DecisionOptions & { mode?: RevalidationMode }): Promise<{
+  schemaVersion: 1; advisory: true; receipt: string; total: number; mode: RevalidationMode; reason: string | null;
+  checks: DecisionCheck[]; skipped: DecisionRef[]; changed: string[]; shadowCount: number; missed: string[];
+}>;
+
 export interface RepositoryBinding { repo: string; identity: string; root: string }
 export interface CombinationMember { role: "consumer" | "provider"; ref: NavigationRef; files?: string[] }
 export type CombinationOptions = GenerationLockOptions & { repositories: RepositoryBinding[] };
@@ -519,7 +534,7 @@ export interface LlmnavConfig {
 
 export interface AgentToolDefinition {
   schemaVersion: 9;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge" | "llmnav_combination";
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge" | "llmnav_combination" | "llmnav_revalidate";
   description: string;
   inputSchema: {
     type: "object";
@@ -531,7 +546,7 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "combination" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "combination" | "revalidate" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
   error: { code: string; message: string; data?: unknown } | null;

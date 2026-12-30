@@ -201,6 +201,15 @@ The first form only compares. Inspect the previous contract, changed fields, fil
 
 Review returns exit 0 for candidates and 1 for a cycle or unavailable selection. Invalid arguments exit 2. There is no implicit fallback to a search match. See [the selection API](api.md#selection-history) and [rollback](migration.md#11-selection-history-preview).
 
+## Decision revalidation
+
+```sh
+llmnav decision-index --file decisions.json [--repositories <absolute-file>]
+llmnav revalidate <receipt> [--mode compare|incremental|full] [--repositories <absolute-file>]
+```
+
+The default compares selective checks with a full replay. Inspect the returned mode and reason for fallback. See [decision scope and results](revalidation.md).
+
 ## Joint repository verification
 
 ```sh

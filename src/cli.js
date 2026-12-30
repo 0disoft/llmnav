@@ -15,6 +15,7 @@ stability=architecture
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
+import { buildDecisionIndex, revalidateDecisions } from "./decisions.js";
 import { captureCombination, recordCombination, reviewCombination } from "./combination.js";
 import { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
 import { approveException, reviewException, revokeException } from "./exception.js";
@@ -56,13 +57,15 @@ import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } 
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--mode", "--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
+  "decision-index": new Set(["--root", "--repositories", "--file", "--json"]),
+  revalidate: new Set(["--root", "--repositories", "--mode", "--json"]),
   "combination-snapshot": new Set(["--root", "--repositories", "--file", "--output", "--json"]),
   "combination-record": new Set(["--root", "--repositories", "--combination", "--verification", "--json"]),
   "combination-review": new Set(["--root", "--repositories", "--json"]),
@@ -142,6 +145,23 @@ export async function runCli(argv) {
     case "reuse-plan":
     case "reuse-review":
       return runReuse(command, root, args);
+    case "decision-index": {
+      const file = getOption(args, "--file");
+      if (!file || getPositionals(args).length) throw usageError("decision-index requires --file.");
+      const items = JSON.parse(await readReceiptText(root, file, {}, "Decision list"));
+      const result = await buildDecisionIndex(root, items, { repositories: await hostRepositories(args) });
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
+    case "revalidate": {
+      const ids = getPositionals(args);
+      if (ids.length !== 1) throw usageError("revalidate requires one decision scope receipt.");
+      const result = await revalidateDecisions(root, ids[0], {
+        repositories: await hostRepositories(args), mode: getOption(args, "--mode"),
+      });
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
     case "combination-snapshot":
     case "combination-record":
     case "combination-review": {
@@ -872,6 +892,8 @@ Usage
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
+  llmnav decision-index --file <decisions.json> [--repositories <absolute-file>]
+  llmnav revalidate <receipt> [--mode <compare|incremental|full>] [--repositories <absolute-file>]
   llmnav combination-snapshot --repositories <absolute-file> --file <members.json> --output <snapshot.json>
   llmnav combination-record --repositories <absolute-file> --combination <id> --verification <id>
   llmnav combination-review <receipt> --repositories <absolute-file>

@@ -1,3 +1,4 @@
+import { buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -95,11 +96,18 @@ test("a real aliased compiler call needs a matching behavior test and binds both
   assert.deepEqual(await recordReuse(root, { plan, ref, verification }), saved);
   assert.deepEqual(await readdir(reports), [saved.receipt + ".json"]);
   const handoff = await recordHandoff(root, [{ title: "Apply fee", report: saved.receipt }]);
+  const indexed = await buildDecisionIndex(root, [
+    { kind: "handoff", receipt: handoff.receipt }, { kind: "reuse", receipt: saved.receipt },
+  ]);
+  assert.equal(indexed.complete, true);
   const resume = async () => (await resumeHandoff(root, handoff.receipt)).steps[0];
   assert.deepEqual((await resume()).selectedRef, original);
   assert.equal((await resume()).status, "complete");
   await write(plan + "-37.log", "invalidated\n");
   assert.equal((await resume()).status, "review");
+  const changed = await revalidateDecisions(root, indexed.receipt);
+  assert.equal(changed.mode, "compare");
+  assert.deepEqual(changed.checks.map(check => check.kind), ["handoff", "reuse"]);
   assert.equal((await review(verification)).test.status, "stale");
   assert.equal((await review(verification)).status, "needs-review");
   assert.equal((await reviewReuse(root, { selection, ref })).status, "historical");
@@ -222,7 +230,11 @@ test("failure warnings bind the exact proposal, pre/post refs and current caller
   assert.equal((await review({ ref: await resolveProjectRef(root, provider) })).status, "no-match");
   await assert.rejects(review({ ref: original }), { reason: "stale" });
   const log = plan + "-37.log";
+  const indexed = await buildDecisionIndex(root, [{ kind: "failure", receipt: saved.receipt,
+    scenario: saved.record.scenario, view: ref.view }]);
+  assert.equal(indexed.checks[0].status, "warning");
   await write(log, "changed");
+  assert.equal((await revalidateDecisions(root, indexed.receipt)).checks[0].status, "stale");
   assert.equal((await review()).status, "stale");
   await write(log, "11\n");
   const environment = { ...input, kind: "environment", conditions: "offline" };

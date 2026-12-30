@@ -10,6 +10,8 @@ rel=workflow>llmnav.audit.coverage
 stability=contract
 */
 
+import { decisionId } from "./decision-evidence.js";
+import { revalidateDecisions } from "./decisions.js";
 import { combinationId, reviewCombination } from "./combination.js";
 import { reviewMerge, validateMerge } from "./merge.js";
 import { reviewException, validateException } from "./exception.js";
@@ -54,6 +56,7 @@ const OPERATIONS = new Map([
   ["llmnav_history", "history"],
   ["llmnav_query", "query"],
   ["llmnav_discover", "discover"],
+  ["llmnav_revalidate", "revalidate"],
   ["llmnav_combination", "combination"],
   ["llmnav_merge", "merge"],
   ["llmnav_exception", "exception"],
@@ -80,6 +83,9 @@ const OPERATION_HANDLERS = new Map([
     if (options.session) await verifySessionRef(root, options.session, ref, options);
     return { data: ref };
   }],
+  ["revalidate", async (input, root, options) => ({
+    data: await revalidateDecisions(root, input.receipt, { ...options, mode: "compare", readOnly: true }),
+  })],
   ["combination", async (input, root, options) => ({ data: await reviewCombination(root, input.receipt, options) })],
   ["merge", async (input, root, options) => ({ data: await reviewMerge(root, input, options) })],
   ["exception", async (input, root, options) => ({ data: await reviewException(root, input, options) })],
@@ -141,9 +147,10 @@ function resolveRequest(name, input) {
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
   }
-  if (operation === "combination" || operation === "resume" || operation === "exception" || operation === "merge") {
+  if (operation === "revalidate" || operation === "combination" || operation === "resume" || operation === "exception" || operation === "merge") {
     try {
-      if (operation === "combination") combinationId(input.receipt);
+      if (operation === "revalidate") decisionId(input.receipt);
+      else if (operation === "combination") combinationId(input.receipt);
       else if (operation === "resume") handoffId(input.receipt);
       else if (operation === "merge") validateMerge(input);
       else validateException(input);

@@ -94,3 +94,10 @@ owns one-sided updates, offline evidence, repository collisions, rollback cohort
 excludes automatic correctness judgments, release authorization
 invariant Missing adverse or restored cases cannot establish safe recovery.
 rel workflow>llmnav.combination.review
+
+@llmnav.eval.decisions
+role Compare incremental decision rechecks with full replay on a deterministic synthetic file workload.
+owns decision replay counts, missed invalidations, selective check reduction
+excludes production performance claims, execution time targets
+invariant Every skipped result must have an unchanged full replay digest.
+rel workflow>llmnav.decisions.revalidate

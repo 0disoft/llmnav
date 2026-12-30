@@ -423,6 +423,34 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "bfdbe070060facc4ef81c7349c99db45fcfbd6bb4e6d1cfff4f2af3a60fffb2a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
+      "id": "745df4de357cafe8e93ea28a04627917184a352ff70858acbee8083a049bd405",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.revalidate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "6e71ff598117b37cfffe2c492de6eb960fdd962abb45832e8b5f410dc4d3c688",
       "kind": "imports",
       "provenance": {
@@ -937,6 +965,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
+      "id": "921d6e2af5d2a13cbf3317fc29926a685b48775d5643712053dc905e50c8ca60",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.revalidate"
     },
     {
       "confidence": 0.85,
@@ -1569,6 +1611,272 @@
       "to": "llmnav/llmnav.index.generate"
     },
     {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "b2d0f62e630f61e29ed3c88eedb7ecd273eb13a20959ed35599ceda76416341e",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "aa7e5e73833dbd30fcf83a005ee3337e55209fa6397fbb8d18fcaf913ea32b7d",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "4b90ec4255d07a3044affa9334620eff357bffcc6b588bf7b9813f263af2e1cc",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "5ba10e8ea6794f68a87b6fef3a354ec6a119e7a1ddfa469173a5512d2aa132cf",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "570dd0d542731b32b3e25fe0b510398761d5d2a2e2b3d89c6c40797e876fed69",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "63c38df1092bf8de95002d39665c709d35c6e8697563e6212980feaef6d9ad20",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "66e91921fb42c51de76470d0242cde99dc8f92d777b499ca89ed05de64975caf",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "a945e1f284579f27bbf54f971280a20f276ed60a5c96de8dbe295bf117c19cf2",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "f4a633b200c696503f7654eb404fa07296628514e2dafe08c6c8c067879514c0",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "d561c28a1ee59093d243ce2ed978a6721311b483648b5e47ed91e4a6aca0f85f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "23c9c8d1c85c79feed76b72519c29f293d26f14ad0d3843c9001dd9b697d8c69",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "9a6491504d6050168a4fee50df17cef0792daa02ccc57058901292c45d53530d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.exception.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "873c4d7b39985d7688bb274a7994032d0cc3d2c6262f53fe759bd202ab3ee453",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.failure.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "7274cfd67135f200471d9349bafdb3f70bfa261ab9a6f7151160414962627f05",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "694517e389647da8bf4aeb6bb8e974425a0b14b42c9b44ee3304ca885bec85df",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.handoff.resume"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "84e9f0f3a4a6f946d0c62330763836c459570dd4c2e899a03954923f141457c8",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.merge.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "cb33d28d74750a5e398cb4859bbe084a5065525fcc928510eea0e6a5d162ad06",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.merge.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "a568fafa668e8d74f947816d077c94ed7e86ab738cf362ee9135c5f6405a5ad6",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "b4d29058b100c6d4e565fe78a5ba3fac7579243fd8f85b107405c951ba748aef",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
       "confidence": 1,
       "from": "llmnav/llmnav.declaration.extract",
       "id": "3f3bfb6054b039d729d97d819e24537a0d3be91bf778ffde1a62bde730a25350",
@@ -1861,6 +2169,48 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.rules.validate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.eval.decisions",
+      "id": "2cf55f28da20044d50c8f6c61f7f5d085004f1855056cf8bb1758f8c30706a12",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "benchmarks/decision-revalidation.js",
+        "source": "benchmarks/decision-revalidation.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.revalidate"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.decisions",
+      "id": "95e589b38833a232a2a0dbc34a493331a9c72fedfbb24d743d5d49dc1e38df7e",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/decision-revalidation.js",
+        "source": "benchmarks/decision-revalidation.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.decisions.revalidate"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.eval.decisions",
+      "id": "28e9527997ee62c180589b91cc878cc3000b82a6d34d82eaa31ad28f3d1c4de2",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "benchmarks/decision-revalidation.js",
+        "source": "benchmarks/decision-revalidation.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.verification"
     },
     {
       "confidence": 1,
@@ -6245,6 +6595,50 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.decisions.evidence",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/decision-evidence.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Trace immutable decision parents and mutable verification inputs into a reverse dependency index.",
+      "semanticId": "llmnav.decisions.evidence",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.decisions.revalidate",
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/decisions.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Replay local decisions and check affected results against an independent full pass.",
+      "semanticId": "llmnav.decisions.revalidate",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.declaration.extract",
       "location": {
         "declarationLine": null,
@@ -6372,6 +6766,28 @@
       "repositoryId": "llmnav",
       "role": "Measure repository-specific navigation evidence and preserve unmeasured language gaps before stability claims.",
       "semanticId": "llmnav.eval.conformance",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.eval.decisions",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/decision-revalidation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Compare incremental decision rechecks with full replay on a deterministic synthetic file workload.",
+      "semanticId": "llmnav.eval.decisions",
       "unresolved": false
     },
     {
@@ -7763,11 +8179,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "66a33a37830afa2c1c7e4b3ce40635b4d0f8d946cd5adb05583275dada589da5",
+  "sourceHash": "92467760d962593eeb2fcd1754954b220e67384a54a16e2992faaeded3725c1d",
   "stats": {
-    "edgeCount": 410,
+    "edgeCount": 435,
     "importedIndexCount": 0,
-    "nodeCount": 89,
+    "nodeCount": 92,
     "unresolvedNodeCount": 0
   }
 }

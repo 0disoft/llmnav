@@ -348,7 +348,7 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "69746545a6e90646da199699986c68ff57168f5c6ca132f20ae6f2ab4f320751",
+        "body": "8f6a2640857829e62aacf7c9f2dbe71ce09dd9c7996b201e5a9e44dd3fd165e9",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
         "structure": "3053c2bc1f7f90fbd706cec759bbf0a1aa2ac261ef4902263d23ea5d4e88b01d"
       },
@@ -393,9 +393,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "dff82612c482ae1883e5d654ddfd342796f23c9118db9b022971ef264f477e67",
+        "body": "b14b5f9f8619c12899da7f49daf4f0a319fbaa88196ce386520547f87026660b",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "61a668e02e3d16da296e3576ccf81401dc2631fb612cd223dd479df170781817"
+        "structure": "0716fd1d2bc2d06d9fa9354362e61b156a123a4c0402cbb49f20a4f9e521072a"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -403,6 +403,7 @@
         "./analysis.js",
         "./audit.js",
         "./combination.js",
+        "./decisions.js",
         "./discovery.js",
         "./doctor.js",
         "./editor.js",
@@ -1346,9 +1347,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "f046043f0cddae8c54f4ad0214d28e5b67dd5e3bdea9ed4d041d132a6fb1acda",
+        "body": "c7647848423261529cdf767ca6b2c1dd94df16e7facfba97f08055cfc19d0ad9",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "a8668964f9a9c2539c32742b53f145ed905a58d16c5f0768b73f5d9c4abb6755"
+        "structure": "2aca3b0ae95df41cd9e140f2c7ad59cc41cb3f3bc494911d8c2c636bc59876b2"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
@@ -1357,6 +1358,8 @@
         "./audit.js",
         "./code-metadata.js",
         "./combination.js",
+        "./decision-evidence.js",
+        "./decisions.js",
         "./discovery.js",
         "./errors.js",
         "./exception.js",
@@ -1470,7 +1473,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "db9db507e615f9848e97b13797bb417bdd4625808af5031f39d4f29105cb543c",
+        "body": "1659cc148635f5133fc5b547d81a49936873d83a4170eda35231404311fbdc06",
         "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1934,7 +1937,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "a09db88fa3f55cb51bee8ea498d098eec81a3b463f232802ffebf5c584cfd28e",
+        "body": "34edc05d45e6336bef3f12553d14f29f5a49a6503a43a37431dae50be4e7bbe6",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2259,7 +2262,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "56638e93c34e799a73b8e4cd78d508e09d0b4de16385eb1b88183255f6b9c026",
+        "body": "f98d36cfe44088ae3a4f83bad199da36dbd9dc922b17f2fb6f080d005896dfc2",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -4176,7 +4179,7 @@
         "test execution"
       ],
       "hashes": {
-        "body": "738c47e41fce50282fe700a820699923c0534be0c291e8130d9b7c5fcb1a1ba5",
+        "body": "33fece199425fbb15a5d57fb619380972c11d2c6a68090c5f1af2ee95ab35b25",
         "semantic": "c508bb3f8d37021ceb8f7210073cbbd68abfe15177be28350de6350c262aa5b9",
         "structure": "cc0176b5a541b522cb6a8f1eca797a283523953f9d0b20c6657dc823b575726e"
       },
@@ -4552,7 +4555,7 @@
         "automatic approval from graph names"
       ],
       "hashes": {
-        "body": "75e624e2128aea7004d0e648ed9e5eff666e062a6658df118e4e15caa2456848",
+        "body": "09b96cae45a829a351b8aa76434baaee1afbef57e5819e1989f16bbd16d92de9",
         "semantic": "b65b4f6b2f9a603022acbcd0a64e36148cfff00a3052f1e9658757e1afca3e02",
         "structure": "f13edc5efebda4027b126d5e5e68db5453799293333a8f9e558f245418694cc9"
       },
@@ -4653,11 +4656,179 @@
         "version rollback"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "code graph reachability",
+        "decision authority",
+        "validation result caching"
+      ],
+      "hashes": {
+        "body": "399fc9b9a8fac6d2dc8bd88f8bc3f37777484c63c3dbae9a21491df229671ff0",
+        "semantic": "86bec5470c1fabed0c138528a024470b617e9a1ed9a9d9316cf3be3afdf13bce",
+        "structure": "0cdd99916ff2e8397007c9120ac9f1045dfc9bcfdbb573badb8d97380eb4b801"
+      },
+      "id": "llmnav.decisions.evidence",
+      "imports": [
+        "./combination.js",
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./search.js",
+        "./util.js"
+      ],
+      "invariant": [
+        "Incomplete records and unresolved cycles cannot support selective checks."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/decision-evidence.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "reverse decision edges",
+        "evidence fingerprints",
+        "cycle detection"
+      ],
+      "rel": [
+        "workflow>llmnav.evidence.verification",
+        "workflow>llmnav.combination.review"
+      ],
+      "role": "Trace immutable decision parents and mutable verification inputs into a reverse dependency index.",
+      "scope": "module",
+      "search": [
+        "reverse decision dependencies",
+        "evidence invalidation",
+        "parent receipt graph"
+      ],
+      "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "approval renewal",
+        "automatic test execution",
+        "cached authorization"
+      ],
+      "hashes": {
+        "body": "1ed36351bc9c56e77704d4532c74e1f54d8ea256de61f131d268af7866c8f668",
+        "semantic": "935c9fc9b91a04d87a419318d6ae8658eb2f86c6440f9d84eae85b09e588b471",
+        "structure": "ed472199c49135911848a4ab392428ad7510e0dea75ffdf93477d13bab3fc7ec"
+      },
+      "id": "llmnav.decisions.revalidate",
+      "imports": [
+        "./abort.js",
+        "./combination.js",
+        "./decision-evidence.js",
+        "./evidence-files.js",
+        "./exception.js",
+        "./failure.js",
+        "./handoff.js",
+        "./merge.js",
+        "./reuse.js",
+        "./util.js",
+        "./verification.js"
+      ],
+      "invariant": [
+        "Missing evidence or a failed comparison forces a full pass and never mutates decision originals."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/decisions.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "decision scopes",
+        "selective revalidation",
+        "full comparison and fallback"
+      ],
+      "rel": [
+        "workflow>llmnav.decisions.evidence",
+        "workflow>llmnav.merge.review",
+        "workflow>llmnav.handoff.resume"
+      ],
+      "role": "Replay local decisions and check affected results against an independent full pass.",
+      "scope": "module",
+      "search": [
+        "selective revalidation",
+        "full decision replay",
+        "recheck changed evidence"
+      ],
+      "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "production performance claims",
+        "execution time targets"
+      ],
+      "hashes": {
+        "body": "ef0873abcb8e529bc2bdd33274178b19d46c6ef58ad60e75b9dae5eb9898ccbb",
+        "semantic": "c61ed82b89b1b43422cd3a4a4adf56432124427105d0d37e06831bae16d431a0",
+        "structure": "35d36cce644dd439dfc3d5603eca3470cae4df259a97c2179f50eacf715cb4e0"
+      },
+      "id": "llmnav.eval.decisions",
+      "imports": [
+        "../src/decisions.js",
+        "../src/verification.js",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "invariant": [
+        "Every skipped result must have an unchanged full replay digest."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/decision-revalidation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "decision replay counts",
+        "missed invalidations",
+        "selective check reduction"
+      ],
+      "rel": [
+        "workflow>llmnav.decisions.revalidate"
+      ],
+      "role": "Compare incremental decision rechecks with full replay on a deterministic synthetic file workload.",
+      "scope": "module",
+      "search": [
+        "decision revalidation benchmark",
+        "missed rechecks",
+        "reduction in checks"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "3c5e5072e61f7eedad1ed5a5dd34860a5de38c4947cd7c502c4315e364b975ce"
+      "sha256": "e8125710483f31e5416bfb37dfd404058780135cfb9c71f66417f30f69191a1b"
     },
     "exportedApi": {
       "count": 5,
@@ -4665,9 +4836,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.7.0-alpha.1",
+  "generatedBy": "llmnav@1.8.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "f064a494b6740e4fab34e6f332a71ef5616a8b990a24f11c1c1b1d1648c69859",
+  "sourceHash": "4718e6f581e543fc704dadaae3275277ce4d55d0690256ecd968333bb01055db",
   "specVersion": "1"
 }

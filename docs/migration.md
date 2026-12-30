@@ -186,3 +186,7 @@ Start recording a shared selection before parallel work. Do not reconstruct miss
 ## 1.6 to 1.7
 
 Qualified graph names remain candidates. Opt in with a trusted host list and a joint test. Only use the optional schema 9 tool `llmnav_combination` when advertised. On rollback or disconnection, withhold external approvals and keep the local combination records, original verification and logs. See [joint verification](combination.md).
+
+## 1.7 to 1.8
+
+Replay selected existing receipts with `decision-index`. Start in comparison mode and check for the optional schema 9 tool `llmnav_revalidate`. On rollback, bypass `.llmnav/local/revalidation/` and use the original individual review commands. See [decision revalidation](revalidation.md).

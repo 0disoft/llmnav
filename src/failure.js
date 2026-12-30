@@ -105,3 +105,14 @@ export async function reviewFailure(root, input, options = {}) {
     return result;
   });
 }
+
+// Replay one recorded scenario without recovering the caller's raw proposal keys.
+export async function replayFailure(root, id, row, options) {
+  const target = validateRef(row.targetRef);
+  const directory = ".llmnav/local/reuse/failures/" + row.scenario + "/" + target.view;
+  return withProjectSnapshot(root, options, async snapshot => {
+    describe(snapshot, selectedId(snapshot, target));
+    await checkLiveSources(root, snapshot, options);
+    return inspect(root, snapshot, directory, id, { scenario: row.scenario, target }, options);
+  });
+}

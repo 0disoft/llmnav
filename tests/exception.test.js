@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { generateProject, resolveProjectRef, approveException, reviewException, revokeException,
+import { buildDecisionIndex, revalidateDecisions, generateProject, resolveProjectRef, approveException, reviewException, revokeException,
   resumeHandoff, executeAgentOperation } from "../src/index.js";
 
 const expiresAt = "2100-01-01T00:00:00Z";
@@ -82,11 +82,18 @@ test("CLI and agent reviews enforce expiry and persistent revocation, imports re
   for (const invalid of [{ revoke: true }, { receipt: "../file" }, { consumer: {} }, { relation: "*" }]) {
     assert.equal((await executeAgentOperation(root, "llmnav_exception", { ...request, ...invalid })).error.code, "LNVAP002");
   }
+  const indexed = await buildDecisionIndex(root, [{ kind: "exception", receipt }]);
+  assert.equal(indexed.complete, true);
+  const due = await revalidateDecisions(root, indexed.receipt, { now: () => Date.parse(expiresAt) });
+  assert.equal(due.mode, "compare");
+  assert.equal(due.checks[0].status, "expired");
   const expired = await reviewException(root, request, { now: () => Date.parse(expiresAt) });
   assert.equal(expired.status, "expired");
   assert.equal(expired.applicable, false);
   assert.equal(cli("exception-revoke", receipt).status, "revoked");
   await revokeException(root, receipt);
+  const revoked = await revalidateDecisions(root, indexed.receipt);
+  assert.equal(revoked.checks[0].status, "revoked");
   await generateProject(root, { full: true });
   assert.equal(cli("exception-review", "--file", "review.json").status, "revoked");
   await write("old.md", "- [x] Waive migration checks\n");

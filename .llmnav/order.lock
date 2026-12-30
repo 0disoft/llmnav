@@ -87,3 +87,6 @@ llmnav.eval.merge
 llmnav.merge.review
 llmnav.combination.review
 llmnav.eval.combination
+llmnav.decisions.evidence
+llmnav.decisions.revalidate
+llmnav.eval.decisions

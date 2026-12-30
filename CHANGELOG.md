@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.8.0-alpha.1] — Unreleased
+
+* Trace local decision receipts, merge parents, verification inputs and host-bound repository combinations. Recheck affected decisions and compare against full replay by default.
+* Fall back to full replay for incomplete or cyclic evidence. Retire mismatched derived indexes without modifying original decisions. Add read-only llmnav_revalidate and a synthetic check-count benchmark.
+
 ## [1.7.0-alpha.1] — Unreleased
 
 * Capture a sorted combination of host-bound consumer and provider references, contracts and file inputs. Record and recheck local caller-reported integration evidence without writing to providers.

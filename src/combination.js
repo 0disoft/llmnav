@@ -49,7 +49,7 @@ function members(input) {
   return rows.sort((a, b) => compareText(a.ref.repo, b.ref.repo));
 }
 
-async function bindings(root, rows, list) {
+export async function bindings(root, rows, list) {
   if (!Array.isArray(list) || !list.length || list.length > 128) throw new TypeError("Host repository bindings are required.");
   const byName = new Map(), identities = new Set(), roots = new Set();
   for (const item of list) {
@@ -72,7 +72,7 @@ async function bindings(root, rows, list) {
   return result;
 }
 
-async function requireIdle(root) {
+export async function requireIdle(root) {
   for (const name of ["generation.lock", "generation-transaction.json"]) {
     const { absolute } = await evidencePath(root, ".llmnav/" + name);
     try { await lstat(absolute); }

@@ -429,6 +429,10 @@ const recorded = await recordReuse(root, input);
 
 Recording rechecks the inputs. Keep the returned receipt and record. For an older patch use `{selection: saved.receipt, ref: targetRef}` without a plan or verification. See [evidence limits and rollback](reuse.md).
 
+## Decision revalidation
+
+`buildDecisionIndex(root, decisions, options)` replays the selected receipt list and returns a scope receipt, an optional derived index ID, completeness and baseline checks. `revalidateDecisions(root, receipt, {mode, repositories})` returns fresh checks, skipped references and comparison metadata. Pass the scope receipt as the second argument. See [revalidation modes and limitations](revalidation.md).
+
 ## Joint repository verification
 
 `captureCombination(root, {members, completeInputs: true}, {repositories})` returns `{combination, snapshot}`. Run the integration test and use that snapshot with `recordVerification`. Pass its ID to `recordCombination(root, {combination, verification}, {repositories})`. Recheck the returned receipt using `reviewCombination(root, receipt, {repositories})` before reuse. See [host bindings and evidence limits](combination.md).
@@ -451,7 +455,7 @@ Recording rechecks the inputs. Keep the returned receipt and record. For an olde
 
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of seventeen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of eighteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";

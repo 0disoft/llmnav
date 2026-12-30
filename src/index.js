@@ -149,6 +149,7 @@ export { countDiagnostics, diagnostic, validateProject } from "./validator.js";
 export { discoverProject } from "./discovery.js";
 
 export { analyzeProject, writeAnalysis } from "./analysis.js";
+export { buildDecisionIndex, revalidateDecisions } from "./decisions.js";
 export { captureCombination, recordCombination, reviewCombination } from "./combination.js";
 export { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
 export { approveException, reviewException, revokeException } from "./exception.js";

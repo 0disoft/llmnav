@@ -1,0 +1,16 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.decisions
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.decisions.evidence
+role Trace immutable decision parents and mutable verification inputs into a reverse dependency index.
+owns reverse decision edges, evidence fingerprints, cycle detection
+excludes code graph reachability, decision authority, validation result caching
+invariant Incomplete records and unresolved cycles cannot support selective checks.
+rel workflow>llmnav.evidence.verification, workflow>llmnav.combination.review
+
+@llmnav.decisions.revalidate
+role Replay local decisions and check affected results against an independent full pass.
+owns decision scopes, selective revalidation, full comparison and fallback
+excludes approval renewal, automatic test execution, cached authorization
+invariant Missing evidence or a failed comparison forces a full pass and never mutates decision originals.
+rel workflow>llmnav.decisions.evidence, workflow>llmnav.merge.review, workflow>llmnav.handoff.resume

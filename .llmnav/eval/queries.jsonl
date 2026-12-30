@@ -57,3 +57,6 @@
 {"query":"merge duplicate detection precision recall","expected":["llmnav.eval.merge"]}
 {"query":"jointly tested library versions cross repository verification","expected":["llmnav.combination.review"]}
 {"query":"combination evaluation cross repository false matches","expected":["llmnav.eval.combination"]}
+{"query":"reverse decision dependencies evidence invalidation","expected":["llmnav.decisions.evidence"]}
+{"query":"selective revalidation full decision replay","expected":["llmnav.decisions.revalidate"]}
+{"query":"decision revalidation benchmark missed rechecks","expected":["llmnav.eval.decisions"]}

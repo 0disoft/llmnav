@@ -1,3 +1,4 @@
+import { buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -79,6 +80,13 @@ test("clean Git merge exposes parallel implementations, provider and exception d
   assert.deepEqual(saved.record.parents, [left, right]);
   assert.deepEqual(saved.record.selection.ref, input.ref);
   assert.equal(saved.record.exception, undefined);
+  const scope = await buildDecisionIndex(root, [{ kind: "merge", receipt: saved.receipt }]);
+  assert.equal(scope.complete, true);
+  assert.equal((await revalidateDecisions(root, scope.receipt)).checks.length, 0);
+  await revokeException(root, report.left.exception.receipt);
+  const rechecked = await revalidateDecisions(root, scope.receipt);
+  assert.equal(rechecked.mode, "compare");
+  assert.equal(rechecked.checks[0].receipt, saved.receipt);
   assert.equal(git("status", "--porcelain", "--untracked-files=no"), original);
   assert.equal(await readFile(path.join(root, "south.js"), "utf8"), code("south", "price rounding", "tax"));
   await write("south.js", code("south", "tax audit", "tax"));

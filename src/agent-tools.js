@@ -103,6 +103,9 @@ const DEFINITIONS = [
   tool("llmnav_combination", "Recheck a jointly tested combination of host-bound repositories. Unknown evidence never supports reuse.", {
     receipt: stringProperty("Local combination result receipt."),
   }, ["receipt"]),
+  tool("llmnav_revalidate", "Compare affected decisions with a full replay of a saved scope. Skipped decisions are not new approvals.", {
+    receipt: stringProperty("Local decision scope receipt."),
+  }, ["receipt"]),
 ];
 
 export function getAgentToolDefinitions() {

@@ -53,7 +53,7 @@ The generated instruction tells an agent to:
 10. Run format, check, and generation after semantic changes.
 11. Use `llmnav discover` for source paths and declarations when no credible card is returned, then fall back to broad search.
 
-When a host supports structured tool calls, `llmnav tools --json` returns seventeen provider-neutral definitions in fixed order: `llmnav_verification`, `llmnav_history`, `llmnav_query`, `llmnav_resolve`, `llmnav_show`, `llmnav_context`, `llmnav_check`, `llmnav_explain`, `llmnav_audit`, `llmnav_discover`, `llmnav_reselect`, `llmnav_reuse`, `llmnav_failure`, `llmnav_resume`, `llmnav_exception`, `llmnav_merge`, and `llmnav_combination`. Schema 9 inserts resolve before show. Reload the definitions when upgrading. `llmnav_audit` exposes the same unannotated-boundary candidates as `llmnav audit`, filtered by a minimum priority and bounded by a candidate count, so a host that only reads the tool list can still route to the audit workflow. The schemas reject unknown fields and omit the repository root so the trusted host binds scope outside model-generated input.
+When a host supports structured tool calls, `llmnav tools --json` returns eighteen provider-neutral definitions in fixed order: `llmnav_verification`, `llmnav_history`, `llmnav_query`, `llmnav_resolve`, `llmnav_show`, `llmnav_context`, `llmnav_check`, `llmnav_explain`, `llmnav_audit`, `llmnav_discover`, `llmnav_reselect`, `llmnav_reuse`, `llmnav_failure`, `llmnav_resume`, `llmnav_exception`, `llmnav_merge`, `llmnav_combination`, and `llmnav_revalidate`. Schema 9 inserts resolve before show. Reload the definitions when upgrading. `llmnav_audit` exposes the same unannotated-boundary candidates as `llmnav audit`, filtered by a minimum priority and bounded by a candidate count, so a host that only reads the tool list can still route to the audit workflow. The schemas reject unknown fields and omit the repository root so the trusted host binds scope outside model-generated input.
 
 The protocol does not order an agent to trust a card over source code. It uses the card to choose what source to inspect.
 
@@ -100,6 +100,8 @@ Look for `llmnav_reselect` in tools/list. Earlier schema 9 servers lack this opt
 
 ## Reviewing implementation choices
 
+Check tools/list for optional `llmnav_revalidate`. Pass `{receipt}` for [read-only comparison](revalidation.md) with full replay. The tool cannot build or retire indexes. If it reports a mismatch, discard the index in the host and use full replay. Never grant approval from skipped entries.
+
 Check tools/list for optional `llmnav_combination`. Pass only `{receipt}`. Supply trusted `repositories` to the host or start MCP with `--repositories <absolute-file>`. Disabled or incomplete bindings yield an unknown combination. See [joint verification](combination.md).
 
 Check tools/list for optional `llmnav_merge`. Supply `{left, right, ref}` to [compare branch choices](merge.md). The tool never persists a decision. Do not infer that an empty list of findings proves independence or authorizes cleanup.
@@ -135,7 +137,7 @@ Suggested contract:
 ```json
 {
   "schemaVersion": 1,
-  "operations": ["llmnav_verification", "llmnav_history", "llmnav_query", "llmnav_resolve", "llmnav_show", "llmnav_context", "llmnav_check", "llmnav_explain", "llmnav_audit", "llmnav_discover", "llmnav_reselect", "llmnav_reuse", "llmnav_failure", "llmnav_resume", "llmnav_exception", "llmnav_merge", "llmnav_combination"]
+  "operations": ["llmnav_verification", "llmnav_history", "llmnav_query", "llmnav_resolve", "llmnav_show", "llmnav_context", "llmnav_check", "llmnav_explain", "llmnav_audit", "llmnav_discover", "llmnav_reselect", "llmnav_reuse", "llmnav_failure", "llmnav_resume", "llmnav_exception", "llmnav_merge", "llmnav_combination", "llmnav_revalidate"]
 }
 ```
 

@@ -1,3 +1,4 @@
+import { buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
@@ -61,6 +62,9 @@ test("sorted contract combination requires live inputs in all three repositories
   const { receipt } = saved;
   const review = () => reviewCombination(root, receipt, options);
   const expected = await review();
+  const scope = await buildDecisionIndex(root, [{ kind: "combination", receipt }], options);
+  assert.equal(scope.complete, true);
+  assert.equal((await revalidateDecisions(root, scope.receipt, options)).checks.length, 0);
   assert.equal(expected.status, "matches");
   assert.equal(expected.provenance, "caller-reported");
   assert.deepEqual(expected.members.map(row => row.ref.repo), ["fees", "shop", "tax"]);
@@ -76,6 +80,9 @@ test("sorted contract combination requires live inputs in all three repositories
   assert.ok(!raw.includes("org/fees") && !raw.includes(root));
   for (const repo of ["fees", "tax"]) assert.ok(!(await readdir(at(repo, ".llmnav"))).includes("local"));
   await writeFile(at("fees", "version.txt"), "two");
+  const changed = await revalidateDecisions(root, scope.receipt, options);
+  assert.equal(changed.mode, "compare");
+  assert.equal(changed.checks[0].status, "unknown");
   assert.equal((await review()).status, "unknown");
   await writeFile(at("fees", "version.txt"), "one");
   await writeFile(at("tax", "api.mjs"), code("tax", 2));
@@ -87,6 +94,7 @@ test("sorted contract combination requires live inputs in all three repositories
   assert.deepEqual(await review(), expected);
   await rename(at("fees"), at("offline"));
   assert.deepEqual((await review()).members, []);
+  assert.equal((await revalidateDecisions(root, scope.receipt, options)).mode, "full");
   assert.equal((await getVerification(root, verification, { context: { combination } })).applicability, "matches");
   await rename(at("offline"), at("fees"));
   await writeFile(at("fees", ".llmnav/generation-transaction.json"), "{}");
