@@ -132,6 +132,25 @@ test("reverse traversal visits both parents, shared descendants and disconnected
 
 const cacheScope = { principal: "alice", authority: "project-a", environment: "ci" };
 
+test("bulk changes preserve ordered evidence for shared and independent verification inputs", async t => {
+  const { root, write, items } = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["a", "b"], { completeInputs: true });
+  const { id } = await recordVerification(root, { snapshot, command: ["fixture", "both"],
+    outcome: "passed", evidence: ["a.log"] });
+  const { receipt } = await buildDecisionIndex(root, [...items, { kind: "verification", receipt: id }]);
+  const options = { decisionCache: createDecisionCache(), cacheScope };
+  await revalidateDecisions(root, receipt, options);
+  for (const file of ["b", "a", "a.log"]) await write(file, "changed");
+  const result = await revalidateDecisions(root, receipt, options);
+  assert.equal(result.mode, "cached");
+  assert.equal(result.cache.reused, 1);
+  assert.deepEqual(result.evidence.map(row => row.key), result.changed);
+  const shared = "verification:" + id;
+  const a = ["verification:" + items[0].receipt, shared].sort();
+  const b = ["verification:" + items[1].receipt, shared].sort();
+  assert.deepEqual(Object.fromEntries(result.evidence.map(row => [row.path, row.decisions])), { a, b, "a.log": a });
+});
+
 test("cached decisions isolate identities and roots, rehash live evidence and report original receipts", async t => {
   const { root, items, write } = await fixture(t);
   const { receipt, checks } = await buildDecisionIndex(root, items);

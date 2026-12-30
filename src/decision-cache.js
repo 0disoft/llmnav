@@ -74,13 +74,22 @@ function dependencies(index, decisions) {
 }
 
 export function explainChanges(changed, index, decisions, sets = dependencies(index, decisions)) {
+  if (!changed.length) return [];
+  const byInput = new Map();
+  if (changed.length > 1) {
+    for (const key of changed) byInput.set(key, []);
+    for (const [i, inputs] of sets.entries()) {
+      const id = decisionKey(decisions[i]);
+      for (const key of inputs) byInput.get(key)?.push(id);
+    }
+  }
   return changed.map(key => {
     const [kind, value, repo] = index.inputs[key];
     const source = { key, kind };
     if (["record", "file", "marker"].includes(kind)) source.path = value;
     if (kind === "file" && repo) source.repo = repo;
     if (kind === "view" && value) source.repo = value;
-    source.decisions = decisions.filter((_, i) => sets[i].includes(key)).map(decisionKey);
+    source.decisions = byInput.get(key) ?? decisions.filter((_, i) => sets[i].includes(key)).map(decisionKey);
     return source;
   });
 }
