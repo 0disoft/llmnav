@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -57,6 +57,18 @@ test("rejects unknown command options", async () => {
 
 test("rejects missing option values", async () => {
   await assert.rejects(() => runCli(["query", "refresh token", "--top"]), /Option --top requires a value/u);
+});
+
+test("an explicitly empty root never falls back to writing the working directory", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-empty-root-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  for (const args of [["--root", ""], ["--root="]]) {
+    const result = spawnSync(process.execPath, [cli, "generate", ...args], { cwd: root, encoding: "utf8" });
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, /Option --root requires a value/u);
+    assert.deepEqual(await readdir(root), []);
+  }
 });
 
 test("rejects values attached to boolean flags", async () => {

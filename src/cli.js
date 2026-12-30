@@ -886,7 +886,7 @@ function validateOptions(command, args) {
         if (!inlineValue) throw usageError(`Option ${name} requires a value.`);
       } else {
         const next = args[index + 1];
-        if (next === undefined || next.startsWith("--")) throw usageError(`Option ${name} requires a value.`);
+        if (!next || next.startsWith("--")) throw usageError(`Option ${name} requires a value.`);
         index += 1;
       }
     } else if (separator >= 0) {
