@@ -47,6 +47,15 @@ test("root-only context and show defer graph adjacency until expansion, then reu
     assert.equal(rootOnlySortedEdges, 0);
     assert.equal(afterFirstExpansion, graph.edges.length);
     assert.equal(sortedEdges, afterFirstExpansion);
+
+    const ref = await resolveProjectRef(root, "route.part0");
+    const direct = await buildContext(root, ref);
+    assert.deepEqual(direct, session.context(ref));
+    assert.deepEqual(new Set(direct.included), new Set(["route.part0", "route.part1", "route.part99"]));
+    assert.equal(sortedEdges - afterFirstExpansion, 2, "only the incoming and outgoing root edges need sorting");
+    const deeper = await buildContext(root, ref, { depth: 2 });
+    assert.deepEqual(deeper, session.context(ref, { depth: 2 }));
+    assert.ok(deeper.included.includes("route.part2") && deeper.included.includes("route.part98"));
   } finally { Array.prototype.sort = originalSort; }
 });
 

@@ -777,7 +777,11 @@ function buildSnapshotContext(snapshot, id, options = {}) {
 function buildGraphContext(index, graph, rootNode, options) {
   const { depth, budget, maxEdges } = options;
   const byId = indexCardLookup(index);
-  const graphAdjacency = depth > 0 && maxEdges > 0 ? buildGraphAdjacency(graph) : null;
+  let graphAdjacency = null;
+  if (depth > 0 && maxEdges > 0) {
+    const rootOnly = depth === 1 && !sessionGraphAdjacencyCache.has(graph);
+    graphAdjacency = buildGraphAdjacency(graph, rootOnly ? new Set([rootNode.key]) : null);
+  }
   const queue = [{ key: rootNode.key, depth: 0 }];
   const visited = new Set();
   const selected = [];
