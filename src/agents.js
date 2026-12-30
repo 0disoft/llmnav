@@ -156,13 +156,15 @@ function renderMarkdown(existing, displayPath, title, block) {
   }
   if (start >= 0 && end >= start) {
     // Only the generated heading directly adjacent to the marker belongs to us.
-    const before = existing.slice(0, start).replace(/(?:^|\r?\n)## LLMNav code navigation[ \t]*\r?\n[ \t\r\n]*$/u, "");
-    const after = existing.slice(end + END.length).replace(/^\s+/u, "");
-    next = `${before.trimEnd()}${before.trim() ? "\n\n" : ""}${block}\n${after ? `\n${after.trimStart()}` : ""}`;
+    const before = existing.slice(0, start).replace(/(^|\r?\n)## LLMNav code navigation[ \t]*\r?\n[ \t\r\n]*$/u, "$1");
+    const after = existing.slice(end + END.length);
+    const separator = before && !before.endsWith("\n") ? "\n\n" : "";
+    next = before + separator + block + after;
   } else if (!existing.trim()) {
     next = `${title}\n\n${block}\n`;
   } else {
-    next = `${existing.trimEnd()}\n\n${block}\n`;
+    const separator = /(?:\r?\n){2}$/u.test(existing) ? "" : existing.endsWith("\n") ? "\n" : "\n\n";
+    next = existing + separator + block + "\n";
   }
   return next;
 }

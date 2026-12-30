@@ -59,6 +59,21 @@ test("invalid Cursor markers stop forced bootstrap before any writes", async t =
   }
 });
 
+test("managed updates preserve Markdown hard breaks, indented examples and surrounding line endings", async t => {
+  const root = await fixture(t);
+  const file = path.join(root, "AGENTS.md");
+  const prefix = "# Team\r\n\r\nKeep this line break.  \r\n\r\n\r\n";
+  const suffix = "\r\n\r\n    example()\r\n\tsecondLine()\r\n";
+  await writeFile(file, prefix + "## LLMNav code navigation\r\n\r\n<!-- llmnav:start -->\nold\n<!-- llmnav:end -->" + suffix);
+  await installAgentInstructions(root, ["agents"]);
+  assert.equal(await readFile(file, "utf8"), prefix + AGENT_PROTOCOL + suffix);
+  assert.deepEqual(await installAgentInstructions(root, ["agents"]), []);
+  await writeFile(file, prefix);
+  await installAgentInstructions(root, ["agents"]);
+  assert.equal(await readFile(file, "utf8"), prefix + AGENT_PROTOCOL + "\n");
+  assert.deepEqual(await installAgentInstructions(root, ["agents"]), []);
+});
+
 for (const heading of ["", "## Team navigation\n\n", "## LLMNav code navigation\n\nKeep this independent rule.\n\n"]) {
   test(`managed instruction updates preserve the prefix with heading ${JSON.stringify(heading)}`, async (context) => {
     const root = await fixture(context);
