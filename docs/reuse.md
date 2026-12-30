@@ -113,7 +113,6 @@ ESM에서는 `planReuse`가 반환한 `receipt`를 `captureVerificationSnapshot`
 ```sh
 git worktree add --detach ../nav-ref 7441b0ef72b69e0c9bb8e64e97a17129574c839e
 node benchmarks/reuse-pilot.js ../pilot-check ../nav-ref
-git worktree remove ../nav-ref
 ```
 
 기본 실행은 모델 비용이 들지 않는 절차 검증이에요. 키 정규화, 수수료, 페이지 크기, 날짜에 재사용 가능·금지·완료 작업 재개를 각각 적용해요. 재개 과제에서는 별도 프로세스로 기존 동작부터 확인해요. 각 과제의 원본이 새 검사에 실패하고 정답 패치가 통과해야 시작해요. 셸로 파일을 읽거나 색인에서 후보를 검색한 뒤 미리 작성한 패치를 적용해요. 별도 임시 폴더에 대상과 원본 규칙만 복사해 동작을 검사해요.
@@ -146,3 +145,5 @@ node benchmarks/reuse-pilot.js ../pilot-candidates ../nav-ref . --reuse-candidat
 ```
 
 위에서 준비한 1.9.0 작업본과 깨끗한 후보 작업본을 사용해요. 후보 조건에서만 생성과 후보 검토를 수행하고 그 시간을 시도 예산에 포함해요. 자동 대조에서는 기존 역할 문구로 규칙 파일을 찾고 정해진 패치를 적용해요. 모델명을 추가하면 실제 과제 문장으로 조회한 후보를 모델에 제공해요. 모델 성과를 판단하려면 두 검토자의 독립 판정이 필요해요. 자동 대조 통과율로 재사용률 상승이나 중복 감소를 추정하지 마세요.
+
+모든 대조와 모델 실험이 끝나면 `git worktree remove ../nav-ref`로 위에서 만든 기준 작업본을 정리하세요.
