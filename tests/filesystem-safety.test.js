@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { persistStatHints } from "../src/incremental.js";
+import { generateProject } from "../src/generator.js";
 import { formatProject } from "../src/formatter.js";
 import { initializeProject } from "../src/initializer.js";
 import { ensureActiveIds, loadRegistry } from "../src/registry.js";
@@ -82,6 +83,28 @@ test("ordinary configuration keeps defaults, overrides and JSON parse failures",
   assert.deepEqual(loaded.config.generation, DEFAULT_CONFIG.generation);
   await writeFile(configPath, '{broken');
   await assert.rejects(() => loadConfig(root), SyntaxError);
+});
+
+test("a truncated configuration cannot replace the repository identity or generated artifacts", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-truncated-config-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, "package.json"), '{"name":"original-project"}');
+  assert.equal((await initializeProject(root, { agents: ["none"] })).ok, true);
+  const control = name => path.join(root, ".llmnav", name);
+  const config = await readFile(control("config.json"), "utf8");
+  const read = () => Promise.all(["cache/index.json", "cache/manifest.json", "ids.jsonl", "order.lock"]
+    .map(file => readFile(control(file), "utf8")));
+  const before = await read();
+  assert.equal(JSON.parse(before[0]).repositoryId, "original-project");
+  for (const damaged of ["", " \r\n"]) {
+    await writeFile(control("config.json"), damaged);
+    await assert.rejects(generateProject(root), { name: "SyntaxError", message: /config\.json is empty/u });
+    await assert.rejects(loadSearchData(root), SyntaxError);
+    assert.deepEqual(await read(), before);
+  }
+  await writeFile(control("config.json"), config);
+  assert.equal((await generateProject(root, { check: true })).ok, true);
+  assert.equal((await loadSearchData(root)).index.repositoryId, "original-project");
 });
 
 test("write, close, and temporary cleanup failures retain every original error", async (context) => {

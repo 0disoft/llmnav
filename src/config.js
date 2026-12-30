@@ -21,7 +21,7 @@ import {
   STABILITIES,
 } from "./spec.js";
 import { throwIfAborted } from "./abort.js";
-import { assertNoSymlinkTraversal, deepMerge, readJson } from "./util.js";
+import { assertNoSymlinkTraversal, deepMerge, readText } from "./util.js";
 
 const REPOSITORY_ID_PATTERN = /^[a-z][a-z0-9-]{0,63}$/u;
 const CONTROLLED_KIND_PATTERN = /^[a-z][a-z0-9.-]*$/u;
@@ -39,7 +39,9 @@ export async function loadConfig(root, options = {}) {
   throwIfAborted(options.signal);
   const configPath = path.join(root, ".llmnav", "config.json");
   await assertNoSymlinkTraversal(root, configPath, ".llmnav/config.json");
-  const custom = await readJson(configPath, {}, options);
+  const text = await readText(configPath, "{}", options);
+  if (!text.trim()) throw new SyntaxError(".llmnav/config.json is empty. Restore the configuration before continuing.");
+  const custom = JSON.parse(text);
   const config = deepMerge(DEFAULT_CONFIG, custom);
   validateConfig(config, configPath);
   return { config, configPath };

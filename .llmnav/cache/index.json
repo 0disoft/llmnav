@@ -1568,7 +1568,7 @@
         "schema file generation"
       ],
       "hashes": {
-        "body": "ac742e464a6fb41cd37d6a6a7545a5d251235fee0f3223cf67af12579383bf53",
+        "body": "371171102497f215c58c277c5af07b284969c4813caf5e0e29374e3812db24e5",
         "semantic": "85094e3707136d6b3da3e456a4a15673b7aeaa0afca2c37ccc4ccba58a2c2584",
         "structure": "38acb9b94a4c504805f40d07815dff97170c4dd951bc96ffbfded389a82c272c"
       },
@@ -4953,6 +4953,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "997e4d5d1e1854aac00c997a1ac5e2793492b022ef102007f34ec58ece127175",
+  "sourceHash": "a0d469bf396da1d33686e49619fe0fb1201cc6549838135a9587a730d559213f",
   "specVersion": "1"
 }
