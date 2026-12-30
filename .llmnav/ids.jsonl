@@ -90,3 +90,5 @@
 {"id":"llmnav.eval.decisions","state":"active"}
 {"id":"llmnav.decisions.evidence","state":"active"}
 {"id":"llmnav.decisions.revalidate","state":"active"}
+{"id":"llmnav.eval.cache","state":"active"}
+{"id":"llmnav.decisions.cache","state":"active"}

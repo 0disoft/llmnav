@@ -14,3 +14,10 @@ owns decision scopes, selective revalidation, full comparison and fallback
 excludes approval renewal, automatic test execution, cached authorization
 invariant Missing evidence or a failed comparison forces a full pass and never mutates decision originals.
 rel workflow>llmnav.decisions.evidence, workflow>llmnav.merge.review, workflow>llmnav.handoff.resume
+
+@llmnav.decisions.cache
+role Reuse confirmed decision results within a bounded host cache after hashing all current evidence.
+owns decision cache isolation, validation rule keys, sampled replay, mismatch shutdown
+excludes persistent evidence caching, authority delegation, automatic approvals
+invariant A mismatch disables the handle and removes only derived results before returning a full replay.
+rel workflow>llmnav.decisions.evidence

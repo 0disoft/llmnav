@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.9.0-alpha.1] — Unreleased
+
+* Add opt-in host memory caching for confirmed checks with live evidence hashing, scoped isolation and sampled full replay. A mismatch clears and disables the handle.
+* Expose changed evidence and original decision references. Add a dedicated stdio option and a repeat latency benchmark against 1.8.
+
 ## [1.8.0-alpha.1] — Unreleased
 
 * Trace local decision receipts, merge parents, verification inputs and host-bound repository combinations. Recheck affected decisions and compare against full replay by default.

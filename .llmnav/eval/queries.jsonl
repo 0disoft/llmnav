@@ -60,3 +60,5 @@
 {"query":"reverse decision dependencies evidence invalidation","expected":["llmnav.decisions.evidence"]}
 {"query":"selective revalidation full decision replay","expected":["llmnav.decisions.revalidate"]}
 {"query":"decision revalidation benchmark missed rechecks","expected":["llmnav.eval.decisions"]}
+{"query":"repeat decision cache host permission scope","expected":["llmnav.decisions.cache"]}
+{"query":"decision cache benchmark repeated validation p95","expected":["llmnav.eval.cache"]}

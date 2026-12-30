@@ -100,7 +100,7 @@ Look for `llmnav_reselect` in tools/list. Earlier schema 9 servers lack this opt
 
 ## Reviewing implementation choices
 
-Check tools/list for optional `llmnav_revalidate`. Pass `{receipt}` for [read-only comparison](revalidation.md) with full replay. The tool cannot build or retire indexes. If it reports a mismatch, discard the index in the host and use full replay. Never grant approval from skipped entries.
+Check tools/list for optional `llmnav_revalidate`. Pass `{receipt}` for [read-only comparison](revalidation.md) with full replay. The tool cannot build or retire indexes. If full comparison reports an index mismatch, discard the index in the host and use full replay. Never grant approval from skipped entries. Dedicated hosts may enable [cached replay](decision-cache.md) with automatic shutdown on a cache mismatch. Only retire the index for an index mismatch.
 
 Check tools/list for optional `llmnav_combination`. Pass only `{receipt}`. Supply trusted `repositories` to the host or start MCP with `--repositories <absolute-file>`. Disabled or incomplete bindings yield an unknown combination. See [joint verification](combination.md).
 

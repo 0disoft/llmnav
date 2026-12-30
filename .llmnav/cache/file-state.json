@@ -420,6 +420,126 @@
           "card": {
             "effect": [],
             "excludes": [
+              "production workload claims",
+              "release authorization"
+            ],
+            "id": "llmnav.eval.cache",
+            "invariant": [
+              "Scheduled full replays count toward measured latency and mismatches fail the gate."
+            ],
+            "owns": [
+              "cold latency",
+              "repeated p95",
+              "cache break even"
+            ],
+            "rel": [
+              "workflow>llmnav.decisions.cache",
+              "workflow>llmnav.eval.decisions"
+            ],
+            "risk": [],
+            "role": "Compare repeated decision latency and correctness with a separately supplied 1.8 checkout.",
+            "scope": "module",
+            "search": [
+              "decision cache benchmark",
+              "repeated validation p95"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 483,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.cache"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Compare repeated decision latency and correctness with a separately supplied 1.8 checkout."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "cold latency|repeated p95|cache break even"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "production workload claims|release authorization"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "decision cache benchmark|repeated validation p95"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Scheduled full replays count toward measured latency and mismatches fail the gate."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.decisions.cache"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.eval.decisions"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/decision-cache.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.cache\nrole=Compare repeated decision latency and correctness with a separately supplied 1.8 checkout.\nowns=cold latency|repeated p95|cache break even\nexcludes=production workload claims|release authorization\nsearch=decision cache benchmark|repeated validation p95\ninvariant=Scheduled full replays count toward measured latency and mismatches fail the gate.\nrel=workflow>llmnav.decisions.cache\nrel=workflow>llmnav.eval.decisions\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "3642ee468c536faadb51dcd58a3646a286b909ad18cd7a12baa88ad852b9872a",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "../src/index.js",
+        "./decision-revalidation.js",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:perf_hooks",
+        "node:url"
+      ],
+      "path": "benchmarks/decision-cache.js",
+      "semanticBytes": 483,
+      "sourceBytes": 4233
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "production performance claims",
               "execution time targets"
             ],
@@ -511,7 +631,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ef0873abcb8e529bc2bdd33274178b19d46c6ef58ad60e75b9dae5eb9898ccbb",
+      "contentHash": "630b3e27342f0b97c98f593c89865db9fa2f848562d312f2cf95d5b84e3e0672",
       "declarations": [
         null
       ],
@@ -525,7 +645,7 @@
       ],
       "path": "benchmarks/decision-revalidation.js",
       "semanticBytes": 496,
-      "sourceBytes": 2885
+      "sourceBytes": 2993
     },
     {
       "blocks": [],
@@ -2109,7 +2229,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "fdc755d0b94ac7a67cbc26784c9a78d73b98140bacd277e056423beb2e22134e",
+      "contentHash": "abbec8bdae8ec456c970df2ded87e496432065cff7ed858ef8ded80ad1eaf3ba",
       "declarations": [
         null
       ],
@@ -2118,7 +2238,7 @@
       ],
       "path": "examples/provider-neutral-host.mjs",
       "semanticBytes": 566,
-      "sourceBytes": 2693
+      "sourceBytes": 2747
     },
     {
       "blocks": [
@@ -2694,7 +2814,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "7193c89ebbb0434d66ff6950e0e24bb714f0317c7172eb70697c4eb19cca54e7",
+      "contentHash": "e1fe021fbf3c03a340db9c7f6e0df3d5b4a5380bf3d863f1f4509e4cc76bac70",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2705,7 +2825,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 13570
+      "sourceBytes": 13882
     },
     {
       "blocks": [],
@@ -4068,7 +4188,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "c7647848423261529cdf767ca6b2c1dd94df16e7facfba97f08055cfc19d0ad9",
+      "contentHash": "08454197099ee670c5ca008af79718124837fd961dbfa49dbff294c6daf6b70c",
       "declarations": [
         null
       ],
@@ -4100,7 +4220,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 15939
+      "sourceBytes": 15974
     },
     {
       "blocks": [
@@ -4889,7 +5009,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b14b5f9f8619c12899da7f49daf4f0a319fbaa88196ce386520547f87026660b",
+      "contentHash": "2b4bdaa450ccb9c0fc50ba98ceff274690aff32388d10112796dba182805d74f",
       "declarations": [
         null
       ],
@@ -4898,6 +5018,7 @@
         "./analysis.js",
         "./audit.js",
         "./combination.js",
+        "./decision-cache.js",
         "./decisions.js",
         "./discovery.js",
         "./doctor.js",
@@ -4933,7 +5054,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 44133
+      "sourceBytes": 44447
     },
     {
       "blocks": [
@@ -5495,6 +5616,120 @@
           "card": {
             "effect": [],
             "excludes": [
+              "persistent evidence caching",
+              "authority delegation",
+              "automatic approvals"
+            ],
+            "id": "llmnav.decisions.cache",
+            "invariant": [
+              "A mismatch disables the handle and removes only derived results before returning a full replay."
+            ],
+            "owns": [
+              "decision cache isolation",
+              "validation rule keys",
+              "sampled replay",
+              "mismatch shutdown"
+            ],
+            "rel": [
+              "workflow>llmnav.decisions.evidence"
+            ],
+            "risk": [],
+            "role": "Reuse confirmed decision results within a bounded host cache after hashing all current evidence.",
+            "scope": "module",
+            "search": [
+              "repeat decision cache",
+              "host permission scope",
+              "sampled full verification"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 552,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.decisions.cache"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Reuse confirmed decision results within a bounded host cache after hashing all current evidence."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "decision cache isolation|validation rule keys|sampled replay|mismatch shutdown"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "persistent evidence caching|authority delegation|automatic approvals"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "repeat decision cache|host permission scope|sampled full verification"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "A mismatch disables the handle and removes only derived results before returning a full replay."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.decisions.evidence"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/decision-cache.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.decisions.cache\nrole=Reuse confirmed decision results within a bounded host cache after hashing all current evidence.\nowns=decision cache isolation|validation rule keys|sampled replay|mismatch shutdown\nexcludes=persistent evidence caching|authority delegation|automatic approvals\nsearch=repeat decision cache|host permission scope|sampled full verification\ninvariant=A mismatch disables the handle and removes only derived results before returning a full replay.\nrel=workflow>llmnav.decisions.evidence\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "3a8dce86c9f5caba130a1e19a61b81880270852ad59c0e7240dc5cd105a10bcf",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./abort.js",
+        "./decision-evidence.js",
+        "./spec.js",
+        "./util.js",
+        "node:fs/promises"
+      ],
+      "path": "src/decision-cache.js",
+      "semanticBytes": 552,
+      "sourceBytes": 6101
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "code graph reachability",
               "decision authority",
               "validation result caching"
@@ -5594,12 +5829,13 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "399fc9b9a8fac6d2dc8bd88f8bc3f37777484c63c3dbae9a21491df229671ff0",
+      "contentHash": "4c898210c1c995f02ea9ef0d5592462864489632ae065826682fc4914d0633b2",
       "declarations": [
         null
       ],
       "imports": [
         "./combination.js",
+        "./concurrency.js",
         "./evidence-files.js",
         "./navigation-ref.js",
         "./search.js",
@@ -5607,7 +5843,7 @@
       ],
       "path": "src/decision-evidence.js",
       "semanticBytes": 561,
-      "sourceBytes": 8360
+      "sourceBytes": 8733
     },
     {
       "blocks": [
@@ -5721,13 +5957,14 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "1ed36351bc9c56e77704d4532c74e1f54d8ea256de61f131d268af7866c8f668",
+      "contentHash": "7f862095cd1eb0793f9fca12552370b9ed5c0e3f229068d086b2b27c97b897d0",
       "declarations": [
         null
       ],
       "imports": [
         "./abort.js",
         "./combination.js",
+        "./decision-cache.js",
         "./decision-evidence.js",
         "./evidence-files.js",
         "./exception.js",
@@ -5740,7 +5977,7 @@
       ],
       "path": "src/decisions.js",
       "semanticBytes": 595,
-      "sourceBytes": 9115
+      "sourceBytes": 9774
     },
     {
       "blocks": [
@@ -7704,18 +7941,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "317e18a6548d11ed559ff02a045462c97e852e3fa9fd63446519bde33af2dcc4",
+      "contentHash": "04008a4567cd90bbb9facd5f8275176c7baae3c556b0a6d3f7acb121c3a01a84",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 53040
+      "sourceBytes": 53689
     },
     {
       "blocks": [],
-      "contentHash": "68e176497889fe0726ca8ad9610593a973074ce803e559f6b94ea3e8b1ce291f",
+      "contentHash": "951241236bb4ad94588bddb8d01338f6d7fb8168f79724a79968f1745353d388",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -7728,6 +7965,7 @@
         "./combination.js",
         "./config.js",
         "./contracts.js",
+        "./decision-cache.js",
         "./decisions.js",
         "./declaration.js",
         "./discovery.js",
@@ -7769,7 +8007,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 5084
+      "sourceBytes": 5143
     },
     {
       "blocks": [
@@ -8227,7 +8465,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f98d36cfe44088ae3a4f83bad199da36dbd9dc922b17f2fb6f080d005896dfc2",
+      "contentHash": "d97c5b6082902134ff24ae5075458b8a1e293c2414bf5b2f12e444f3e7f6b737",
       "declarations": [
         null
       ],
@@ -8249,7 +8487,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17804
+      "sourceBytes": 17890
     },
     {
       "blocks": [
@@ -10311,7 +10549,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "34edc05d45e6336bef3f12553d14f29f5a49a6503a43a37431dae50be4e7bbe6",
+      "contentHash": "8b0bdd6b3f29520f34fa8996419f47a88f7b45eb6aac6172454cd245db94d77f",
       "declarations": [
         null
       ],
@@ -11008,7 +11246,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "102490b626c243a69468844cb9c709af17670d454e709468407119bb2760a794",
+      "contentHash": "32acb811f2c95bd24d2e1c235680ff898f14649f0f9b1e0ce3918ec80d97b959",
       "declarations": [],
       "imports": [
         "../benchmarks/combination-evaluation.js",
@@ -11024,7 +11262,7 @@
       ],
       "path": "tests/combination.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 10742
+      "sourceBytes": 11666
     },
     {
       "blocks": [],
@@ -11131,12 +11369,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "0189e6a5c6f22a63bdb1cf98f46b6e8eab749d13af2bd0a029aee9c4b12cc0f9",
+      "contentHash": "d4617315cdf2adb530c6998fcc298e2e38639dbcd6c0b0d91734e11365683891",
       "declarations": [],
       "imports": [
+        "../src/decision-cache.js",
         "../src/decision-evidence.js",
         "../src/evidence-files.js",
         "../src/index.js",
+        "../src/mcp.js",
         "node:assert/strict",
         "node:child_process",
         "node:fs/promises",
@@ -11147,7 +11387,7 @@
       ],
       "path": "tests/decisions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 6186
+      "sourceBytes": 10990
     },
     {
       "blocks": [],
@@ -11252,7 +11492,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "ee7074055af44a06f891f4d2716d03e48554de4de147bd35fccab865da4968e3",
+      "contentHash": "baa9db1feb17452b8647e53a06f56acb52fd5ea687dd23234704cfbace8756bc",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -11266,7 +11506,7 @@
       ],
       "path": "tests/exception.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7089
+      "sourceBytes": 7855
     },
     {
       "blocks": [],

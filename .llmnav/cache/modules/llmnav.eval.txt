@@ -101,3 +101,10 @@ owns decision replay counts, missed invalidations, selective check reduction
 excludes production performance claims, execution time targets
 invariant Every skipped result must have an unchanged full replay digest.
 rel workflow>llmnav.decisions.revalidate
+
+@llmnav.eval.cache
+role Compare repeated decision latency and correctness with a separately supplied 1.8 checkout.
+owns cold latency, repeated p95, cache break even
+excludes production workload claims, release authorization
+invariant Scheduled full replays count toward measured latency and mismatches fail the gate.
+rel workflow>llmnav.decisions.cache, workflow>llmnav.eval.decisions

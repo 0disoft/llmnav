@@ -103,7 +103,7 @@ if (PACKAGE_VERSION !== ${JSON.stringify(installedPackage.version)} || SEARCH_IN
       "--input-type=module",
       "--eval",
       `import { createLlmnavHost } from "llmnav/examples/provider-neutral-host.mjs";
-import { buildDecisionIndex, recordMergeBase, recordBranchChoice, planReuse, rememberSelection, recordHandoff, approveException, reviewException, revokeException } from "llmnav";
+import { createDecisionCache, revalidateDecisions, buildDecisionIndex, recordMergeBase, recordBranchChoice, planReuse, rememberSelection, recordHandoff, approveException, reviewException, revokeException } from "llmnav";
 const host = await createLlmnavHost(process.cwd());
 const result = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 const { receipt } = await rememberSelection(process.cwd(), result.data[0].ref);
@@ -121,6 +121,9 @@ const invalidPair = await host.execute({ name: "llmnav_exception", input: { rece
 if (invalidPair.ok || invalidPair.error.code !== "LNVAP002") process.exit(1);
 const handoff = await recordHandoff(process.cwd(), [{ title: "Review session expiry" }]);
 const scope = await buildDecisionIndex(process.cwd(), [{ kind: "handoff", receipt: handoff.receipt }]);
+const cached = await revalidateDecisions(process.cwd(), scope.receipt, { decisionCache: createDecisionCache(),
+  cacheScope: { principal: "test", authority: "project", environment: "pack" } });
+if (cached.mode !== "cached" || cached.cache.reused !== 0) process.exit(1);
 const checked = await host.execute({ name: "llmnav_revalidate", input: { receipt: scope.receipt } });
 if (!checked.ok || checked.data.mode !== "compare" || checked.data.skipped.length !== 1) process.exit(1);
 const resumed = await host.execute({ name: "llmnav_resume", input: { receipt: handoff.receipt } });

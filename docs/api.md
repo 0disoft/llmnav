@@ -429,6 +429,10 @@ const recorded = await recordReuse(root, input);
 
 Recording rechecks the inputs. Keep the returned receipt and record. For an older patch use `{selection: saved.receipt, ref: targetRef}` without a plan or verification. See [evidence limits and rollback](reuse.md).
 
+## Decision cache
+
+Pass `{decisionCache: createDecisionCache(), cacheScope: {principal, authority, environment}}` to `revalidateDecisions` and reuse the handle within one host scope. Explicit full, incremental and compare modes bypass caching. See [cache controls and evidence](decision-cache.md).
+
 ## Decision revalidation
 
 `buildDecisionIndex(root, decisions, options)` replays the selected receipt list and returns a scope receipt, an optional derived index ID, completeness and baseline checks. `revalidateDecisions(root, receipt, {mode, repositories})` returns fresh checks, skipped references and comparison metadata. Pass the scope receipt as the second argument. See [revalidation modes and limitations](revalidation.md).

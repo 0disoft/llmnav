@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildDecisionIndex, captureVerificationSnapshot, executeAgentOperation, recordVerification,
+import { createDecisionCache, buildDecisionIndex, captureVerificationSnapshot, executeAgentOperation, recordVerification,
   revalidateDecisions } from "../src/index.js";
 import { affectedKeys } from "../src/decision-evidence.js";
 import { saveLocalRecord } from "../src/evidence-files.js";
@@ -104,4 +104,96 @@ test("reverse traversal visits both parents, shared descendants and disconnected
   assert.deepEqual([...affectedKeys(graph, ["file"])], ["file", "a", "b", "merge", "later"]);
   assert.deepEqual([...affectedKeys(graph, ["b"])], ["b", "merge", "later"]);
   assert.throws(() => affectedKeys({ ...graph, x: ["y"], y: ["x"] }, ["a"]), /cycle/);
+});
+
+const cacheScope = { principal: "alice", authority: "project-a", environment: "ci" };
+
+test("cached decisions isolate identities and roots, rehash live evidence and report original receipts", async t => {
+  const { root, items, write } = await fixture(t);
+  const { receipt, checks } = await buildDecisionIndex(root, items);
+  const decisionCache = createDecisionCache();
+  const options = { decisionCache, cacheScope };
+  const run = patch => revalidateDecisions(root, receipt, { ...options, ...patch });
+  await assert.rejects(revalidateDecisions(root, receipt, { decisionCache }), /host principal/);
+  assert.throws(() => createDecisionCache({ sampleEvery: 0 }), RangeError);
+  assert.throws(() => createDecisionCache({ capacity: 0 }), RangeError);
+  const cold = await run();
+  assert.deepEqual(cold.checks, checks);
+  assert.deepEqual(cold.cache, { reused: 0, replayed: 3, sampled: false });
+  cold.checks[0].status = "forged";
+  const hit = await run();
+  assert.equal(hit.cache.reused, 3);
+  assert.deepEqual(hit.checks, checks);
+  assert.deepEqual((await run({ mode: "full" })).checks, hit.checks);
+  for (const field of Object.keys(cacheScope)) {
+    const separate = await run({ cacheScope: { ...cacheScope, [field]: "changed" } });
+    assert.equal(separate.cache.reused, 0);
+  }
+  const other = await mkdtemp(path.join(os.tmpdir(), "llmnav-other-"));
+  t.after(() => rm(other, { recursive: true, force: true }));
+  await cp(root, other, { recursive: true });
+  assert.equal((await revalidateDecisions(other, receipt, options)).cache.reused, 0);
+  await write("a", "edited");
+  const changed = await run();
+  assert.deepEqual(changed.cache, { reused: 2, replayed: 1, sampled: false });
+  assert.deepEqual(changed.checks, (await run({ mode: "full" })).checks);
+  assert.equal(changed.evidence[0].path, "a");
+  assert.deepEqual(changed.evidence[0].decisions, ["verification:" + items[0].receipt]);
+  assert.equal((await run()).cache.replayed, 1);
+  await write("a", "before");
+  assert.equal((await run()).cache.reused, 3);
+  const bounded = createDecisionCache({ capacity: 2 });
+  await run({ decisionCache: bounded });
+  assert.equal(bounded.status().size, 2);
+  decisionCache.clear();
+  assert.equal(decisionCache.status().size, 0);
+  assert.equal((await run()).cache.reused, 0);
+  const pending = run();
+  decisionCache.disable();
+  assert.equal((await pending).mode, "full");
+  assert.deepEqual(decisionCache.status(), { enabled: false, size: 0 });
+  assert.equal((await run()).reason, "cache-disabled");
+});
+
+test("sample discrepancy disables only the affected handle and never changes evidence", async t => {
+  const { root, items, read } = await fixture(t);
+  const { receipt, checks, index } = await buildDecisionIndex(root, items);
+  const file = ".llmnav/local/revalidation/indexes/" + index + ".json";
+  const original = await read(file);
+  const decisionCache = createDecisionCache({ sampleEvery: 2 });
+  const options = { decisionCache, cacheScope };
+  const run = () => revalidateDecisions(root, receipt, options);
+  await run();
+  assert.equal((await run()).cache.sampled, false);
+  // Inject a corrupt in-memory result through the internal module, never through a public tool.
+  const { cacheRequest } = await import("../src/decision-cache.js");
+  const { state } = cacheRequest(options);
+  state.entries.values().next().value.digest = "wrong";
+  const sampled = await run();
+  assert.equal(sampled.reason, "mismatch");
+  assert.equal(sampled.shadowCount, items.length);
+  assert.equal(sampled.missed.length, 1);
+  assert.deepEqual(sampled.checks, checks);
+  assert.deepEqual(decisionCache.status(), { enabled: false, size: 0 });
+  assert.equal((await run()).reason, "cache-disabled");
+  assert.equal(await read(file), original);
+  assert.equal((await revalidateDecisions(root, receipt)).mode, "compare");
+});
+
+test("host-only cache options reach MCP and agent input cannot change cache scope", async t => {
+  const { root, items } = await fixture(t);
+  const { receipt } = await buildDecisionIndex(root, items);
+  const { createMcpServer } = await import("../src/mcp.js");
+  const server = createMcpServer({ root, decisionCache: createDecisionCache({ sampleEvery: 1 }), cacheScope });
+  async function ask(input) {
+    const answer = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/call",
+      params: { name: "llmnav_revalidate", arguments: input } });
+    return JSON.parse(answer.result.content[0].text);
+  }
+  assert.equal((await ask({ receipt, cacheScope })).error.code, "LNVAP002");
+  assert.equal((await ask({ receipt })).data.cache.reused, 0);
+  const sampled = (await ask({ receipt })).data;
+  assert.equal(sampled.cache.sampled, true);
+  assert.equal(sampled.shadowCount, 3);
+  assert.equal(sampled.cache.reused, 3);
 });

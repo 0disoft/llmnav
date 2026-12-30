@@ -969,6 +969,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.cli.dispatch",
+      "id": "fca9f2c2ab0288384abcb8f59e8d4bc2268a1a9ed9436d178bcc4d141f2057d4",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.cache"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
       "id": "921d6e2af5d2a13cbf3317fc29926a685b48775d5643712053dc905e50c8ca60",
       "kind": "imports",
       "provenance": {
@@ -1612,6 +1626,62 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.cache",
+      "id": "53f7c94b4c7d2aa6a2572a71ca912626a78f3727eda27dd03d7ac45e0fdf3e8b",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-cache.js",
+        "source": "src/decision-cache.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.decisions.cache",
+      "id": "d2fe47d403b4f9ae7405c33a357d68888e9a021786afe8745c30cb27c1b9847a",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/decision-cache.js",
+        "source": "src/decision-cache.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.decisions.evidence"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.cache",
+      "id": "e557d3a59438a1da36e61f283daaa56aa80deae4add501596f359b64b24cbd3e",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-cache.js",
+        "source": "src/decision-cache.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.cache",
+      "id": "29d599bda033414e908b314f9eeebad4dc5ae5711065f330230413bf6d932213",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-cache.js",
+        "source": "src/decision-cache.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.decisions.evidence",
       "id": "b2d0f62e630f61e29ed3c88eedb7ecd273eb13a20959ed35599ceda76416341e",
       "kind": "imports",
@@ -1696,6 +1766,20 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.evidence",
+      "id": "9ff7f58f3319220e9d40e3574b82e92dbf8300e0bc079e5847bb0464d142b903",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decision-evidence.js",
+        "source": "src/decision-evidence.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.concurrency"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.decisions.revalidate",
       "id": "66e91921fb42c51de76470d0242cde99dc8f92d777b499ca89ed05de64975caf",
       "kind": "imports",
@@ -1707,6 +1791,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.combination.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.decisions.revalidate",
+      "id": "9daa6fb6469fcb57865c517f40c1baca4bb4a23618a94cc7c426a692bf71f016",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/decisions.js",
+        "source": "src/decisions.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.decisions.cache"
     },
     {
       "confidence": 0.85,
@@ -2071,6 +2169,48 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.cache",
+      "id": "2ec57694df63bf384c5d1e285798a4b8ccc488928b49b8d960b6e04ee63fc84c",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/decision-cache.js",
+        "source": "benchmarks/decision-cache.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.decisions.cache"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.eval.cache",
+      "id": "0c0f5d818f6335d501f67786bfcf099a61c3569343bc7586ec5948644dc34595",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "benchmarks/decision-cache.js",
+        "source": "benchmarks/decision-cache.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.eval.decisions"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.eval.cache",
+      "id": "d39e50014b70655a1a858cd6c4156305a3b2c88ba8de4f093061ac3e32051b22",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/decision-cache.js",
+        "source": "benchmarks/decision-cache.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.eval.decisions"
     },
     {
       "confidence": 1,
@@ -6595,6 +6735,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.decisions.cache",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/decision-cache.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Reuse confirmed decision results within a bounded host cache after hashing all current evidence.",
+      "semanticId": "llmnav.decisions.cache",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.decisions.evidence",
       "location": {
         "declarationLine": null,
@@ -6722,6 +6884,28 @@
       "repositoryId": "llmnav",
       "role": "Serialize deterministic LLMNav diagnostics as a SARIF 2.1.0 result log.",
       "semanticId": "llmnav.diagnostics.sarif",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.eval.cache",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/decision-cache.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Compare repeated decision latency and correctness with a separately supplied 1.8 checkout.",
+      "semanticId": "llmnav.eval.cache",
       "unresolved": false
     },
     {
@@ -8179,11 +8363,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "92467760d962593eeb2fcd1754954b220e67384a54a16e2992faaeded3725c1d",
+  "sourceHash": "e73411a5eb9cf2856775851c664b9426fa80de150faf36485fd9fcb24d44490c",
   "stats": {
-    "edgeCount": 435,
+    "edgeCount": 445,
     "importedIndexCount": 0,
-    "nodeCount": 92,
+    "nodeCount": 94,
     "unresolvedNodeCount": 0
   }
 }

@@ -16,18 +16,23 @@ import { fileURLToPath } from "node:url";
 import { buildDecisionIndex, revalidateDecisions } from "../src/decisions.js";
 import { captureVerificationSnapshot, recordVerification } from "../src/verification.js";
 
+export async function createDecisionWorkload(root) {
+  const items = [];
+  for (let i = 0; i < 12; i++) await writeFile(path.join(root, i + ".txt"), "before");
+  await writeFile(path.join(root, "run.log"), "synthetic evidence");
+  for (let i = 0; i < 120; i++) {
+    const snapshot = await captureVerificationSnapshot(root, [i % 12 + ".txt"], { completeInputs: true });
+    const { id } = await recordVerification(root, { snapshot, command: ["fixture", String(i)],
+      outcome: "passed", evidence: ["run.log"] });
+    items.push({ kind: "verification", receipt: id });
+  }
+  return items;
+}
+
 export async function runRevalidationBenchmark() {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-decision-bench-"));
   try {
-    const items = [];
-    for (let i = 0; i < 12; i++) await writeFile(path.join(root, i + ".txt"), "before");
-    await writeFile(path.join(root, "run.log"), "synthetic evidence");
-    for (let i = 0; i < 120; i++) {
-      const snapshot = await captureVerificationSnapshot(root, [i % 12 + ".txt"], { completeInputs: true });
-      const { id } = await recordVerification(root, { snapshot, command: ["fixture", String(i)],
-        outcome: "passed", evidence: ["run.log"] });
-      items.push({ kind: "verification", receipt: id });
-    }
+    const items = await createDecisionWorkload(root);
     const baseline = await buildDecisionIndex(root, items);
     const rounds = [];
     for (const count of [1, 3, 6]) {

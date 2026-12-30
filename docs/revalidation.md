@@ -52,7 +52,7 @@ llmnav revalidate <목록-ID> --mode full --repositories /opt/llmnav/roots.json
 - 누락되거나 손상된 근거, 순환, 2,048개를 초과하는 연결 기록, 1 MiB가 넘는 파생 기록, 검사 도중 입력 변경이 있으면 전체 계산을 사용해요. 목록 자체가 손상된 경우에는 범위를 알 수 없어 오류로 중단해요. 원래 목록 파일로 다시 시작하세요.
 - 대조 결과가 다르면 전체 결과를 반환해요. CLI와 ESM은 해당 색인에 폐기 표시를 남겨 다시 사용하지 않아요. 원인을 해결한 뒤 색인을 새로 만드세요.
 - ESM에서는 `buildDecisionIndex(root, items, {repositories})`의 `receipt`를 `revalidateDecisions(root, receipt, {mode, repositories})`에 전달하세요.
-- MCP의 `llmnav_revalidate`는 `{receipt}`로 전체 대조만 수행해요. 읽기 전용이므로 불일치를 발견하면 호스트에서 해당 색인 사용을 중단하고 CLI로 대조해 폐기 표시를 남기세요.
+- MCP의 `llmnav_revalidate`는 `{receipt}`로 기본적으로 전체 대조를 수행해요. 읽기 전용이므로 불일치를 발견하면 호스트에서 해당 색인 사용을 중단하고 CLI로 대조해 폐기 표시를 남기세요. 전용 서버에서 [캐시](decision-cache.md)를 켜면 캐시 대조 불일치 시 해당 핸들만 중단돼요.
 - 원본 영수증은 수정하지 않아요. 1.7로 돌아가면 `.llmnav/local/revalidation/`을 사용하지 않고 개별 조회 명령으로 확인하세요.
 
 ## 재현 실험

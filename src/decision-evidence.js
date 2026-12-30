@@ -10,6 +10,7 @@ rel=workflow>llmnav.combination.review
 stability=contract
 */
 
+import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { bindings, requireIdle } from "./combination.js";
 import { fingerprintFile, readReceiptText } from "./evidence-files.js";
 import { checkLiveSources } from "./navigation-ref.js";
@@ -169,6 +170,7 @@ export async function stamps(root, inputs, options) {
     for (const [repo, value] of bound) locations.set(repo, value.location);
     result[id] = hash([...bound].map(([repo, value]) => [repo, value.identity]));
   }
+  const files = [];
   for (const [id, tuple] of Object.entries(inputs)) {
     const [kind, first, second] = tuple;
     if (id !== "input:" + hash(tuple)) throw new Error("Unverified input key.");
@@ -186,10 +188,14 @@ export async function stamps(root, inputs, options) {
       result[id] = snapshot.view;
     } else if (["record", "marker", "file"].includes(kind)) {
       const location = kind === "file" && second !== undefined ? locations.get(second) : root;
-      const value = await fingerprintFile(location, first, options);
-      if ((!value && kind !== "marker") || (kind === "record" && value !== second)) throw new Error("Incomplete evidence.");
-      result[id] = value;
+      files.push({ id, location, kind, path: first, expected: second });
     } else throw new Error("Unknown evidence.");
   }
+  const values = await mapWithConcurrency(files, DEFAULT_IO_CONCURRENCY, async file => {
+    const value = await fingerprintFile(file.location, file.path, options);
+    if ((!value && file.kind !== "marker") || (file.kind === "record" && value !== file.expected)) throw new Error("Incomplete evidence.");
+    return value;
+  }, { signal: options.signal });
+  files.forEach((file, i) => { result[file.id] = values[i]; });
   return result;
 }

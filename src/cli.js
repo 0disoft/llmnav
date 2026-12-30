@@ -15,6 +15,7 @@ stability=architecture
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
+import { createDecisionCache } from "./decision-cache.js";
 import { buildDecisionIndex, revalidateDecisions } from "./decisions.js";
 import { captureCombination, recordCombination, reviewCombination } from "./combination.js";
 import { recordMergeBase, recordBranchChoice, reviewMerge, resolveMerge } from "./merge.js";
@@ -103,7 +104,7 @@ const COMMAND_OPTIONS = Object.freeze({
   explain: new Set(["--root", "--json"]),
   spec: new Set(["--root", "--json"]),
   tools: new Set(["--json"]),
-  mcp: new Set(["--root", "--auto-generate", "--repositories"]),
+  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache"]),
   bundle: new Set(["--root", "--json"]),
   editor: new Set(["--json"]),
   help: new Set(["--root", "--json"]),
@@ -755,7 +756,11 @@ async function hostRepositories(args) {
 async function runMcp(args) {
   const rootOption = getOption(args, "--root");
   const root = rootOption ? path.resolve(rootOption) : await findProjectRoot(process.cwd());
-  return serveMcpStdio({ root, repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
+  const cache = hasFlag(args, "--decision-cache") ? {
+    decisionCache: createDecisionCache(),
+    cacheScope: { principal: "stdio-client", authority: "dedicated-server", environment: "local" },
+  } : {};
+  return serveMcpStdio({ root, ...cache, repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
 }
 
 async function runBundle(root, json) {
@@ -918,7 +923,7 @@ Usage
   llmnav explain <file>
   llmnav spec
   llmnav tools [--json]
-  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>]
+  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache]
   llmnav bundle [--json]
   llmnav editor vscode
 

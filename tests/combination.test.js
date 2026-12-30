@@ -1,4 +1,4 @@
-import { buildDecisionIndex, revalidateDecisions } from "../src/index.js";
+import { createDecisionCache, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
@@ -65,6 +65,15 @@ test("sorted contract combination requires live inputs in all three repositories
   const scope = await buildDecisionIndex(root, [{ kind: "combination", receipt }], options);
   assert.equal(scope.complete, true);
   assert.equal((await revalidateDecisions(root, scope.receipt, options)).checks.length, 0);
+  const decisionCache = createDecisionCache();
+  const cacheScope = { principal: "tester", authority: "three-repos", environment: "test" };
+  const cached = (bindings = options.repositories) => revalidateDecisions(root, scope.receipt,
+    { decisionCache, cacheScope, repositories: bindings });
+  assert.equal((await cached()).cache.reused, 0);
+  assert.equal((await cached([...options.repositories].reverse())).cache.reused, 1);
+  const remapped = options.repositories.map(item => ({ ...item, identity: "other/" + item.repo }));
+  assert.equal((await cached(remapped)).checks[0].status, "unknown");
+  assert.equal((await cached(remapped)).cache.reused, 0);
   assert.equal(expected.status, "matches");
   assert.equal(expected.provenance, "caller-reported");
   assert.deepEqual(expected.members.map(row => row.ref.repo), ["fees", "shop", "tax"]);
@@ -80,6 +89,10 @@ test("sorted contract combination requires live inputs in all three repositories
   assert.ok(!raw.includes("org/fees") && !raw.includes(root));
   for (const repo of ["fees", "tax"]) assert.ok(!(await readdir(at(repo, ".llmnav"))).includes("local"));
   await writeFile(at("fees", "version.txt"), "two");
+  const invalidated = await cached();
+  assert.equal(invalidated.cache.reused, 0);
+  assert.equal(invalidated.evidence[0].repo, "fees");
+  assert.equal(invalidated.evidence[0].path, "version.txt");
   const changed = await revalidateDecisions(root, scope.receipt, options);
   assert.equal(changed.mode, "compare");
   assert.equal(changed.checks[0].status, "unknown");
@@ -94,6 +107,7 @@ test("sorted contract combination requires live inputs in all three repositories
   assert.deepEqual(await review(), expected);
   await rename(at("fees"), at("offline"));
   assert.deepEqual((await review()).members, []);
+  assert.equal((await cached()).mode, "full");
   assert.equal((await revalidateDecisions(root, scope.receipt, options)).mode, "full");
   assert.equal((await getVerification(root, verification, { context: { combination } })).applicability, "matches");
   await rename(at("offline"), at("fees"));

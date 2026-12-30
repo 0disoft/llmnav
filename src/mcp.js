@@ -135,6 +135,8 @@ async function callTool(id, params, root, session, sessionCache, requestTimeoutM
       return executeAgentOperation(root, params.name, input, {
         ...(activeSession === null ? {} : { session: activeSession }),
         repositories: options.repositories,
+        decisionCache: options.decisionCache,
+        cacheScope: options.cacheScope,
         signal: controller.signal,
       });
     });

@@ -84,7 +84,7 @@ const OPERATION_HANDLERS = new Map([
     return { data: ref };
   }],
   ["revalidate", async (input, root, options) => ({
-    data: await revalidateDecisions(root, input.receipt, { ...options, mode: "compare", readOnly: true }),
+    data: await revalidateDecisions(root, input.receipt, { ...options, mode: options.decisionCache ? "cached" : "compare", readOnly: true }),
   })],
   ["combination", async (input, root, options) => ({ data: await reviewCombination(root, input.receipt, options) })],
   ["merge", async (input, root, options) => ({ data: await reviewMerge(root, input, options) })],

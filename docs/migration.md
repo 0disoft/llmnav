@@ -190,3 +190,7 @@ Qualified graph names remain candidates. Opt in with a trusted host list and a j
 ## 1.7 to 1.8
 
 Replay selected existing receipts with `decision-index`. Start in comparison mode and check for the optional schema 9 tool `llmnav_revalidate`. On rollback, bypass `.llmnav/local/revalidation/` and use the original individual review commands. See [decision revalidation](revalidation.md).
+
+## 1.8 → 1.9
+
+기존 영수증과 색인, 기본 전체 대조 방식은 그대로 유지돼요. [반복 검증 캐시](decision-cache.md)는 선택 사항이에요. 1.8로 돌아갈 때는 호스트에서 `decisionCache`와 `cacheScope` 및 새 API import를 제거하거나 MCP 실행 옵션에서 `--decision-cache`를 빼고 이전 버전으로 재시작하세요. 저장된 기록을 변환할 필요가 없어요.

@@ -12,6 +12,7 @@ stability=contract
 */
 
 import { throwIfAborted } from "./abort.js";
+import { cachedReplay, cacheRequest } from "./decision-cache.js";
 import { reviewCombination } from "./combination.js";
 import { affectedKeys, decisionId, decisionKey, readDecision, stamps, traceDecisions } from "./decision-evidence.js";
 import { evidencePath, readReceiptText, saveLocalRecord } from "./evidence-files.js";
@@ -137,14 +138,17 @@ export async function buildDecisionIndex(root, items, options = {}) {
 }
 
 export async function revalidateDecisions(root, receipt, options = {}) {
-  const mode = options.mode ?? "compare";
-  if (!["compare", "incremental", "full"].includes(mode)) throw new TypeError("Use compare, incremental or full.");
+  const mode = options.mode ?? (options.decisionCache ? "cached" : "compare");
+  if (!["compare", "incremental", "full", "cached"].includes(mode)) throw new TypeError("Invalid revalidation mode.");
+  if (mode === "cached") options = { ...options, repositories: options.repositories?.map(binding => ({ ...binding })) };
+  const request = mode === "cached" ? cacheRequest(options) : null;
   const record = await load(root, "scopes", receipt, options);
   const decisions = scope(record.decisions);
   const base = { schemaVersion: 1, advisory: true, receipt, total: decisions.length };
   const full = async (reason, checked, missed = []) => ({ ...base, mode: "full", reason, missed,
     checks: checked ?? await run(root, decisions, options), skipped: [], changed: [], shadowCount: 0 });
   if (mode === "full") return full("requested");
+  if (request && !request.state.enabled) return full("cache-disabled");
   if (!record.index) return full("incomplete");
   try {
     const index = await load(root, "indexes", record.index, options);
@@ -154,6 +158,10 @@ export async function revalidateDecisions(root, receipt, options = {}) {
     const before = await stamps(root, index.inputs, options);
     const changed = Object.keys(before).filter(id => before[id] !== index.baseline[id]).sort(compareText);
     const affected = affectedKeys(index.reverse, changed);
+    if (request) {
+      const discarded = async () => await readReceiptText(root, disabled(record.index), options) !== null;
+      return await cachedReplay(request, root, base, decisions, index, before, changed, options, run, full, discarded);
+    }
     const selected = decisions.filter(item => affected.has(decisionKey(item)));
     const skipped = decisions.filter(item => !affected.has(decisionKey(item)));
     const checks = await run(root, selected, options);
@@ -162,6 +170,7 @@ export async function revalidateDecisions(root, receipt, options = {}) {
     const predicted = { ...index.hashes, ...hashes(checks) };
     const missed = shadow.filter(item => item.digest !== predicted[decisionKey(item)]).map(decisionKey);
     if (missed.length) {
+      options.decisionCache?.disable();
       if (!options.readOnly) {
         const { absolute } = await evidencePath(root, disabled(record.index));
         await atomicWrite(root, absolute, JSON.stringify({ index: record.index, missed }) + "\n");

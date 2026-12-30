@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildDecisionIndex, revalidateDecisions, generateProject, resolveProjectRef, approveException, reviewException, revokeException,
+import { createDecisionCache, buildDecisionIndex, revalidateDecisions, generateProject, resolveProjectRef, approveException, reviewException, revokeException,
   resumeHandoff, executeAgentOperation } from "../src/index.js";
 
 const expiresAt = "2100-01-01T00:00:00Z";
@@ -84,6 +84,14 @@ test("CLI and agent reviews enforce expiry and persistent revocation, imports re
   }
   const indexed = await buildDecisionIndex(root, [{ kind: "exception", receipt }]);
   assert.equal(indexed.complete, true);
+  const cache = { decisionCache: createDecisionCache(), cacheScope: { principal: "owner", authority: "shop", environment: "test" } };
+  const cached = now => revalidateDecisions(root, indexed.receipt, { ...cache, now });
+  assert.equal((await cached()).checks[0].status, "applicable");
+  assert.equal((await cached()).cache.reused, 1);
+  const late = await cached(() => Date.parse(expiresAt));
+  assert.equal(late.checks[0].status, "expired");
+  assert.equal(late.cache.reused, 0);
+  assert.equal(late.evidence[0].kind, "validity");
   const due = await revalidateDecisions(root, indexed.receipt, { now: () => Date.parse(expiresAt) });
   assert.equal(due.mode, "compare");
   assert.equal(due.checks[0].status, "expired");
@@ -92,6 +100,10 @@ test("CLI and agent reviews enforce expiry and persistent revocation, imports re
   assert.equal(expired.applicable, false);
   assert.equal(cli("exception-revoke", receipt).status, "revoked");
   await revokeException(root, receipt);
+  const afterRevocation = await cached();
+  assert.equal(afterRevocation.cache.reused, 0);
+  assert.equal(afterRevocation.checks[0].status, "revoked");
+  assert.equal(afterRevocation.evidence[0].kind, "marker");
   const revoked = await revalidateDecisions(root, indexed.receipt);
   assert.equal(revoked.checks[0].status, "revoked");
   await generateProject(root, { full: true });
