@@ -20,11 +20,9 @@ import { reviewFailure, validateProposal } from "./failure.js";
 import { reviewReuse, validateReuseInput } from "./reuse.js";
 import { reviewSelection, validatePrevious } from "./selection.js";
 import { discoverProject } from "./discovery.js";
-import { loadProjectGraphInputs } from "./graph-input.js";
-import { scanProject } from "./project.js";
+import { checkProject } from "./check.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, queryWithSource, resolveProjectRef, verifySessionRef, SemanticIdLookupError, showProjectCard } from "./search.js";
-import { countDiagnostics, validateProject } from "./validator.js";
 import { getAgentToolDefinitions } from "./agent-tools.js";
 import { auditProject, explainProjectFile, selectAuditCandidates } from "./audit.js";
 import { AUDIT_LIMITS, SEARCH_LIMITS } from "./policy.js";
@@ -274,15 +272,12 @@ async function handleExplain(input, root, options) {
 
 async function handleCheck(input, root, options) {
   const registry = options.session ? options.session.registrySnapshot() : undefined;
-  const project = await scanProject(root, {
+  const { ok, ...data } = await checkProject(root, {
     ...options,
     paths: input.paths ?? [],
     ...(registry === undefined ? {} : { registry }),
   });
-  const graphInputs = await loadProjectGraphInputs(project, options);
-  const diagnostics = [...validateProject(project), ...graphInputs.diagnostics].sort(compareDiagnostics);
-  const counts = countDiagnostics(diagnostics);
-  return { data: { counts, diagnostics, cardCount: project.records.length }, ok: counts.error === 0 };
+  return { data, ok };
 }
 
 function errorCodeFor(error) {
@@ -347,9 +342,4 @@ function toAuditCandidate(candidate) {
     reasons: candidate.reasons,
     suggestedCoverageRule: candidate.suggestedCoverageRule,
   };
-}
-
-function compareDiagnostics(left, right) {
-  return left.file.localeCompare(right.file, "en") || left.line - right.line || left.column - right.column ||
-    left.code.localeCompare(right.code, "en") || left.message.localeCompare(right.message, "en");
 }

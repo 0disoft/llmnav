@@ -325,3 +325,9 @@ role Compare actual agent repairs across CLI, tool schemas and policy boundaries
 owns multi-file policy repair controls, frozen engine comparison, sanitized repair artifacts
 excludes blind holdout claims, automatic production patch adoption, self-reported grading
 invariant Pristine controls pass and each injected policy regression fails behaviorally before model runs begin.
+
+@llmnav.project.check
+role Check semantic cards and compiler graph inputs against the same project scan.
+owns check diagnostics, check ordering, check counts
+excludes output formatting, session registry selection, cache generation
+rel workflow>llmnav.project.scan, workflow>llmnav.rules.validate, workflow>llmnav.graph.import

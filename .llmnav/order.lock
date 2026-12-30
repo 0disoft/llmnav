@@ -92,3 +92,4 @@ llmnav.decisions.revalidate
 llmnav.eval.decisions
 llmnav.decisions.cache
 llmnav.eval.cache
+llmnav.project.check

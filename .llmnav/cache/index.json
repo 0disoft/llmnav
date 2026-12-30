@@ -394,15 +394,16 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "c8a762136ee3e5ff703f1a3d186f04ded3f62cd1ec46ad7e847668153faf74ec",
+        "body": "d03ada1c2d2057680bad4d66688672a1ff2f32d8219d79e321017b3803ad159b",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "fcd22f50a55b67ceac804decd76ea01704714f494c3b2e5d9b51ae2549db40fa"
+        "structure": "6915960b189ba7453c971a1f80f2369f5a38767c1a52d58b7b0edaf5665af3f7"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
         "./agent-protocol.js",
         "./analysis.js",
         "./audit.js",
+        "./check.js",
         "./combination.js",
         "./decision-cache.js",
         "./decisions.js",
@@ -417,7 +418,6 @@
         "./formatter.js",
         "./generator.js",
         "./git-history.js",
-        "./graph-input.js",
         "./graph.js",
         "./handoff.js",
         "./initializer.js",
@@ -426,7 +426,6 @@
         "./migration.js",
         "./navigation-ref.js",
         "./policy.js",
-        "./project.js",
         "./prompt-bundle.js",
         "./reuse.js",
         "./sarif.js",
@@ -434,7 +433,6 @@
         "./selection.js",
         "./spec.js",
         "./util.js",
-        "./validator.js",
         "./verification.js",
         "node:path"
       ],
@@ -1349,15 +1347,16 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "08454197099ee670c5ca008af79718124837fd961dbfa49dbff294c6daf6b70c",
+        "body": "b71d37d816bd09d5a45934d04574b09be41f8872d942352949c712643dfe6815",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "2aca3b0ae95df41cd9e140f2c7ad59cc41cb3f3bc494911d8c2c636bc59876b2"
+        "structure": "7ea55cb3aba4b2365f3e97cc3194c776ab80ee41a5a2f62cb35b538b46e2ad0b"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
         "./abort.js",
         "./agent-tools.js",
         "./audit.js",
+        "./check.js",
         "./code-metadata.js",
         "./combination.js",
         "./decision-evidence.js",
@@ -1367,17 +1366,14 @@
         "./exception.js",
         "./failure.js",
         "./git-history.js",
-        "./graph-input.js",
         "./handoff.js",
         "./merge.js",
         "./navigation-ref.js",
         "./policy.js",
-        "./project.js",
         "./query-source.js",
         "./reuse.js",
         "./search.js",
         "./selection.js",
-        "./validator.js",
         "./verification.js"
       ],
       "location": {
@@ -4938,6 +4934,56 @@
         "repeated validation p95"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "output formatting",
+        "session registry selection",
+        "cache generation"
+      ],
+      "hashes": {
+        "body": "0bbde5b1a9737c99784785aa96f3fcf9bd6b98cc6c073fb7134be68f36d25cc1",
+        "semantic": "f5dbab542b601c11e8dccd281765dc98e70a112221cfe9112972db8ee1dbf36d",
+        "structure": "70e26e27e436f536504b63a90b13ac4dbf8cc1f430fd0c3730b919d5ad759d90"
+      },
+      "id": "llmnav.project.check",
+      "imports": [
+        "./graph-input.js",
+        "./project.js",
+        "./validator.js"
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/check.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "check diagnostics",
+        "check ordering",
+        "check counts"
+      ],
+      "rel": [
+        "workflow>llmnav.project.scan",
+        "workflow>llmnav.rules.validate",
+        "workflow>llmnav.graph.import"
+      ],
+      "role": "Check semantic cards and compiler graph inputs against the same project scan.",
+      "scope": "module",
+      "search": [
+        "project check",
+        "graph diagnostics",
+        "card validation"
+      ],
+      "stability": "architecture"
     }
   ],
   "contractFingerprints": {
@@ -4953,6 +4999,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "4e395e3b354f050bce48f0837a7bcc9284ceee00b0cf0d1ca612e1d028360628",
+  "sourceHash": "0f22c3d6e849d03a76de30720091fa63892148353088a6d9f56f493f9189fd36",
   "specVersion": "1"
 }

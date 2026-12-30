@@ -26,8 +26,7 @@ import { analyzeProject, writeAnalysis } from "./analysis.js";
 import { discoverProject } from "./discovery.js";
 import { findProjectRoot } from "./files.js";
 import { initializeProject } from "./initializer.js";
-import { scanProject } from "./project.js";
-import { countDiagnostics, validateProject } from "./validator.js";
+import { checkProject } from "./check.js";
 import { formatProject } from "./formatter.js";
 import { generateProject, renderCompactCard } from "./generator.js";
 import { recordFailure, reviewFailure } from "./failure.js";
@@ -48,7 +47,6 @@ import {
 } from "./spec.js";
 import { assertNoSymlinkTraversal, atomicWrite, parseInteger, relativePosix } from "./util.js";
 import { diagnosticsToSarif } from "./sarif.js";
-import { loadProjectGraphInputs } from "./graph-input.js";
 import { renderGraphNode } from "./graph.js";
 import { getAgentToolDefinitions } from "./agent-protocol.js";
 import { serveMcpStdio } from "./mcp.js";
@@ -340,12 +338,7 @@ async function runInit(root, args, json) {
 async function runCheck(root, args, json) {
   const format = json ? "json" : getOption(args, "--format") ?? "text";
   if (!["text", "json", "github", "sarif", "editor"].includes(format)) throw usageError(`Unknown diagnostic format ${JSON.stringify(format)}.`);
-  const paths = getPositionals(args);
-  const project = await scanProject(root, { paths });
-  const graphInputs = await loadProjectGraphInputs(project);
-  const diagnostics = [...validateProject(project), ...graphInputs.diagnostics].sort(compareCliDiagnostics);
-  const counts = countDiagnostics(diagnostics);
-  const ok = counts.error === 0;
+  const { ok, counts, diagnostics, cardCount } = await checkProject(root, { paths: getPositionals(args) });
   if (format === "json") {
     console.log(JSON.stringify({ ok, counts, diagnostics }, null, 2));
   } else if (format === "sarif") {
@@ -355,7 +348,7 @@ async function runCheck(root, args, json) {
   } else {
     printDiagnostics(diagnostics, format);
     if (format === "text") {
-      console.log(`${counts.error} error(s), ${counts.warning} warning(s), ${project.records.length} card(s)`);
+      console.log(`${counts.error} error(s), ${counts.warning} warning(s), ${cardCount} card(s)`);
     }
   }
   return ok ? 0 : 1;
@@ -809,13 +802,6 @@ function printDiagnostics(diagnostics, format) {
     }
   }
 }
-
-function compareCliDiagnostics(left, right) {
-  return left.file.localeCompare(right.file, "en") || left.line - right.line || left.column - right.column ||
-    left.code.localeCompare(right.code, "en") || left.message.localeCompare(right.message, "en");
-}
-
-
 
 function parseCliIntegerOption(args, name, fallback) {
   const value = getOption(args, name);

@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -75,4 +77,25 @@ test("consistent snapshots retain byte hashes, legacy decoded hashes and schema-
     assert.match(result.results[0].sourceExcerpt.text, /function Phantom/u);
     assert.equal((await generateProject(root)).ok, true, kind);
   }
+});
+
+test("CLI and agent checks agree on scoped card and graph diagnostics", async t => {
+  const card = "/* llmnav/1 module\nid=api.total\nrole=Compute order totals.\nstability=contract\n*/\n";
+  const { root, graphFile } = await fixture(t, card, "src/main.ts");
+  await writeFile(path.join(root, "src", "extra.ts"), card);
+  await writeFile(path.join(root, "outside.ts"), card);
+  await writeFile(graphFile, "{}");
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  const result = spawnSync(process.execPath, [cli, "check", "src", "--root", root, "--json"], { encoding: "utf8" });
+  assert.equal(result.status, 1, result.stderr);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.ok, false);
+  assert.equal(report.counts.error, 2);
+  assert.deepEqual(report.diagnostics.filter(item => item.severity === "error").map(item => [item.file, item.code]), [
+    [".llmnav/imports/code.json", "LNV014"],
+    ["src/main.ts", "LNV002"],
+  ]);
+  const checked = await executeAgentOperation(root, "llmnav_check", { paths: ["src"] });
+  assert.equal(checked.ok, report.ok);
+  assert.deepEqual(checked.data, { counts: report.counts, diagnostics: report.diagnostics, cardCount: 2 });
 });

@@ -4188,7 +4188,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "08454197099ee670c5ca008af79718124837fd961dbfa49dbff294c6daf6b70c",
+      "contentHash": "b71d37d816bd09d5a45934d04574b09be41f8872d942352949c712643dfe6815",
       "declarations": [
         null
       ],
@@ -4196,6 +4196,7 @@
         "./abort.js",
         "./agent-tools.js",
         "./audit.js",
+        "./check.js",
         "./code-metadata.js",
         "./combination.js",
         "./decision-evidence.js",
@@ -4205,22 +4206,19 @@
         "./exception.js",
         "./failure.js",
         "./git-history.js",
-        "./graph-input.js",
         "./handoff.js",
         "./merge.js",
         "./navigation-ref.js",
         "./policy.js",
-        "./project.js",
         "./query-source.js",
         "./reuse.js",
         "./search.js",
         "./selection.js",
-        "./validator.js",
         "./verification.js"
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 15974
+      "sourceBytes": 15297
     },
     {
       "blocks": [
@@ -4899,6 +4897,123 @@
           "card": {
             "effect": [],
             "excludes": [
+              "output formatting",
+              "session registry selection",
+              "cache generation"
+            ],
+            "id": "llmnav.project.check",
+            "invariant": [],
+            "owns": [
+              "check diagnostics",
+              "check ordering",
+              "check counts"
+            ],
+            "rel": [
+              "workflow>llmnav.project.scan",
+              "workflow>llmnav.rules.validate",
+              "workflow>llmnav.graph.import"
+            ],
+            "risk": [],
+            "role": "Check semantic cards and compiler graph inputs against the same project scan.",
+            "scope": "module",
+            "search": [
+              "project check",
+              "graph diagnostics",
+              "card validation"
+            ],
+            "stability": "architecture",
+            "unknown": []
+          },
+          "end": 429,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.project.check"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Check semantic cards and compiler graph inputs against the same project scan."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "check diagnostics|check ordering|check counts"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "output formatting|session registry selection|cache generation"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "project check|graph diagnostics|card validation"
+            },
+            {
+              "key": "rel",
+              "line": 7,
+              "order": 5,
+              "value": "workflow>llmnav.project.scan"
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.rules.validate"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.graph.import"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "architecture"
+            }
+          ],
+          "filePath": "src/check.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.project.check\nrole=Check semantic cards and compiler graph inputs against the same project scan.\nowns=check diagnostics|check ordering|check counts\nexcludes=output formatting|session registry selection|cache generation\nsearch=project check|graph diagnostics|card validation\nrel=workflow>llmnav.project.scan\nrel=workflow>llmnav.rules.validate\nrel=workflow>llmnav.graph.import\nstability=architecture\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "0bbde5b1a9737c99784785aa96f3fcf9bd6b98cc6c073fb7134be68f36d25cc1",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./graph-input.js",
+        "./project.js",
+        "./validator.js"
+      ],
+      "path": "src/check.js",
+      "semanticBytes": 429,
+      "sourceBytes": 1285
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "semantic rule definitions",
               "index persistence format"
             ],
@@ -5010,7 +5125,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "c8a762136ee3e5ff703f1a3d186f04ded3f62cd1ec46ad7e847668153faf74ec",
+      "contentHash": "d03ada1c2d2057680bad4d66688672a1ff2f32d8219d79e321017b3803ad159b",
       "declarations": [
         null
       ],
@@ -5018,6 +5133,7 @@
         "./agent-protocol.js",
         "./analysis.js",
         "./audit.js",
+        "./check.js",
         "./combination.js",
         "./decision-cache.js",
         "./decisions.js",
@@ -5032,7 +5148,6 @@
         "./formatter.js",
         "./generator.js",
         "./git-history.js",
-        "./graph-input.js",
         "./graph.js",
         "./handoff.js",
         "./initializer.js",
@@ -5041,7 +5156,6 @@
         "./migration.js",
         "./navigation-ref.js",
         "./policy.js",
-        "./project.js",
         "./prompt-bundle.js",
         "./reuse.js",
         "./sarif.js",
@@ -5049,13 +5163,12 @@
         "./selection.js",
         "./spec.js",
         "./util.js",
-        "./validator.js",
         "./verification.js",
         "node:path"
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 45358
+      "sourceBytes": 44723
     },
     {
       "blocks": [
@@ -11685,7 +11798,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b47c564c6e8172c1e55d6085baaf088d88ecf4c427f80de8d235081cc5e6ad00",
+      "contentHash": "53838bb06a17640188f92647b501812523dd980758256acff53c4bb1f898b0e0",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -11693,14 +11806,16 @@
         "../src/generator.js",
         "../src/util.js",
         "node:assert/strict",
+        "node:child_process",
         "node:fs/promises",
         "node:os",
         "node:path",
-        "node:test"
+        "node:test",
+        "node:url"
       ],
       "path": "tests/graph-snapshot.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5066
+      "sourceBytes": 6369
     },
     {
       "blocks": [],

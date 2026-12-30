@@ -21,3 +21,9 @@ owns migration planning, format compatibility reporting, full transactional rege
 excludes source-card rewriting, semantic ID reassignment
 invariant Check mode never commits generated artifacts. Write mode stops before mutation when canonical source validation fails.
 rel workflow>llmnav.index.generate, workflow>llmnav.index.transaction
+
+@llmnav.project.check
+role Check semantic cards and compiler graph inputs against the same project scan.
+owns check diagnostics, check ordering, check counts
+excludes output formatting, session registry selection, cache generation
+rel workflow>llmnav.project.scan, workflow>llmnav.rules.validate, workflow>llmnav.graph.import
