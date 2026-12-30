@@ -10748,7 +10748,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "cc525bb13ab78bc4a34224bf3c7d3aa41944c6f69c64c8532839ae2c5617cd9a",
+      "contentHash": "d2cf8c84a998bc4e8ba82be48ec3790095d49e17d4fcf969ce538a500b4de2e6",
       "declarations": [
         null
       ],
@@ -10762,7 +10762,7 @@
       ],
       "path": "src/transaction.js",
       "semanticBytes": 393,
-      "sourceBytes": 38833
+      "sourceBytes": 39507
     },
     {
       "blocks": [],
@@ -12489,7 +12489,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "9898b0629f70980e3067f7f46ff882e4c676c11392c3f124138f1d8cdc21668d",
+      "contentHash": "b08007a75b468c36d05e7c988af22488e0e355883f217b2373b738510edd506b",
       "declarations": [],
       "imports": [
         "../src/generator.js",
@@ -12508,7 +12508,7 @@
       ],
       "path": "tests/transaction.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 36487
+      "sourceBytes": 38249
     },
     {
       "blocks": [],

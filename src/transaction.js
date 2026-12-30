@@ -465,7 +465,7 @@ export async function recoverGenerationTransaction(root, options = {}) {
   await assertNoSymlinkTraversal(root, backupPath, journal.backupDirectory);
   const paths = { cachePath, stagePath, backupPath };
   const { action, keepGenerated } = journal.phase === "committed"
-    ? { action: await recoverCommittedCache(paths, options.renameOptions), keepGenerated: true }
+    ? await recoverCommittedCache(paths, options.renameOptions, root, journalPath, journal)
     : await recoverUncommittedCache(paths, journal, options.renameOptions);
   // Cache and control artifacts must follow the same recovery decision.
   // A first generation can complete before its journal reaches "committed".
@@ -481,17 +481,26 @@ export async function recoverGenerationTransaction(root, options = {}) {
   return { recovered: true, action };
 }
 
-async function recoverCommittedCache({ cachePath, stagePath, backupPath }, renameOptions) {
-  if (await pathExists(cachePath)) return "finalized-committed-cache";
+async function recoverCommittedCache({ cachePath, stagePath, backupPath }, renameOptions, root, journalPath, journal) {
+  if (await pathExists(cachePath)) return { action: "finalized-committed-cache", keepGenerated: true };
   if (await pathExists(stagePath)) {
     await renameWithRetry(stagePath, cachePath, renameOptions);
-    return "installed-committed-stage";
+    return { action: "installed-committed-stage", keepGenerated: true };
   }
   if (await pathExists(backupPath)) {
+    if (journal.controlArtifacts?.length) {
+      for (const record of journal.controlArtifacts) {
+        if (record.hadExisting && !await pathExists(path.join(root, record.backupPath))) {
+          throw new Error("Missing control backup for " + record.path + " during cache recovery.");
+        }
+      }
+      // Persist rollback intent before moving the backup. A retry must not finalize the old cache as new.
+      await atomicWrite(root, journalPath, stableStringify({ ...journal, phase: "old-moved" }));
+    }
     await renameWithRetry(backupPath, cachePath, renameOptions);
-    return "restored-backup-after-missing-commit";
+    return { action: "restored-backup-after-missing-commit", keepGenerated: false };
   }
-  return "cleanup";
+  return { action: "cleanup", keepGenerated: true };
 }
 
 async function recoverUncommittedCache({ cachePath, stagePath, backupPath }, journal, renameOptions) {

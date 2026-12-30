@@ -470,6 +470,34 @@ test("recovery rejects journal paths outside the owning transaction directory", 
   assert.equal(await readFile(sentinelPath, "utf8"), "must-stay\n");
 });
 
+test("missing committed cache restores matching control files even after a partial recovery", async t => {
+  for (const interrupt of [false, true]) {
+    const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-recover-controls-"));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    await createProject(root);
+    const control = name => path.join(root, ".llmnav", name);
+    const journalPath = control("generation-transaction.json");
+    const read = () => Promise.all(["cache/index.json", "ids.jsonl", "order.lock"].map(name => readFile(control(name), "utf8")));
+    const before = await read();
+    await writeFile(path.join(root, "src/new.ts"), "/* llmnav/1 module\nid=billing.extra\nrole=Compute extra fees.\nstability=contract\n*/\nexport const fee = 2;\n");
+    await assert.rejects(generateProject(root, { failpoint: "abort:after-new-installed" }), TransactionAbortError);
+    (await read()).forEach((value, i) => assert.notEqual(value, before[i]));
+    const journal = JSON.parse(await readFile(journalPath, "utf8"));
+    await writeFile(journalPath, JSON.stringify({ ...journal, phase: "committed" }));
+    await rm(control("cache"), { recursive: true });
+    const recover = renameOptions => recoverGenerationTransaction(root, { cacheDirectory: ".llmnav/cache", renameOptions });
+    if (interrupt) {
+      await assert.rejects(recover({ renameImpl: async (from, to) => {
+        if (to === control("order.lock")) throw new Error("interrupted control restore");
+        return fs.rename(from, to);
+      } }), /interrupted control restore/u);
+    }
+    assert.equal((await recover()).recovered, true);
+    assert.deepEqual(await read(), before);
+    assert.deepEqual(await recover(), { recovered: false, action: "none" });
+  }
+});
+
 test("committed recovery prefers cache, then stage, then backup before cleaning the journal", async (context) => {
   for (const [present, action, selected] of [
     [["cache", "stage", "backup"], "finalized-committed-cache", "cache"],
