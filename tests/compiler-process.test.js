@@ -121,7 +121,9 @@ test("timeout and cancellation release pipes inherited by a longer-lived helper"
         stdio: ["ignore", "inherit", "inherit"]
       }).unref();
       require("node:fs").writeFileSync(process.argv[1], "spawned");
-      if (process.argv[2] === "cancel") setTimeout(() => {}, 10000);
+      // On Windows the wrapper can close its pipes on exit despite the live helper.
+      // Keep it alive until the deadline there. POSIX also exercises timeout after exit.
+      if (process.platform === "win32" || process.argv[2] === "cancel") setTimeout(() => {}, 10000);
     `;
     const controller = new AbortController();
     const reason = new Error("cancel while wrapper is running");

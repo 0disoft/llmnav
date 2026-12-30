@@ -11476,7 +11476,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "46659dd4a8edb640de40aca724a74a18cb799bd6e31a037c84e9639e5c64ddf3",
+      "contentHash": "afeed13e8ce85f72366c5d413b4ce2ceb20565858e659a07073ac69bd9ad8c60",
       "declarations": [],
       "imports": [
         "../src/adapters/process.js",
@@ -11490,7 +11490,7 @@
       ],
       "path": "tests/compiler-process.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 8114
+      "sourceBytes": 8321
     },
     {
       "blocks": [],

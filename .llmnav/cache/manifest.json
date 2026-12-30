@@ -4,7 +4,7 @@
   "files": {
     ".llmnav/cache/agent-context.md": "ea8348c4077bd76e256e66d6764b46e15b077304efd252d25c9b028944622b0e",
     ".llmnav/cache/cards.jsonl": "455eff3b32b105839ba7ece7def492fa2eb5e18daf776e8edde457efa234b016",
-    ".llmnav/cache/file-state.json": "ac02d955f305818c4425204e950c4ace32dfde553642dd60a7d8ba0134b02d65",
+    ".llmnav/cache/file-state.json": "14ab80fe95ef39af5e6351789c1082debbff9cc195ca2bd71bd886757eedf73a",
     ".llmnav/cache/graph-state.json": "b69277e98edfad22aaced5a019fde8b46b97325783980b17863900810c5e8f53",
     ".llmnav/cache/graph.json": "080d0fc729d32a86431feca851dd7d5cd7b003f8c0bdb99d986197121d98ef2b",
     ".llmnav/cache/index.json": "a17e93d1b74e5742496be864148f4c13f7bb2003a2a58a512ec835ed9d14fab4",
@@ -572,7 +572,7 @@
       ],
       [
         "tests/compiler-process.test.js",
-        "46659dd4a8edb640de40aca724a74a18cb799bd6e31a037c84e9639e5c64ddf3"
+        "afeed13e8ce85f72366c5d413b4ce2ceb20565858e659a07073ac69bd9ad8c60"
       ],
       [
         "tests/concurrency.test.js",
