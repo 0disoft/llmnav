@@ -165,18 +165,7 @@ export function isCompatibleRepositoryGraph(graph, repositoryId = undefined) {
       Array.isArray(graph.nodes) &&
       hasUsableGraphNodes(graph.nodes) &&
       Array.isArray(graph.edges) &&
-      graph.edges.every((edge) =>
-        edge &&
-        typeof edge.id === "string" &&
-        typeof edge.from === "string" &&
-        typeof edge.to === "string" &&
-        typeof edge.kind === "string" &&
-        typeof edge.confidence === "number" &&
-        edge.confidence >= 0 &&
-        edge.confidence <= 1 &&
-        edge.provenance &&
-        typeof edge.provenance.type === "string"
-      ) &&
+      graph.edges.every((edge) => edge && typeof edge.id === "string" && hasGraphEdgeFields(edge)) &&
       (repositoryId === undefined || graph.repositoryId === repositoryId),
   );
 }
@@ -368,6 +357,10 @@ function serializePartition(key, inputHash, nodes, edges) {
 }
 
 function isReusableEdge(edge) {
+  return hasGraphEdgeFields(edge) && typeof edge.provenance.source === "string";
+}
+
+function hasGraphEdgeFields(edge) {
   return Boolean(
     edge &&
       typeof edge.from === "string" &&
@@ -377,8 +370,7 @@ function isReusableEdge(edge) {
       edge.confidence >= 0 &&
       edge.confidence <= 1 &&
       edge.provenance &&
-      typeof edge.provenance.type === "string" &&
-      typeof edge.provenance.source === "string",
+      typeof edge.provenance.type === "string",
   );
 }
 

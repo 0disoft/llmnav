@@ -1304,7 +1304,7 @@
         "workspace file discovery"
       ],
       "hashes": {
-        "body": "19babdefa4bcd47aeff5c138d961318439edb932f50645b4b55381fea8f0a0c6",
+        "body": "19b6d7b29e8aa1cf52cb08337bcc39de05037404dc6b6c35191d2d91d1edc870",
         "semantic": "bb6801e1103867969a01e5e720cb08620729878eb217d100aa9241187c7b64f3",
         "structure": "e0239b242c94a7dcd9b023d0115600dae25a5b35028dec461a1dcb5ce6f1f23a"
       },
@@ -5354,6 +5354,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "84018aba01555e3d6f2463baada03f97fe050ef36d9ad86016661afa2f1d63ad",
+  "sourceHash": "008bcef16408ba485cd7703034757313e73aa2abb0f80b8f0013c22f4364f6a4",
   "specVersion": "1"
 }

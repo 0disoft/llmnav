@@ -8222,7 +8222,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "19babdefa4bcd47aeff5c138d961318439edb932f50645b4b55381fea8f0a0c6",
+      "contentHash": "19b6d7b29e8aa1cf52cb08337bcc39de05037404dc6b6c35191d2d91d1edc870",
       "declarations": [
         null
       ],
@@ -8233,7 +8233,7 @@
       ],
       "path": "src/graph.js",
       "semanticBytes": 548,
-      "sourceBytes": 18383
+      "sourceBytes": 18145
     },
     {
       "blocks": [
@@ -12602,16 +12602,17 @@
     },
     {
       "blocks": [],
-      "contentHash": "9081c382a7b56ae84d88eff584196abbdde176677f692ab28f22704cd31e219e",
+      "contentHash": "32f0580748768bd2d4ee9503b58b2d6589db5459ca5928090d921a0d31c5df31",
       "declarations": [],
       "imports": [
         "../src/graph.js",
+        "../src/util.js",
         "node:assert/strict",
         "node:test"
       ],
       "path": "tests/graph-incremental.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7093
+      "sourceBytes": 8012
     },
     {
       "blocks": [],

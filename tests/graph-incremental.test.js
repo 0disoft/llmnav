@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildRepositoryGraphIncremental, compatibleGraphState } from "../src/graph.js";
+import { buildRepositoryGraphIncremental, compatibleGraphState, isCompatibleRepositoryGraph } from "../src/graph.js";
+import { sha256, stableJson } from "../src/util.js";
 
 test("reuses content-addressed graph partitions and matches a full rebuild", () => {
   const project = fixtureProject();
@@ -44,6 +45,27 @@ test("reuses content-addressed graph partitions and matches a full rebuild", () 
   const forced = buildRepositoryGraphIncremental({ graphInputs: [] }, semanticIndex, null);
   assert.deepEqual(removedInput.graph, forced.graph);
   assert.deepEqual(removedInput.state, forced.state);
+});
+
+test("graph edges require IDs while reusable partitions require source provenance", () => {
+  const { graph, state } = buildRepositoryGraphIncremental(fixtureProject(), fixtureIndex());
+  const partition = state.partitions.find(part => part.edges.length > 0);
+  const edge = partition.edges[0];
+  const check = (graphValid, stateValid) => {
+    partition.outputHash = sha256(stableJson({ nodes: partition.nodes, edges: partition.edges }));
+    assert.equal(isCompatibleRepositoryGraph({ ...graph, edges: [edge] }), graphValid);
+    assert.equal(compatibleGraphState(state), stateValid);
+  };
+  check(true, true);
+  const id = edge.id;
+  delete edge.id;
+  check(false, true);
+  edge.id = id;
+  delete edge.provenance.source;
+  check(true, false);
+  edge.provenance.source = "fixture";
+  edge.confidence = 1.1;
+  check(false, false);
 });
 
 test("rejects malformed graph state instead of reusing it", () => {
