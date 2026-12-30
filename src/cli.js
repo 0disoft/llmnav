@@ -15,6 +15,7 @@ stability=architecture
 import path from "node:path";
 import { getFileHistory } from "./git-history.js";
 import { captureVerificationSnapshot, recordVerification, getVerification, readVerificationManifest } from "./verification.js";
+import { approveException, reviewException, revokeException } from "./exception.js";
 import { recordHandoff, resumeHandoff, importHandoff, handoffId } from "./handoff.js";
 import { evidencePath, readReceiptText } from "./evidence-files.js";
 import { analyzeProject, writeAnalysis } from "./analysis.js";
@@ -60,6 +61,10 @@ const COMMAND_OPTIONS = Object.freeze({
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
+  "exception-approve": new Set(["--file", "--root", "--json"]),
+  "exception-review": new Set(["--file", "--root", "--json"]),
+  "exception-revoke": new Set(["--root", "--json"]),
+  "exception-import": new Set(["--file", "--root", "--json"]),
   handoff: new Set(["--file", "--markdown", "--root", "--json"]),
   resume: new Set(["--root", "--json"]),
   snapshot: new Set(["--selection", "--view", "--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
@@ -128,6 +133,23 @@ export async function runCli(argv) {
     case "reuse-plan":
     case "reuse-review":
       return runReuse(command, root, args);
+    case "exception-approve":
+    case "exception-review":
+    case "exception-import": {
+      const file = getOption(args, "--file");
+      if (!file || getPositionals(args).length) throw usageError(command + " requires --file.");
+      const operation = command === "exception-approve" ? approveException : reviewException;
+      const result = command === "exception-import" ? await importHandoff(root, file) :
+        await operation(root, JSON.parse(await readReceiptText(root, file, {}, "Exception")));
+      console.log(JSON.stringify(result, null, 2));
+      return 0;
+    }
+    case "exception-revoke": {
+      const ids = getPositionals(args);
+      if (ids.length !== 1) throw usageError("exception-revoke requires one exception receipt.");
+      console.log(JSON.stringify(await revokeException(root, ids[0]), null, 2));
+      return 0;
+    }
     case "handoff": {
       const file = getOption(args, "--file");
       if (!file || getPositionals(args).length) throw usageError("handoff requires --file <steps.json> or --file <list.md> --markdown.");
@@ -793,6 +815,10 @@ Usage
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
+  llmnav exception-approve --file <approval.json>
+  llmnav exception-review --file <review.json>
+  llmnav exception-revoke <receipt>
+  llmnav exception-import --file <list.md>
   llmnav handoff --file <steps.json|list.md> [--markdown] [--json]
   llmnav resume <receipt> [--json]
   llmnav snapshot <file>... [--reuse-plan <id> | --selection <id> --view <view>] [--complete-inputs] [--output <snapshot.json>] [--json]

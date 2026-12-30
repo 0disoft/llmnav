@@ -437,6 +437,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "72809f7f14c3bdfa2a0740f77905048c9c1ab34ac4f9c71d086bc6a051a81106",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.exception.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "4ecab4bcfb53eec755d134216727725020cad8faa3ce322df500d1e4d7e33162",
       "kind": "imports",
       "provenance": {
@@ -993,6 +1007,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.evidence.verification"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.cli.dispatch",
+      "id": "c4cb0c80daf3b8a34e8c8823ad48fade4aed009358f4171379ce043d482c112d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/cli.js",
+        "source": "src/cli.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.exception.review"
     },
     {
       "confidence": 0.85,
@@ -1640,6 +1668,20 @@
     },
     {
       "confidence": 1,
+      "from": "llmnav/llmnav.eval.exception",
+      "id": "37acee9cbc2651c99bb5caac2ef75c52c4844f1544259cad6a41ac0198cc92da",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "benchmarks/exception-evaluation.js",
+        "source": "benchmarks/exception-evaluation.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.exception.review"
+    },
+    {
+      "confidence": 1,
       "from": "llmnav/llmnav.eval.failure",
       "id": "4176364a5173df339e6614c6db3666121601fe6b763f5439079138351fc5d055",
       "kind": "workflow",
@@ -2225,6 +2267,132 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.support.concurrency"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "3a5016395568b812f7333767c4c526097032bab2851117b4e2c85a6b5782ab2d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "1ee619a16476499add4044573b756b712b274ff7b7e829472a52e855de8a29f9",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.evidence.files"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "6b2e81acc3d690b38e5c867e419cb6e1c2cd6f7b9b39a69c5c8f46713abfd43f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "aab2926c4e07e1f68472c54a764e6353ea4c36a4413c109c30c43d942c98bb91",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "ba2e5b9fbac33268f62101887540e4e8850d32e69669ed5343039b17a4139d8a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.query"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "f4d1b67a8e76018d0ae5e6a4cacfcc95268b6329565b486e70ebb8a6a5a92bf5",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.search.reference"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "f43ab4b833875f14592fb8ed7a3278b60eb4cf532a97c81256da3fe92ec72d25",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "0a4271e01c841caf1e5cb4e434553f4d583b7a94fb4ab891b309ac378a514f6e",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.exception.review",
+      "id": "e0c125b799c15d63bffcebf5ce45773052a612d9919d1f187f8d5dff35721ea6",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/exception.js",
+        "source": "src/exception.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.spec.contract"
     },
     {
       "confidence": 0.85,
@@ -5829,6 +5997,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.eval.exception",
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/exception-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Measure invalid approval reuse and unnecessary review after unrelated changes.",
+      "semanticId": "llmnav.eval.exception",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.eval.failure",
       "location": {
         "declarationLine": null,
@@ -6110,6 +6300,28 @@
       "repositoryId": "llmnav",
       "role": "Store caller-reported validation receipts and compare their declared inputs with current files.",
       "semanticId": "llmnav.evidence.verification",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
+      "key": "llmnav/llmnav.exception.review",
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/exception.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Bind reviewed design exceptions to both implementations and recheck their directed relation before reuse.",
+      "semanticId": "llmnav.exception.review",
       "unresolved": false
     },
     {
@@ -7127,11 +7339,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "f8e73e0e8e9b486e170560cd3688c7a0d02bf68d51ca7702b7da6fdcf2276832",
+  "sourceHash": "9a75153be1dcd2f404ba597711c75c7ddc7659280a492d8ca0dbcfd4aaf0aa76",
   "stats": {
-    "edgeCount": 374,
+    "edgeCount": 386,
     "importedIndexCount": 0,
-    "nodeCount": 83,
+    "nodeCount": 85,
     "unresolvedNodeCount": 0
   }
 }

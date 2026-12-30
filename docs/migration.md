@@ -174,3 +174,7 @@ Failure links are opt-in and local. Never infer a rule from earlier receipts. Ch
 ## 1.3 to 1.4
 
 Local handoffs are optional. Import a Markdown task list as unverified items and check for `llmnav_resume` in the schema 9 tool list before use. Previous clients can ignore handoffs. Retain the readable list and original verification evidence when rolling back. See [session recovery](handoff.md).
+
+## 1.4 to 1.5
+
+Import old exception lists as unverified handoff items. Approvals and revocations stay local and must be retained together. Check tools/list for the optional schema 9 tool `llmnav_exception`. On rollback, stop applying these exceptions and return to manual review. See [design exception review](exception.md).

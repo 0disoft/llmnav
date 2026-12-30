@@ -429,6 +429,10 @@ const recorded = await recordReuse(root, input);
 
 Recording rechecks the inputs. Keep the returned receipt and record. For an older patch use `{selection: saved.receipt, ref: targetRef}` without a plan or verification. See [evidence limits and rollback](reuse.md).
 
+## Design exceptions
+
+`approveException(root, {consumer, provider, relation, reviewer, reason, expiresAt, files?})` saves a local reviewed decision and returns `{receipt, record}`. Recheck with `reviewException(root, {receipt, consumer, provider, relation})`. Only `applicable === true` indicates a current match. `revokeException(root, receipt)` retires that local approval. Use `importHandoff(root, file)` for unverified Markdown items. See [scope and limitations](exception.md).
+
 ## Session handoff
 
 `recordHandoff(root, steps)` and `importHandoff(root, markdownPath)` return `{receipt, record}`. Pass the local receipt ID to `resumeHandoff(root, receipt)` for an ordered list in `steps`. Each item has `status` and `reason`. For ordinary steps, pass `{completeInputs: true, context: {selection, targetView: ref.view}}` when capturing all test inputs. See [handoff examples and limits](handoff.md).
@@ -439,7 +443,7 @@ Recording rechecks the inputs. Keep the returned receipt and record. For an olde
 
 ## Agent operation protocol
 
-`getAgentToolDefinitions()` returns defensive copies of fourteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
+`getAgentToolDefinitions()` returns defensive copies of fifteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js
 import { executeAgentOperation, getAgentToolDefinitions } from "llmnav";

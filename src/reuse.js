@@ -62,7 +62,7 @@ async function bodyFingerprint(root, snapshot, card, options) {
   return body.length >= 12 ? sha256(body) : null;
 }
 
-function graphFacts(snapshot, inputs, provider, target) {
+export function graphFacts(snapshot, inputs, provider, target) {
   const repo = snapshot.index.repositoryId;
   const to = repo + "/" + provider.id;
   const from = repo + "/" + target.id;

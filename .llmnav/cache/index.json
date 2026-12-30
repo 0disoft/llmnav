@@ -348,7 +348,7 @@
         "agent execution"
       ],
       "hashes": {
-        "body": "4885a93300a98a2b07869d96543d11a534673fbfb9492f0b53a03acfbba1056e",
+        "body": "3d1a97b1a75ff61dce1b60c9c05c84867dadd3025dc37f8fd73b6be615e0597a",
         "semantic": "7258d93062db7c24d1bdf4076e99802a3fcc413f4012e0aca49148a9fe1dedaa",
         "structure": "3053c2bc1f7f90fbd706cec759bbf0a1aa2ac261ef4902263d23ea5d4e88b01d"
       },
@@ -393,9 +393,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "1058901efabcd3bf0364c028721777fb8ec42cbd8118ef5ff38bab3bfb2003cc",
+        "body": "ad4d3ec58a817adf5bd787dafd174f8955f2acdb826f869a36d93ffffa77f86b",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "8e01d4ea6f7cbeebb31a8f73c9bcdac80dcf6055f00eca25838f98fb5598f280"
+        "structure": "055a0d037f5300e33f545ded9da57e8a6e0d0a69f060cb8703f595a962ed849f"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -407,6 +407,7 @@
         "./editor.js",
         "./evaluation.js",
         "./evidence-files.js",
+        "./exception.js",
         "./failure.js",
         "./files.js",
         "./formatter.js",
@@ -1343,9 +1344,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "721160282eb1703db1d1890487bbcf6e85928f924e9a7e636cf7e36f8ef43a91",
+        "body": "b2b5bf0d31893a6c886d64201debe521be377ebd9d3a1ff03728106aa116d6de",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "4d3ce87670921bab749ecf56ee3e41bf05f3b08adbb02c96dd1b3b09bd3a30b1"
+        "structure": "d928cb2f28e66d4b411cdc407c37f109e8682a4bf04c6a1dae25cee3d67d1a51"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
@@ -1355,6 +1356,7 @@
         "./code-metadata.js",
         "./discovery.js",
         "./errors.js",
+        "./exception.js",
         "./failure.js",
         "./git-history.js",
         "./graph-input.js",
@@ -1464,7 +1466,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "10202e7609eac67559b3c0cdd5a61a41b8a0de0297c365e6a078e2056dbcb724",
+        "body": "8241569e4772698e0938d6da717654b7f7e4652c19f1dee896e584d2a4cd4a66",
         "semantic": "d1de5aa0a4d4ade41371bd255707d45ec8ba04edd4d99f9d49242cd766df1f4a",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1928,7 +1930,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "31c2e92453954ce56d195a453cbf2830f6d605129516946f59d4e3cb8b9d0c5e",
+        "body": "ee4d9158c35623d214c5fe32dab857dae60934113075e04d5444f48e3c787ab3",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2253,7 +2255,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "a957573ffd840843b0e6ba440faf7de5a2fa36bad4f772d8221799706763b8ab",
+        "body": "27061fbc737d7701515463285c1aa3cb72e413d38f7f9674295d4c1edb02068e",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -4013,7 +4015,7 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "d2cffb5302957d41a09307421829a17d7643533e52154c0e963bb84818b60064",
+        "body": "4075a62d58aafa5c946c74441b0c3aa327c5dd86ae1fafd62f803ab85a69c677",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
         "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
       },
@@ -4325,11 +4327,118 @@
         "recheck completed steps"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "approval enforcement",
+        "release authorization"
+      ],
+      "hashes": {
+        "body": "af6738aa38d8153af4d90f092f1e45f30ee95ef90aaaa835e29c3be5238f7d4b",
+        "semantic": "d129f5ef0f5d55f6c8201be4a7e5207150e70b4a31e415af5f63bcae370794dd",
+        "structure": "616ee92d82ee8fa2570f15c0fb79b2aa2cbbf6df1ca9153c65bb19a30591733b"
+      },
+      "id": "llmnav.eval.exception",
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "invariant": [
+        "Missing scenarios cannot establish zero invalid approvals."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 10,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "benchmarks/exception-evaluation.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "expired and revoked approvals",
+        "changed premises",
+        "unrelated review rate"
+      ],
+      "rel": [
+        "workflow>llmnav.exception.review"
+      ],
+      "role": "Measure invalid approval reuse and unnecessary review after unrelated changes.",
+      "scope": "module",
+      "search": [
+        "exception evaluation",
+        "retired approval reuse",
+        "unnecessary review rate"
+      ],
+      "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "reviewer authentication",
+        "access control",
+        "automatic successor approval"
+      ],
+      "hashes": {
+        "body": "041e870036f25b855a9b0a7f93b16fb37c9e353287eff148c4177154396da117",
+        "semantic": "510ddfcb09a7cd9a66fc0fdc43a7b6b499c79ab6325931e75ccd55628d4ee79a",
+        "structure": "e555281a16be350d5cf1b05184b62f4b8721b793ad479f6f038d74c12e01490d"
+      },
+      "id": "llmnav.exception.review",
+      "imports": [
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./spec.js",
+        "./util.js"
+      ],
+      "invariant": [
+        "Both endpoints and the directed relation must remain supported and expired or revoked exceptions never apply."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/exception.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "exception approvals",
+        "scoped evidence",
+        "expiration and revocation"
+      ],
+      "rel": [
+        "workflow>llmnav.selection.review",
+        "workflow>llmnav.reuse.review",
+        "workflow>llmnav.evidence.files"
+      ],
+      "role": "Bind reviewed design exceptions to both implementations and recheck their directed relation before reuse.",
+      "scope": "module",
+      "search": [
+        "design exception review",
+        "expired approval",
+        "adapter internal API waiver"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "2cbfcb068d204832027827597fdb728a2cec45658833af2dd446bde8468e64f7"
+      "sha256": "edbeb069e512e9303e94389ca64b93d495fbb4cf8e1fd7090898d59fe8156177"
     },
     "exportedApi": {
       "count": 5,
@@ -4337,9 +4446,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.4.0-alpha.1",
+  "generatedBy": "llmnav@1.5.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "30c805fcee7529e11aefb115486177874624b161b059b2620587105abf7d1d88",
+  "sourceHash": "2266a6d7716ea41a5e2611d60683e7da1f770b32a35d5aa872f6584d53f6600b",
   "specVersion": "1"
 }

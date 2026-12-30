@@ -1,0 +1,9 @@
+llmnav-catalog/1 repository=llmnav catalog=llmnav.exception
+Read semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.
+
+@llmnav.exception.review
+role Bind reviewed design exceptions to both implementations and recheck their directed relation before reuse.
+owns exception approvals, scoped evidence, expiration and revocation
+excludes reviewer authentication, access control, automatic successor approval
+invariant Both endpoints and the directed relation must remain supported and expired or revoked exceptions never apply.
+rel workflow>llmnav.selection.review, workflow>llmnav.reuse.review, workflow>llmnav.evidence.files

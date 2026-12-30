@@ -322,6 +322,116 @@
           "card": {
             "effect": [],
             "excludes": [
+              "approval enforcement",
+              "release authorization"
+            ],
+            "id": "llmnav.eval.exception",
+            "invariant": [
+              "Missing scenarios cannot establish zero invalid approvals."
+            ],
+            "owns": [
+              "expired and revoked approvals",
+              "changed premises",
+              "unrelated review rate"
+            ],
+            "rel": [
+              "workflow>llmnav.exception.review"
+            ],
+            "risk": [],
+            "role": "Measure invalid approval reuse and unnecessary review after unrelated changes.",
+            "scope": "module",
+            "search": [
+              "exception evaluation",
+              "retired approval reuse",
+              "unnecessary review rate"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 456,
+          "endLine": 10,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.eval.exception"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Measure invalid approval reuse and unnecessary review after unrelated changes."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "expired and revoked approvals|changed premises|unrelated review rate"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "approval enforcement|release authorization"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "exception evaluation|retired approval reuse|unnecessary review rate"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Missing scenarios cannot establish zero invalid approvals."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.exception.review"
+            },
+            {
+              "key": "stability",
+              "line": 9,
+              "order": 7,
+              "value": "contract"
+            }
+          ],
+          "filePath": "benchmarks/exception-evaluation.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.eval.exception\nrole=Measure invalid approval reuse and unnecessary review after unrelated changes.\nowns=expired and revoked approvals|changed premises|unrelated review rate\nexcludes=approval enforcement|release authorization\nsearch=exception evaluation|retired approval reuse|unnecessary review rate\ninvariant=Missing scenarios cannot establish zero invalid approvals.\nrel=workflow>llmnav.exception.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "af6738aa38d8153af4d90f092f1e45f30ee95ef90aaaa835e29c3be5238f7d4b",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/exception-evaluation.js",
+      "semanticBytes": 456,
+      "sourceBytes": 1999
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "automatic failure classification",
               "release approval"
             ],
@@ -2252,7 +2362,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "6cb9325fcef29058ecea5c845a1dda7a7b83126aa210050ff85eb1c3f040af8c",
+      "contentHash": "947d02e9beaf2011616fa5119344e56aec50a6ce04ced8f923c24b8016e515f1",
       "declarations": [],
       "imports": [
         "node:child_process",
@@ -2263,7 +2373,7 @@
       ],
       "path": "scripts/pack-smoke.js",
       "semanticBytes": 0,
-      "sourceBytes": 12199
+      "sourceBytes": 12614
     },
     {
       "blocks": [],
@@ -3626,7 +3736,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "721160282eb1703db1d1890487bbcf6e85928f924e9a7e636cf7e36f8ef43a91",
+      "contentHash": "b2b5bf0d31893a6c886d64201debe521be377ebd9d3a1ff03728106aa116d6de",
       "declarations": [
         null
       ],
@@ -3637,6 +3747,7 @@
         "./code-metadata.js",
         "./discovery.js",
         "./errors.js",
+        "./exception.js",
         "./failure.js",
         "./git-history.js",
         "./graph-input.js",
@@ -3653,7 +3764,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 14609
+      "sourceBytes": 14925
     },
     {
       "blocks": [
@@ -3746,7 +3857,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "10202e7609eac67559b3c0cdd5a61a41b8a0de0297c365e6a078e2056dbcb724",
+      "contentHash": "8241569e4772698e0938d6da717654b7f7e4652c19f1dee896e584d2a4cd4a66",
       "declarations": [
         null
       ],
@@ -3755,7 +3866,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 411,
-      "sourceBytes": 8498
+      "sourceBytes": 8924
     },
     {
       "blocks": [
@@ -3845,7 +3956,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4885a93300a98a2b07869d96543d11a534673fbfb9492f0b53a03acfbba1056e",
+      "contentHash": "3d1a97b1a75ff61dce1b60c9c05c84867dadd3025dc37f8fd73b6be615e0597a",
       "declarations": [
         null
       ],
@@ -3855,7 +3966,7 @@
       ],
       "path": "src/agents.js",
       "semanticBytes": 374,
-      "sourceBytes": 8344
+      "sourceBytes": 8599
     },
     {
       "blocks": [],
@@ -4442,7 +4553,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "1058901efabcd3bf0364c028721777fb8ec42cbd8118ef5ff38bab3bfb2003cc",
+      "contentHash": "ad4d3ec58a817adf5bd787dafd174f8955f2acdb826f869a36d93ffffa77f86b",
       "declarations": [
         null
       ],
@@ -4455,6 +4566,7 @@
         "./editor.js",
         "./evaluation.js",
         "./evidence-files.js",
+        "./exception.js",
         "./failure.js",
         "./files.js",
         "./formatter.js",
@@ -4482,7 +4594,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 37626
+      "sourceBytes": 38986
     },
     {
       "blocks": [
@@ -5677,6 +5789,135 @@
           "card": {
             "effect": [],
             "excludes": [
+              "reviewer authentication",
+              "access control",
+              "automatic successor approval"
+            ],
+            "id": "llmnav.exception.review",
+            "invariant": [
+              "Both endpoints and the directed relation must remain supported and expired or revoked exceptions never apply."
+            ],
+            "owns": [
+              "exception approvals",
+              "scoped evidence",
+              "expiration and revocation"
+            ],
+            "rel": [
+              "workflow>llmnav.selection.review",
+              "workflow>llmnav.reuse.review",
+              "workflow>llmnav.evidence.files"
+            ],
+            "risk": [],
+            "role": "Bind reviewed design exceptions to both implementations and recheck their directed relation before reuse.",
+            "scope": "module",
+            "search": [
+              "design exception review",
+              "expired approval",
+              "adapter internal API waiver"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 623,
+          "endLine": 12,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.exception.review"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Bind reviewed design exceptions to both implementations and recheck their directed relation before reuse."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "exception approvals|scoped evidence|expiration and revocation"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "reviewer authentication|access control|automatic successor approval"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "design exception review|expired approval|adapter internal API waiver"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Both endpoints and the directed relation must remain supported and expired or revoked exceptions never apply."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.selection.review"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.reuse.review"
+            },
+            {
+              "key": "rel",
+              "line": 10,
+              "order": 8,
+              "value": "workflow>llmnav.evidence.files"
+            },
+            {
+              "key": "stability",
+              "line": 11,
+              "order": 9,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/exception.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.exception.review\nrole=Bind reviewed design exceptions to both implementations and recheck their directed relation before reuse.\nowns=exception approvals|scoped evidence|expiration and revocation\nexcludes=reviewer authentication|access control|automatic successor approval\nsearch=design exception review|expired approval|adapter internal API waiver\ninvariant=Both endpoints and the directed relation must remain supported and expired or revoked exceptions never apply.\nrel=workflow>llmnav.selection.review\nrel=workflow>llmnav.reuse.review\nrel=workflow>llmnav.evidence.files\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "041e870036f25b855a9b0a7f93b16fb37c9e353287eff148c4177154396da117",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./evidence-files.js",
+        "./navigation-ref.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./spec.js",
+        "./util.js"
+      ],
+      "path": "src/exception.js",
+      "semanticBytes": 623,
+      "sourceBytes": 8124
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
               "retry enforcement",
               "failure inference",
               "test execution"
@@ -6740,18 +6981,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "3b92737c00a7efe8073e546b51b8002218b6e10535540a7453b28f803ea1970e",
+      "contentHash": "ed7189a5837bfc9ae99ac51f75cee504dfbd9c0f4b4f1c3558e62fc46e01988f",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 47214
+      "sourceBytes": 48646
     },
     {
       "blocks": [],
-      "contentHash": "e05d5d9b2146d57935a26c007500ae92d5870c9673d8fd3e719443447d265bdd",
+      "contentHash": "0929a6899eb6f9acc41c982f1978319476ab1aa83e3e76bf165a6f4ad626b9a6",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -6769,6 +7010,7 @@
         "./editor.js",
         "./errors.js",
         "./evaluation.js",
+        "./exception.js",
         "./failure.js",
         "./files.js",
         "./formatter.js",
@@ -6801,7 +7043,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 4739
+      "sourceBytes": 4824
     },
     {
       "blocks": [
@@ -7259,7 +7501,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a957573ffd840843b0e6ba440faf7de5a2fa36bad4f772d8221799706763b8ab",
+      "contentHash": "27061fbc737d7701515463285c1aa3cb72e413d38f7f9674295d4c1edb02068e",
       "declarations": [
         null
       ],
@@ -7281,7 +7523,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17681
+      "sourceBytes": 17701
     },
     {
       "blocks": [
@@ -8526,7 +8768,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d2cffb5302957d41a09307421829a17d7643533e52154c0e963bb84818b60064",
+      "contentHash": "4075a62d58aafa5c946c74441b0c3aa327c5dd86ae1fafd62f803ab85a69c677",
       "declarations": [
         null
       ],
@@ -8543,7 +8785,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 12035
+      "sourceBytes": 12042
     },
     {
       "blocks": [
@@ -9214,7 +9456,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "31c2e92453954ce56d195a453cbf2830f6d605129516946f59d4e3cb8b9d0c5e",
+      "contentHash": "ee4d9158c35623d214c5fe32dab857dae60934113075e04d5444f48e3c787ab3",
       "declarations": [
         null
       ],
@@ -9747,7 +9989,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "88720f999ec9e19f6ed5f4ff0af38b47fb79abf93585e5952f7b88f426de2c73",
+      "contentHash": "9291711d875d7e3a992edc4446cce8604c23fc3e631780f1aaf68963209c6578",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -9762,7 +10004,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12925
+      "sourceBytes": 12949
     },
     {
       "blocks": [],
@@ -9855,7 +10097,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "52108366fe916bdf4ceaf91a575a224bf9f4138d3c3e2474f53b793b426d50bd",
+      "contentHash": "1dc3edc83b46969c752c01182d1db7b14e5c504c164adda8db036043237e7571",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -9870,7 +10112,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5676
+      "sourceBytes": 5700
     },
     {
       "blocks": [],
@@ -10099,6 +10341,37 @@
       "path": "tests/errors.test.js",
       "semanticBytes": 0,
       "sourceBytes": 6448
+    },
+    {
+      "blocks": [],
+      "contentHash": "24e5e4bfcc5334709e70d16fc20adf272de614a36f01e87ab6a89cad7609702b",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/exception-evaluation.js",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "path": "tests/exception-evaluation.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 1076
+    },
+    {
+      "blocks": [],
+      "contentHash": "e0527fed0f8b6e221030f1b0b1e1dd62184d73d987d7ff574b4f3555f085bcff",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/exception.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 6615
     },
     {
       "blocks": [],
@@ -10490,7 +10763,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c96d4e779203dc5e1179add30b7ce35be2495fe12adfef5eb20573b7eaa5277d",
+      "contentHash": "fc9ccd3bd00b93f4273dc986d47f33cb6f014aaa4e0206d9450cf7ce2361d45a",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -10513,7 +10786,7 @@
       ],
       "path": "tests/mcp.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 39499
+      "sourceBytes": 39519
     },
     {
       "blocks": [],
@@ -10683,7 +10956,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "82706cdb8c04db6345592c40a02cb9c81331722dfbaa4399a04f1879e02d6c7f",
+      "contentHash": "1984eee9024ff03d3b901a17b5f7717ba8c38b11450c4c288fd726bfa3f082c5",
       "declarations": [],
       "imports": [
         "../examples/provider-neutral-host.mjs",
@@ -10699,7 +10972,7 @@
       ],
       "path": "tests/provider-neutral-example.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4895
+      "sourceBytes": 4919
     },
     {
       "blocks": [],
@@ -10826,7 +11099,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "57cf8c11270ce5d93222743e32d68382d90e00d6754454656da86433e5a90da2",
+      "contentHash": "d7bdd906e26ff1c4af5efba808deb23a17435d652407721dde34fb94ee3ec884",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -10840,7 +11113,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 15473
+      "sourceBytes": 15870
     },
     {
       "blocks": [],

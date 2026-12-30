@@ -1,13 +1,13 @@
 {
-  "cardCount": 83,
+  "cardCount": 85,
   "fileStateSchemaVersion": 1,
   "files": {
-    ".llmnav/cache/agent-context.md": "0e0d911dcad73c8ad187d62c7c2fd615b5b642b889e6eb791ea9031a760ec688",
-    ".llmnav/cache/cards.jsonl": "aaf428c26b5ae38b33a334dcfa23f021edd45bf44f6413d3740f019cb047a787",
-    ".llmnav/cache/file-state.json": "52342d01f1fc9c4df4eb05df7797dc6e3101bc203068e56b824825ee45f10a40",
-    ".llmnav/cache/graph-state.json": "5f2e3aa945a00497e073e345240cbd02b3eefd5c1f6506c6e3ca5e3481e64c0b",
-    ".llmnav/cache/graph.json": "eece58aac7478cf9a7be0ee0f65f4bda8a583bfc0007604a7167d6b92304f553",
-    ".llmnav/cache/index.json": "16703278b9038a8567d23150f7dbd487e7eb9e71743654b31774043bfc7bda2d",
+    ".llmnav/cache/agent-context.md": "9cfdf80c02b0183438a608faaa792840cf781ec2d394bfaf64e4aaadab478322",
+    ".llmnav/cache/cards.jsonl": "b24e5f3ce4f81ad707cef64a702fb3213201e0be2ad1ea37694fa0980e8c47c9",
+    ".llmnav/cache/file-state.json": "704bb69e76d341ca51901fee871271465fda4f1ed017b55d4d65cfc6961e5a8c",
+    ".llmnav/cache/graph-state.json": "17e48533b4d7e913a645e01d74f13049c455053d74cb9805b3be5f6fb5a0d664",
+    ".llmnav/cache/graph.json": "46ed9471d3428dd92a46063d4c534c4d774b546108c8d38cac133ce69ae7bc3b",
+    ".llmnav/cache/index.json": "6ffad0783d64bd397feb848619e9531ed9cdf6e671d685720613c00f8a391a77",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -18,8 +18,9 @@
     ".llmnav/cache/modules/llmnav.contract.txt": "ca2e37e6162910796a3cf0e3681fa508249dbdf5d9421f3768ceac09df3e401a",
     ".llmnav/cache/modules/llmnav.declaration.txt": "fa53f32e24d1663651cb9ce92e89c6b95c2d267360021b24305489ca3d05d293",
     ".llmnav/cache/modules/llmnav.diagnostics.txt": "ef77409a643d6758f97af4be34a82f1ae0c2216ba3f55b3ffbf40b64096e4757",
-    ".llmnav/cache/modules/llmnav.eval.txt": "f7a585b04b209f0063d96564aae4a07599e0445da9ecb472923b06e8f42f74fe",
+    ".llmnav/cache/modules/llmnav.eval.txt": "df75b2e4cb32fb248509adabc72f16cecc40b55b7c1a908930920fc601f70233",
     ".llmnav/cache/modules/llmnav.evidence.txt": "ea875ac40ec6e2abbdf579edcebc7174e9beef2c8d742e13642614eb63ad4776",
+    ".llmnav/cache/modules/llmnav.exception.txt": "049026da94663eb4425f42c45f3e23e8c3a361e9e1bba99e42099d5080cbb83b",
     ".llmnav/cache/modules/llmnav.failure.txt": "6555f86e13572858cab3a44f6d325abad509065233aa366fdd8fcdb639c474cd",
     ".llmnav/cache/modules/llmnav.graph.txt": "aa3a8b9ae3ec690b238fe22874e501f9a0e56ae34aa8b357a76786bd92fba158",
     ".llmnav/cache/modules/llmnav.handoff.txt": "1917bed4a5df64462d55861e120a7b18735d9b4be856438e21eb5c8528ae9be9",
@@ -35,15 +36,15 @@
     ".llmnav/cache/modules/llmnav.structure.txt": "0c043fece53207afac80568255001961e621374bb982c9ff083e0b719f44c34b",
     ".llmnav/cache/modules/llmnav.support.txt": "3bc9ee9ea8e6768701f109cbd28ff8dc9e7e99ff763f6600a97e842e0f820318",
     ".llmnav/cache/modules/llmnav.syntax.txt": "a1f177762cc5a6e8d26ea4ca8c1ba36c840dbba98b0ed046ed4a1d19ed774916",
-    ".llmnav/cache/prompt-prefix.json": "f5ada32ab60acf815506cdbfb3e05f76c2c30aa5e84215c0959a450683aa633d",
+    ".llmnav/cache/prompt-prefix.json": "4812658d1a56a5b3ba181d7bcba05c18e351ece1e9a42c46bf1879d877f3c143",
     ".llmnav/cache/repo-core.txt": "3c3f288f9b04e2cae68e034e524bd1328bde2d45da6b8001cc02aed3410c1473",
-    ".llmnav/cache/search-index.json": "904879abdc8abce26d3cb7480e64baf1252486cc3c69b50a3c98bc9785b85734"
+    ".llmnav/cache/search-index.json": "e96a4d9c884d631c006351c32a0f73483a9b258510fb7846214bb4ae2c287814"
   },
   "graphSchemaVersion": 1,
   "graphStateSchemaVersion": 1,
-  "moduleCount": 27,
+  "moduleCount": 28,
   "navigation": {
-    "configHash": "15297e706ffa1d77b559b8afc8f2de18cb4d71fbc47feafe3ac1fd1ba2f5aa8e",
+    "configHash": "8b7c18168c3ca0f07c62a9dbf767b9ee94df632d54fbec76045281934afc4425",
     "graphInputs": [],
     "sources": [
       [
@@ -73,6 +74,10 @@
       [
         "benchmarks/evaluation-corpus.js",
         "5545359b3486c8883f37884a249bb2ccd28bfd0fee890a216e4cd5fd944b53db"
+      ],
+      [
+        "benchmarks/exception-evaluation.js",
+        "af6738aa38d8153af4d90f092f1e45f30ee95ef90aaaa835e29c3be5238f7d4b"
       ],
       [
         "benchmarks/failure-evaluation.js",
@@ -168,7 +173,7 @@
       ],
       [
         "scripts/pack-smoke.js",
-        "6cb9325fcef29058ecea5c845a1dda7a7b83126aa210050ff85eb1c3f040af8c"
+        "947d02e9beaf2011616fa5119344e56aec50a6ce04ced8f923c24b8016e515f1"
       ],
       [
         "scripts/release-check.js",
@@ -224,15 +229,15 @@
       ],
       [
         "src/agent-protocol.js",
-        "721160282eb1703db1d1890487bbcf6e85928f924e9a7e636cf7e36f8ef43a91"
+        "b2b5bf0d31893a6c886d64201debe521be377ebd9d3a1ff03728106aa116d6de"
       ],
       [
         "src/agent-tools.js",
-        "10202e7609eac67559b3c0cdd5a61a41b8a0de0297c365e6a078e2056dbcb724"
+        "8241569e4772698e0938d6da717654b7f7e4652c19f1dee896e584d2a4cd4a66"
       ],
       [
         "src/agents.js",
-        "4885a93300a98a2b07869d96543d11a534673fbfb9492f0b53a03acfbba1056e"
+        "3d1a97b1a75ff61dce1b60c9c05c84867dadd3025dc37f8fd73b6be615e0597a"
       ],
       [
         "src/analysis-languages.js",
@@ -260,7 +265,7 @@
       ],
       [
         "src/cli.js",
-        "1058901efabcd3bf0364c028721777fb8ec42cbd8118ef5ff38bab3bfb2003cc"
+        "ad4d3ec58a817adf5bd787dafd174f8955f2acdb826f869a36d93ffffa77f86b"
       ],
       [
         "src/code-metadata.js",
@@ -307,6 +312,10 @@
         "969e3a6c1194ac1bc7f0ea2b1af733fc8a6d74239e6a0e45e993a051c2108fd7"
       ],
       [
+        "src/exception.js",
+        "041e870036f25b855a9b0a7f93b16fb37c9e353287eff148c4177154396da117"
+      ],
+      [
         "src/failure.js",
         "738c47e41fce50282fe700a820699923c0534be0c291e8130d9b7c5fcb1a1ba5"
       ],
@@ -344,11 +353,11 @@
       ],
       [
         "src/index.d.ts",
-        "3b92737c00a7efe8073e546b51b8002218b6e10535540a7453b28f803ea1970e"
+        "ed7189a5837bfc9ae99ac51f75cee504dfbd9c0f4b4f1c3558e62fc46e01988f"
       ],
       [
         "src/index.js",
-        "e05d5d9b2146d57935a26c007500ae92d5870c9673d8fd3e719443447d265bdd"
+        "0929a6899eb6f9acc41c982f1978319476ab1aa83e3e76bf165a6f4ad626b9a6"
       ],
       [
         "src/initializer.js",
@@ -364,7 +373,7 @@
       ],
       [
         "src/mcp.js",
-        "a957573ffd840843b0e6ba440faf7de5a2fa36bad4f772d8221799706763b8ab"
+        "27061fbc737d7701515463285c1aa3cb72e413d38f7f9674295d4c1edb02068e"
       ],
       [
         "src/migration.js",
@@ -408,7 +417,7 @@
       ],
       [
         "src/reuse.js",
-        "d2cffb5302957d41a09307421829a17d7643533e52154c0e963bb84818b60064"
+        "4075a62d58aafa5c946c74441b0c3aa327c5dd86ae1fafd62f803ab85a69c677"
       ],
       [
         "src/runtime.js",
@@ -436,7 +445,7 @@
       ],
       [
         "src/spec.js",
-        "31c2e92453954ce56d195a453cbf2830f6d605129516946f59d4e3cb8b9d0c5e"
+        "ee4d9158c35623d214c5fe32dab857dae60934113075e04d5444f48e3c787ab3"
       ],
       [
         "src/tokenizer.js",
@@ -476,7 +485,7 @@
       ],
       [
         "tests/agent-protocol.test.js",
-        "88720f999ec9e19f6ed5f4ff0af38b47fb79abf93585e5952f7b88f426de2c73"
+        "9291711d875d7e3a992edc4446cce8604c23fc3e631780f1aaf68963209c6578"
       ],
       [
         "tests/analysis-bindings.test.js",
@@ -500,7 +509,7 @@
       ],
       [
         "tests/cli.test.js",
-        "52108366fe916bdf4ceaf91a575a224bf9f4138d3c3e2474f53b793b426d50bd"
+        "1dc3edc83b46969c752c01182d1db7b14e5c504c164adda8db036043237e7571"
       ],
       [
         "tests/code-metadata.test.js",
@@ -553,6 +562,14 @@
       [
         "tests/errors.test.js",
         "67f852886426849dff1d110ddd8203118db19bec47b639dbf2079e8493d6bb68"
+      ],
+      [
+        "tests/exception-evaluation.test.js",
+        "24e5e4bfcc5334709e70d16fc20adf272de614a36f01e87ab6a89cad7609702b"
+      ],
+      [
+        "tests/exception.test.js",
+        "e0527fed0f8b6e221030f1b0b1e1dd62184d73d987d7ff574b4f3555f085bcff"
       ],
       [
         "tests/failure-evaluation.test.js",
@@ -644,7 +661,7 @@
       ],
       [
         "tests/mcp.test.js",
-        "c96d4e779203dc5e1179add30b7ce35be2495fe12adfef5eb20573b7eaa5277d"
+        "fc9ccd3bd00b93f4273dc986d47f33cb6f014aaa4e0206d9450cf7ce2361d45a"
       ],
       [
         "tests/migration.test.js",
@@ -688,7 +705,7 @@
       ],
       [
         "tests/provider-neutral-example.test.js",
-        "82706cdb8c04db6345592c40a02cb9c81331722dfbaa4399a04f1879e02d6c7f"
+        "1984eee9024ff03d3b901a17b5f7717ba8c38b11450c4c288fd726bfa3f082c5"
       ],
       [
         "tests/python-positions.test.js",
@@ -724,7 +741,7 @@
       ],
       [
         "tests/reuse.test.js",
-        "57cf8c11270ce5d93222743e32d68382d90e00d6754454656da86433e5a90da2"
+        "d7bdd906e26ff1c4af5efba808deb23a17435d652407721dde34fb94ee3ec884"
       ],
       [
         "tests/rust-isolation.test.js",
@@ -795,9 +812,9 @@
   "promptBundleSchemaVersion": 1,
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "searchCardSetHash": "953c06e4ce68f13d6f8b17349b69e6bfeddb7d760255432087ced0a352516ec1",
+  "searchCardSetHash": "8c95a84158a31963813346976ba2bc401746c348ef7a581aec84c73046bee5c2",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "30c805fcee7529e11aefb115486177874624b161b059b2620587105abf7d1d88",
+  "sourceHash": "2266a6d7716ea41a5e2611d60683e7da1f770b32a35d5aa872f6584d53f6600b",
   "specVersion": "1"
 }

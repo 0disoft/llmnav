@@ -81,3 +81,5 @@
 {"id":"llmnav.failure.review","state":"active"}
 {"id":"llmnav.eval.handoff","state":"active"}
 {"id":"llmnav.handoff.resume","state":"active"}
+{"id":"llmnav.eval.exception","state":"active"}
+{"id":"llmnav.exception.review","state":"active"}

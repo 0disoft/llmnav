@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { analyzeProject, writeAnalysis, generateProject, resolveProjectRef, rememberSelection,
-  captureVerificationSnapshot, recordVerification, planReuse, reviewReuse, recordReuse, recordFailure, reviewFailure, recordHandoff, resumeHandoff, executeAgentOperation } from "../src/index.js";
+  approveException, reviewException, captureVerificationSnapshot, recordVerification, planReuse, reviewReuse, recordReuse, recordFailure, reviewFailure, recordHandoff, resumeHandoff, executeAgentOperation } from "../src/index.js";
 
 const provider = "fees.shared";
 const targetId = "fees.checkout";
@@ -66,6 +66,10 @@ test("a real aliased compiler call needs a matching behavior test and binds both
   await rebuild();
   const ref = await resolveProjectRef(root, targetId);
   assert.notEqual(ref.view, original.view);
+  const pair = { consumer: ref, provider: await resolveProjectRef(root, provider), relation: "calls" };
+  const approval = await approveException(root, { ...pair, reviewer: "fees", reason: "Allow direct fee calls.",
+    expiresAt: "2100-01-01T00:00:00Z" });
+  assert.equal((await reviewException(root, { ...pair, receipt: approval.receipt })).applicable, true);
   const review = verification => reviewReuse(root, { plan, ref, verification });
   assert.equal((await review()).status, "needs-review");
   assert.equal((await review(await verify(plan, 0))).status, "test-failed");

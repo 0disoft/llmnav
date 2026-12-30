@@ -10,6 +10,7 @@ rel=workflow>llmnav.audit.coverage
 stability=contract
 */
 
+import { reviewException, validateException } from "./exception.js";
 import { handoffId, resumeHandoff } from "./handoff.js";
 import { reviewFailure, validateProposal } from "./failure.js";
 import { reviewReuse, validateReuseInput } from "./reuse.js";
@@ -51,6 +52,7 @@ const OPERATIONS = new Map([
   ["llmnav_history", "history"],
   ["llmnav_query", "query"],
   ["llmnav_discover", "discover"],
+  ["llmnav_exception", "exception"],
   ["llmnav_resume", "resume"],
   ["llmnav_failure", "failure"],
   ["llmnav_reuse", "reuse"],
@@ -74,6 +76,7 @@ const OPERATION_HANDLERS = new Map([
     if (options.session) await verifySessionRef(root, options.session, ref, options);
     return { data: ref };
   }],
+  ["exception", async (input, root, options) => ({ data: await reviewException(root, input, options) })],
   ["resume", async (input, root, options) => ({ data: await resumeHandoff(root, input.receipt, options) })],
   ["failure", async (input, root, options) => ({ data: await reviewFailure(root, input, options) })],
   ["reuse", async (input, root, options) => ({ data: await reviewReuse(root, input, options) })],
@@ -132,8 +135,11 @@ function resolveRequest(name, input) {
   if (validationError) {
     return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, validationError) };
   }
-  if (operation === "resume") {
-    try { handoffId(input.receipt); }
+  if (operation === "resume" || operation === "exception") {
+    try {
+      if (operation === "resume") handoffId(input.receipt);
+      else validateException(input);
+    }
     catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
   }
   if (operation === "reuse" || operation === "failure") {

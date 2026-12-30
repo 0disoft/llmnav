@@ -103,12 +103,16 @@ if (PACKAGE_VERSION !== ${JSON.stringify(installedPackage.version)} || SEARCH_IN
       "--input-type=module",
       "--eval",
       `import { createLlmnavHost } from "llmnav/examples/provider-neutral-host.mjs";
-import { planReuse, rememberSelection, recordHandoff } from "llmnav";
+import { planReuse, rememberSelection, recordHandoff, approveException, reviewException, revokeException } from "llmnav";
 const host = await createLlmnavHost(process.cwd());
 const result = await host.execute({ name: "llmnav_query", input: { task: "replayed refresh token" } });
 const { receipt } = await rememberSelection(process.cwd(), result.data[0].ref);
 const { receipt: plan } = await planReuse(process.cwd(), { selection: receipt, targetId: "auth.session.rotate", decision: "extend", reason: "Review rotation." });
 const reuse = await host.execute({ name: "llmnav_reuse", input: { plan, ref: result.data[0].ref } });
+if (![approveException, reviewException, revokeException].every(fn => typeof fn === "function")) process.exit(1);
+const invalidPair = await host.execute({ name: "llmnav_exception", input: { receipt, consumer: result.data[0].ref,
+  provider: result.data[0].ref, relation: "calls" } });
+if (invalidPair.ok || invalidPair.error.code !== "LNVAP002") process.exit(1);
 const handoff = await recordHandoff(process.cwd(), [{ title: "Review session expiry" }]);
 const resumed = await host.execute({ name: "llmnav_resume", input: { receipt: handoff.receipt } });
 if (!resumed.ok || resumed.data.steps[0]?.status !== "pending") process.exit(1);
