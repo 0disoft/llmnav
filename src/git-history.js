@@ -10,6 +10,7 @@ stability=contract
 */
 
 import path from "node:path";
+import { throwIfAborted } from "./abort.js";
 import { runCompiler } from "./adapters/process.js";
 import { evidencePath, fingerprintFile } from "./evidence-files.js";
 import { sha256 } from "./util.js";
@@ -18,6 +19,7 @@ const historyCache = new Map();
 const CACHE_LIMIT = 128;
 
 export async function getFileHistory(root, file, options = {}) {
+  throwIfAborted(options.signal);
   root = path.resolve(root);
   const { relative } = await evidencePath(root, file);
   const git = args => runCompiler(options.gitCommand ?? "git", ["--no-optional-locks", "--literal-pathspecs", "-c", "core.fsmonitor=false", ...args], {
@@ -27,7 +29,10 @@ export async function getFileHistory(root, file, options = {}) {
   let head;
   try { head = (await git(["rev-parse", "--verify", "-q", "HEAD"])).trim(); }
   catch (error) {
-    if (/not a git repository/u.test(error.message)) return { schemaVersion: 1, scope: "file", path: relative, status: "unknown", reason: "not-a-git-repository", head: null, lastChange: null };
+    throwIfAborted(options.signal);
+    if (error.exitCode === 128 && /fatal: not a git repository\b/u.test(error.message)) {
+      return { schemaVersion: 1, scope: "file", path: relative, status: "unknown", reason: "not-a-git-repository", head: null, lastChange: null };
+    }
     if (error.exitCode !== 1) throw error;
     head = null;
   }

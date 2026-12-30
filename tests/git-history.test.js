@@ -46,6 +46,18 @@ test("file history handles unborn repositories, same-HEAD changes, staging, rena
   await rm(path.join(root, "renamed.ts"));
   assert.equal((await getFileHistory(root, "renamed.ts")).worktreeHash, null);
 });
+test("history does not mistake cancellation or a missing executable for a non-Git folder", async t => {
+  const root = await temporary(t);
+  const gitCommand = path.join(root, "not a git repository", "git");
+  await assert.rejects(getFileHistory(root, "a.ts", { gitCommand }), { code: "ENOENT" });
+  const reason = Object.assign(new Error("fatal: not a git repository"), { exitCode: 128 });
+  const controller = new AbortController();
+  const pending = getFileHistory(root, "a.ts", { signal: controller.signal });
+  controller.abort(reason);
+  await assert.rejects(pending, error => error === reason);
+  await assert.rejects(getFileHistory(root, "a.ts", { signal: controller.signal }), error => error === reason);
+});
+
 test("non-Git history is unknown and file evidence rejects escapes, symlinks and cancellation", async context => {
   const root = await temporary(context);
   await writeFile(path.join(root, "a.ts"), "ok");

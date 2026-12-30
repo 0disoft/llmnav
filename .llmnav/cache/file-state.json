@@ -7989,11 +7989,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d819234b71e6b95b14cb023e0ac32528bf03a8186e06ae1f652fd1558461bb6c",
+      "contentHash": "5378d58e07bf3983f80fbc5d8dc4d3daae8c105cb167dc25836a8a8832f44219",
       "declarations": [
         null
       ],
       "imports": [
+        "./abort.js",
         "./adapters/process.js",
         "./evidence-files.js",
         "./util.js",
@@ -8001,7 +8002,7 @@
       ],
       "path": "src/git-history.js",
       "semanticBytes": 511,
-      "sourceBytes": 2954
+      "sourceBytes": 3118
     },
     {
       "blocks": [
@@ -12544,7 +12545,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "71bbf1b3447c2fcbdcb2598507ebd4dd9ae46b285d343cc6282537477b62e3a2",
+      "contentHash": "bf079aa7be1ac79fd17374fe57e90fab3836ace4184555783298f92c4c4513f4",
       "declarations": [],
       "imports": [
         "../src/evidence-files.js",
@@ -12558,7 +12559,7 @@
       ],
       "path": "tests/git-history.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 3265
+      "sourceBytes": 3984
     },
     {
       "blocks": [],

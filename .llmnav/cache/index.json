@@ -3464,12 +3464,13 @@
         "repository mutation"
       ],
       "hashes": {
-        "body": "d819234b71e6b95b14cb023e0ac32528bf03a8186e06ae1f652fd1558461bb6c",
+        "body": "5378d58e07bf3983f80fbc5d8dc4d3daae8c105cb167dc25836a8a8832f44219",
         "semantic": "b31ef2c714f07d7b99b84c9f94529c0414d2a0c72bfd1f0360279ea5de5934f2",
-        "structure": "1fe871c577570e6df33800f2dd22fdc76030ccf6850be9a127ce8b613c95d333"
+        "structure": "3629a1e68f410881ae40a547dc0f00abd1a6dd1721ba247e6a38f7d9bfb8fb7b"
       },
       "id": "llmnav.evidence.history",
       "imports": [
+        "./abort.js",
         "./adapters/process.js",
         "./evidence-files.js",
         "./util.js",
@@ -5353,6 +5354,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "028230c6aa397402786720d66ec88b8a0c4ec9e81f765806005b41c33b044c7c",
+  "sourceHash": "0a459d664df8d95873de85745ee606fbed27bf12f43d7bbd72a5f6d5a769867e",
   "specVersion": "1"
 }

@@ -6080,9 +6080,23 @@
             "type": "local-import"
           },
           "to": "llmnav/llmnav.structure.compiler-process"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.evidence.history",
+          "id": "a655e320e85e66ff716c4b3568b97507dff1075e745d7c7006f8f8cafc7ab7b5",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/git-history.js",
+            "source": "src/git-history.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "73fddf0ed205d32235ad8b5952af85a66eee02003929c632b58ecce67ed21c71",
+      "inputHash": "0aadd6bdbea92ca456deea926e00114ef57a5c8df04830a7085f75deb0b40813",
       "key": "card:llmnav/llmnav.evidence.history",
       "nodes": [
         {
@@ -6123,9 +6137,18 @@
           "repositoryId": "llmnav",
           "role": null,
           "semanticId": "llmnav.structure.compiler-process"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.support.abort",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.support.abort"
         }
       ],
-      "outputHash": "5e3c6edc155f82c54e3de655f722d869bd8fc0ab30f536d9578dae96452367ce"
+      "outputHash": "1419092484294ac0b9bf78c5049c1197321c8d2a3ad4c29ae1d281081b358f2e"
     },
     {
       "edges": [

@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "f0c60e82fb84be831a34153c53debb972c55381750ad6416a1a99a003c691937",
-    ".llmnav/cache/file-state.json": "eab865df451a3db894b41354b87fc0d408632052b038abc4ee391f58ff1f587b",
-    ".llmnav/cache/graph-state.json": "f8132b93cf72eb51691dfae79053df2d6a1f76317f487563f2d94afc138e0e4d",
-    ".llmnav/cache/graph.json": "8176c1e22e7b18664fd467d7455e23eee89023aaa74927629d47d2e8dfa1fc7e",
-    ".llmnav/cache/index.json": "8b471ffa0b69d584e96c98c0817dc586dba15d3c68263ae2848db25b04b50243",
+    ".llmnav/cache/cards.jsonl": "a9e6af470f79c992fde879baa81b67b4e420adb39d324ce835bacbfc5ac3930a",
+    ".llmnav/cache/file-state.json": "07fca28aaf69ba5a4ad7373b6c964ea99764e89b32106116a313a0cb2f56ff29",
+    ".llmnav/cache/graph-state.json": "58762115a81612d721bfaf11cfa937ddcbafa33105085e5e75825184eecbd0ea",
+    ".llmnav/cache/graph.json": "d740e75753ef9a96a041da2b3cf8a2ae08d91f01f8bb510e738b2eb6dfbe9f90",
+    ".llmnav/cache/index.json": "6a2911d434d8fc6c39a117ee35e87f49e6939c064b22c49ac36cc4821b2b4f73",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -397,7 +397,7 @@
       ],
       [
         "src/git-history.js",
-        "d819234b71e6b95b14cb023e0ac32528bf03a8186e06ae1f652fd1558461bb6c"
+        "5378d58e07bf3983f80fbc5d8dc4d3daae8c105cb167dc25836a8a8832f44219"
       ],
       [
         "src/graph-input.js",
@@ -685,7 +685,7 @@
       ],
       [
         "tests/git-history.test.js",
-        "71bbf1b3447c2fcbdcb2598507ebd4dd9ae46b285d343cc6282537477b62e3a2"
+        "bf079aa7be1ac79fd17374fe57e90fab3836ace4184555783298f92c4c4513f4"
       ],
       [
         "tests/go-positions.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "028230c6aa397402786720d66ec88b8a0c4ec9e81f765806005b41c33b044c7c",
+  "sourceHash": "0a459d664df8d95873de85745ee606fbed27bf12f43d7bbd72a5f6d5a769867e",
   "specVersion": "1"
 }
