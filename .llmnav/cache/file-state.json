@@ -10520,7 +10520,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "2f663a8d6d32326082f988ebd5ec16e9da866ac02bd3791d9c1e6fa4d62d802c",
+      "contentHash": "f4f60198c26b4a26eef691539bb39b99c52909a78dbe386769dffc9fb400c076",
       "declarations": [
         null
       ],
@@ -10539,7 +10539,7 @@
       ],
       "path": "src/resume-summary.js",
       "semanticBytes": 555,
-      "sourceBytes": 7782
+      "sourceBytes": 7837
     },
     {
       "blocks": [
@@ -12909,7 +12909,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "74939525ff70e29587dddbb9d801cef91b3aabade938bc80c81490c5bd5d0ac2",
+      "contentHash": "36f052f43ad48af342a20f4eda84c6019d1d8789387ccb11ae6889e7ed4250c7",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12924,7 +12924,7 @@
       ],
       "path": "tests/merge.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 11253
+      "sourceBytes": 11743
     },
     {
       "blocks": [],

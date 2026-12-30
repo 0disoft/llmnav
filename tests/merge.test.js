@@ -109,6 +109,15 @@ test("clean Git merge exposes parallel implementations, provider and exception d
   assert.deepEqual(expired.complete, []);
   await revokeException(root, report.left.exception.receipt);
   assert.equal((await summary()).merge.exceptions[0].status, "revoked");
+  const evidence = { merge: structuredClone(input) };
+  const pending = summarizeHandoff(root, handoff.receipt, { evidence });
+  evidence.merge.ref.id = "shop.south";
+  delete evidence.merge;
+  const revoked = await pending;
+  assert.equal(revoked.merge.exceptions[0].status, "revoked");
+  assert.equal(revoked.review[0].reason, "exception-review");
+  assert.deepEqual(revoked.complete, []);
+  assert.equal((await summarizeHandoff(root, handoff.receipt, { evidence })).complete.length, 1);
   const rechecked = await revalidateDecisions(root, scope.receipt);
   assert.equal(rechecked.mode, "compare");
   assert.equal(rechecked.checks[0].receipt, saved.receipt);

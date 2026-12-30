@@ -80,7 +80,7 @@ function reviewAction(step) {
 
 export async function summarizeHandoff(root, receipt, options = {}) {
   handoffId(receipt);
-  const { evidence = {} } = options;
+  const evidence = options.evidence === undefined ? {} : structuredClone(options.evidence);
   if (!evidence || typeof evidence !== "object" || Array.isArray(evidence) ||
     Object.keys(evidence).some(key => !["scope", "failure", "merge", "combination"].includes(key))) {
     throw new TypeError("Expected optional scope, failure, merge or combination evidence.");
