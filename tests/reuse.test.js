@@ -267,3 +267,29 @@ test("failure warnings bind the exact proposal, pre/post refs and current caller
   assert.deepEqual(retry.warnings, []);
   assert.equal(retry.retryAllowed, true);
 });
+
+test("reuse plans distinguish a new call from an edit around an existing call", async t => {
+  const { root, plan, write, rebuild, verify } = await fixture(t);
+  const beforeCall = await plan();
+  const imports = "import { fee } from './lib.js';\n";
+  await write("checkout.js", checkout("return fee(amount);", imports));
+  await rebuild();
+  const { receipt: selection } = await rememberSelection(root, await resolveProjectRef(root, provider));
+  const afterCall = await plan({ selection });
+
+  await write("checkout.js", checkout("const total = fee(amount); return total;", imports));
+  await rebuild();
+  const ref = await resolveProjectRef(root, targetId);
+  for (const [id, previousCalls, expected] of [[beforeCall, 0, "reuse-supported"], [afterCall, 1, "needs-review"]]) {
+    const report = await reviewReuse(root, { plan: id, ref, verification: await verify(id) });
+    assert.equal(report.test.status, "passed");
+    assert.equal(report.before.graph.calls, previousCalls);
+    assert.equal(report.before.graph.uncertainCalls, 0);
+    assert.equal(report.after.graph.calls, 1);
+    assert.equal(report.after.graph.uncertainCalls, 0);
+    assert.equal(report.signals.targetChanged, true);
+    assert.equal(report.signals.providerChanged, false);
+    assert.equal(report.signals.addedCall, previousCalls === 0);
+    assert.equal(report.status, expected);
+  }
+});

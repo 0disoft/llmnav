@@ -12270,7 +12270,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "36f09ef7fa60878af09af8d889d0879a789992a4eff6ddd27d4981fcf7f308f4",
+      "contentHash": "6dfc61e077876f01e5801f1407a27b674060c9e02e34e97682fc3b6521ac36f8",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12284,7 +12284,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 17418
+      "sourceBytes": 18788
     },
     {
       "blocks": [],

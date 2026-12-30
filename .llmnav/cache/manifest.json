@@ -4,7 +4,7 @@
   "files": {
     ".llmnav/cache/agent-context.md": "25d7d43449cd156b5feb07cb190edd6d20d27b8eb6d38e8b5c1bed959b701a5f",
     ".llmnav/cache/cards.jsonl": "aadeba970d0b67e696a7351e8d4021bf488ef67e3a65bc328038ab3035ee6332",
-    ".llmnav/cache/file-state.json": "5184686ae13110344ea29c6f5c6ba592c81c369369ef821e8cfdf845c83e7cae",
+    ".llmnav/cache/file-state.json": "9a5d5a6e720e7e83fd61fcd311acaaaa24fd2bb310cfdaeffb3d322a71ea38fb",
     ".llmnav/cache/graph-state.json": "856dbeb495fb3fd77012cf34f4e60515b2c7f1efec92ec7442da7b0e4133561d",
     ".llmnav/cache/graph.json": "362cded30eb3ada3a37a198895c017918be28c5f432974ce3c49cc596d796fb5",
     ".llmnav/cache/index.json": "d51b35221dd6a0fc9df7a281a62470293291d041db41b8c21cc6e1ad41afd523",
@@ -796,7 +796,7 @@
       ],
       [
         "tests/reuse.test.js",
-        "36f09ef7fa60878af09af8d889d0879a789992a4eff6ddd27d4981fcf7f308f4"
+        "6dfc61e077876f01e5801f1407a27b674060c9e02e34e97682fc3b6521ac36f8"
       ],
       [
         "tests/rust-isolation.test.js",
