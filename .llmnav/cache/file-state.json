@@ -11217,7 +11217,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ec4c87816e0e9341b6ca93bb237e00d05d2adbe7c01331a96dec0c5a51a9ffcd",
+      "contentHash": "320ba26f94c2d54e99041ec4189574858193de6c4acbe7c1f51700eaa9a93bca",
       "declarations": [
         null
       ],
@@ -11241,7 +11241,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 44480
+      "sourceBytes": 44383
     },
     {
       "blocks": [
@@ -12253,7 +12253,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "124da37689184f3266cc1599ee2e95487ee91c30524b809d5ce2161b4b2bb677",
+      "contentHash": "789a4b5d3933c35e83bf345d841c23453e3c46558ac91862e073149f7b9730f6",
       "declarations": [],
       "imports": [
         "../src/initializer.js",
@@ -12267,7 +12267,7 @@
       ],
       "path": "tests/context-limits.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 6924
+      "sourceBytes": 7335
     },
     {
       "blocks": [],

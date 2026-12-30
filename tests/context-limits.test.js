@@ -62,6 +62,13 @@ test("root-only context and show defer graph adjacency until expansion, then reu
     assert.deepEqual(limited, session.context(ref, { depth: 8, maxEdges: 1 }));
     assert.equal(sortedEdges - beforeLimited, 2, "stop preparing relationships once the edge limit is reached");
     assert.ok(deeper.included.includes("route.part2") && deeper.included.includes("route.part98"));
+
+    const queryFirst = await createProjectSession(root);
+    queryFirst.query("route.part0");
+    const afterQuery = sortedEdges;
+    const distant = queryFirst.resolve("route.part50");
+    assert.deepEqual(new Set(queryFirst.context(distant).included), new Set(["route.part49", "route.part50", "route.part51"]));
+    assert.equal(sortedEdges, afterQuery, "a query must cache neighbors beyond its own seeds");
   } finally { Array.prototype.sort = originalSort; }
 });
 

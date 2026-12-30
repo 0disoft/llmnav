@@ -776,7 +776,6 @@ function buildSnapshotContext(snapshot, id, options = {}) {
 function buildGraphContext(index, graph, rootNode, options) {
   const { depth, budget, maxEdges } = options;
   const byId = indexCardLookup(index);
-  const sessionGraph = sessionGraphAdjacencyCache.has(graph);
   let frontier = new Set([rootNode.key]);
   const discovered = new Set(frontier);
   const selected = [];
@@ -784,7 +783,7 @@ function buildGraphContext(index, graph, rootNode, options) {
   const seenEdges = new Set();
   for (let level = 0; frontier.size > 0; level++) {
     const adjacency = level < depth && selectedEdges.length < maxEdges
-      ? buildGraphAdjacency(graph, sessionGraph ? null : frontier) : null;
+      ? buildGraphAdjacency(graph, frontier) : null;
     const next = new Set();
     for (const key of frontier) {
       const node = findGraphNode(graph, key);
@@ -918,8 +917,7 @@ function contextNodeId(node, localRepositoryId) {
 
 function applyGraphBonuses(index, graph, seeds, byId, resultsById, metrics) {
   if (seeds.length === 0) return;
-  const seedKeys = sessionGraphAdjacencyCache.has(graph) ? null :
-    new Set(seeds.map(seed => `${index.repositoryId}/${seed.card.id}`));
+  const seedKeys = new Set(seeds.map(seed => `${index.repositoryId}/${seed.card.id}`));
   const adjacency = buildGraphAdjacency(graph, seedKeys);
   for (const seed of seeds) {
     const key = `${index.repositoryId}/${seed.card.id}`;
@@ -953,11 +951,13 @@ function applyLegacyRelationBonuses(seeds, byId, resultsById) {
   }
 }
 
-function buildGraphAdjacency(graph, seedKeys = null) {
+function buildGraphAdjacency(graph, seedKeys) {
   const cached = sessionGraphAdjacencyCache.get(graph);
   if (cached) return cached;
   const adjacency = new Map();
-  const edges = seedKeys ? graph.edges.filter(edge => seedKeys.has(edge.from) || seedKeys.has(edge.to)) : [...graph.edges];
+  const sessionOwned = sessionGraphAdjacencyCache.has(graph);
+  const edges = sessionOwned ? [...graph.edges] :
+    graph.edges.filter(edge => seedKeys.has(edge.from) || seedKeys.has(edge.to));
   for (const edge of edges.sort(compareGraphEdgesForTraversal)) {
     appendGraphNeighbor(adjacency, edge.from, { neighbor: edge.to, direction: "out", edge });
     appendGraphNeighbor(adjacency, edge.to, { neighbor: edge.from, direction: "in", edge });
@@ -970,7 +970,7 @@ function buildGraphAdjacency(graph, seedKeys = null) {
       compareText(left.edge.id, right.edge.id),
     );
   }
-  if (sessionGraphAdjacencyCache.has(graph)) sessionGraphAdjacencyCache.set(graph, adjacency);
+  if (sessionOwned) sessionGraphAdjacencyCache.set(graph, adjacency);
   return adjacency;
 }
 
