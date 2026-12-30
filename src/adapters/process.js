@@ -26,9 +26,18 @@ export async function runCompiler(command, args, options = {}) {
     let output = "", errors = "", bytes = 0, failure = null;
     let escalation;
     const running = () => child.exitCode === null && child.signalCode === null;
+    // Descendants can keep inherited pipes open after the direct child exits.
+    // Drain normal output, but do not wait for those descendants on failure.
+    const closePipes = () => {
+      child.stdin.destroy();
+      child.stdout.destroy();
+      child.stderr.destroy();
+    };
     const stop = error => {
       failure ??= error;
-      if (escalation || !running()) return;
+      if (!running()) return closePipes();
+      if (escalation) return;
+      child.once("exit", closePipes);
       child.kill();
       // A successful signal delivery does not guarantee that the child exits.
       escalation = setTimeout(() => {

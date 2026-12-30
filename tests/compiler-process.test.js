@@ -103,3 +103,39 @@ test("compiler subprocess boundaries preserve Unicode, abort causes, deadlines a
   await assert.rejects(runCompiler("llmnav-missing-compiler-executable", []), { code: "ENOENT" });
   await assert.rejects(runCompiler(process.execPath, ["-e", "process.stderr.write('bad input');process.exit(3)"]), /bad input/u);
 });
+
+test("timeout and cancellation release pipes inherited by a longer-lived helper", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-inherited-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const helper = `
+    const fs = require("node:fs");
+    const marker = process.argv[1];
+    setInterval(() => { if (!fs.existsSync(marker)) process.exit(0); }, 50);
+    setTimeout(() => { fs.writeFileSync(marker, "expired"); process.exit(0); }, 4000);
+  `;
+  for (const mode of ["timeout", "cancel"]) {
+    const marker = path.join(root, mode);
+    await writeFile(marker, "starting");
+    const script = `
+      require("node:child_process").spawn(process.execPath, ["-e", ${JSON.stringify(helper)}, process.argv[1]], {
+        stdio: ["ignore", "inherit", "inherit"]
+      }).unref();
+      require("node:fs").writeFileSync(process.argv[1], "spawned");
+      if (process.argv[2] === "cancel") setTimeout(() => {}, 10000);
+    `;
+    const controller = new AbortController();
+    const reason = new Error("cancel while wrapper is running");
+    const pending = runCompiler(process.execPath, ["-e", script, marker, mode], {
+      timeoutMs: mode === "timeout" ? 1000 : 10000, signal: controller.signal,
+    });
+    const abort = mode === "cancel" ? setTimeout(() => controller.abort(reason), 1000) : undefined;
+    try {
+      await assert.rejects(pending, error => mode === "timeout" ? error.code === "LNV102" : error === reason);
+      assert.equal(await readFile(marker, "utf8"), "spawned");
+      assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+    } finally {
+      clearTimeout(abort);
+      await rm(marker, { force: true });
+    }
+  }
+});
