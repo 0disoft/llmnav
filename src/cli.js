@@ -873,7 +873,13 @@ function getPositionals(args) {
   return values;
 }
 
+function optionArguments(args) {
+  const end = args.indexOf("--");
+  return end === -1 ? args : args.slice(0, end);
+}
+
 function getOption(args, name) {
+  args = optionArguments(args);
   const exact = args.indexOf(name);
   if (exact >= 0) return args[exact + 1];
   const prefix = `${name}=`;
@@ -882,7 +888,7 @@ function getOption(args, name) {
 }
 
 function hasFlag(args, name) {
-  return args.includes(name);
+  return optionArguments(args).includes(name);
 }
 
 function escapeWorkflow(value) {

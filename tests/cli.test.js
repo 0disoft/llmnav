@@ -8,6 +8,22 @@ import { fileURLToPath } from "node:url";
 import { runCli } from "../src/cli.js";
 import { initializeProject } from "../src/initializer.js";
 
+test("snapshot treats every argument after -- as an input path, even output and global flags", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-literal-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  for (const files of [["--output", "source.txt", "--complete-inputs"], ["--output=source.txt", "source.txt"],
+    ["--version", "--help", "-v", "-h", "--root"]]) {
+    for (const file of files) await writeFile(path.join(root, file), "original");
+    const result = spawnSync(process.execPath, [cli, "snapshot", "--root", root, "--", ...files], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stderr);
+    for (const file of files) assert.equal(await readFile(path.join(root, file), "utf8"), "original");
+    const snapshot = JSON.parse(result.stdout);
+    assert.equal(snapshot.completeInputs, false);
+    assert.deepEqual(Object.keys(snapshot.sourceHashes), [...files].sort());
+  }
+});
+
 test("decision commands identify missing or malformed inputs without leaking the JSON payload", async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-cli-input-"));
   t.after(() => rm(root, { recursive: true, force: true }));
