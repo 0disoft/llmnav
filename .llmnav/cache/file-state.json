@@ -3282,7 +3282,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "51345a47c5676a28edfe0d1d93753a1b806c79db4e3b51237b178b858c1879d5",
+      "contentHash": "88c8559058f145cd27d87256d273b54c09a781b137d13ec94855198974492488",
       "declarations": [
         null
       ],
@@ -3292,7 +3292,7 @@
       ],
       "path": "src/adapters/process.js",
       "semanticBytes": 521,
-      "sourceBytes": 3206
+      "sourceBytes": 3462
     },
     {
       "blocks": [
@@ -11269,7 +11269,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "9ac621de5be3ddae96e82b66a62cbc12d4250ea7d4578b0c83a65381a4bd74cd",
+      "contentHash": "3025392be0dd228b14e6566dfc1e89aaa4b7c7d059e7756115babc02c396ee82",
       "declarations": [],
       "imports": [
         "../src/adapters/process.js",
@@ -11283,7 +11283,7 @@
       ],
       "path": "tests/compiler-process.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5920
+      "sourceBytes": 6410
     },
     {
       "blocks": [],

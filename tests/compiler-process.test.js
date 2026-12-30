@@ -82,6 +82,15 @@ test("an ignored termination request cannot keep the compiler running after time
   }
 });
 
+test("signal exits retain their cause and stderr without inventing a numeric exit code", {
+  skip: process.platform === "win32" && "POSIX signal exit status is unavailable on Windows",
+}, async () => {
+  const script = 'process.stderr.write("interrupted", () => process.kill(process.pid, "SIGTERM"));';
+  await assert.rejects(runCompiler(process.execPath, ["-e", script]), {
+    exitCode: null, signal: "SIGTERM", message: "Compiler analysis terminated by SIGTERM: interrupted",
+  });
+});
+
 test("compiler subprocess boundaries preserve Unicode, abort causes, deadlines and listener cleanup", async () => {
   const output = await runCompiler(process.execPath, ["-e", "const x=Buffer.from('한글'); for (const byte of x) process.stdout.write(Buffer.from([byte]));"]);
   assert.equal(output, "한글");

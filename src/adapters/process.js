@@ -51,12 +51,16 @@ export async function runCompiler(command, args, options = {}) {
       const remaining = STDERR_CHARACTER_LIMIT - errors.length;
       if (remaining > 0) errors += chunk.slice(0, remaining);
     });
-    child.once("close", code => {
+    child.once("close", (code, signal) => {
       clearTimeout(timer);
       clearTimeout(escalation);
       options.signal?.removeEventListener?.("abort", onAbort);
       if (failure) reject(failure);
-      else if (code !== 0) reject(Object.assign(new Error(`Compiler analysis exited ${code}: ${errors.trim()}`), { exitCode: code }));
+      else if (signal) {
+        const detail = errors.trim();
+        const message = "Compiler analysis terminated by " + signal + (detail ? ": " + detail : ".");
+        reject(Object.assign(new Error(message), { exitCode: code, signal }));
+      } else if (code !== 0) reject(Object.assign(new Error(`Compiler analysis exited ${code}: ${errors.trim()}`), { exitCode: code }));
       else resolve(output);
     });
     child.stdin.end(options.input ?? "");
