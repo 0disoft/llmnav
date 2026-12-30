@@ -4733,7 +4733,7 @@
         "cached authorization"
       ],
       "hashes": {
-        "body": "aba0211395ae4d6118fb4512194117c25d0f251b08501f0415621b681e41f15f",
+        "body": "567871fce481a3141c805bef70baf6025d15ef517505dc692d69610cd15371b9",
         "semantic": "935c9fc9b91a04d87a419318d6ae8658eb2f86c6440f9d84eae85b09e588b471",
         "structure": "38f13b21fdc0fc611d0b0cd5a25feccaf2e12635a13cb3bf707f5982c9dc227b"
       },
@@ -5350,6 +5350,6 @@
   "generatedBy": "llmnav@1.19.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "38630d62a3d4fc74141b3a46dc2aa03de6e471115e887e923b8bb3632aae96b3",
+  "sourceHash": "ac14a105ca4147b9605fd77e7f9661b09374e83ef5fc26bccee2bded2491abc6",
   "specVersion": "1"
 }

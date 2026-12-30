@@ -6344,7 +6344,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "aba0211395ae4d6118fb4512194117c25d0f251b08501f0415621b681e41f15f",
+      "contentHash": "567871fce481a3141c805bef70baf6025d15ef517505dc692d69610cd15371b9",
       "declarations": [
         null
       ],
@@ -6364,7 +6364,7 @@
       ],
       "path": "src/decisions.js",
       "semanticBytes": 595,
-      "sourceBytes": 13267
+      "sourceBytes": 13275
     },
     {
       "blocks": [
@@ -12297,7 +12297,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "9cd9a9fc32f6d8a0b2a707e54149d3354253d81acb2e7ccfc29c3846200bb9d2",
+      "contentHash": "5891e878e175ea0d27d8ad299102b676c41c89e22bdaa91730b29460e21d3267",
       "declarations": [],
       "imports": [
         "../benchmarks/decision-revalidation.js",
@@ -12316,7 +12316,7 @@
       ],
       "path": "tests/decisions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 16706
+      "sourceBytes": 17294
     },
     {
       "blocks": [],

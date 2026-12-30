@@ -31,7 +31,7 @@ const kinds = ["verification", "reuse", "handoff", "failure", "exception", "merg
 function scope(items) {
   if (!Array.isArray(items) || !items.length || items.length > 256) throw new TypeError("Supply 1 to 256 decision receipts.");
   const seen = new Set();
-  const result = items.map(item => {
+  const result = Array.from(items, item => {
     if (!kinds.includes(item?.kind)) throw new TypeError("Unsupported decision kind.");
     const { kind, receipt } = item;
     const allowed = kind === "failure" ? ["kind", "receipt", "scenario", "view"] : ["kind", "receipt"];

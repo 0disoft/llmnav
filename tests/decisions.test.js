@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -27,6 +27,17 @@ async function fixture(t) {
   }
   return { root, write, read, cli, items };
 }
+
+test("missing decision slots cannot leave a scope that fails on replay", async t => {
+  const { root, items } = await fixture(t);
+  const sparse = Array(2);
+  sparse[1] = items[1];
+  await assert.rejects(buildDecisionIndex(root, sparse), /Unsupported decision kind/u);
+  sparse[0] = items[0];
+  const saved = await buildDecisionIndex(root, sparse);
+  assert.deepEqual(await readdir(path.join(root, ".llmnav/local/revalidation/scopes")), [saved.receipt + ".json"]);
+  assert.deepEqual((await revalidateDecisions(root, saved.receipt, { mode: "full" })).checks, saved.checks);
+});
 
 test("existing receipts replay deterministically and only changed inputs prompt fresh checks", async t => {
   const { root, write, read, cli, items } = await fixture(t);
