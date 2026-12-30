@@ -568,31 +568,22 @@ async function recoverUncommittedCache({ cachePath, stagePath, backupPath }, jou
 
 export async function renameWithRetry(source, destination, options = {}) {
   const renameImpl = options.renameImpl ?? rename;
-  const delays = options.delays ?? DEFAULT_RETRY_DELAYS;
-  requireRetryDelays(delays);
-  let lastError;
-  for (const delay of delays) {
-    if (delay > 0) await (options.sleepImpl ?? options.runtime?.sleep ?? DEFAULT_RUNTIME.sleep)(delay);
-    try {
-      await renameImpl(source, destination);
-      return;
-    } catch (error) {
-      lastError = error;
-      if (!isRetryableRenameError(error)) throw error;
-    }
-  }
-  throw lastError;
+  return retryFileOperation(() => renameImpl(source, destination), options);
 }
 
 export async function removeWithRetry(target, options = {}) {
   const rmImpl = options.rmImpl ?? rm;
+  return retryFileOperation(() => rmImpl(target, { recursive: true, force: true }), options);
+}
+
+async function retryFileOperation(operation, options) {
   const delays = options.delays ?? DEFAULT_RETRY_DELAYS;
   requireRetryDelays(delays);
   let lastError;
   for (const delay of delays) {
     if (delay > 0) await (options.sleepImpl ?? options.runtime?.sleep ?? DEFAULT_RUNTIME.sleep)(delay);
     try {
-      await rmImpl(target, { recursive: true, force: true });
+      await operation();
       return;
     } catch (error) {
       lastError = error;

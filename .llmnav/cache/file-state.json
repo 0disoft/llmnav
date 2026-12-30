@@ -11674,7 +11674,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "495c6bc28a4662e446efccc7afde014c1222f75b72dd9d2b933b4f785b98359c",
+      "contentHash": "dad637e076908e42e3023eda8eef7101a65f948211c90de20b8726b3dfce210f",
       "declarations": [
         null
       ],
@@ -11688,7 +11688,7 @@
       ],
       "path": "src/transaction.js",
       "semanticBytes": 393,
-      "sourceBytes": 41103
+      "sourceBytes": 40856
     },
     {
       "blocks": [],
