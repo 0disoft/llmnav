@@ -12,6 +12,7 @@ stability=architecture
 import { spawn } from "node:child_process";
 import { assertAbortSignal, createAbortError, throwIfAborted } from "../abort.js";
 
+const TERMINATION_GRACE_MS = 250;
 const STDERR_CHARACTER_LIMIT = 1024 * 1024;
 
 // Compiler processes are opt-in. Observe exit before releasing owned temporary files.
@@ -23,7 +24,17 @@ export async function runCompiler(command, args, options = {}) {
   return new Promise((resolve, reject) => {
     const child = spawn(command, args, { cwd: options.cwd, env: options.env ?? process.env, shell: false, windowsHide: true, stdio: ["pipe", "pipe", "pipe"] });
     let output = "", errors = "", bytes = 0, failure = null;
-    const stop = error => { failure ??= error; child.kill(); };
+    let escalation;
+    const running = () => child.exitCode === null && child.signalCode === null;
+    const stop = error => {
+      failure ??= error;
+      if (escalation || !running()) return;
+      child.kill();
+      // A successful signal delivery does not guarantee that the child exits.
+      escalation = setTimeout(() => {
+        if (running()) child.kill("SIGKILL");
+      }, TERMINATION_GRACE_MS);
+    };
     const onAbort = () => stop(createAbortError(options.signal));
     const timer = setTimeout(() => stop(Object.assign(new Error("Compiler analysis timed out."), { code: "LNV102" })), timeoutMs);
     options.signal?.addEventListener("abort", onAbort, { once: true });
@@ -42,6 +53,7 @@ export async function runCompiler(command, args, options = {}) {
     });
     child.once("close", code => {
       clearTimeout(timer);
+      clearTimeout(escalation);
       options.signal?.removeEventListener?.("abort", onAbort);
       if (failure) reject(failure);
       else if (code !== 0) reject(Object.assign(new Error(`Compiler analysis exited ${code}: ${errors.trim()}`), { exitCode: code }));

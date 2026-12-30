@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { getEventListeners } from "node:events";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -52,6 +52,34 @@ test("compiler diagnostics retain the same UTF-16 prefix at and beyond the cap",
     assert.equal(error.message, `Compiler analysis exited 3: ${"한🙂".repeat(400000).slice(0, limit)}`);
     return true;
   });
+});
+
+test("an ignored termination request cannot keep the compiler running after timeout or cancellation", {
+  skip: process.platform === "win32" && "Windows terminates the child directly",
+}, async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-stubborn-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  for (const mode of ["timeout", "cancel"]) {
+    const marker = path.join(root, mode);
+    const script = `
+      const mark = value => require("node:fs").writeFileSync(process.argv[1], value);
+      process.on("SIGTERM", () => mark("ignored"));
+      setTimeout(() => mark("finished normally"), 3000);
+    `;
+    const controller = new AbortController();
+    const reason = new Error("stop the analysis");
+    const pending = runCompiler(process.execPath, ["-e", script, marker], {
+      timeoutMs: mode === "timeout" ? 1000 : 10000, signal: controller.signal,
+    });
+    const abort = mode === "cancel" ? setTimeout(() => controller.abort(reason), 1000) : undefined;
+    try {
+      await assert.rejects(pending, error => mode === "timeout" ? error.code === "LNV102" : error === reason);
+      assert.equal(await readFile(marker, "utf8"), "ignored");
+      assert.equal(getEventListeners(controller.signal, "abort").length, 0);
+    } finally {
+      clearTimeout(abort);
+    }
+  }
 });
 
 test("compiler subprocess boundaries preserve Unicode, abort causes, deadlines and listener cleanup", async () => {
