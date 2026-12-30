@@ -23,13 +23,15 @@ const now = options => new Date((options.now ?? Date.now)()).toISOString();
 export async function captureVerificationSnapshot(root, paths, options = {}) {
   if (!Array.isArray(paths) || !paths.length || paths.length > 1000 || paths.some(file => typeof file !== "string")) throw new TypeError("Snapshot paths require 1 to 1000 explicit files.");
   if (options.completeInputs !== undefined && typeof options.completeInputs !== "boolean") throw new TypeError("completeInputs must be a boolean.");
+  const completeInputs = options.completeInputs === true;
+  const snapshotContext = context(options.context ?? {});
   const normalized = [];
-  for (const file of paths) normalized.push((await evidencePath(root, file)).relative);
+  for (const file of [...paths]) normalized.push((await evidencePath(root, file)).relative);
   const files = [...new Set(normalized)].sort();
   const hashes = await mapWithConcurrency(files, 8, file => fingerprintFile(root, file, options), { signal: options.signal });
   if (hashes.some(hash => hash === null)) throw new Error("Snapshot inputs must exist before verification.");
-  return { schemaVersion: 1, capturedAt: now(options), scope: "explicit-files", completeInputs: options.completeInputs === true,
-    sourceHashes: Object.fromEntries(files.map((file, i) => [file, hashes[i]])), environment: environment(), context: context(options.context ?? {}) };
+  return { schemaVersion: 1, capturedAt: now(options), scope: "explicit-files", completeInputs,
+    sourceHashes: Object.fromEntries(files.map((file, i) => [file, hashes[i]])), environment: environment(), context: snapshotContext };
 }
 
 export async function recordVerification(root, input, options = {}) {

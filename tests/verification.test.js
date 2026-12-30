@@ -32,6 +32,26 @@ test("verification separates caller-reported outcomes from source, context and e
   await rm(path.join(root, "test.log"));
   assert.equal((await getVerification(root, id, options)).evidenceMatch, "stale");
 });
+test("snapshot scope stays bound to the original files, completeness and context during path checks", async t => {
+  const root = await fixture(t);
+  const paths = ["source.ts", "config.json"];
+  await writeFile(path.join(root, "config.json"), "{}");
+  const options = { completeInputs: false, context: { env: "test" } };
+  const pending = captureVerificationSnapshot(root, paths, options);
+  paths.pop();
+  options.completeInputs = true;
+  options.context.env = "prod";
+  const snapshot = await pending;
+  assert.deepEqual(Object.keys(snapshot.sourceHashes), ["config.json", "source.ts"]);
+  assert.equal(snapshot.completeInputs, false);
+  assert.deepEqual(snapshot.context, { env: "test" });
+  const { id } = await recordVerification(root, { snapshot, command: ["test"], outcome: "passed", evidence: ["test.log"] });
+  const initial = await getVerification(root, id, { context: { env: "test" } });
+  assert.equal(initial.applicability, "unknown");
+  await writeFile(path.join(root, "config.json"), '{"changed":true}');
+  assert.equal((await getVerification(root, id, options)).sourceMatch, "stale");
+});
+
 test("incomplete scope and inputs changed during validation never become current proof", async context => {
   const root = await fixture(context);
   const snapshot = await captureVerificationSnapshot(root, ["source.ts"]);

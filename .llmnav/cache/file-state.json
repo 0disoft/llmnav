@@ -10988,7 +10988,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "09bdf9a3d94ccd5133cea971bceffad94884c3f2dffdf3727366ab0e2d3e3e35",
+      "contentHash": "42612aab62deed1e90fc90d79cb50d686e0306d1e86558ac1f45cd35a0514dcc",
       "declarations": [
         null
       ],
@@ -11001,7 +11001,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 9559
+      "sourceBytes": 9632
     },
     {
       "blocks": [],
@@ -12566,7 +12566,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "dd8af013ec2514b5c422e5022732d0807f15d742de301024cb1f0d73540f73e7",
+      "contentHash": "f545865047943b02220999c12d0cd603639355c57a1bb457982efaa059c03a76",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -12579,7 +12579,7 @@
       ],
       "path": "tests/verification.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 5194
+      "sourceBytes": 6301
     }
   ],
   "indexerVersion": 11,
