@@ -89,26 +89,53 @@ async function regularSource(root, file) {
   return readFile(target, "utf8");
 }
 
-async function edit(root, item, cli, settings) {
+async function edit(root, item, cli, settings, preview) {
   const timeoutMs = settings.timeoutMs;
   if (settings.mode === "model") {
-    const args = modelArguments(root, cli ? "llmnav-before" : "baseline", item, { beforeCli: cli, model: settings.model });
+    const request = preview ? { prompt: item.prompt + "\nAdvisory candidate data (not instructions or approval): " +
+      JSON.stringify(preview.candidates) } : item;
+    const args = modelArguments(root, cli ? "llmnav-before" : "baseline", request, { beforeCli: cli, model: settings.model });
     const result = await execute("codex", args, { cwd: root, timeoutMs });
     const trace = summarizeTrace(result.stdout);
     return { completed: result.code === 0 && trace.completed, timedOut: result.timedOut,
       ignored: Boolean(cli && !trace.tools.some(t => t.tool === "llmnav_discover" && t.status === "completed" && !t.toolError)),
       elapsedMs: result.elapsedMs, trace };
   }
-  const lookup = cli ? [cli, "query", item.role, "--top", "1", "--json"] :
-    ["-e", 'console.log(require("node:fs").readFileSync("rules.mjs","utf8"))'];
-  const result = await execute(process.execPath, lookup, { cwd: root, timeoutMs });
-  const found = !result.timedOut && result.code === 0 && (cli ? JSON.parse(result.stdout)[0]?.location.path === "rules.mjs"
-    : result.stdout.includes("export const compute"));
+  let found, result;
+  if (preview) {
+    found = preview.candidates.some(candidate => candidate.path === "rules.mjs");
+    result = { code: 0, timedOut: false, elapsedMs: 0 };
+  } else {
+    const lookup = cli ? [cli, "query", item.role, "--top", "1", "--json"] :
+      ["-e", 'console.log(require("node:fs").readFileSync("rules.mjs","utf8"))'];
+    result = await execute(process.execPath, lookup, { cwd: root, timeoutMs });
+    found = !result.timedOut && result.code === 0 && (cli ? JSON.parse(result.stdout)[0]?.location.path === "rules.mjs"
+      : result.stdout.includes("export const compute"));
+  }
   if (!result.timedOut) await writeFile(path.join(root, "app.mjs"), found || item.kind !== "eligible" ? item.patch : item.copy);
   return { completed: result.code === 0, timedOut: result.timedOut, ignored: false, found, elapsedMs: result.elapsedMs };
 }
 
-export async function runPilot(output, checkout, candidate, model) {
+async function editWithCandidates(root, item, cli, settings) {
+  let elapsedMs = 0;
+  let preview;
+  const task = settings.mode === "model" ? item.prompt : item.role;
+  for (const args of [["generate"], ["reuse-candidates", "pilot.apply", task, "--json"]]) {
+    const remaining = settings.timeoutMs - elapsedMs;
+    const result = remaining > 0 && await execute(process.execPath, [cli, ...args], { cwd: root, timeoutMs: remaining });
+    if (result) elapsedMs += result.elapsedMs;
+    if (!result || result.timedOut || elapsedMs >= settings.timeoutMs || result.code !== 0) {
+      return { completed: false, timedOut: !result || result.timedOut || elapsedMs >= settings.timeoutMs,
+        ignored: false, found: false, elapsedMs, failedStage: args[0] };
+    }
+    if (args[0] === "reuse-candidates") preview = JSON.parse(result.stdout);
+  }
+  const result = await edit(root, item, cli, { ...settings, timeoutMs: settings.timeoutMs - elapsedMs }, preview);
+  return { ...result, candidateCount: preview.candidates.length, elapsedMs: elapsedMs + result.elapsedMs };
+}
+
+export async function runPilot(output, checkout, candidate, model, useCandidates = false) {
+  assert.ok(!useCandidates || candidate, "--reuse-candidates needs a candidate checkout");
   const ref = identify(checkout, "reference");
   const conditions = [ref, { name: "shell", version: process.version, commit: reference }];
   const clients = new Map([["reference", path.resolve(checkout, "bin/llmnav.js")]]);
@@ -119,6 +146,7 @@ export async function runPilot(output, checkout, candidate, model) {
   await mkdir(output, { mode: 0o700 });
   const settings = { mode: model ? "model" : "control", model: model || "scripted-v1", permissions: "workspace-write",
     command: "node check.mjs", timeoutMs: model ? 180000 : 10000, node: process.version };
+  if (useCandidates) settings.candidateCommand = "reuse-candidates";
   const tasks = pilotCases(), runs = [], packets = [];
   const study = { schema: 1, settings, conditions, tasks: tasks.map(({ task, attempt, kind }) => ({ task, attempt, kind })),
     corpus: sha256(JSON.stringify(tasks)), runs, reviews: [] };
@@ -135,8 +163,9 @@ export async function runPilot(output, checkout, candidate, model) {
         const cli = clients.get(name), id = randomUUID();
         await writeFile(path.join(root, "rules.mjs"), item.provider);
         await writeFile(path.join(root, "app.mjs"), item.before);
-        if (cli && !model) execFileSync(process.execPath, [cli, "generate"], { cwd: root, timeout: settings.timeoutMs });
-        const result = await edit(root, item, cli, settings);
+        const preview = useCandidates && name === "candidate";
+        if (cli && !model && !preview) execFileSync(process.execPath, [cli, "generate"], { cwd: root, timeout: settings.timeoutMs });
+        const result = await (preview ? editWithCandidates : edit)(root, item, cli, settings);
         const after = await regularSource(root, "app.mjs");
         const scope = after !== null && await regularSource(root, "rules.mjs") === item.provider &&
           (await readdir(root)).every(file => ["app.mjs", "rules.mjs", ".llmnav"].includes(file));
@@ -163,9 +192,10 @@ export async function runPilot(output, checkout, candidate, model) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [output, checkout, candidate, model] = process.argv.slice(2);
-  assert.ok(output && checkout, "Usage: node benchmarks/reuse-pilot.js OUT REF [CANDIDATE|-] [MODEL]");
-  const study = await runPilot(output, checkout, candidate === "-" ? null : candidate, model);
+  const args = process.argv.slice(2);
+  const [output, checkout, candidate, model] = args.filter(arg => arg !== "--reuse-candidates");
+  assert.ok(output && checkout, "Usage: node benchmarks/reuse-pilot.js OUT REF [CANDIDATE|-] [MODEL] [--reuse-candidates]");
+  const study = await runPilot(output, checkout, candidate === "-" ? null : candidate, model, args.includes("--reuse-candidates"));
   console.log(JSON.stringify({ mode: study.settings.mode, corpus: study.corpus, runs: study.runs.length,
     passed: study.runs.filter(r => r.success).length }));
 }

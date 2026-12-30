@@ -72,3 +72,4 @@
 {"query":"인쇄소에서 모듈러 책장 주문","expectNoResults":true}
 {"query":"동물 보호소 입양 신청","expectNoResults":true}
 {"query":"recall previous decisions find receipt by semantic ID","expected":["llmnav.history.recall"]}
+{"query":"reuse candidates compare modules before coding","expected":["llmnav.reuse.candidates"]}

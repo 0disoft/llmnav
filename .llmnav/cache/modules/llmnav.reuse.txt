@@ -7,3 +7,10 @@ owns reuse plans, patch evidence, duplicate implementation review
 excludes automatic patch enforcement, test execution, semantic equivalence proofs
 invariant Imports and caller claims alone never establish a new call to the selected implementation.
 rel workflow>llmnav.selection.review, workflow>llmnav.evidence.verification, workflow>llmnav.graph.generate
+
+@llmnav.reuse.candidates
+role Compare current module responsibilities and call evidence with prior reuse choices before editing a target.
+owns pre-edit candidate ranking, historical reasons, missing reuse evidence
+excludes automatic approval, plan recording, semantic equivalence proofs
+invariant Historical choices and heuristic declarations cannot establish permission or a current call.
+rel workflow>llmnav.history.recall, workflow>llmnav.reuse.review, workflow>llmnav.failure.review

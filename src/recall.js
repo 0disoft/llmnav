@@ -107,7 +107,7 @@ function reader(root, repo, limit, options) {
       requireRecord(stableJson(provider) === stableJson(local(row.before.provider.ref)));
       const target = row.before.target === null ? { repo, id: plan.targetId, view: null } : local(row.before.target.ref);
       requireRecord(target.id === plan.targetId);
-      return { refs: [provider, target], selection: row.selection, summary: plan.decision };
+      return { refs: [provider, target], selection: row.selection, reason: plan.reason, eligibility: plan.eligibility, summary: plan.decision };
     }
 
     const target = local(row.after.target.ref);
@@ -126,19 +126,23 @@ function reader(root, repo, limit, options) {
       const context = await read("verification", row.test.id);
       requireRecord(context.reusePlan === row.plan);
     }
-    return { refs, summary: row.plan === null ? "historical-review" : "planned-review" };
+    return { refs, selection: row.selection, plan: row.plan, summary: row.plan === null ? "historical-review" : "planned-review" };
   }
   return { read, count: () => records.size, exhausted: () => exhausted };
 }
 
-async function loadIndex(root, fingerprint, keys, id, options) {
+async function loadIndex(root, fingerprint, keys, ids, options) {
   try {
     const { absolute } = await evidencePath(root, indexFile);
     if (!(await lstat(absolute)).isFile()) return null;
     const { data, digest } = JSON.parse(await readReceiptText(root, indexFile, options));
     if (data.version !== 1 || data.fingerprint !== fingerprint || digest !== sha256(stableJson(data))) return null;
-    const matches = data.byId[id] ?? [];
-    if (!Array.isArray(matches) || matches.length > keys.length) return null;
+    const matches = [];
+    for (const id of ids) {
+      const group = data.byId[id] ?? [];
+      if (!Array.isArray(group) || group.length > keys.length) return null;
+      matches.push(...group);
+    }
     const available = new Set(keys);
     return matches.every(key => available.has(key)) ? [...new Set(matches)] : null;
   } catch {
@@ -156,48 +160,74 @@ export async function recallRecords(root, input, options = {}) {
   return withProjectSnapshot(root, options, async snapshot => {
     if (ref.repo !== snapshot.index.repositoryId) throw new NavigationRefError("invalid");
     selectedId(snapshot, ref);
-    const { keys, truncated } = await inventory(root, limit, signal);
-    const fingerprint = sha256(stableJson([ref.repo, keys]));
-    const indexed = truncated || rebuildIndex ? null : await loadIndex(root, fingerprint, keys, ref.id, { signal });
-    const records = reader(root, ref.repo, limit, { signal });
-    const byId = Object.create(null);
+    const { entries, ...stats } = await scanRecords(root, ref.repo, [ref.id], kind ? [kind] : kinds, { limit, rebuildIndex, signal });
     const candidates = [];
-    let skipped = 0;
-    for (const key of indexed ?? keys) {
-      const [type, receipt] = key.split(":");
-      if (!rebuildIndex && kind && kind !== type) continue;
-      let record;
-      try { record = await records.read(type, receipt); }
-      catch (error) {
-        throwIfAborted(signal);
-        if (error.code && error.code !== "ENOENT") throw error;
-        skipped++;
-        continue;
-      }
-      if (rebuildIndex) {
-        for (const id of new Set(record.refs.map(item => item.id))) (byId[id] ??= []).push(key);
-      }
-      if (kind && kind !== type) continue;
+    for (const { type, receipt, record } of entries) {
       const views = new Set(record.refs.filter(item => item.id === ref.id).map(item => item.view));
       if (!views.size) continue;
       const view = views.has(ref.view) ? ref.view : [...views].sort()[0];
       candidates.push({ kind: type, receipt, view, sameView: view === ref.view, summary: record.summary });
     }
-    throwIfAborted(signal);
-    const limitReached = truncated || records.exhausted();
-    const incomplete = limitReached || skipped > 0;
-    let index = indexed ? "used" : "scan";
-    if (rebuildIndex && !incomplete) {
-      const data = { version: 1, fingerprint, byId };
-      const text = stableJson({ data, digest: sha256(stableJson(data)) });
-      if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Recall index exceeds 1 MiB.");
-      const { absolute } = await evidencePath(root, indexFile);
-      await atomicWrite(root, absolute, text, { signal });
-      index = "rebuilt";
-    }
     candidates.sort((a, b) => Number(b.sameView) - Number(a.sameView) ||
       kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || compareText(a.receipt, b.receipt));
-    return { ref, advisory: true, index, incomplete, limitReached, skipped, scanned: records.count(),
-      total: candidates.length, candidates: candidates.slice(0, top) };
+    return { ref, advisory: true, ...stats, total: candidates.length, candidates: candidates.slice(0, top) };
   });
+}
+
+async function scanRecords(root, repo, ids, types, { limit, rebuildIndex, signal }) {
+  const { keys, truncated } = await inventory(root, limit, signal);
+  const fingerprint = sha256(stableJson([repo, keys]));
+  const indexed = truncated || rebuildIndex ? null : await loadIndex(root, fingerprint, keys, ids, { signal });
+  const records = reader(root, repo, limit, { signal });
+  const byId = Object.create(null);
+  const entries = [];
+  let skipped = 0;
+  for (const key of indexed ?? keys) {
+    const [type, receipt] = key.split(":");
+    if (!rebuildIndex && !types.includes(type)) continue;
+    let record;
+    try { record = await records.read(type, receipt); }
+    catch (error) {
+      throwIfAborted(signal);
+      if (error.code && error.code !== "ENOENT") throw error;
+      skipped++;
+      continue;
+    }
+    if (rebuildIndex) {
+      for (const id of new Set(record.refs.map(item => item.id))) (byId[id] ??= []).push(key);
+    }
+    if (types.includes(type)) entries.push({ type, receipt, record });
+  }
+  throwIfAborted(signal);
+  const limitReached = truncated || records.exhausted();
+  const incomplete = limitReached || skipped > 0;
+  let index = indexed ? "used" : "scan";
+  if (rebuildIndex && !incomplete) {
+    const data = { version: 1, fingerprint, byId };
+    const text = stableJson({ data, digest: sha256(stableJson(data)) });
+    if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Recall index exceeds 1 MiB.");
+    const { absolute } = await evidencePath(root, indexFile);
+    await atomicWrite(root, absolute, text, { signal });
+    index = "rebuilt";
+  }
+  return { entries, index, incomplete, limitReached, skipped, scanned: records.count() };
+}
+
+export async function reuseHistory(root, repo, targetId, matches, signal) {
+  const { entries, incomplete } = await scanRecords(root, repo, [targetId, ...matches],
+    ["selection", "plan", "reuse"], { limit: 256, rebuildIndex: false, signal });
+  const history = new Map();
+  for (const { type, receipt, record } of entries) {
+    const [provider, target] = record.refs;
+    if (type === "selection" ? !matches.includes(provider.id) : target.id !== targetId) continue;
+    if (type === "reuse" && record.plan) continue; // The verified plan already supplies its reason.
+    const items = history.get(provider.id) ?? [];
+    const source = { kind: type, receipt, provider, selection: record.selection ?? receipt };
+    if (type === "plan") Object.assign(source, {
+      decision: record.summary, eligibility: record.eligibility, reason: record.reason,
+    });
+    items.push(source);
+    history.set(provider.id, items);
+  }
+  return { history, incomplete };
 }

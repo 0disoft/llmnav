@@ -394,9 +394,9 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "9b8be603b7fff580da732d604994d84355a3cf7b18a88a3aca918ea156416af8",
+        "body": "28fa0f43d040d605746825e528b9ba0eeb93cd284654dc00e31c285e740b4dbb",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
-        "structure": "7ba98553f86df09351a12a6acc9a7be406b7d4fe8e19859e1775f96502bee0e3"
+        "structure": "d56575d791e53d7f7e31512f8db07140dee9148a1dcc5637d871c7abd4bc4a8d"
       },
       "id": "llmnav.cli.dispatch",
       "imports": [
@@ -429,6 +429,7 @@
         "./policy.js",
         "./prompt-bundle.js",
         "./recall.js",
+        "./reuse-candidates.js",
         "./reuse.js",
         "./sarif.js",
         "./search.js",
@@ -707,7 +708,7 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "9dbe5907c51ba83fc32f03aa80cc99fb043bcfec6ca7585ccc9745f6b04e69aa",
+        "body": "eebdf919fd7951cb8b23e74c6b79e00434f6766bd4834ea8345a24339550ada9",
         "semantic": "945f325a2ad2abfa71212b02dd952c071d47ed6d3848a16d247afd48dbe5ced6",
         "structure": "c9206acd2d32b7da14a60cd4e74cf18e8b8f17c1acdee2887855495f3e89b833"
       },
@@ -1943,7 +1944,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "de42a485503d3876de4adec02ef5f06cbd8e54b8d991933bdab4a79f797f2710",
+        "body": "e7f70b6d45e988241eb017b7bbb4bce3dc4e5c1d22994f15f92a030be2df8f8a",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -4187,7 +4188,7 @@
         "test execution"
       ],
       "hashes": {
-        "body": "b813f1e2a4106c8bfe29d871514b73a8d601eed34040c239db87b19e9a640aad",
+        "body": "8f0ab9ea5409c688ef77d3b05383e80ee073c68298eeca7f14d2ed84561b5399",
         "semantic": "c508bb3f8d37021ceb8f7210073cbbd68abfe15177be28350de6350c262aa5b9",
         "structure": "cc0176b5a541b522cb6a8f1eca797a283523953f9d0b20c6657dc823b575726e"
       },
@@ -5041,7 +5042,7 @@
         "release approval"
       ],
       "hashes": {
-        "body": "7f7d00040a954e8939b5f9ca3752b2b7643d93820b382fe425fc17ec83d74ccc",
+        "body": "5c709b8d80c11c265ff89534c47938c3c6ca2ef7142079ae2c62321772fb05a5",
         "semantic": "c9910e644e470ae06c750e94726c5dffc48ed139c63763aa5af946f268674b49",
         "structure": "4e10074d578ec0159710f19629ae9c55db864dd79b63b1219c8242bdc6da8cd5"
       },
@@ -5098,7 +5099,7 @@
         "automatic selection"
       ],
       "hashes": {
-        "body": "dc0d1ff4f1b699a4170dccf1479aaba528b00c2a4a3aea02d18e25cb386bfb03",
+        "body": "a8b19a9cd86451b2e24c78afa5b636de4eafbc02553e333a5bf4fd9c2c777cd6",
         "semantic": "33682f49e5ce696736ba006ae6d5bb89fa37082d0259eeed6ca09f7adf6b21c7",
         "structure": "03f3b72d5d43bb7b9465f2f2edeb2c5c1599e6a4cbd691787e4d34b2f56056dc"
       },
@@ -5149,11 +5150,70 @@
         "local history index"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "automatic approval",
+        "plan recording",
+        "semantic equivalence proofs"
+      ],
+      "hashes": {
+        "body": "bcb502152baa877275bf89f3c6b4f07814faec095dd0653c685a5e2ff17b4b2b",
+        "semantic": "d06820ce35605cf70758829e1a93148950a00532f212cfff6df5d3369d81dd89",
+        "structure": "c043c9e2fb16cf50de6feb962e5c14dda5a21b732ddd04d867f23fbb2b7dffb4"
+      },
+      "id": "llmnav.reuse.candidates",
+      "imports": [
+        "./discovery.js",
+        "./failure.js",
+        "./navigation-ref.js",
+        "./recall.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./spec.js",
+        "./util.js"
+      ],
+      "invariant": [
+        "Historical choices and heuristic declarations cannot establish permission or a current call."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 12,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/reuse-candidates.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "pre-edit candidate ranking",
+        "historical reasons",
+        "missing reuse evidence"
+      ],
+      "rel": [
+        "workflow>llmnav.history.recall",
+        "workflow>llmnav.reuse.review",
+        "workflow>llmnav.failure.review"
+      ],
+      "role": "Compare current module responsibilities and call evidence with prior reuse choices before editing a target.",
+      "scope": "module",
+      "search": [
+        "reuse candidates",
+        "compare modules before coding",
+        "previous implementation choices"
+      ],
+      "stability": "contract"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "f8092fe78d65e9c13a22bd69fd6d6af7b3cfc5a438c6e6a26f17254d88c66015"
+      "sha256": "f6bd3a2812424706351607a1da743c7f4cee46d166aceaf9486404df7041ef93"
     },
     "exportedApi": {
       "count": 5,
@@ -5161,9 +5221,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.13.0",
+  "generatedBy": "llmnav@1.14.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "847b02c9162373028f9d98ce8ac9f87ff13138b41eb40ddb0b5d5ac1aadd8b27",
+  "sourceHash": "125cb18bb6c948a4d04857342fa6b821c8b234d7fd786410fa4f4d3185bc0ff3",
   "specVersion": "1"
 }

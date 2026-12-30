@@ -384,6 +384,40 @@ export function reviewFailure(root: string, input: FailureProposal, options?: Ge
   warnings: (FailureRecord & { receipt: string; decision: ReuseIntent["decision"] })[];
 }>;
 
+export interface ReuseCandidate {
+  ref: NavigationRef;
+  path: string;
+  role: string;
+  owns: string[];
+  excludes: string[];
+  searchReasons: string[];
+  previous: Array<{
+    kind: "selection" | "plan" | "reuse";
+    receipt: string;
+    provider: NavigationRef;
+    selection: string;
+    sameView: boolean;
+    decision?: ReuseIntent["decision"];
+    eligibility?: ReuseIntent["eligibility"];
+    reason?: string;
+  }>;
+  morePrevious: boolean;
+  graph: ReuseObservation["graph"];
+  missing: ("target-card" | "provider-definition" | "target-definition" | "confirmed-call" | "call-resolution" | "plan-reason")[];
+}
+export function findReuseCandidates(root: string, input: { task: string; targetId: string } & (
+  { approach: string; conditions: string } | { approach?: never; conditions?: never }
+), options?: GenerationLockOptions): Promise<{
+  schemaVersion: 1;
+  advisory: true;
+  targetId: string;
+  targetRef: NavigationRef | null;
+  candidates: ReuseCandidate[];
+  historyIncomplete: boolean;
+  failureReview: Awaited<ReturnType<typeof reviewFailure>> | null;
+  declarations: SourceCandidate[];
+}>;
+
 export interface ReuseIntent {
   selection: string;
   targetId: string;

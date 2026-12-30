@@ -282,6 +282,14 @@ llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key
 
 Both commands print JSON. A warning exits zero. See [recording and reviewing failures](failure.md).
 
+## `llmnav reuse-candidates`
+
+```sh
+llmnav reuse-candidates <target-id> "<task>" [--approach <key> --conditions <key>] [--json]
+```
+
+Compare up to three local providers before editing. The JSON response separates current contracts, historical reasons, compiler evidence and missing evidence. Source declarations never become automatic choices. Review a candidate and pass its current ref to `remember` before using `reuse-plan`. See the [reuse guide](reuse.md).
+
 ## `llmnav reuse-plan` and `llmnav reuse-review`
 
 ```sh

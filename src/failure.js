@@ -23,12 +23,16 @@ const kinds = ["functional", "environment"];
 const limit = 16;
 
 // Use opaque, caller-defined scenario keys. Never retain raw input or test output.
-export function validateProposal({ ref, approach, conditions }) {
+export function validateScenarioKeys(approach, conditions) {
   for (const key of [approach, conditions]) {
     if (typeof key !== "string" || !/^[a-zA-Z0-9][a-zA-Z0-9_.:+-]{0,127}$/u.test(key)) {
       throw new TypeError("Supply approach and conditions as short non-secret identifiers.");
     }
   }
+}
+
+export function validateProposal({ ref, approach, conditions }) {
+  validateScenarioKeys(approach, conditions);
   const target = validateRef(ref);
   const scenario = sha256(stableJson([target.repo, target.id, approach, conditions]));
   return { target, scenario };
@@ -64,46 +68,50 @@ async function inspect(root, snapshot, directory, receipt, proposal, options) {
 
 export async function reviewFailure(root, input, options = {}) {
   const proposal = validateProposal(input);
-  const parent = failureScenarioDirectory(proposal.scenario);
-  const directory = failureDirectory(proposal.scenario, proposal.target.view);
   return withProjectSnapshot(root, options, async snapshot => {
     describe(snapshot, selectedId(snapshot, proposal.target));
     await checkLiveSources(root, snapshot, options);
-    const result = { schemaVersion: 1, advisory: true, retryAllowed: true, status: "no-match", warnings: [] };
-    const { absolute } = await evidencePath(root, directory);
-    let entries;
-    try { entries = await opendir(absolute); }
-    catch (error) {
-      if (error.code !== "ENOENT") throw error;
-      try {
-        const info = await stat((await evidencePath(root, parent)).absolute);
-        result.status = info.isDirectory() ? "stale" : "unknown";
-      } catch (missing) { if (missing.code !== "ENOENT") throw missing; }
-      return result;
-    }
-    const ids = [];
-    for await (const entry of entries) {
-      throwIfAborted(options.signal);
-      if (!entry.isFile() || !/^[a-f0-9]{64}\.json$/u.test(entry.name) || ids.length >= limit) {
-        return { ...result, status: "unknown" };
-      }
-      ids.push(entry.name.slice(0, -5));
-    }
-    for (const id of ids.sort()) {
-      let item;
-      try { item = await inspect(root, snapshot, directory, id, proposal, options); }
-      catch (error) {
-        throwIfAborted(options.signal);
-        if (!(error instanceof NavigationRefError || error instanceof SyntaxError || error instanceof TypeError ||
-          error.message === "Verification receipt integrity mismatch.")) throw error;
-        item = "unknown";
-      }
-      if (typeof item !== "string") result.warnings.push(item);
-      else if (result.status !== "unknown") result.status = item;
-    }
-    if (result.warnings.length) result.status = "warning";
-    return result;
+    return readFailureWarnings(root, snapshot, proposal, options);
   });
+}
+
+export async function readFailureWarnings(root, snapshot, proposal, options) {
+  const parent = failureScenarioDirectory(proposal.scenario);
+  const directory = failureDirectory(proposal.scenario, proposal.target.view);
+  const result = { schemaVersion: 1, advisory: true, retryAllowed: true, status: "no-match", warnings: [] };
+  const { absolute } = await evidencePath(root, directory);
+  let entries;
+  try { entries = await opendir(absolute); }
+  catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    try {
+      const info = await stat((await evidencePath(root, parent)).absolute);
+      result.status = info.isDirectory() ? "stale" : "unknown";
+    } catch (missing) { if (missing.code !== "ENOENT") throw missing; }
+    return result;
+  }
+  const ids = [];
+  for await (const entry of entries) {
+    throwIfAborted(options.signal);
+    if (!entry.isFile() || !/^[a-f0-9]{64}\.json$/u.test(entry.name) || ids.length >= limit) {
+      return { ...result, status: "unknown" };
+    }
+    ids.push(entry.name.slice(0, -5));
+  }
+  for (const id of ids.sort()) {
+    let item;
+    try { item = await inspect(root, snapshot, directory, id, proposal, options); }
+    catch (error) {
+      throwIfAborted(options.signal);
+      if (!(error instanceof NavigationRefError || error instanceof SyntaxError || error instanceof TypeError ||
+        error.message === "Verification receipt integrity mismatch.")) throw error;
+      item = "unknown";
+    }
+    if (typeof item !== "string") result.warnings.push(item);
+    else if (result.status !== "unknown") result.status = item;
+  }
+  if (result.warnings.length) result.status = "warning";
+  return result;
 }
 
 // Replay one recorded scenario without recovering the caller's raw proposal keys.

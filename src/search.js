@@ -104,8 +104,10 @@ async function readSearchData(root, lock, options = {}) {
   return { index, lexicon, searchIndex, graph, graphResolver, config, identity, navigation };
 }
 
+export class MissingIndexError extends Error {}
+
 function parsePrimaryIndex(indexText, repositoryId) {
-  if (indexText === null) throw new Error("No generated index found. Run `llmnav generate` first, or `llmnav discover` to explore live source without cards.");
+  if (indexText === null) throw new MissingIndexError("No generated index found. Run `llmnav generate` first, or `llmnav discover` to explore live source without cards.");
   let index;
   try {
     index = JSON.parse(indexText);

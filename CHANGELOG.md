@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.14.0] — 2026-12-31
+
+* Add `reuse-candidates` and `findReuseCandidates` to [review existing providers before editing](docs/reuse.md). Keep selection, plan recording and approval explicit.
+
 ## [1.13.0] — 2026-12-31
 
 * Add [recall](docs/cli.md#llmnav-recall) and `recallRecords` for bounded local lookup of saved selections, plans, reviews and handoffs. Optional indexing keeps original receipts unchanged. MCP tool schema 9 is unchanged.

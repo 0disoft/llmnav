@@ -1,4 +1,4 @@
-import { buildDecisionIndex, revalidateDecisions } from "../src/index.js";
+import { recallRecords, findReuseCandidates, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -97,6 +97,9 @@ test("a real aliased compiler call needs a matching behavior test and binds both
   assert.deepEqual(report.selectedRef, original);
   assert.deepEqual(report.after.target.ref, ref);
   assert.equal(report.before.graph.calls, 0);
+  const beforeEdit = await findReuseCandidates(root, { targetId, task: "standard order charges" });
+  assert.deepEqual(beforeEdit.candidates[0].graph, report.after.graph);
+  assert.equal(beforeEdit.candidates[0].previous[0].sameView, false);
   assert.equal(report.after.graph.calls, 1);
   assert.equal(report.after.graph.sites[0].path, "checkout.js");
   assert.equal(report.advisory, true);
@@ -142,6 +145,9 @@ test("an unused import and a duplicated body cannot pass as reuse even when beha
   assert.equal(report.test.status, "passed");
   assert.equal(report.after.graph.calls, 0);
   assert.ok(report.after.graph.imports > 0);
+  const [candidate] = (await findReuseCandidates(root, { targetId, task: "shared fee" })).candidates;
+  assert.deepEqual(candidate.graph, report.after.graph);
+  assert.ok(candidate.missing.includes("confirmed-call"));
   assert.equal(report.status, "possible-duplicate");
   await write("checkout.js", checkout("return amount + 27;", "import { fee } from './lib.js';\n"));
   await rebuild();
@@ -230,6 +236,15 @@ test("failure warnings bind the exact proposal, pre/post refs and current caller
   assert.ok(!JSON.stringify(saved).includes(proposal.conditions));
   const expected = await review();
   assert.equal(expected.status, "warning");
+  const task = "standard order charges";
+  const { approach, conditions } = proposal;
+  const preview = cli("reuse-candidates", targetId, task, "--approach", approach, "--conditions", conditions);
+  assert.deepEqual(preview.failureReview, expected);
+  assert.equal((await findReuseCandidates(root, { targetId, task })).failureReview, null);
+  for (const changed of [{ approach: "other" }, { conditions: "amount-20.usd" }]) {
+    const other = await findReuseCandidates(root, { task, targetId, approach, conditions, ...changed });
+    assert.deepEqual(other.failureReview.warnings, []);
+  }
   assert.equal(expected.retryAllowed, true);
   assert.equal(expected.warnings[0].kind, "functional");
   assert.equal(expected.warnings[0].decision, "reuse");
@@ -323,4 +338,80 @@ test("a changed provider contract blocks reuse and extension despite a passing c
     assert.equal(changed.after.target.bodyHash, stable.after.target.bodyHash);
     assert.equal(changed.status, "needs-review");
   }
+});
+
+test("pre-edit candidates preserve target-specific choices without saving, selecting, or approving", async t => {
+  const { root, original, selection, cli, write } = await fixture(t);
+  const task = "standard order charges";
+  const before = cli("reuse-candidates", targetId, task);
+  assert.equal(before.advisory, true);
+  assert.equal(before.targetRef.id, targetId);
+  assert.deepEqual(before.candidates.map(item => item.ref), [original]);
+  const [chosen] = before.candidates;
+  assert.deepEqual(chosen.previous.map(item => item.receipt), [selection]);
+  assert.ok(chosen.missing.includes("plan-reason"));
+  assert.equal(chosen.graph.calls, 0);
+  assert.equal(chosen.role, "Calculate standard order charges.");
+  const local = path.join(root, ".llmnav/local");
+  assert.deepEqual(await readdir(local), ["selections"]);
+  const saved = await rememberSelection(root, chosen.ref);
+  const plan = await planReuse(root, { selection: saved.receipt, targetId, decision: "new",
+    eligibility: "forbidden", reason: "Legacy rounding is prohibited." });
+  const previous = await findReuseCandidates(root, { task: "unmatchedzz", targetId });
+  assert.deepEqual(previous.candidates.map(item => item.ref.id), [provider]);
+  assert.equal(previous.candidates[0].previous[0].receipt, plan.receipt);
+  assert.equal(previous.candidates[0].previous[0].reason, plan.record.reason);
+  assert.equal(previous.candidates[0].previous[0].eligibility, "forbidden");
+  const fresh = await findReuseCandidates(root, { task, targetId: "fees.new" });
+  assert.equal(fresh.targetRef, null);
+  assert.equal(fresh.candidates[0].graph, null);
+  assert.ok(fresh.candidates[0].missing.includes("target-card"));
+  assert.ok(!JSON.stringify(fresh).includes(plan.record.reason));
+  for (const patch of [{ approach: "alone" }, { conditions: "alone" }, { task: " " }, { targetId: "../invalid" }]) {
+    await assert.rejects(findReuseCandidates(root, { task, targetId, ...patch }), TypeError);
+  }
+  await write("lib.js", library("return 0;"));
+  await assert.rejects(findReuseCandidates(root, { task, targetId }), { reason: "stale" });
+});
+
+test("unindexed declarations never acquire semantic references and malformed indexes fail closed", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-preflight-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, "shared.js"), "export function calculateOrderFee(n) { return n + 1; }\n");
+  const request = { task: "calculateOrderFee", targetId };
+  for (const generated of [false, true]) {
+    if (generated) assert.equal((await generateProject(root)).ok, true);
+    const result = await findReuseCandidates(root, request);
+    assert.deepEqual(result.candidates, []);
+    assert.equal(result.declarations[0].symbol, "calculateOrderFee");
+    assert.equal(result.declarations[0].id, undefined);
+    assert.equal(result.declarations[0].ref, undefined);
+    assert.equal(result.historyIncomplete, !generated);
+  }
+  await writeFile(path.join(root, ".llmnav/cache/index.json"), "{");
+  await assert.rejects(findReuseCandidates(root, request), /Malformed primary index/u);
+});
+
+test("one previous provider remains visible among many task matches, with identical results from the local index", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-candidates-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  for (const name of ["alpha", "beta", "delta", "gamma", "prior"]) {
+    const role = name === "prior" ? "Round international tax." : "Calculate the wholesale discount.";
+    await writeFile(path.join(root, name + ".js"), "/* llmnav/1 module\nid=shop." + name + "\nrole=" + role +
+      "\nowns=pricing rules\nexcludes=payment processing\nstability=contract\n*/\nexport const value = 1;\n");
+  }
+  assert.equal((await generateProject(root)).ok, true);
+  const ref = await resolveProjectRef(root, "shop.prior");
+  const { receipt: selection } = await rememberSelection(root, ref);
+  await planReuse(root, { selection, targetId, decision: "reuse", reason: "Round before applying discounts." });
+  const input = { targetId, task: "wholesale discount" };
+  const scan = await findReuseCandidates(root, input);
+  assert.equal(scan.candidates.length, 3);
+  const prior = scan.candidates.find(item => item.ref.id === ref.id);
+  assert.deepEqual(prior.owns, ["pricing rules"]);
+  assert.deepEqual(prior.excludes, ["payment processing"]);
+  assert.equal(prior.previous[0].selection, selection);
+  assert.deepEqual(prior.searchReasons, []);
+  await recallRecords(root, ref, { rebuildIndex: true });
+  assert.deepEqual(await findReuseCandidates(root, input), scan);
 });

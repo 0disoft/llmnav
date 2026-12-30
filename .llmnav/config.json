@@ -60,7 +60,7 @@
       "scope": "module"
     },
     {
-      "match": ["src/reuse.js"],
+      "match": ["src/reuse.js", "src/reuse-candidates.js"],
       "name": "review implementation reuse against patch and test evidence",
       "requiredFields": ["owns", "invariant"],
       "scope": "module"

@@ -2,7 +2,7 @@
   "partitions": [
     {
       "edges": [],
-      "inputHash": "c4572d54bf8e430aa738c36c9528637eb38ef829850007feac7f46b17c2eabc7",
+      "inputHash": "b157ae0937de1b52af5e4d263a38a7be621e5c1d475f699490a5d6e13c1bb916",
       "key": "card:llmnav/example.auth.session",
       "nodes": [
         {
@@ -46,7 +46,7 @@
           "to": "llmnav/example.auth.session.rotate-contract"
         }
       ],
-      "inputHash": "e41b03e7fe32e31a4c65e0fcea642ede77d3c12f6265f61bab6c0b18b548aeb5",
+      "inputHash": "7df1471eb202382212f6f190e51d929ce372c64ac2d22ea49e0cddfe0f07476f",
       "key": "card:llmnav/example.auth.session.rotate",
       "nodes": [
         {
@@ -96,7 +96,7 @@
     },
     {
       "edges": [],
-      "inputHash": "49d52f6a2d42f3b53e8c9fd2bdb81735b2e24dd8261c315a1dfd3451192a8345",
+      "inputHash": "477d78fc7f406169b8f493b55f76671bd8caaeabada1982ff166e167e889a220",
       "key": "card:llmnav/example.auth.session.rotate-contract",
       "nodes": [
         {
@@ -137,7 +137,7 @@
     },
     {
       "edges": [],
-      "inputHash": "d1f877bc20895759f49dcbcc1e2fb89e30eb667c7305b4def9189f5e83b18f0c",
+      "inputHash": "30c5e184177ff032849fc9852abdff472755d6554a533e15660d78528184d3ff",
       "key": "card:llmnav/example.billing.credit",
       "nodes": [
         {
@@ -166,7 +166,7 @@
     },
     {
       "edges": [],
-      "inputHash": "da0bcb73bdaf1b592a54bf76a9404f82612917bebbee8937689129b162fc4444",
+      "inputHash": "f6f1df0530405e6f4246f53f0f77f78aceae73ea84136dc66631f38ebb5ea7d3",
       "key": "card:llmnav/example.billing.credit.reserve",
       "nodes": [
         {
@@ -207,7 +207,7 @@
     },
     {
       "edges": [],
-      "inputHash": "d7811aabbcf38f0fc29817165f12283c79359269b09fdc4d919cbafe59a5082d",
+      "inputHash": "f106ca1842e3c8f8474c90176a37d4ddc58a65732660c91602c66731794b9f8f",
       "key": "card:llmnav/example.privacy.export",
       "nodes": [
         {
@@ -251,7 +251,7 @@
           "to": "llmnav/example.privacy.export.prepare-contract"
         }
       ],
-      "inputHash": "3d80a1e17f73bacba7de8cfd363f5b4e51de0bb4ab0bd8c7e588dd84d51e5b22",
+      "inputHash": "b4535fc9021ae1287aa32e926be3ff665c3435564d2146db0411d096d24a26cf",
       "key": "card:llmnav/example.privacy.export.prepare",
       "nodes": [
         {
@@ -301,7 +301,7 @@
     },
     {
       "edges": [],
-      "inputHash": "12b6c9459ab9784bea9e79f6620e7d8a37d2be8a83264fc783f2a0bb2255160f",
+      "inputHash": "003fb1794640bb012822c452f640b0339550587336da0b4bf88a2580f9793f38",
       "key": "card:llmnav/example.privacy.export.prepare-contract",
       "nodes": [
         {
@@ -441,7 +441,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "40c6e97d99cf189a14a31bf1e4c804510800f3d3009cda034ccf17c46c658513",
+      "inputHash": "7806a2ad874aec4316c3aa0f470712beea1daf000e61503a0abd4d8eaad864b7",
       "key": "card:llmnav/llmnav.agent.freshness",
       "nodes": [
         {
@@ -539,7 +539,7 @@
           "to": "llmnav/llmnav.search.query"
         }
       ],
-      "inputHash": "1ff86393643c9d7679602dc2a2f7b1fcc0487c6b7ac3bc9c5c3b345b0b882184",
+      "inputHash": "a9bbe899e18605b51a604d8127f249f191d84f223f6a563c5b345c82fa7d9ee0",
       "key": "card:llmnav/llmnav.agent.install",
       "nodes": [
         {
@@ -732,7 +732,7 @@
           "to": "llmnav/llmnav.support.runtime"
         }
       ],
-      "inputHash": "08e4b1a9649a077697a84c2c0559bda55fd11d2e91d2825334ef61b5cdcc0afa",
+      "inputHash": "48691349ed5eee46cf649face2a2fdf7ed6d9c63fd2d4fa7c113becba40e3a03",
       "key": "card:llmnav/llmnav.agent.mcp",
       "nodes": [
         {
@@ -922,7 +922,7 @@
           "to": "llmnav/llmnav.index.transaction"
         }
       ],
-      "inputHash": "eba8d86b9b2cc92fe30b10c6f75126b34f1f29af3f8ff5430c268989bbca6207",
+      "inputHash": "1981f1c32b27546190f2e770236337a94979288fe329ef746a4c43bb3dff4f26",
       "key": "card:llmnav/llmnav.agent.prompt-bundle",
       "nodes": [
         {
@@ -1347,7 +1347,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "6ca9e9cdc707da9ae4659feb910601c47f80d8617f90ad4643c50ced16213af2",
+      "inputHash": "8011dd70a7e2c3ebd541273c98b22e06342f475dcc528605c72dcde803471c42",
       "key": "card:llmnav/llmnav.agent.protocol",
       "nodes": [
         {
@@ -1598,7 +1598,7 @@
           "to": "llmnav/llmnav.agent.protocol"
         }
       ],
-      "inputHash": "dc92457a5682d9cc3e16701d208b17c92e4909a3acb35cc5244c1efcdb41d575",
+      "inputHash": "baccba1b57cb5fdfef31f14623ec539a1c36652a22f755530913a388d20ca9a3",
       "key": "card:llmnav/llmnav.agent.provider-neutral-host",
       "nodes": [
         {
@@ -1665,7 +1665,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "e99cc211a2091f8430209273535bf3d502bc015147535053f66af6dfd2f154da",
+      "inputHash": "979f62a0d6b9aa4a8030a409293a8c3c7e37abecea23d73f7940a7b6305c340a",
       "key": "card:llmnav/llmnav.agent.tool-schema",
       "nodes": [
         {
@@ -1811,7 +1811,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "a2bc460327da33df01746a89c3c48025e57eb7dfc3b778667920672a64e5c621",
+      "inputHash": "927341db9caecc8e0799f9a4f0dd511bd8bd14250ab1c65a2a16d41d0841fb03",
       "key": "card:llmnav/llmnav.audit.coverage",
       "nodes": [
         {
@@ -2289,6 +2289,20 @@
         {
           "confidence": 0.85,
           "from": "llmnav/llmnav.cli.dispatch",
+          "id": "ba9e95a7d2b1a48088f6481b641fb977af6c771ddad237cb83142f27fbe5d581",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/cli.js",
+            "source": "src/cli.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.reuse.candidates"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.cli.dispatch",
           "id": "863445c3def40b8e8ab29f98389b1b7af72f2b44f75cbebd3db5451c6ef45a2d",
           "kind": "imports",
           "provenance": {
@@ -2455,7 +2469,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "f55c9864c891e41be77c32685f3efcd3007a04c29724f4d78991ec6b2cc04cf0",
+      "inputHash": "8226514e79cfe90c0af9c6abd4949ae004c4f3bc8a28cd77f3ee65a689b06e92",
       "key": "card:llmnav/llmnav.cli.dispatch",
       "nodes": [
         {
@@ -2707,6 +2721,15 @@
         {
           "definitions": [],
           "external": false,
+          "key": "llmnav/llmnav.reuse.candidates",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.reuse.candidates"
+        },
+        {
+          "definitions": [],
+          "external": false,
           "key": "llmnav/llmnav.reuse.review",
           "location": null,
           "repositoryId": "llmnav",
@@ -2804,7 +2827,7 @@
           "semanticId": "llmnav.support.policy"
         }
       ],
-      "outputHash": "11c34ffd4bc7189b1a3e3748ae2899250b0bd24c2a58f1295a4d39fd54766c07"
+      "outputHash": "a9ea32b9e075cf9692aa79774d59b40245a0a4e61815961e66aecec6a776fe2f"
     },
     {
       "edges": [
@@ -2935,7 +2958,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "504870dc0868477d9179498771d972a17e7ac778fd6c7e0956d37ce1652529c8",
+      "inputHash": "3ed1e43efce15aabeda1514930a89b5fb35f9dadb5992a8c345c1682a20c7f88",
       "key": "card:llmnav/llmnav.combination.review",
       "nodes": [
         {
@@ -3070,7 +3093,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "f459269cf5e1d8fb6da4045a72f954db2c1f7eb12ee43adce3ca636b5e2f2971",
+      "inputHash": "6f15e0e55b38d31449d86f5cc5220678f1c6643b2065f38388cb6f15376139c2",
       "key": "card:llmnav/llmnav.config.load",
       "nodes": [
         {
@@ -3141,7 +3164,7 @@
           "to": "llmnav/llmnav.index.generate"
         }
       ],
-      "inputHash": "a47965d3bc88288b88f2c73cc46054d4a515b6a6569fd0660fbf7f52cb422abf",
+      "inputHash": "50cadb166b7722355655837adde13a12fb39e0b0e6a94a76976b1e35e609afd0",
       "key": "card:llmnav/llmnav.contract.fingerprint",
       "nodes": [
         {
@@ -3236,7 +3259,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "62d689f62cf204215ff5c89735137b60115a4480d372e75ca52e8385d38668ec",
+      "inputHash": "55936f22f8182a62362cf2de7dc520244ad72b89525a6c94971b0e21ac99503a",
       "key": "card:llmnav/llmnav.decisions.cache",
       "nodes": [
         {
@@ -3391,7 +3414,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "8a240e1daf014291e206b4ffabe1740f26a6d7b2fece742fd92592b0d94606f5",
+      "inputHash": "fe2646481360b9ce26c2725e52d9d91d7a9a5938af273a5ab1b097a871612766",
       "key": "card:llmnav/llmnav.decisions.evidence",
       "nodes": [
         {
@@ -3671,7 +3694,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "cd8a20561fc65e4de97940a2d9ac02662e5f1510ea991538d2807170ee07f9c1",
+      "inputHash": "d0cadb6f90256ff86ad3a73c2e4bca07d1ab81cb62de78d7caba6ca12c3996bc",
       "key": "card:llmnav/llmnav.decisions.revalidate",
       "nodes": [
         {
@@ -3842,7 +3865,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "96b73c76bfcf0d98e413d3acee652b8ce4a45649eec50b05920c541caf6db64e",
+      "inputHash": "77646a12c57cadb9e60aa1eeca88e94d0ab88ed3270d4a44ed99cb6f6a089595",
       "key": "card:llmnav/llmnav.declaration.extract",
       "nodes": [
         {
@@ -4025,7 +4048,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "0088d12aad7c069e338787b9ac57c0127be6bd87277d693009a915796287844e",
+      "inputHash": "65d0a9d75588e3a8fb3ce64376ab2019f3a24c12c3e26db9acf8e4ab7b512a70",
       "key": "card:llmnav/llmnav.diagnostics.doctor",
       "nodes": [
         {
@@ -4141,7 +4164,7 @@
           "to": "llmnav/llmnav.rules.validate"
         }
       ],
-      "inputHash": "d9fefd463487804ccc6e603c2d6e05c35504971741552627f9260df9552cc3fe",
+      "inputHash": "4b22c76a1e96aaffe7da67ee9552a2847ba6cd2c6b90716f32075cf4278750cb",
       "key": "card:llmnav/llmnav.diagnostics.editor",
       "nodes": [
         {
@@ -4208,7 +4231,7 @@
           "to": "llmnav/llmnav.spec.contract"
         }
       ],
-      "inputHash": "7dca672243ba4f003a44f05ccca7fb27f72b80de1d63d58c13cb8af17011e3d9",
+      "inputHash": "0d009f73f9bd438eee4190344870e6a22ab0e986ea7a7573eccbeae40aa71d12",
       "key": "card:llmnav/llmnav.diagnostics.sarif",
       "nodes": [
         {
@@ -4298,7 +4321,7 @@
           "to": "llmnav/llmnav.eval.decisions"
         }
       ],
-      "inputHash": "9bec64bb53a323f02f00ece7dde546dee0ce3cc1461e8b9b3de11450c6a82890",
+      "inputHash": "5afe0a264dcc13d1811b14c6b80fc281a3fd7ffbdbfa04692d96bb5fff92b570",
       "key": "card:llmnav/llmnav.eval.cache",
       "nodes": [
         {
@@ -4360,7 +4383,7 @@
           "to": "llmnav/llmnav.combination.review"
         }
       ],
-      "inputHash": "4e0ba81d62aca79308355ab0180a7db2347107f173525b1d50c077dc68541119",
+      "inputHash": "137001e2a942c0a8d066121645adf15b5f6bac39797e0fa4ffeb2879568a619a",
       "key": "card:llmnav/llmnav.eval.combination",
       "nodes": [
         {
@@ -4483,7 +4506,7 @@
           "to": "llmnav/llmnav.rules.validate"
         }
       ],
-      "inputHash": "e9623bb6fc8563acd6667e1b113c965e620d88ed7ff996f80172459d840f95f8",
+      "inputHash": "a89142abbcdfbd89f975d86e92254d8e971b549256f6d6d4e89b3d4794af5e74",
       "key": "card:llmnav/llmnav.eval.conformance",
       "nodes": [
         {
@@ -4600,7 +4623,7 @@
           "to": "llmnav/llmnav.evidence.verification"
         }
       ],
-      "inputHash": "53c1a135ccb9bcaa0b0902e5452dd168f781fb3ebc72ff42526307c819e6891a",
+      "inputHash": "6ae1fbe3a9ac11e98a2818a3beb32a15076e6b94cdca749c39041276ea5cdf4f",
       "key": "card:llmnav/llmnav.eval.decisions",
       "nodes": [
         {
@@ -4662,7 +4685,7 @@
           "to": "llmnav/llmnav.exception.review"
         }
       ],
-      "inputHash": "cf72749e228f8a63838b388ca8934c2838c27d5cfce181594a58a35ca6988e2e",
+      "inputHash": "d5c93cd0556f1b9b5cf22911de0e44cf22541173f4c4961d7192b1be5032272b",
       "key": "card:llmnav/llmnav.eval.exception",
       "nodes": [
         {
@@ -4715,7 +4738,7 @@
           "to": "llmnav/llmnav.failure.review"
         }
       ],
-      "inputHash": "f99a2e6bb77659998f522c05b2c8833e697ab9345110318fb28eebf0422deea1",
+      "inputHash": "3e0be409f49af2c6e613ddfaa66b011eb1deeda4557284a7490b4448ec85a992",
       "key": "card:llmnav/llmnav.eval.failure",
       "nodes": [
         {
@@ -4768,7 +4791,7 @@
           "to": "llmnav/llmnav.handoff.resume"
         }
       ],
-      "inputHash": "f7c3677a0a8192a6b8d27f0bb75816241c855ee41e38984042e570f1871e2824",
+      "inputHash": "9988cb15058bf4ab810c123d1330403569ac6d7517127b2595255f9c7bc6b934",
       "key": "card:llmnav/llmnav.eval.handoff",
       "nodes": [
         {
@@ -4933,7 +4956,7 @@
           "to": "llmnav/llmnav.structure.metadata"
         }
       ],
-      "inputHash": "a15c93438b54ecf38a5a15230108bfc5a362ad7b176cb2855511f4539ecf55ae",
+      "inputHash": "67a1830223561faa3f573952afdadcebda0efdea19d13dbb69075f192a5c58f6",
       "key": "card:llmnav/llmnav.eval.local-analysis",
       "nodes": [
         {
@@ -5073,7 +5096,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "b7ef8a4f143233d61fb378ab3981019c0de4fa7557270c0a1aad1a7510bda9f4",
+      "inputHash": "4cd813a9e66833ef501ff6e2607d2c9753e23fdb4fdfc304a34bb9a35b017b85",
       "key": "card:llmnav/llmnav.eval.measure",
       "nodes": [
         {
@@ -5144,7 +5167,7 @@
           "to": "llmnav/llmnav.merge.review"
         }
       ],
-      "inputHash": "68abda0003053a9fbb82f0d627d4f6ba019c4df7de62411388df0d46e28ad80b",
+      "inputHash": "25f277ddad54f7727884cb81e50422d3a8b3daec165b1bc365b9589371302785",
       "key": "card:llmnav/llmnav.eval.merge",
       "nodes": [
         {
@@ -5281,7 +5304,7 @@
           "to": "llmnav/llmnav.structure.metadata"
         }
       ],
-      "inputHash": "3e1f3c3946c0eccfbd72e11256c318405926635674cd39fc65d78adffd248739",
+      "inputHash": "cb640314cd2be76a32418757129601fd885ddae1924483b16ac47090a4fee17c",
       "key": "card:llmnav/llmnav.eval.metadata",
       "nodes": [
         {
@@ -5384,7 +5407,7 @@
           "to": "llmnav/llmnav.spec.contract"
         }
       ],
-      "inputHash": "bd4f6f35e49c5cdd11113b9841d73377d9f37071b45cbce647c7ff12358a0a53",
+      "inputHash": "3fa1a082d27bd074374d7178c4ab0077c7a84f9de112ce99ad7783d94d6dc311",
       "key": "card:llmnav/llmnav.eval.model-coding",
       "nodes": [
         {
@@ -5460,7 +5483,7 @@
           "to": "llmnav/llmnav.eval.reuse"
         }
       ],
-      "inputHash": "f310168f883f8d473d25cfb78998707ceeeed12d1c4a01948c4ad1122d94afe6",
+      "inputHash": "fa93cf2fd8247c1d8cb6889ef7cb5e8b76c7eaaf9b85874f748ec5ff84f714af",
       "key": "card:llmnav/llmnav.eval.pilot",
       "nodes": [
         {
@@ -5522,7 +5545,7 @@
           "to": "llmnav/llmnav.eval.model-coding"
         }
       ],
-      "inputHash": "aa446e3e590a6b3a7a31572c8f3d3fa32045db1a0ee6ff74bf67fbf63e141719",
+      "inputHash": "8501712083cfa64c82057e207a2d6d10d397102ee6f203fd346eda2c2c50c0cc",
       "key": "card:llmnav/llmnav.eval.policy-coding",
       "nodes": [
         {
@@ -5673,7 +5696,7 @@
           "to": "llmnav/llmnav.structure.compiler-process"
         }
       ],
-      "inputHash": "faf10d20d1a49d47943d88547b31fc7e786bdb8cf28044d0880fb7ff561faf0b",
+      "inputHash": "af0a00f18420fd06038228b160e4cf59c83767b449ea4af627b0a58a10583733",
       "key": "card:llmnav/llmnav.eval.real-navigation",
       "nodes": [
         {
@@ -5780,7 +5803,7 @@
           "to": "llmnav/llmnav.reuse.review"
         }
       ],
-      "inputHash": "93af6f95793f42c991ea4819ef58678f94f4cce36322f52400d1bc6f51606313",
+      "inputHash": "e5687273749107478e329ffe3c0ab1d51a474d158a0f3e899800e7d616ae4189",
       "key": "card:llmnav/llmnav.eval.reuse",
       "nodes": [
         {
@@ -5833,7 +5856,7 @@
           "to": "llmnav/llmnav.eval.real-navigation"
         }
       ],
-      "inputHash": "85d1050b7171709ae6bc3b19920a4dc36cc8766c84dc8198e9984a563d197b1c",
+      "inputHash": "e4c8b245e31ff5b2b4a41fb31a567d797de43503f32eb05168de53a8c3592687",
       "key": "card:llmnav/llmnav.eval.serena-navigation",
       "nodes": [
         {
@@ -5900,7 +5923,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "4d69dbdfcf21dc517e5f9b61823a1626839b5f8d2a53dab871fc4138c5537416",
+      "inputHash": "bb8f872915940e4befb585de56731e25e8e36dc1edfe7ad11e978bb0c388859f",
       "key": "card:llmnav/llmnav.evidence.files",
       "nodes": [
         {
@@ -5990,7 +6013,7 @@
           "to": "llmnav/llmnav.structure.compiler-process"
         }
       ],
-      "inputHash": "8973a44d4f1d2edf0bd004c5c9add78d6c5ec3dc135f7c58bbb5678f48ae6115",
+      "inputHash": "ee363b266e4ae78bf8bb9ad8f5bb2e627941463e65b49dd84a9ce8c6cf6067ba",
       "key": "card:llmnav/llmnav.evidence.history",
       "nodes": [
         {
@@ -6080,7 +6103,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "697f857090ce11e6a8ef822b8330106e830758e069690a4dacf462ceede832bd",
+      "inputHash": "2215205ba021b8d91f7575aa197dda1c7cac2bcaa824fd6e8a5c97d0482a96a1",
       "key": "card:llmnav/llmnav.evidence.verification",
       "nodes": [
         {
@@ -6254,7 +6277,7 @@
           "to": "llmnav/llmnav.spec.contract"
         }
       ],
-      "inputHash": "0e568fcbdb65f6e7ed30b94d8b0a7b503f227b4aa14beff4e52b6ef9444d5e86",
+      "inputHash": "21a4c7bd2efdc43fff9e922daf920a93a14d6b51eac87814597e49e5290e6a5b",
       "key": "card:llmnav/llmnav.exception.review",
       "nodes": [
         {
@@ -6450,7 +6473,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "f469b528ade51dfab53df851f0ddcb3fd31f926331b51a85b754ee6226e8e72a",
+      "inputHash": "7de9875fa0b32a3bee80a219f612cee6fba4cfae96f94902283452f0b6c47740",
       "key": "card:llmnav/llmnav.failure.review",
       "nodes": [
         {
@@ -6585,7 +6608,7 @@
           "to": "llmnav/llmnav.structure.modules"
         }
       ],
-      "inputHash": "bf8541e218b9d8c7dabc857b50b6538482414578e515a06aaae926f44701fdbf",
+      "inputHash": "f42991c38d9cd9bd0a97afa2f912c1b8db710fda402bdf0f91b66ecc5cc988fb",
       "key": "card:llmnav/llmnav.graph.generate",
       "nodes": [
         {
@@ -6740,7 +6763,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "23b69b034a448d91f637328e6a465e06161732bf2608608d7e36bf7a44d25078",
+      "inputHash": "4616346ed4f6ba191ce26e8d881b138f8c085785448faea3fc1e16f6fdee3211",
       "key": "card:llmnav/llmnav.graph.import",
       "nodes": [
         {
@@ -6959,7 +6982,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "ab323fa17d163c608a789ee3d7e7b517835ce3681706740f37819f8b291ec213",
+      "inputHash": "ae506d4378118d7f214f29508a009acf9afc47f5f9af464aa6dc2a2d33f04a85",
       "key": "card:llmnav/llmnav.handoff.resume",
       "nodes": [
         {
@@ -7206,7 +7229,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "6ea1041d7e6fbbabaee5b705ba121b08e6f599ff18565b9d8343a0d5ad24bb0f",
+      "inputHash": "1bec4805a2e4aa30c25f23aea1ecfdd1b03e1b9abcf69daac377c1449ab0f561",
       "key": "card:llmnav/llmnav.history.recall",
       "nodes": [
         {
@@ -7331,7 +7354,7 @@
           "to": "llmnav/llmnav.index.generate"
         }
       ],
-      "inputHash": "40fe5e5ca925b455e4df8f6347862754d7e95f8e93e316ee27daa09cd12e739a",
+      "inputHash": "e56ded1d9e54dd5374eababf7b554cf94dfe5df0358138c0a3b6cdcdadb8f7f1",
       "key": "card:llmnav/llmnav.index.changes",
       "nodes": [
         {
@@ -7734,7 +7757,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "c67c967d4861aae0e90b7cd814a727cfdd966c71ef61ee09ffb625065088c09a",
+      "inputHash": "81d43858f2876feca18d4e4bc6536af2ffe956186f17b64d0beb0a16f7cd016f",
       "key": "card:llmnav/llmnav.index.generate",
       "nodes": [
         {
@@ -8088,7 +8111,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "2b34f9062ed10cccc9d3abbd6d253bc0fb08269bf13bcde2cff022bbe8371285",
+      "inputHash": "b40b5aa8d72a819c076b5118e976a4991708a83c03b3fb8990123b783dfebced",
       "key": "card:llmnav/llmnav.index.incremental",
       "nodes": [
         {
@@ -8241,7 +8264,7 @@
           "to": "llmnav/llmnav.search.tokenize"
         }
       ],
-      "inputHash": "3aaaf3cab136e3e28b8fd6ac171de502ae7de3a2b2e2877bdf6ab8c64d9e13b6",
+      "inputHash": "048bfad4a7fcf1665946864e230ac5337931caea7c740e87d155242c47c3d7fc",
       "key": "card:llmnav/llmnav.index.inverted",
       "nodes": [
         {
@@ -8288,7 +8311,7 @@
     },
     {
       "edges": [],
-      "inputHash": "bf69cd33da5c0fb351957e5492c516ecb0b9e5ab4b82b1bd843f449ef5658566",
+      "inputHash": "ed5949a762636397d72ce0f5cf1582259b23e52d53a2f431e5b214e15117d75b",
       "key": "card:llmnav/llmnav.index.render",
       "nodes": [
         {
@@ -8360,7 +8383,7 @@
           "to": "llmnav/llmnav.index.inverted"
         }
       ],
-      "inputHash": "23027d179c12bc5098b603739b63d748a7b2b5ccda3e5926bfd9a4a01b883742",
+      "inputHash": "081eb148a79e3ea73d52936434756597c7f9135aa496d888dc7e91249be2992a",
       "key": "card:llmnav/llmnav.index.search-shards",
       "nodes": [
         {
@@ -8464,7 +8487,7 @@
           "to": "llmnav/llmnav.support.runtime"
         }
       ],
-      "inputHash": "32ee9d8f61026e1cbf1daf5a816546c30b8bcbf6dd0b025b77fe8e138be73515",
+      "inputHash": "8c75141e479a13882ab29c23df1e1dc5ebfd55f4230446895cdfd98703b6f891",
       "key": "card:llmnav/llmnav.index.transaction",
       "nodes": [
         {
@@ -8656,7 +8679,7 @@
           "to": "llmnav/llmnav.selection.review"
         }
       ],
-      "inputHash": "79d55f22d0a7f77119deceb75294d3fdce7ca76b1c2ae494938cfa9c0c61d71c",
+      "inputHash": "c76cbad46841cf399088f994ce39fba0f35343027d9834637bfd45813763c9a9",
       "key": "card:llmnav/llmnav.merge.review",
       "nodes": [
         {
@@ -8824,7 +8847,7 @@
           "to": "llmnav/llmnav.rules.validate"
         }
       ],
-      "inputHash": "49dd3dbd8d03a9f2c03d8317ed6e91879cd055010048eec442d6787da9253f4a",
+      "inputHash": "bdd989f47e26f285b11b66492b07f73b3b5f68e2d2fcccf7b7559b441f26f80c",
       "key": "card:llmnav/llmnav.project.check",
       "nodes": [
         {
@@ -8951,7 +8974,7 @@
           "to": "llmnav/llmnav.spec.contract"
         }
       ],
-      "inputHash": "274ccbda2f3c9fb830d1354a0c520d90d99434e07de871df93091d029a823d51",
+      "inputHash": "a389faa65dddd6567b718251a829a3ad813152e922711df5f0170ac5a75d051a",
       "key": "card:llmnav/llmnav.project.initialize",
       "nodes": [
         {
@@ -9176,7 +9199,7 @@
           "to": "llmnav/llmnav.search.reference"
         }
       ],
-      "inputHash": "28d76ddb55c4b320c810a87890ad072ce758c1755b2e3444b66a7c22d6783dea",
+      "inputHash": "7884f0feb2d1ceb49a1f1d4b039e8bda17473114e3e826dddf5a1db1c34fce61",
       "key": "card:llmnav/llmnav.project.migrate",
       "nodes": [
         {
@@ -9436,7 +9459,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "5017b247265b5e1249a104504a08730437ffaa2317f342059d5e8c2f181471f4",
+      "inputHash": "5daaafef898b866c0a3e28f9a02bc6e26170b054fb5c2a22ccc30783bca9ac99",
       "key": "card:llmnav/llmnav.project.scan",
       "nodes": [
         {
@@ -9580,7 +9603,7 @@
           "to": "llmnav/llmnav.spec.contract"
         }
       ],
-      "inputHash": "b2760b1923d68ff6de3f77545d406d60e16813f149a53e965044bec92ebd9079",
+      "inputHash": "41bd0d1f5ed859318169b26471919fe80cae286123a3505fa33bfa92a52bff6a",
       "key": "card:llmnav/llmnav.registry.ids",
       "nodes": [
         {
@@ -9633,6 +9656,262 @@
         }
       ],
       "outputHash": "305d19a4c96789a7f061ee8f0c324a9886c0228a0c4de85359727a2972d63da4"
+    },
+    {
+      "edges": [
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "9c8c79fb272f83f6cd7cb961d9b3a0c8628eede307ef37b25eb224f0fb4d3c75",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.failure.review"
+        },
+        {
+          "confidence": 1,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "2df84aff4a58d8c9563e260cdfd77092c532f5601ae4d84c2ff8b107370c726e",
+          "kind": "workflow",
+          "provenance": {
+            "generator": null,
+            "line": 1,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "source-card"
+          },
+          "to": "llmnav/llmnav.failure.review"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "b81c416c76aadf760d76710661d0c7dc2652998621bdbb6932605f27b3202152",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.history.recall"
+        },
+        {
+          "confidence": 1,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "b5264bdf48e9f99d38124290f74b042047e6294134316b8cde15e6291710729b",
+          "kind": "workflow",
+          "provenance": {
+            "generator": null,
+            "line": 1,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "source-card"
+          },
+          "to": "llmnav/llmnav.history.recall"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "3491085ce383888285df0fe8e205e5e27f6b62814b18d845ba203dab6d8ad584",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.reuse.review"
+        },
+        {
+          "confidence": 1,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "7c3539f3e57352e4d232610bf96974ca79a9a1a82416e210c8178d6e0641b23b",
+          "kind": "workflow",
+          "provenance": {
+            "generator": null,
+            "line": 1,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "source-card"
+          },
+          "to": "llmnav/llmnav.reuse.review"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "82b34070a0ef6175c62446928d8a50be2e1e7a3fea1fef4571e4b323145ad8e6",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.search.discover"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "a43e3760dd80f1c97dec34b8c0da6e22356236513ab3b6af8c50aaab74d012b4",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.search.query"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "058f17bd7348c59121ffd4e8c95e5c64ef486de49d345b5d0c98e093f8447a39",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.search.reference"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "34ce9b630b4fd22f803cad1289144319bea23e5241bbb95dc27f51739e0e8f68",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.selection.review"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.candidates",
+          "id": "48abf43c5e50b2d21ad3833281873dbe7e94dcb476e446b2757cacee4d449731",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/reuse-candidates.js",
+            "source": "src/reuse-candidates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.spec.contract"
+        }
+      ],
+      "inputHash": "b22521037f8ad39f5207933c8ab896ab32e1c0814482573da5bf5a241097894c",
+      "key": "card:llmnav/llmnav.reuse.candidates",
+      "nodes": [
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.failure.review",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.failure.review"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.history.recall",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.history.recall"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.reuse.candidates",
+          "location": {
+            "declarationLine": null,
+            "endLine": 12,
+            "exported": null,
+            "kind": null,
+            "language": null,
+            "path": "src/reuse-candidates.js",
+            "receiver": null,
+            "signature": null,
+            "startLine": 1,
+            "symbol": null,
+            "visibility": null
+          },
+          "repositoryId": "llmnav",
+          "role": "Compare current module responsibilities and call evidence with prior reuse choices before editing a target.",
+          "semanticId": "llmnav.reuse.candidates"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.reuse.review",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.reuse.review"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.search.discover",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.search.discover"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.search.query",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.search.query"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.search.reference",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.search.reference"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.selection.review",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.selection.review"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.spec.contract",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.spec.contract"
+        }
+      ],
+      "outputHash": "ba6167100687a490116341907e9e4f93b6b3ac0bfd600c8c2b49c00f26170c62"
     },
     {
       "edges": [
@@ -9791,7 +10070,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "f229010ebc0cddf11ad850bd90bc4c8a165957027d40d492fee356623064a0d4",
+      "inputHash": "0e8afb4e572389633a570d11b338f40478e601524ab7213fcd11030c2b5133b7",
       "key": "card:llmnav/llmnav.reuse.review",
       "nodes": [
         {
@@ -9958,7 +10237,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "8a735344f7fcf8d8caa884236a82e30f0a8bf398ae1a5111ecffd31dcc6912ac",
+      "inputHash": "8c9aabf5326ee973ff7b3c9b334460769c7c4aaf7066bba9c17dbf962bc2286a",
       "key": "card:llmnav/llmnav.rules.validate",
       "nodes": [
         {
@@ -10127,7 +10406,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "1338b5d175492a6f6c630643e7155ba2244382155e6d21613bfe18f5ec7eedd6",
+      "inputHash": "19954d21a36a843bc29d893fad0a1b15bbc8f164b697fef65b522f4772f62c6a",
       "key": "card:llmnav/llmnav.search.discover",
       "nodes": [
         {
@@ -10430,7 +10709,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "74521d889dd9ed39cc3e818f6a55255954e50037bc20cc83e8268b48f6f03717",
+      "inputHash": "9f8219f0de04eb301dca2d2ef1a126a709d79e68a6479cfd8a13b2b471d6cf33",
       "key": "card:llmnav/llmnav.search.query",
       "nodes": [
         {
@@ -10661,7 +10940,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "1e6fe2affb775872390fff0975fa1556a4f4c7de66e640735c306744268a176e",
+      "inputHash": "f695b4ea79cf3c255f683844d851224d0d34531897341a65fd993f47be78ec86",
       "key": "card:llmnav/llmnav.search.reference",
       "nodes": [
         {
@@ -10801,7 +11080,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "43d9a421d8dbe575c826b0d69cf6833e20b016b76361b6c6342e8a532c75b0a3",
+      "inputHash": "3ec3e69fd310e5afb0acbee9a749ffde4999500a5b60eb3700e18522607447de",
       "key": "card:llmnav/llmnav.search.source-pack",
       "nodes": [
         {
@@ -10881,7 +11160,7 @@
           "to": "llmnav/llmnav.search.query"
         }
       ],
-      "inputHash": "af1e68314b430586557c28ceea3ba8f2186396e666cff844aed74a43ae834a91",
+      "inputHash": "05e1a48a5802a31e8c9cd6841cff5976cf530388c10f29e39832e97a769a4439",
       "key": "card:llmnav/llmnav.search.tokenize",
       "nodes": [
         {
@@ -11004,7 +11283,7 @@
           "to": "llmnav/llmnav.search.reference"
         }
       ],
-      "inputHash": "ea9b92b7e285903d5471f39c4ff076f9d7edab2959ed763e88ae845d602fc978",
+      "inputHash": "8a979ecdcd08054ba59758ce749836cdd3d6b9eb64fb42c14e36dd73ae070a43",
       "key": "card:llmnav/llmnav.selection.review",
       "nodes": [
         {
@@ -11112,7 +11391,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "32c195e6393b0b1e5c024e8752a6e15eb18dc888ec6b07de050b50861b87e2fb",
+      "inputHash": "398036fa08f4d50055a728d93ffa772b33ede9f070c6bc33f42e049befa29734",
       "key": "card:llmnav/llmnav.source.discover",
       "nodes": [
         {
@@ -11239,7 +11518,7 @@
           "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "22f73c56e08ba6c12ba258d79000ac0ba404cda2ef9ab9495e8803bc5dff887c",
+      "inputHash": "9494868727abf9266523c21d8ab46f1a223d1127938cb84be9a4ab340cfcd73a",
       "key": "card:llmnav/llmnav.source.format",
       "nodes": [
         {
@@ -11333,7 +11612,7 @@
           "to": "llmnav/llmnav.rules.validate"
         }
       ],
-      "inputHash": "b7ee05474335472b92f1185439fdd6c8b51fa51ddc23b960e1e922261c98ad0d",
+      "inputHash": "4b770d9dc1093a8f178bc34a9dd47c543cedf823abfdc6d95c64562d6377253d",
       "key": "card:llmnav/llmnav.spec.contract",
       "nodes": [
         {
@@ -11535,7 +11814,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "67ecfde91844988c18d53a9555eb5421260de77efed84534d9e885e8ccf5a520",
+      "inputHash": "9bcc519a1d8182e850c843d391dd3d4bd3da945879252d7c99602ede33566ca0",
       "key": "card:llmnav/llmnav.structure.analyze",
       "nodes": [
         {
@@ -11669,7 +11948,7 @@
           "to": "llmnav/llmnav.index.generate"
         }
       ],
-      "inputHash": "53db98ce648b240ed007d1dc6c37f52200a281b94c8d8c183143fce693724f8f",
+      "inputHash": "960225b9ba897c604c017bf960f862b3d5393e2e2e0a4591772ffe7507bd1655",
       "key": "card:llmnav/llmnav.structure.boundaries",
       "nodes": [
         {
@@ -11736,7 +12015,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "ec2cc261ad0c6018ce906139439da91089ab956c2032a83785e06cbba4174e9c",
+      "inputHash": "92489d240bb55b3e210cc4bae183ef724b9471f3930280525cafa41fcddd6856",
       "key": "card:llmnav/llmnav.structure.compiler-process",
       "nodes": [
         {
@@ -11812,7 +12091,7 @@
           "to": "llmnav/llmnav.structure.compiler-process"
         }
       ],
-      "inputHash": "c97d78bb2c30cbb8b2c8aa6a811ec79bdea14fab4d094c402359b632b4c16068",
+      "inputHash": "93e2789b1c18536467c2fb93a7ed38c4fef86b60d1dc20711db5689d3efde1cf",
       "key": "card:llmnav/llmnav.structure.go",
       "nodes": [
         {
@@ -11874,7 +12153,7 @@
           "to": "llmnav/llmnav.structure.analyze"
         }
       ],
-      "inputHash": "265f6ceead6d24ed3118b744072bb4f945c8bc411f23004ce29f2979d41de43e",
+      "inputHash": "00a5e95a1162051c2dde5525f0c12212b67698b182ad414872a6c10705ac8335",
       "key": "card:llmnav/llmnav.structure.go-worker",
       "nodes": [
         {
@@ -11941,7 +12220,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "d2096a1d0589c6f38d16236a66c2e4b573b7b6071a630b4cb2ecdc510837b2c1",
+      "inputHash": "5bcdb787a2e38ef3c8160585416b51187f4861446df4d4a9b2a916c20dd129ea",
       "key": "card:llmnav/llmnav.structure.metadata",
       "nodes": [
         {
@@ -12045,7 +12324,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "33ffb241fd512d776d5465e7de82ac6392442f2e49518aa54d544ce6f4358354",
+      "inputHash": "2d7c3aa62d94097b2d40504a0fb6152dd60b3e7f93817f754968c383d9a8f8e8",
       "key": "card:llmnav/llmnav.structure.modules",
       "nodes": [
         {
@@ -12139,7 +12418,7 @@
           "to": "llmnav/llmnav.structure.compiler-process"
         }
       ],
-      "inputHash": "1275db10bcbd73b1ef9ee70491ae0ab5139c84cba995df7a07ef5ec22c67ba0e",
+      "inputHash": "6c7fc5a18104fde186a1d66f07c35a03cd43d52683142c183ce3bae879db6d25",
       "key": "card:llmnav/llmnav.structure.python",
       "nodes": [
         {
@@ -12215,7 +12494,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "3aaa6ea989b9516b31f5c660b7a578e7ba18e12d475404cf858925cd1df9dad1",
+      "inputHash": "841f214e91c9e9108777510d9ffcea5f70fbbd054d04c9873cb5073ddd6b4e31",
       "key": "card:llmnav/llmnav.structure.rust",
       "nodes": [
         {
@@ -12305,7 +12584,7 @@
           "to": "llmnav/llmnav.structure.compiler-process"
         }
       ],
-      "inputHash": "06abed0c7f7395f4b72713d6d671334a399703543f7ef92d6b84f1a08b47c40f",
+      "inputHash": "5f15002816ad5613989e135d6054b66660169087ca92d715a9faa6556d6097c9",
       "key": "card:llmnav/llmnav.structure.rust-process",
       "nodes": [
         {
@@ -12395,7 +12674,7 @@
           "to": "llmnav/llmnav.structure.rust-process"
         }
       ],
-      "inputHash": "fa910050b40c35386514e22939942b07813fff478c84053a614f374999a26923",
+      "inputHash": "b07664f3e48cf0cfa33bfe69d79f670f2bb197116ed561df6d65f3173e79cf1f",
       "key": "card:llmnav/llmnav.structure.rust-worker",
       "nodes": [
         {
@@ -12471,7 +12750,7 @@
           "to": "llmnav/llmnav.structure.compiler-process"
         }
       ],
-      "inputHash": "1d65457439166b4930c96e208cecc3ea4e6cdefc4d8865b570c1d13f11b41c10",
+      "inputHash": "a3ed031e8af0afb770966c62ae8e0ccd557f6b2ac9a96e75140c06b8d9887fdf",
       "key": "card:llmnav/llmnav.structure.typescript",
       "nodes": [
         {
@@ -12533,7 +12812,7 @@
           "to": "llmnav/llmnav.structure.typescript-worker"
         }
       ],
-      "inputHash": "b5f171b3261124e1d7c5ff234c1b2352ed65ac820a48cac2588c493dc83a4035",
+      "inputHash": "65bf216fde43320dbbf560e404b436e2b3d4975abc1b23ad415de9a1ce88569a",
       "key": "card:llmnav/llmnav.structure.typescript-metadata",
       "nodes": [
         {
@@ -12600,7 +12879,7 @@
           "to": "llmnav/llmnav.structure.typescript-metadata"
         }
       ],
-      "inputHash": "6bdcbdbe01ed49a45f5ec3af3d07ea70d6122faafab85d7add2075cdd5c11912",
+      "inputHash": "48c17af850451f066e577289359d68cb0954b7183318be2df56021946ed2f301",
       "key": "card:llmnav/llmnav.structure.typescript-worker",
       "nodes": [
         {
@@ -12647,7 +12926,7 @@
     },
     {
       "edges": [],
-      "inputHash": "97b6358938a77f4376930da2f920d342f234b487da8babed9198c157a322fe54",
+      "inputHash": "66c9e19d964650205472f20b6d2217f73223dc0bdddcf38ef7a91e709d199264",
       "key": "card:llmnav/llmnav.support.abort",
       "nodes": [
         {
@@ -12691,7 +12970,7 @@
           "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "83ccb8a5521ad62f1b261b5a18bbce03ea408778b739e03874c3fac20048e92d",
+      "inputHash": "8b7e9cdbc87ccdca0b459b3966a5a4d883bf6a0796f2e4f84efe8bcc34b242ec",
       "key": "card:llmnav/llmnav.support.concurrency",
       "nodes": [
         {
@@ -12758,7 +13037,7 @@
           "to": "llmnav/llmnav.support.runtime"
         }
       ],
-      "inputHash": "46b4ff996bc56c218593038abd1d4b62cfebe9aa566b61b4ce9bbbabe3d77081",
+      "inputHash": "59c7bc8ad504abf3886680f0243f8433c0d47ac7e6a04dac0c696800896d9526",
       "key": "card:llmnav/llmnav.support.errors",
       "nodes": [
         {
@@ -12848,7 +13127,7 @@
           "to": "llmnav/llmnav.search.query"
         }
       ],
-      "inputHash": "588b076d7f69039d6f69f10f8df984da7183896146ac873f320f49ee880fa799",
+      "inputHash": "8b3b14fe99910c89d9ad9e9e510661c89e56a274e432379fb8dc5ea0fa83d906",
       "key": "card:llmnav/llmnav.support.policy",
       "nodes": [
         {
@@ -12947,7 +13226,7 @@
           "to": "llmnav/llmnav.support.runtime"
         }
       ],
-      "inputHash": "51c23f688955291d21f870d34b2603dcb8493011d765a405eefaad82dd2a8e30",
+      "inputHash": "0cd5d37cb8e777b6143c3fd1694ddcf637334c5aeed1db6015905e7cf503cbf7",
       "key": "card:llmnav/llmnav.support.read-operation",
       "nodes": [
         {
@@ -13003,7 +13282,7 @@
     },
     {
       "edges": [],
-      "inputHash": "71a0c66c8b0b5559934d36d4812d344910280a16d9154a8abfcf5ef587d1f745",
+      "inputHash": "7c9dde01804a4c67096c157393d2f8a00ef2223ecce7c07dc0371b76b982ce43",
       "key": "card:llmnav/llmnav.support.runtime",
       "nodes": [
         {
@@ -13061,7 +13340,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "8649d498378f32ee42fb0da3e37d6eb240b57df5e9cf6adfa51177aff56e25de",
+      "inputHash": "5a72b0bd51118934abb86489d5942f2fd2d45febd61cbfe93f90e75231638bcd",
       "key": "card:llmnav/llmnav.syntax.parse",
       "nodes": [
         {
@@ -13108,6 +13387,6 @@
     }
   ],
   "repositoryId": "llmnav",
-  "resolutionHash": "db656643bb02392c58985789813fe76bcb7ddf53d6da91c2e8f8d1083fd43a17",
+  "resolutionHash": "08a0d311bf72e7d7689209ff88b561b4569e3fc4b21bb3d58774dac68ef749eb",
   "schemaVersion": 1
 }

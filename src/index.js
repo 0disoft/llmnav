@@ -113,6 +113,7 @@ export {
   parseLlmnavBlocks,
 } from "./parser.js";
 export { scanProject } from "./project.js";
+export { findReuseCandidates } from "./reuse-candidates.js";
 export { planReuse, reviewReuse, recordReuse } from "./reuse.js";
 export { recallRecords } from "./recall.js";
 export { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";

@@ -1,0 +1,88 @@
+/* llmnav/1 module
+id=llmnav.reuse.candidates
+role=Compare current module responsibilities and call evidence with prior reuse choices before editing a target.
+owns=pre-edit candidate ranking|historical reasons|missing reuse evidence
+excludes=automatic approval|plan recording|semantic equivalence proofs
+search=reuse candidates|compare modules before coding|previous implementation choices
+invariant=Historical choices and heuristic declarations cannot establish permission or a current call.
+rel=workflow>llmnav.history.recall
+rel=workflow>llmnav.reuse.review
+rel=workflow>llmnav.failure.review
+stability=contract
+*/
+
+import { discoverProject } from "./discovery.js";
+import { readFailureWarnings, validateProposal, validateScenarioKeys } from "./failure.js";
+import { checkLiveSources } from "./navigation-ref.js";
+import { reuseHistory } from "./recall.js";
+import { graphFacts } from "./reuse.js";
+import { MissingIndexError, queryPreparedIndex, withProjectSnapshot } from "./search.js";
+import { describe } from "./selection.js";
+import { ID_PATTERN } from "./spec.js";
+import { compareText } from "./util.js";
+
+function candidate(snapshot, inputs, target, id, hit, history) {
+  const provider = snapshot.cardsById.get(id);
+  const { ref, path, contract } = describe(snapshot, id);
+  const graph = target ? graphFacts(snapshot, inputs, provider, target) : null;
+  const missing = [];
+  if (!target) missing.push("target-card");
+  else {
+    if (!graph.providerDefinitions) missing.push("provider-definition");
+    if (!graph.targetDefinitions) missing.push("target-definition");
+    if (!graph.calls) missing.push("confirmed-call");
+    if (graph.uncertainCalls) missing.push("call-resolution");
+  }
+  if (!history.some(item => item.kind === "plan")) missing.push("plan-reason");
+  const prior = history.map(item => ({ ...item, sameView: item.provider.view === ref.view }));
+  prior.sort((a, b) => Number(b.kind === "plan") - Number(a.kind === "plan") ||
+    Number(b.sameView) - Number(a.sameView) || compareText(a.receipt, b.receipt));
+  return { ref, path, role: contract.role, owns: contract.owns, excludes: contract.excludes,
+    searchReasons: hit?.reasons ?? [], previous: prior.slice(0, 3), morePrevious: prior.length > 3, graph, missing };
+}
+
+async function compare(root, snapshot, task, targetId, scenario, options) {
+  const { index, searchIndex, lexicon, graph } = snapshot;
+  const target = snapshot.cardsById.get(targetId);
+  if (!target && snapshot.registry.byId.has(targetId)) throw new TypeError("Target ID is reserved or inactive.");
+  const targetRef = target ? describe(snapshot, targetId).ref : null;
+  const inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: true });
+  const hits = queryPreparedIndex(index, searchIndex, task, { lexicon, graph, top: 10, signal: options.signal });
+  const matches = new Map(hits.map(hit => [hit.id, hit]));
+  const { history, incomplete } = await reuseHistory(root, index.repositoryId, targetId, [...matches.keys()], options.signal);
+  const active = id => id !== targetId && snapshot.cardsById.has(id) && snapshot.registry.byId.get(id)?.state === "active";
+  const ranked = [...matches.keys()].filter(active);
+  const past = [...history.keys()].filter(active).filter(id =>
+    history.get(id).some(item => item.kind !== "selection")).sort(compareText);
+  // Preserve the strongest task hit and reserve a place for a previously considered provider.
+  const priorHit = ranked.find(id => past.includes(id)) ?? past[0];
+  const ids = new Set([...ranked.slice(0, 1), ...(priorHit ? [priorHit] : []),
+    ...ranked.filter(id => history.has(id)), ...past, ...ranked]);
+  const candidates = [...ids].slice(0, 3).map(id => candidate(snapshot, inputs, target, id, matches.get(id), history.get(id) ?? []));
+  const failureReview = scenario && targetRef
+    ? await readFailureWarnings(root, snapshot, validateProposal({ ref: targetRef, ...scenario }), options) : null;
+  return { targetRef, candidates, historyIncomplete: incomplete, failureReview };
+}
+
+export async function findReuseCandidates(root, input, options = {}) {
+  const { task, targetId, approach, conditions } = input ?? {};
+  if (typeof task !== "string" || !task.trim() || typeof targetId !== "string" || !ID_PATTERN.test(targetId)) {
+    throw new TypeError("Supply a local target ID and a non-empty task.");
+  }
+  const scenario = approach === undefined && conditions === undefined ? null : { approach, conditions };
+  if (scenario) validateScenarioKeys(approach, conditions);
+  let result;
+  try {
+    result = await withProjectSnapshot(root, options, snapshot =>
+      compare(root, snapshot, task.trim(), targetId, scenario, options));
+  } catch (error) {
+    if (!(error instanceof MissingIndexError)) throw error;
+    result = { targetRef: null, candidates: [], historyIncomplete: true, failureReview: null };
+  }
+  const declarations = [];
+  if (!result.candidates.length) {
+    const discovery = await discoverProject(root, task, { top: 20, signal: options.signal });
+    declarations.push(...discovery.results.filter(item => item.source === "declaration").slice(0, 3));
+  }
+  return { schemaVersion: 1, advisory: true, targetId, ...result, declarations };
+}

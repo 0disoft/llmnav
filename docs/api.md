@@ -390,6 +390,23 @@ import { KEY_ORDER, EFFECT_KINDS, RISK_KINDS } from "llmnav/spec";
 
 Each query record requires a non-empty `query`. A positive case supplies at least one non-empty ID in `expected`; multiple IDs mean **any one** is an acceptable answer. A no-result case supplies `"expectNoResults": true` and omits `expected`. Recall@1, Recall@5, and MRR use only positive cases, while every no-result case must return zero cards for `status: "passed"`. At least one positive case is needed to pass. The current format does not require every listed ID to be found.
 
+## Compare reuse candidates
+
+```js
+import { findReuseCandidates, rememberSelection, planReuse } from "llmnav";
+
+const review = await findReuseCandidates(root, { targetId: "orders.total", task: "rounded service fee" });
+for (const item of review.candidates) console.log(item.role, item.excludes, item.missing);
+
+// Call only after an explicit choice and eligibility review.
+async function saveChoice(candidate, decision, eligibility, reason) {
+  const { receipt: selection } = await rememberSelection(root, candidate.ref);
+  return planReuse(root, { selection, targetId: review.targetId, decision, eligibility, reason });
+}
+```
+
+The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The MCP schema and tool list are unchanged.
+
 ## Recall saved work
 
 ```js

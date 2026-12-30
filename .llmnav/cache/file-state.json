@@ -1875,7 +1875,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7f7d00040a954e8939b5f9ca3752b2b7643d93820b382fe425fc17ec83d74ccc",
+      "contentHash": "5c709b8d80c11c265ff89534c47938c3c6ca2ef7142079ae2c62321772fb05a5",
       "declarations": [
         null
       ],
@@ -1892,7 +1892,7 @@
       ],
       "path": "benchmarks/reuse-pilot.js",
       "semanticBytes": 480,
-      "sourceBytes": 10024
+      "sourceBytes": 11876
     },
     {
       "blocks": [],
@@ -5334,7 +5334,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "9b8be603b7fff580da732d604994d84355a3cf7b18a88a3aca918ea156416af8",
+      "contentHash": "28fa0f43d040d605746825e528b9ba0eeb93cd284654dc00e31c285e740b4dbb",
       "declarations": [
         null
       ],
@@ -5368,6 +5368,7 @@
         "./policy.js",
         "./prompt-bundle.js",
         "./recall.js",
+        "./reuse-candidates.js",
         "./reuse.js",
         "./sarif.js",
         "./search.js",
@@ -5379,7 +5380,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 46274
+      "sourceBytes": 46919
     },
     {
       "blocks": [
@@ -7306,7 +7307,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b813f1e2a4106c8bfe29d871514b73a8d601eed34040c239db87b19e9a640aad",
+      "contentHash": "8f0ab9ea5409c688ef77d3b05383e80ee073c68298eeca7f14d2ed84561b5399",
       "declarations": [
         null
       ],
@@ -7322,7 +7323,7 @@
       ],
       "path": "src/failure.js",
       "semanticBytes": 557,
-      "sourceBytes": 6375
+      "sourceBytes": 6566
     },
     {
       "blocks": [
@@ -8271,18 +8272,18 @@
     },
     {
       "blocks": [],
-      "contentHash": "19d7819f4a0f1575815252dd43212522dc40688a1d9c89c3f37210368af68ca0",
+      "contentHash": "128916d764d13d98a85c205d4273a6f58f41e951c79765c376074967d2154534",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 54620
+      "sourceBytes": 55731
     },
     {
       "blocks": [],
-      "contentHash": "3526b9c62e91b377c2f3cb709173b7ece8543f0aab287c33dce5c8793f123ef7",
+      "contentHash": "1b8b976db8c8c52dba0bb4b53a516602b0b46fc9b1992368098e001e3aee9962",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -8324,6 +8325,7 @@
         "./read-operation.js",
         "./recall.js",
         "./registry.js",
+        "./reuse-candidates.js",
         "./reuse.js",
         "./runtime.js",
         "./sarif.js",
@@ -8338,7 +8340,7 @@
       ],
       "path": "src/index.js",
       "semanticBytes": 0,
-      "sourceBytes": 5188
+      "sourceBytes": 5249
     },
     {
       "blocks": [
@@ -10075,7 +10077,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "dc0d1ff4f1b699a4170dccf1479aaba528b00c2a4a3aea02d18e25cb386bfb03",
+      "contentHash": "a8b19a9cd86451b2e24c78afa5b636de4eafbc02553e333a5bf4fd9c2c777cd6",
       "declarations": [
         null
       ],
@@ -10094,7 +10096,7 @@
       ],
       "path": "src/recall.js",
       "semanticBytes": 575,
-      "sourceBytes": 9223
+      "sourceBytes": 10650
     },
     {
       "blocks": [
@@ -10206,6 +10208,137 @@
       "path": "src/registry.js",
       "semanticBytes": 462,
       "sourceBytes": 9531
+    },
+    {
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "automatic approval",
+              "plan recording",
+              "semantic equivalence proofs"
+            ],
+            "id": "llmnav.reuse.candidates",
+            "invariant": [
+              "Historical choices and heuristic declarations cannot establish permission or a current call."
+            ],
+            "owns": [
+              "pre-edit candidate ranking",
+              "historical reasons",
+              "missing reuse evidence"
+            ],
+            "rel": [
+              "workflow>llmnav.history.recall",
+              "workflow>llmnav.reuse.review",
+              "workflow>llmnav.failure.review"
+            ],
+            "risk": [],
+            "role": "Compare current module responsibilities and call evidence with prior reuse choices before editing a target.",
+            "scope": "module",
+            "search": [
+              "reuse candidates",
+              "compare modules before coding",
+              "previous implementation choices"
+            ],
+            "stability": "contract",
+            "unknown": []
+          },
+          "end": 617,
+          "endLine": 12,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.reuse.candidates"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Compare current module responsibilities and call evidence with prior reuse choices before editing a target."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "pre-edit candidate ranking|historical reasons|missing reuse evidence"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "automatic approval|plan recording|semantic equivalence proofs"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "reuse candidates|compare modules before coding|previous implementation choices"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "Historical choices and heuristic declarations cannot establish permission or a current call."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.history.recall"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.reuse.review"
+            },
+            {
+              "key": "rel",
+              "line": 10,
+              "order": 8,
+              "value": "workflow>llmnav.failure.review"
+            },
+            {
+              "key": "stability",
+              "line": 11,
+              "order": 9,
+              "value": "contract"
+            }
+          ],
+          "filePath": "src/reuse-candidates.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.reuse.candidates\nrole=Compare current module responsibilities and call evidence with prior reuse choices before editing a target.\nowns=pre-edit candidate ranking|historical reasons|missing reuse evidence\nexcludes=automatic approval|plan recording|semantic equivalence proofs\nsearch=reuse candidates|compare modules before coding|previous implementation choices\ninvariant=Historical choices and heuristic declarations cannot establish permission or a current call.\nrel=workflow>llmnav.history.recall\nrel=workflow>llmnav.reuse.review\nrel=workflow>llmnav.failure.review\nstability=contract\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "bcb502152baa877275bf89f3c6b4f07814faec095dd0653c685a5e2ff17b4b2b",
+      "declarations": [
+        null
+      ],
+      "imports": [
+        "./discovery.js",
+        "./failure.js",
+        "./navigation-ref.js",
+        "./recall.js",
+        "./reuse.js",
+        "./search.js",
+        "./selection.js",
+        "./spec.js",
+        "./util.js"
+      ],
+      "path": "src/reuse-candidates.js",
+      "semanticBytes": 617,
+      "sourceBytes": 5218
     },
     {
       "blocks": [
@@ -10747,7 +10880,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "9dbe5907c51ba83fc32f03aa80cc99fb043bcfec6ca7585ccc9745f6b04e69aa",
+      "contentHash": "eebdf919fd7951cb8b23e74c6b79e00434f6766bd4834ea8345a24339550ada9",
       "declarations": [
         null
       ],
@@ -10770,7 +10903,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 43309
+      "sourceBytes": 43370
     },
     {
       "blocks": [
@@ -11007,7 +11140,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "de42a485503d3876de4adec02ef5f06cbd8e54b8d991933bdab4a79f797f2710",
+      "contentHash": "e7f70b6d45e988241eb017b7bbb4bce3dc4e5c1d22994f15f92a030be2df8f8a",
       "declarations": [
         null
       ],
@@ -12774,7 +12907,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "0622d176f09c628beb162816d642d5be3ea173f88e23e9071114e169f306805d",
+      "contentHash": "d04895afef18f1b57468341a3387ff4e724b7ecd143e7974f49a6f5ed96b766c",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12788,7 +12921,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 20325
+      "sourceBytes": 26082
     },
     {
       "blocks": [],
