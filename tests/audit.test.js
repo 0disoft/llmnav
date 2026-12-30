@@ -315,6 +315,14 @@ test("audit CLI emits stable JSON and supports fail-on thresholds", async (conte
   assert.equal(summary.status, 0, summary.stderr);
   assert.deepEqual(Object.keys(JSON.parse(summary.stdout)), ["schemaVersion", "repositoryId", "summary", "failOn"]);
 
+  for (const file of ["src/central.js", ".llmnav/config.json", "package.json", "packages/nested/package.json"]) {
+    const before = await readFile(path.join(root, file));
+    const conflict = spawnSync(process.execPath, [cli, "audit", "--root", root, "--summary", "--output", "./" + file], { encoding: "utf8" });
+    assert.equal(conflict.status, 2, conflict.stderr);
+    assert.match(conflict.stderr, /--output must differ/u);
+    assert.deepEqual(await readFile(path.join(root, file)), before);
+  }
+
   const outputFile = path.join(root, ".llmnav", "audit.json");
   const output = spawnSync(process.execPath, [cli, "audit", "--root", root, "--json", "--output", ".llmnav/audit.json"], { encoding: "utf8" });
   assert.equal(output.status, 0, output.stderr);

@@ -16,7 +16,7 @@ import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { moduleKeyForFile, resolveGoImportModule } from "./module-resolution.js";
 import { scanProject } from "./project.js";
 import { AUDIT_LIMITS, AUDIT_REPRESENTATIVE, AUDIT_SCORING } from "./policy.js";
-import { compareText, readJsonSafe, toPosix } from "./util.js";
+import { compareText, outputMatchesInput, readJsonSafe, toPosix } from "./util.js";
 
 export const AUDIT_SCHEMA_VERSION = 1;
 export const AUDIT_PRIORITIES = Object.freeze(["high", "medium", "low"]);
@@ -33,6 +33,14 @@ const LARGE_SOURCE_BYTES = 12_000;
 
 export async function auditProject(root, options = {}) {
   return (await analyzeAuditProject(root, options)).result;
+}
+
+export async function auditForOutput(root, target) {
+  const { project, fileByPath, result } = await analyzeAuditProject(root);
+  const inputs = [path.resolve(project.configPath), ...fileByPath.keys()];
+  for (const dir of workspacePackageDirectories(fileByPath)) inputs.push(path.join(dir, "package.json"));
+  for (const { directory } of project.moduleResolution.goModules) inputs.push(path.join(directory, "go.mod"));
+  return await outputMatchesInput(root, target, inputs) ? null : result;
 }
 
 export async function explainProjectFile(root, inputPath, options = {}) {
@@ -442,7 +450,7 @@ function buildCoverageSuggestion(file) {
   };
 }
 
-async function collectWorkspacePackageEntrypoints(root, fileByPath, options) {
+function workspacePackageDirectories(fileByPath) {
   const packageDirectories = new Set([""]);
   for (const file of fileByPath.keys()) {
     let directory = path.posix.dirname(file);
@@ -453,7 +461,11 @@ async function collectWorkspacePackageEntrypoints(root, fileByPath, options) {
       directory = parent;
     }
   }
-  const directories = [...packageDirectories].sort(compareText);
+  return packageDirectories;
+}
+
+async function collectWorkspacePackageEntrypoints(root, fileByPath, options) {
+  const directories = [...workspacePackageDirectories(fileByPath)].sort(compareText);
   const packageJsons = await mapWithConcurrency(
     directories,
     options.ioConcurrency ?? DEFAULT_IO_CONCURRENCY,

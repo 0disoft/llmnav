@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "c12cae824df2ff985a89b5dd8fbef891d4293cd27178b37ec64ef38066c7c1a3",
-    ".llmnav/cache/file-state.json": "cff6ed851958142f65f0ab950c10eb05248ddf827267a50f7a826a1150add6f1",
+    ".llmnav/cache/cards.jsonl": "495436891b9e599f9a176ba77de1f6c91369d056dfe5567b9f5799d86ab343c7",
+    ".llmnav/cache/file-state.json": "b53cbe9b94424b41007a027b438f96e17869383406723521b94ee81eb6e84f13",
     ".llmnav/cache/graph-state.json": "986bb40a8fbb0660a4d6cff5257c2d204d78601660a939de1e75705e565dd7a2",
     ".llmnav/cache/graph.json": "c01b59eaa401929b29502c30e0cb8b6cba9e6f4eff0464ffd4baed08da80dd9e",
-    ".llmnav/cache/index.json": "8fc742de72245091134c7e194f986fd39a5b0d0019ad75fdba69a7e422ccadbf",
+    ".llmnav/cache/index.json": "8fb267f04697afe5004db34c645c3309d6196414e17820eddc0518cec3198567",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -285,7 +285,7 @@
       ],
       [
         "src/audit.js",
-        "64b2fd147b745e10fe46a01098dffeaface55d029ba5b6bf40bce05f6dbf43d1"
+        "5adddb32a106eefde58602cdb9f364f4380e58cbb4a86d16916ba2d7d2ae3311"
       ],
       [
         "src/boundaries.js",
@@ -309,7 +309,7 @@
       ],
       [
         "src/cli.js",
-        "f009d6c85472a099f69b4377643e75acdd9a494eeef0e6fb35a90a0f0c7ae6b5"
+        "a81d653910667c764f000f55c5ec56446ba4b23cae341a679792bdd67f40e78d"
       ],
       [
         "src/code-metadata.js",
@@ -581,7 +581,7 @@
       ],
       [
         "tests/audit.test.js",
-        "9ed14e8f7f6ce89a7205e20077ce12691dceb770d7c84d36094542a153213d69"
+        "eb2f22f8209f1820b757e7dc7b0bb2eb608a2b22acfddad0b029963ded299eb7"
       ],
       [
         "tests/bounded-selection.test.js",
@@ -927,6 +927,6 @@
   "searchCardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "28153fc5a9933ff25f109ddb1e7ccf6f64640892235565c721d19a89930ec9e8",
+  "sourceHash": "ab23874a2366e6a86e08e3ef2ab839e4981d99b8cca6c146dbcc9a17eb6bfefe",
   "specVersion": "1"
 }

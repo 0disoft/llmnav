@@ -58,7 +58,7 @@ import { getAgentToolDefinitions } from "./agent-protocol.js";
 import { serveMcpStdio } from "./mcp.js";
 import { loadPromptPrefixBundle } from "./prompt-bundle.js";
 import { diagnosticsToEditor, getEditorIntegration } from "./editor.js";
-import { AUDIT_PRIORITIES, auditHasFindings, auditProject, explainProjectFile } from "./audit.js";
+import { AUDIT_PRIORITIES, auditForOutput, auditHasFindings, auditProject, explainProjectFile } from "./audit.js";
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
@@ -697,7 +697,8 @@ async function runAudit(root, args, json) {
       throw usageError(error instanceof Error ? error.message : String(error));
     }
   }
-  const result = await auditProject(root);
+  const result = outputPath ? await auditForOutput(root, outputPath) : await auditProject(root);
+  if (!result) throw usageError("Audit --output must differ from the scanned sources and project configuration.");
   const report = { ...result, failOn };
   const selectedReport = hasFlag(args, "--summary")
     ? { schemaVersion: result.schemaVersion, repositoryId: result.repositoryId, summary: result.summary, failOn }
