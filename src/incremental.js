@@ -35,6 +35,17 @@ export const SOURCE_INDEXER_VERSION = 11;
 const STAT_HINTS_SCHEMA_VERSION = 2;
 
 export async function scanProjectIncremental(root, options = {}) {
+  const { project, fileState, hintFiles, hintsPath, stats } = await scanIncrementalInputs(root, options);
+  const statHints = buildStatHints(hintFiles, sha256(renderFileState(fileState)));
+  return { project, fileState, statHints, hintsPath, stats };
+}
+
+// Generation already hashes the serialized file state for its manifest.
+export function buildStatHints(files, fileStateHash) {
+  return { schemaVersion: STAT_HINTS_SCHEMA_VERSION, fileStateHash, files };
+}
+
+export async function scanIncrementalInputs(root, options) {
   throwIfAborted(options.signal);
   const { config, configPath } = await loadConfig(root, options);
   const ioConcurrency = options.ioConcurrency ?? DEFAULT_IO_CONCURRENCY;
@@ -58,7 +69,7 @@ export async function scanProjectIncremental(root, options = {}) {
     for (const [counter, value] of Object.entries(item.counters)) scan.stats[counter] += value;
   }
 
-  const { fileState, statHints } = buildIncrementalArtifacts(scan);
+  const { fileState, nextHints } = buildIncrementalArtifacts(scan);
   const registry = await loadRegistry(root, options);
   const moduleResolution = await loadModuleResolution(root, scan.fileRecords, options);
   throwIfAborted(options.signal);
@@ -76,7 +87,7 @@ export async function scanProjectIncremental(root, options = {}) {
     incremental: scan.stats,
   };
 
-  return { project, fileState, statHints, hintsPath, stats: scan.stats };
+  return { project, fileState, hintFiles: nextHints, hintsPath, stats: scan.stats };
 }
 
 async function loadIncrementalState(root, config, cacheDirectory, options) {
@@ -187,12 +198,8 @@ function buildIncrementalArtifacts(scan) {
     indexerVersion: SOURCE_INDEXER_VERSION,
     files: nextStateFiles,
   };
-  const statHints = {
-    schemaVersion: STAT_HINTS_SCHEMA_VERSION,
-    fileStateHash: sha256(renderFileState(fileState)),
-    files: Object.fromEntries(Object.entries(scan.nextHintFiles).sort(([left], [right]) => compareText(left, right))),
-  };
-  return { fileState, statHints };
+  const nextHints = Object.fromEntries(Object.entries(scan.nextHintFiles).sort(([left], [right]) => compareText(left, right)));
+  return { fileState, nextHints };
 }
 
 export function buildFileStateFromProject(project) {

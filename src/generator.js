@@ -35,7 +35,8 @@ import {
   buildFileStateFromProject,
   persistStatHints,
   renderFileState,
-  scanProjectIncremental,
+  buildStatHints,
+  scanIncrementalInputs,
 } from "./incremental.js";
 import { buildInvertedIndex, renderSearchIndex } from "./inverted-index.js";
 import {
@@ -177,7 +178,7 @@ async function scanForGeneration(root, options) {
     return {
       project,
       fileState: buildFileStateFromProject(project),
-      statHints: null,
+      hintFiles: null,
       hintsPath: null,
       stats: {
         totalFiles: project.fileRecords.length,
@@ -192,17 +193,7 @@ async function scanForGeneration(root, options) {
       },
     };
   }
-  const incremental = await scanProjectIncremental(root, {
-    ...options,
-    useStatHints: options.useStatHints,
-  });
-  return {
-    project: incremental.project,
-    fileState: incremental.fileState,
-    statHints: incremental.statHints,
-    hintsPath: incremental.hintsPath,
-    stats: incremental.stats,
-  };
+  return scanIncrementalInputs(root, options);
 }
 
 function skippedGenerationResult(project, diagnostics, counts, scanStats, recovery, options) {
@@ -224,7 +215,7 @@ async function planGeneration(root, project, options, previous, fileState, initi
   throwIfAborted(options.signal);
   const ids = project.records.map((record) => record.card.id).filter(Boolean);
   const order = await buildStableOrder(root, ids);
-  const built = buildArtifactSet(project, order, {
+  const { built, fileStateHash } = assembleArtifacts(project, order, {
     previousSearchIndex: options.incremental === false ? null : previous.searchIndex,
     previousGraphState: options.incremental === false ? null : previous.graphState,
     fileState,
@@ -255,6 +246,7 @@ async function planGeneration(root, project, options, previous, fileState, initi
     ids,
     order,
     built,
+    fileStateHash,
     diagnostics,
     counts,
     orderContent,
@@ -310,9 +302,9 @@ async function applyGeneration(root, project, plan, scan, options, recovery) {
     });
   }
 
-  if (scan.statHints && scan.hintsPath) {
+  if (scan.hintFiles && scan.hintsPath) {
     try {
-      await persistStatHints(root, scan.hintsPath, scan.statHints);
+      await persistStatHints(root, scan.hintsPath, buildStatHints(scan.hintFiles, plan.fileStateHash));
       applied.statHintsPersisted = true;
     } catch (error) {
       applied.statHintsError = error instanceof Error ? error.message : String(error);
@@ -326,6 +318,10 @@ export function buildArtifacts(project, order, options = {}) {
 }
 
 export function buildArtifactSet(project, order, options = {}) {
+  return assembleArtifacts(project, order, options).built;
+}
+
+function assembleArtifacts(project, order, options) {
   const index = buildArtifactIndex(project, order);
   const cards = index.cards;
   const { searchIndex, stats: searchStats } = buildInvertedIndex(index, options.previousSearchIndex);
@@ -355,7 +351,8 @@ export function buildArtifactSet(project, order, options = {}) {
   const { moduleManifest, promptBundle } = buildCatalogArtifacts(project, cards, cacheRoot, artifacts);
   const manifest = buildArtifactManifest(project, index, { searchIndex, fileState, searchShards, moduleManifest }, artifacts);
   artifacts.set(`${cacheRoot}/manifest.json`, stableStringify(manifest));
-  return { artifacts, index, searchIndex, searchStats, fileState, graph, graphState, graphStats, promptBundle, moduleManifest };
+  const built = { artifacts, index, searchIndex, searchStats, fileState, graph, graphState, graphStats, promptBundle, moduleManifest };
+  return { built, fileStateHash: manifest.files[`${cacheRoot}/file-state.json`] };
 }
 
 function buildArtifactIndex(project, order) {

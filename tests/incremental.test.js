@@ -154,3 +154,34 @@ test("explicit previous file state remains reusable without a generated manifest
   assert.equal(scanned.stats.parsedFiles, 0);
   assert.equal(scanned.stats.reusedFilesByHash, 2);
 });
+
+test("incremental generation serializes file state once and binds hints to the published bytes", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-state-render-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await createSyntheticProject(root, { fileCount: 3, cardsPerFile: 5 });
+  for (const phase of ["initial", "unchanged", "modified"]) {
+    if (phase === "modified") await changeSyntheticCard(root, 0, 1);
+    let renders = 0;
+    const stringify = JSON.stringify;
+    let result;
+    try {
+      JSON.stringify = function (value, ...args) {
+        if (value?.indexerVersion === SOURCE_INDEXER_VERSION && Array.isArray(value.files)) renders++;
+        return stringify(value, ...args);
+      };
+      result = await generateProject(root);
+    } finally {
+      JSON.stringify = stringify;
+    }
+    assert.equal(result.ok, true);
+    assert.equal(renders, 1, phase);
+    assert.equal(result.incremental.statHintsPersisted, true);
+    const scan = await scanProjectIncremental(root);
+    const hints = JSON.parse(await readFile(scan.hintsPath, "utf8"));
+    const state = await readFile(path.join(root, ".llmnav/cache/file-state.json"), "utf8");
+    assert.equal(hints.fileStateHash, sha256(state));
+    assert.equal(stableStringify(scan.fileState), state);
+    assert.deepEqual(scan.statHints, hints);
+    assert.equal(scan.stats.reusedFilesByStat, 3);
+  }
+});

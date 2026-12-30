@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "25d7d43449cd156b5feb07cb190edd6d20d27b8eb6d38e8b5c1bed959b701a5f",
-    ".llmnav/cache/cards.jsonl": "b671db73afde4fc88b742db0d1a817201a9b84fde702932d6df02667090c83f9",
-    ".llmnav/cache/file-state.json": "7b0c50446da88d42e87da5293bb1ab4ac99590707dba2f6a1f9598e364e9fb16",
+    ".llmnav/cache/cards.jsonl": "ce5f48e8aacce98fe172dd8bd2c3b7eb6050016e02c3ffcc544afd92ea6d7264",
+    ".llmnav/cache/file-state.json": "e6c82707d430ca1af11aa36ee371318c340f8c60b95df8e7099eb770cd7e4d9e",
     ".llmnav/cache/graph-state.json": "856dbeb495fb3fd77012cf34f4e60515b2c7f1efec92ec7442da7b0e4133561d",
     ".llmnav/cache/graph.json": "362cded30eb3ada3a37a198895c017918be28c5f432974ce3c49cc596d796fb5",
-    ".llmnav/cache/index.json": "c296b7f0ce3c4de8599681edf18ffc0ed62bdad0d9df1f30c82c84c39024464d",
+    ".llmnav/cache/index.json": "58e836599762d9bea463961491be854e0888fa9413bbcdbcb18bbc1d7ea13553",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -364,7 +364,7 @@
       ],
       [
         "src/generator.js",
-        "63a486d6ade84f1d9b58f79ef69b62383c5bf5405361d401bcd36f58de5d0ca8"
+        "cf5f12ce662b44a4dc5bf13645fa5db2c42026fcfc54b181eee438a687e8c09f"
       ],
       [
         "src/git-history.js",
@@ -384,7 +384,7 @@
       ],
       [
         "src/incremental.js",
-        "23e72310198d480f6e262f545b1c57e4f812e6c3b833809a7f0d0bddb78f2e33"
+        "a9afe4f0254d53699482f83743ca29f0477e0a99f9793eea95e794816a010f89"
       ],
       [
         "src/index.d.ts",
@@ -684,7 +684,7 @@
       ],
       [
         "tests/incremental.test.js",
-        "dee6c1ae5eeebccf4cde2f7f895488d6efaf7b586a6983dea450430e5dac29c0"
+        "82e6bc35cf775d5ef78ecdf826a94a6f32aa1332dc37fe0e3fbba2d7306e0467"
       ],
       [
         "tests/initializer-concurrency.test.js",
@@ -870,6 +870,6 @@
   "searchCardSetHash": "b96282a6093218b28c85c3c51d0d407b8f3785838122e45cfdd85b45b7e0e60f",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "dfb043391c9d620cf159dc444adf8db85c822199c4b28fa4aeda6ad08cb68f02",
+  "sourceHash": "92efad9ec1d2e4b79b8cb9827b3573e8a77edb0dbb386f0f386de937ecb7b17d",
   "specVersion": "1"
 }

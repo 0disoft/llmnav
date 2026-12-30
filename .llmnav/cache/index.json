@@ -527,7 +527,7 @@
         "agent search decisions"
       ],
       "hashes": {
-        "body": "63a486d6ade84f1d9b58f79ef69b62383c5bf5405361d401bcd36f58de5d0ca8",
+        "body": "cf5f12ce662b44a4dc5bf13645fa5db2c42026fcfc54b181eee438a687e8c09f",
         "semantic": "7052622c9732ab29e37c3ab87f848188e931f601684e811e7bb8adef31fbfe85",
         "structure": "f53d78ed9683c6119f09a833ed08b61c414f523430291ce471d9d2aca09ba7d1"
       },
@@ -858,7 +858,7 @@
         "cache directory commit"
       ],
       "hashes": {
-        "body": "23e72310198d480f6e262f545b1c57e4f812e6c3b833809a7f0d0bddb78f2e33",
+        "body": "a9afe4f0254d53699482f83743ca29f0477e0a99f9793eea95e794816a010f89",
         "semantic": "26e0abf92c39ff07a7eb622d795d5ecbc83c7704b7c1ed09cd3ad339e3c04865",
         "structure": "4533f320f5c701808b979357ece450b56bdbc35f1117a5d53a2556e684a33657"
       },
@@ -4953,6 +4953,6 @@
   "generatedBy": "llmnav@1.9.0-alpha.1",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "dfb043391c9d620cf159dc444adf8db85c822199c4b28fa4aeda6ad08cb68f02",
+  "sourceHash": "92efad9ec1d2e4b79b8cb9827b3573e8a77edb0dbb386f0f386de937ecb7b17d",
   "specVersion": "1"
 }
