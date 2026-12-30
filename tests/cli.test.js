@@ -41,6 +41,16 @@ test("decision commands identify missing or malformed inputs without leaking the
   }
 });
 
+test("inherited property names with flags use the unknown command exit path", () => {
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  for (const name of ["constructor", "__proto__", "toString"]) {
+    const result = spawnSync(process.execPath, [cli, name, "--json"], { encoding: "utf8" });
+    assert.equal(result.status, 2, result.stderr);
+    assert.ok(result.stderr.includes("Unknown command " + JSON.stringify(name)));
+    assert.equal(result.stdout, "");
+  }
+});
+
 test("rejects unknown command options", async () => {
   await assert.rejects(() => runCli(["query", "refresh token", "--tp", "5"]), /Unknown option --tp/u);
 });

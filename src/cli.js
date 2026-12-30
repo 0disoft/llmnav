@@ -831,8 +831,8 @@ function usageError(message) {
 }
 
 function validateOptions(command, args) {
+  if (!Object.hasOwn(COMMAND_OPTIONS, command)) return;
   const allowed = COMMAND_OPTIONS[command];
-  if (!allowed) return;
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index];
     if (argument === "--") break;
