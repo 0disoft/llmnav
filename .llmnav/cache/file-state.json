@@ -12919,7 +12919,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "c3689277c2f73aba3d7fbc4f8bbbd0366bbe85644ee159a21ea7534eabcedac4",
+      "contentHash": "3137194023775dad5505a51ae26f7ae84f6fd5babb0b06b66d3f61b8ad235d86",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12934,7 +12934,7 @@
       ],
       "path": "tests/merge.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12264
+      "sourceBytes": 12394
     },
     {
       "blocks": [],

@@ -50,7 +50,8 @@ test("clean Git merge exposes parallel implementations, provider and exception d
     const pair = { consumer: await ref(name), provider: await ref(provider), relation: "workflow" };
     const choice = { base, ref: pair.consumer, provider: pair.provider };
     if (allow) {
-      const approved = await approveException(root, { ...pair, reviewer: "owner", reason: "Migration", expiresAt: "2100-01-01T00:00:00Z" });
+      const approved = await approveException(root, { ...pair, reviewer: "owner", reason: "Migration",
+        expiresAt: "2100-01-01T00:00:00Z" }, { now: () => Date.parse("2026-12-30T00:00:00Z") });
       choice.exception = { receipt: approved.receipt, relation: pair.relation };
     }
     await write("branch.json", JSON.stringify(choice));
@@ -100,6 +101,7 @@ test("clean Git merge exposes parallel implementations, provider and exception d
     writeFileSync(path.join(root, "branch.log"), "withdrawn");
     return Date.parse("2026-12-31T00:00:00Z");
   });
+  assert.equal(duringReview.merge.exceptions[0].status, "applicable");
   assert.deepEqual(duringReview.complete, []);
   assert.equal(duringReview.review[0].action, "rerun-tests");
   await write("branch.log", "test output");
