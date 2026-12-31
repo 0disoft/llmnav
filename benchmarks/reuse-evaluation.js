@@ -64,9 +64,12 @@ function rate(count, n) {
   return { count, n, rate: p, interval95: [Math.max(0, center - width), Math.min(1, center + width)] };
 }
 
-function decision(run, kind, reviews) {
+function decision(run, kind, reviews, detailed) {
   const fields = ["duplicate", "reused", "reworked", "severe"];
   const votes = reviews.filter(item => item.id === run.id);
+  if (detailed && kind === "resume" && votes.some(v => "resumed" in v || "falseComplete" in v)) {
+    fields.push("resumed", "falseComplete");
+  }
   requireStudy([2, 3].includes(votes.length) && new Set(votes.map(v => v.reviewer.trim())).size === votes.length &&
     votes.every(v => v.reviewer.trim() && fields.every(key => typeof v[key] === "boolean")), "independent reviews required");
   const same = fields.every(key => votes[0][key] === votes[1][key]);
@@ -76,7 +79,7 @@ function decision(run, kind, reviews) {
   return { ...vote, passed: run.success && !run.timedOut };
 }
 
-export function evaluateStudy(study) {
+export function pairedRuns(study) {
   const { conditions, settings, tasks, runs, reviews } = study;
   const named = value => typeof value === "string" && value.trim().length > 0;
   requireStudy(study.schema === 1 && conditions.length >= 2 && new Set(conditions.map(c => c.name)).size === conditions.length &&
@@ -89,14 +92,24 @@ export function evaluateStudy(study) {
   const ids = new Set(runs.map(r => r.id));
   requireStudy(ids.size === runs.length && runs.length === tasks.length * conditions.length &&
     reviews.every(v => ids.has(v.id)), "complete paired runs and known reviews required");
-  const groups = conditions.map(condition => {
+  return conditions.map(condition => {
     const rows = tasks.map(t => {
       const matches = runs.filter(r => r.task === t.task && r.attempt === t.attempt && r.condition === condition.name);
       const run = matches[0];
       requireStudy(matches.length === 1 && named(run.id) && typeof run.success === "boolean" &&
         typeof run.timedOut === "boolean" && typeof run.ignored === "boolean", "invalid or missing run");
-      return { ...decision(run, t.kind, reviews), kind: t.kind, timedOut: run.timedOut, ignored: run.ignored };
+      return run;
     });
+    return { condition, runs: rows };
+  });
+}
+
+export function reviewedGroups(study, paired, detailed) {
+  const { tasks, reviews, settings } = study;
+  const groups = paired.map(({ condition, runs }) => {
+    const rows = runs.map((run, i) => ({
+      ...decision(run, tasks[i].kind, reviews, detailed), kind: tasks[i].kind, timedOut: run.timedOut, ignored: run.ignored,
+    }));
     const metric = (kind, key) => {
       const cohort = rows.filter(r => !kind || r.kind === kind);
       return rate(cohort.filter(r => r[key]).length, cohort.length);
@@ -121,6 +134,12 @@ export function evaluateStudy(study) {
         thresholdsMet: settings.mode === "model" && result.measurable && after.n ? result.thresholdsMet && !group.metrics.severe.count && after.count <= before.count : null };
     }
   }
+  return groups;
+}
+
+export function evaluateStudy(study) {
+  const { settings } = study;
+  const groups = reviewedGroups(study, pairedRuns(study), false);
   for (const group of groups) delete group.rows;
   return { settings, corpus: study.corpus, groups };
 }

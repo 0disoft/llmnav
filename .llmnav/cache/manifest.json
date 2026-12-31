@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
-    ".llmnav/cache/cards.jsonl": "4cc091caca3fcd2b23ddb97e42b2f1695b8b3da9f2476e577ad8da222df3cfa4",
-    ".llmnav/cache/file-state.json": "ae1ee295ce7b3e963e75cef1f55d430a7b7497496f440f6434f973b926ac45c7",
+    ".llmnav/cache/cards.jsonl": "a362f42f134f5a45e7c1bad8a9f5e15ae7de2b01366f871a1519e89cc01ae3e6",
+    ".llmnav/cache/file-state.json": "a2caeb197642951ba422001315c7e0fcc476f2cae88632e77474d5c59389cc8a",
     ".llmnav/cache/graph-state.json": "4f9aac9dbc099b3bc8a65002fefc67b75a90cb0bf2f4617e5eada884b98922ab",
     ".llmnav/cache/graph.json": "9417cbbacc33a5672692605980eafdead5e46ec38a6c9feded31610440ff37f3",
-    ".llmnav/cache/index.json": "c758d187306fdd39d52aaaa8a04aeca2c1ca216820862ab03a3ca4603abb1a48",
+    ".llmnav/cache/index.json": "9268d52c433eb5efb391df397e2066df0676998603b7c6f6c0bd104e9edc8ee4",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -181,11 +181,11 @@
       ],
       [
         "benchmarks/reuse-evaluation.js",
-        "bd0b1d45c9a27dd09bbe0a79cc66c871db4d3c7bbc14bf7688ad5973aaef5273"
+        "f0da23b02b46646064441fb03fafe417e99fbc03c0238498eed1b13d31ff6e17"
       ],
       [
         "benchmarks/reuse-pilot.js",
-        "5c709b8d80c11c265ff89534c47938c3c6ca2ef7142079ae2c62321772fb05a5"
+        "89d4b423e0fbc23c9a5d3a780262b5a873456aee7d6697078319422a4d395538"
       ],
       [
         "benchmarks/run-conformance.js",
@@ -202,6 +202,10 @@
       [
         "benchmarks/serena-navigation.js",
         "e2fce06ee31fcd9eec732dedbddc0c4db3e1272a65c7ba995cfd9b884c0710e9"
+      ],
+      [
+        "benchmarks/version-comparison.js",
+        "c551c021b35c8dda3098655d15862622d86b32c3a097af3f89a4c1f09b0eaf51"
       ],
       [
         "examples/go/session/reserve.go",
@@ -545,7 +549,7 @@
       ],
       [
         "src/spec.js",
-        "791dc320a4259b97e6f0d59a069dae5e7e79f7f96a85a5bdbb20760ee75666d5"
+        "ea9fe931983a7f16acf7f009d8cdf40d2ec4a0b9f7343bda5b86d5b168841b00"
       ],
       [
         "src/tokenizer.js",
@@ -946,6 +950,10 @@
       [
         "tests/verification.test.js",
         "2fdafac30a7a8eecee3b4253d20287643b6ce7458b6bee77a227820d4f548daf"
+      ],
+      [
+        "tests/version-comparison.test.js",
+        "fd9a1733d6e315f9e4032840ee6e8d32c3125833ba1f96806a114efe7485892e"
       ]
     ]
   },
@@ -955,6 +963,6 @@
   "searchCardSetHash": "f984df1d4f1427983e3cf9f728f035b7121708ebead6588e6990a12b206b8cdd",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "376dad2f2a4b16feb39a10e930c694530b078f6443fcf3266a97c48c296ac7fe",
+  "sourceHash": "017acbd86571c9fec08c58f1cef4b5e4f0aa76f159c5741f00b76f2dc7f076b6",
   "specVersion": "1"
 }

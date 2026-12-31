@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.29.0] — 2027-01-01
+
+- Added paired version comparisons for reuse and handoff studies. Scripted controls, missing reviews and insufficient samples cannot establish model improvements. Runtime APIs and receipt formats are unchanged.
+
 ## [1.28.0] — 2027-01-01
 
 - Added optional reason and action groups to single and multi-receipt handoff summaries. Grouped lookups share one source scan while checking each receipt separately.

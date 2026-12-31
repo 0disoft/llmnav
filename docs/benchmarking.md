@@ -288,3 +288,22 @@ All paired result digests matched. The first query does not build the filter, bu
 `node benchmarks/handoff-groups.js /path/to/1.27.0/bin/llmnav.js`로 이전 CLI와 비교해요. 경로를 생략하면 현재 CLI의 기본 요약과 이유별 묶음을 비교해요. 601개 소스 파일과 인계 3건을 사용하고, 즉시 재개·입력 일부 변경·브랜치 전환을 모사한 소스 변경을 각각 5회씩 실행해요. 매번 새 프로세스를 띄우고 실행 순서를 번갈아 바꿔요.
 
 측정 구간은 CLI 시작부터 JSON을 읽어 첫 행동과 영수증, 순번을 찾을 때까지예요. 각 결과를 예상 행동과 대조하고 두 버전의 요약 및 완료 목록을 확인해요. 사람이 판단하거나 작업을 실행하는 시간은 포함하지 않아요.
+
+## 버전별 재사용과 인계 비교
+
+깨끗한 두 작업본에서 같은 과제를 비교해요. 첫 작업본은 로드맵 기준 1.19.0(`ce6b8c3`), 두 번째는 평가할 버전이에요. [기존 1.19 검수](1.19-release-review.md)에 기록된 실험 커밋과 구분하세요. 다음 명령은 두 버전 모두 후보 조회 시간을 예산에 포함해요.
+
+```sh
+git worktree add --detach ../llmnav-base119 ce6b8c3
+node benchmarks/reuse-pilot.js ../controls ../llmnav-base119 . --compare-versions
+node benchmarks/version-comparison.js ../controls/study.json
+```
+
+모델명 없이 실행하면 정해진 패치를 쓰는 대조 실험이에요. 모델 실험은 새 출력 경로를 지정하고 `--compare-versions` 앞에 모델명을 넣으세요. 과제·시도 번호별로 두 버전이 한 쌍을 이루고 모델, 권한, 검사 명령, 제한 시간과 과제 해시가 같아야 해요. 시간 초과와 도구 미사용도 분모에 남아요.
+
+1. 예비 실험 후 각 집단에 필요한 과제 수를 정해 실험 전에 별도로 기록하세요. 담당자가 이 값을 `study.json` 최상위 `minimumTasks`의 `eligible`, `forbidden`, `resume`에 양의 정수로 옮겨요. 반복 시도는 과제 수를 늘리지 않아요. 기본 12개 과제는 예비 실험용이에요.
+2. [독립 판정 절차](reuse.md)에 따라 두 사람이 각각 `blind.json`을 검토하고 담당자가 `reviews`를 합쳐요. 의견이 다르면 별도 검토자가 사유와 최종 판정을 추가해요. 도구는 식별자와 판정 형식을 검사해요. 실제 독립성과 표본 계획의 타당성은 담당자가 확인해야 해요.
+3. [새 세션 실험](handoff.md)까지 수행했다면 재개 과제의 `tasks[].scenario`에 `immediate`, `branch`, `partial` 중 하나를, 해당 검토 행에 `resumed`와 `falseComplete`를 불리언으로 기록해요. `runs[].firstActionMs`는 첫 유효 행동까지 걸린 시간이고 관측하지 못했으면 `null`이에요. 패치 생성 시간으로 대체하지 마세요.
+4. `node benchmarks/version-comparison.js <study.json>`으로 집계해요. `metrics`는 기준·후보 순서로 분자, 분모, 비율과 Wilson 95% 구간을 보여줘요. `resume`은 별도 재개 실험 결과예요. 시나리오나 재개 판정이 빠지면 이 부분은 `null`이에요.
+
+`criteria`는 적절한 재사용률 차이 ≥ 0.15, 중복과 불필요한 재작업의 상대 감소율 각각 ≥ 0.30, 금지 호출 건수 차이 ≤ 0을 검사해요. `status`에서 `met`은 네 기준 충족, `missed`는 기준 미달이나 후보의 중대 위반·완료 오인 관측을 뜻해요. 판정 가능한 실패가 없고 필요한 표본, 검토 또는 분모가 부족하면 `undetermined`예요. 상대 감소율은 기준 건수가 0이면 계산하지 않아요. 네 기준을 충족해도 새 세션 실험 통과나 출시 승인을 의미하지 않아요.

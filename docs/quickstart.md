@@ -4,11 +4,11 @@ Start with live discovery, then add semantic cards where a durable responsibilit
 
 ## Try live discovery first
 
-This guide uses LLMNav 1.28.0. Install the exact version in your project. Check `npx llmnav --version` before using the selection commands.
+This guide uses LLMNav 1.29.0. Install the exact version in your project. Check `npx llmnav --version` before using the selection commands.
 
 | npm | Bun |
 | --- | --- |
-| `npm install --save-dev llmnav@1.28.0` | `bun add --dev llmnav@1.28.0` |
+| `npm install --save-dev llmnav@1.29.0` | `bun add --dev llmnav@1.29.0` |
 
 Replace `rotateSession` with a symbol or task from your own repository:
 

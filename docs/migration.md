@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.29.0
+
+No runtime migration is required. The [version comparison](benchmarking.md#버전별-재사용과-인계-비교) runs from a source checkout. Existing pilot commands and standalone scoring remain available.
+
 ## Upgrading to 1.28.0
 
 No receipt migration is required. Use `resume --summary --group-by-reason` or `groupByReason: true` for [grouped actions](handoff.md). Remove the option when returning to 1.27.0. Default summaries keep their original shape.

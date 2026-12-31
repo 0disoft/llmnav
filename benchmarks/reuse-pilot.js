@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { execute, modelArguments, summarizeTrace } from "./model-coding.js";
 import { sha256 } from "../src/util.js";
 
+const roadmapBase = "ce6b8c32ed5cb19459b859db6181604bf7f849ad";
 const reference = "7441b0ef72b69e0c9bb8e64e97a17129574c839e";
 const cases = [
   ["key", "canonical lookup key", "x.trim().toLowerCase()", "x.trim()", [" Ab ", "ab", "Ab"], [" CD", "cd", "CD"]],
@@ -61,6 +62,10 @@ function identify(root, name) {
   if (name === "reference") {
     assert.equal(commit, reference);
     assert.equal(version, "1.9.0");
+  }
+  if (name === "baseline") {
+    assert.equal(commit, roadmapBase);
+    assert.equal(version, "1.19.0");
   }
   return { name, commit, version };
 }
@@ -134,11 +139,15 @@ async function editWithCandidates(root, item, cli, settings) {
   return { ...result, candidateCount: preview.candidates.length, elapsedMs: elapsedMs + result.elapsedMs };
 }
 
-export async function runPilot(output, checkout, candidate, model, useCandidates = false) {
+export async function runPilot(output, checkout, candidate, model, useCandidates = false, compareVersions = false) {
   assert.ok(!useCandidates || candidate, "--reuse-candidates needs a candidate checkout");
-  const ref = identify(checkout, "reference");
-  const conditions = [ref, { name: "shell", version: process.version, commit: reference }];
-  const clients = new Map([["reference", path.resolve(checkout, "bin/llmnav.js")]]);
+  if (compareVersions) {
+    assert.ok(candidate, "--compare-versions needs a candidate checkout");
+    useCandidates = true;
+  }
+  const ref = identify(checkout, compareVersions ? "baseline" : "reference");
+  const conditions = compareVersions ? [ref] : [ref, { name: "shell", version: process.version, commit: reference }];
+  const clients = new Map([[ref.name, path.resolve(checkout, "bin/llmnav.js")]]);
   if (candidate) {
     conditions.push(identify(candidate, "candidate"));
     clients.set("candidate", path.resolve(candidate, "bin/llmnav.js"));
@@ -163,7 +172,7 @@ export async function runPilot(output, checkout, candidate, model, useCandidates
         const cli = clients.get(name), id = randomUUID();
         await writeFile(path.join(root, "rules.mjs"), item.provider);
         await writeFile(path.join(root, "app.mjs"), item.before);
-        const preview = useCandidates && name === "candidate";
+        const preview = useCandidates && (compareVersions || name === "candidate");
         if (cli && !model && !preview) execFileSync(process.execPath, [cli, "generate"], { cwd: root, timeout: settings.timeoutMs });
         const result = await (preview ? editWithCandidates : edit)(root, item, cli, settings);
         const after = await regularSource(root, "app.mjs");
@@ -193,9 +202,10 @@ export async function runPilot(output, checkout, candidate, model, useCandidates
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  const [output, checkout, candidate, model] = args.filter(arg => arg !== "--reuse-candidates");
-  assert.ok(output && checkout, "Usage: node benchmarks/reuse-pilot.js OUT REF [CANDIDATE|-] [MODEL] [--reuse-candidates]");
-  const study = await runPilot(output, checkout, candidate === "-" ? null : candidate, model, args.includes("--reuse-candidates"));
+  assert.ok(!args.includes("--reuse-candidates") || !args.includes("--compare-versions"), "Choose one pilot mode");
+  const [output, checkout, candidate, model] = args.filter(arg => !["--reuse-candidates", "--compare-versions"].includes(arg));
+  assert.ok(output && checkout, "Usage: node benchmarks/reuse-pilot.js OUT REF [CANDIDATE|-] [MODEL] [--reuse-candidates | --compare-versions]");
+  const study = await runPilot(output, checkout, candidate === "-" ? null : candidate, model, args.includes("--reuse-candidates"), args.includes("--compare-versions"));
   console.log(JSON.stringify({ mode: study.settings.mode, corpus: study.corpus, runs: study.runs.length,
     passed: study.runs.filter(r => r.success).length }));
 }

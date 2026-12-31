@@ -1891,7 +1891,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "bd0b1d45c9a27dd09bbe0a79cc66c871db4d3c7bbc14bf7688ad5973aaef5273",
+      "contentHash": "f0da23b02b46646064441fb03fafe417e99fbc03c0238498eed1b13d31ff6e17",
       "declarations": [
         null
       ],
@@ -1902,7 +1902,7 @@
       ],
       "path": "benchmarks/reuse-evaluation.js",
       "semanticBytes": 476,
-      "sourceBytes": 7608
+      "sourceBytes": 8196
     },
     {
       "blocks": [
@@ -2001,7 +2001,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "5c709b8d80c11c265ff89534c47938c3c6ca2ef7142079ae2c62321772fb05a5",
+      "contentHash": "89d4b423e0fbc23c9a5d3a780262b5a873456aee7d6697078319422a4d395538",
       "declarations": [
         null
       ],
@@ -2018,7 +2018,7 @@
       ],
       "path": "benchmarks/reuse-pilot.js",
       "semanticBytes": 480,
-      "sourceBytes": 11876
+      "sourceBytes": 12484
     },
     {
       "blocks": [],
@@ -2179,6 +2179,21 @@
       "path": "benchmarks/serena-navigation.js",
       "semanticBytes": 487,
       "sourceBytes": 6632
+    },
+    {
+      "blocks": [],
+      "contentHash": "c551c021b35c8dda3098655d15862622d86b32c3a097af3f89a4c1f09b0eaf51",
+      "declarations": [],
+      "imports": [
+        "./handoff-evaluation.js",
+        "./reuse-evaluation.js",
+        "node:fs/promises",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/version-comparison.js",
+      "semanticBytes": 0,
+      "sourceBytes": 5551
     },
     {
       "blocks": [
@@ -11660,7 +11675,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "791dc320a4259b97e6f0d59a069dae5e7e79f7f96a85a5bdbb20760ee75666d5",
+      "contentHash": "ea9fe931983a7f16acf7f009d8cdf40d2ec4a0b9f7343bda5b86d5b168841b00",
       "declarations": [
         null
       ],
@@ -13821,6 +13836,19 @@
       "path": "tests/verification.test.js",
       "semanticBytes": 0,
       "sourceBytes": 8404
+    },
+    {
+      "blocks": [],
+      "contentHash": "fd9a1733d6e315f9e4032840ee6e8d32c3125833ba1f96806a114efe7485892e",
+      "declarations": [],
+      "imports": [
+        "../benchmarks/version-comparison.js",
+        "node:assert/strict",
+        "node:test"
+      ],
+      "path": "tests/version-comparison.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 4300
     }
   ],
   "indexerVersion": 11,
