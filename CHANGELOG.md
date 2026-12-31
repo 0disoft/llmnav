@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.27.0] — 2027-01-01
+
+- Merge reviews compare explicitly linked branch plans, failure evidence and current reuse candidates. Conflicting plans can appear alongside duplicate implementations. Review remains read-only.
+
 ## [1.26.0] — 2027-01-01
 
 - Added optional analyzer capabilities and evidence gaps to analysis, reuse candidates and read-only reuse reviews. Existing graph files, receipts and reuse decisions stay unchanged.

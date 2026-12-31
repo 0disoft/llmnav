@@ -9111,6 +9111,20 @@
         {
           "confidence": 0.85,
           "from": "llmnav/llmnav.merge.review",
+          "id": "9f4a1b0f82bab957eb09d042f44ce0fac84aa8da1396beafe1799b7046feaf1f",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/merge.js",
+            "source": "src/merge.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.reuse.candidates"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.merge.review",
           "id": "0547b4f6d160066acb82cd2468b0fb81225632d6b652343740355daab05935b8",
           "kind": "imports",
           "provenance": {
@@ -9163,9 +9177,23 @@
             "type": "source-card"
           },
           "to": "llmnav/llmnav.selection.review"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.merge.review",
+          "id": "7cb910f8d4f6475bfbd84aae6fb8abff3a9efd988f4411255ea4c820cfaf89b0",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/merge.js",
+            "source": "src/merge.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.support.abort"
         }
       ],
-      "inputHash": "757e7575ba4df14ae92ba02f5207e6b9abf7209cb978643a4908de90bffdee1a",
+      "inputHash": "dacdccb407000fd486c53baf5a934c1191630616409f926343c89cd3ef109fad",
       "key": "card:llmnav/llmnav.merge.review",
       "nodes": [
         {
@@ -9219,6 +9247,15 @@
         {
           "definitions": [],
           "external": false,
+          "key": "llmnav/llmnav.reuse.candidates",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.reuse.candidates"
+        },
+        {
+          "definitions": [],
+          "external": false,
           "key": "llmnav/llmnav.search.query",
           "location": null,
           "repositoryId": "llmnav",
@@ -9242,9 +9279,18 @@
           "repositoryId": "llmnav",
           "role": null,
           "semanticId": "llmnav.selection.review"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.support.abort",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.support.abort"
         }
       ],
-      "outputHash": "940bac1a3c85eb9b8618adb05682766aa824c704d8082055d4aa6936ee907ab6"
+      "outputHash": "cc290abebff280ae21f6dd0e13c3e73fa0ec34725bd5e706aae6d1fe859e7cf1"
     },
     {
       "edges": [

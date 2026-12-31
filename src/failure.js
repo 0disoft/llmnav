@@ -55,6 +55,7 @@ async function inspect(root, snapshot, directory, receipt, proposal, options) {
   const row = JSON.parse(text);
   if (row?.schemaVersion !== 1 || row.provenance !== "caller-reported" || row.scenario !== proposal.scenario ||
     !kinds.includes(row.kind) || ![row.plan, row.verification].every(id => typeof id === "string" && /^[a-f0-9]{64}$/u.test(id))) return "unknown";
+  if (proposal.plan && row.plan !== proposal.plan) return "unknown";
   if (stableJson(row.targetRef) !== stableJson(proposal.target)) return "stale";
   const plan = await loadPlan(root, row.plan, options);
   if (row.selectedRef?.repo !== proposal.target.repo || plan.targetId !== proposal.target.id || stableJson(plan.before.provider.ref) !== stableJson(row.selectedRef)) return "unknown";
@@ -64,6 +65,25 @@ async function inspect(root, snapshot, directory, receipt, proposal, options) {
   return { receipt, schemaVersion: 1, scenario: row.scenario, kind: row.kind, provenance: row.provenance,
     plan: row.plan, verification: row.verification, selectedRef: validateRef(row.selectedRef),
     targetRef: proposal.target, decision: plan.decision };
+}
+
+async function inspectWarning(root, snapshot, directory, id, proposal, options) {
+  try { return await inspect(root, snapshot, directory, id, proposal, options); }
+  catch (error) {
+    throwIfAborted(options.signal);
+    if (!(error instanceof NavigationRefError || error instanceof SyntaxError || error instanceof TypeError ||
+      error.message === "Verification receipt integrity mismatch.")) throw error;
+    return "unknown";
+  }
+}
+
+export async function inspectBranchFailure(root, snapshot, target, plan, failure, options) {
+  const { receipt, scenario } = failure;
+  const directory = failureDirectory(scenario, target.view);
+  const result = await inspectWarning(root, snapshot, directory, receipt, { target, scenario, plan }, options);
+  if (typeof result === "string") return { status: result };
+  return { status: describe(snapshot, target.id).ref.view === target.view ? "warning" : "historical",
+    receipt, scenario, kind: result.kind, verification: result.verification, provenance: result.provenance };
 }
 
 export async function reviewFailure(root, input, options = {}) {
@@ -99,14 +119,7 @@ export async function readFailureWarnings(root, snapshot, proposal, options) {
     ids.push(entry.name.slice(0, -5));
   }
   for (const id of ids.sort()) {
-    let item;
-    try { item = await inspect(root, snapshot, directory, id, proposal, options); }
-    catch (error) {
-      throwIfAborted(options.signal);
-      if (!(error instanceof NavigationRefError || error instanceof SyntaxError || error instanceof TypeError ||
-        error.message === "Verification receipt integrity mismatch.")) throw error;
-      item = "unknown";
-    }
+    const item = await inspectWarning(root, snapshot, directory, id, proposal, options);
     if (typeof item !== "string") result.warnings.push(item);
     else if (result.status !== "unknown") result.status = item;
   }

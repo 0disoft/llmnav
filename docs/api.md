@@ -509,7 +509,7 @@ Set `readOnly: true` on `revalidateDecisions` to prevent a comparison mismatch f
 
 ## Merge review
 
-`recordMergeBase(root, ref)` saves a shared selection before parallel work. Call `recordBranchChoice(root, {base, ref, provider?, exception?})` in each branch. Pass the two receipt IDs and the merged ref to `reviewMerge(root, {left, right, ref})`. Only `resolveMerge(root, {left, right, ref, decision, reason})` persists the two-parent decision. See [merge review](merge.md).
+`recordMergeBase(root, ref)` saves a shared selection before parallel work. Call `recordBranchChoice(root, {base, ref, provider?, exception?, plan?, failure?: {receipt, scenario}})` in each branch. Pass the two receipt IDs and the merged ref to `reviewMerge(root, {left, right, ref})`. Only `resolveMerge(root, {left, right, ref, decision, reason})` persists the two-parent decision. See [merge review](merge.md).
 
 ## Design exceptions
 

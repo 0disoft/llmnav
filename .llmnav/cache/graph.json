@@ -4679,6 +4679,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.merge.review",
+      "id": "9f4a1b0f82bab957eb09d042f44ce0fac84aa8da1396beafe1799b7046feaf1f",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/merge.js",
+        "source": "src/merge.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.candidates"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.merge.review",
       "id": "0547b4f6d160066acb82cd2468b0fb81225632d6b652343740355daab05935b8",
       "kind": "imports",
       "provenance": {
@@ -4731,6 +4745,20 @@
         "type": "source-card"
       },
       "to": "llmnav/llmnav.selection.review"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.merge.review",
+      "id": "7cb910f8d4f6475bfbd84aae6fb8abff3a9efd988f4411255ea4c820cfaf89b0",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/merge.js",
+        "source": "src/merge.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.abort"
     },
     {
       "confidence": 0.85,
@@ -9589,9 +9617,9 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "e82169fda369b399e983ca2f8fd46458dd60389c75cb42154dbc59d656830746",
+  "sourceHash": "0d526e68dba877390651a21b1c8ae246e02df882078c5e41050a07dcf5133551",
   "stats": {
-    "edgeCount": 520,
+    "edgeCount": 522,
     "importedIndexCount": 0,
     "nodeCount": 102,
     "unresolvedNodeCount": 0

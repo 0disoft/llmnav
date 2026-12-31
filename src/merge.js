@@ -11,6 +11,8 @@ rel=workflow>llmnav.selection.review
 stability=contract
 */
 
+import { throwIfAborted } from "./abort.js";
+import { branchCandidate } from "./reuse-candidates.js";
 import { compareCardIndexes } from "./changes.js";
 import { receiptDirectories, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
 import { reviewException } from "./exception.js";
@@ -53,7 +55,7 @@ export function recordMergeBase(root, ref, options = {}) {
 }
 
 export async function recordBranchChoice(root, input, options = {}) {
-  if (!input || Object.keys(input).some(key => !["base", "ref", "provider", "exception"].includes(key))) {
+  if (!input || Object.keys(input).some(key => !["base", "ref", "provider", "exception", "plan", "failure"].includes(key))) {
     throw new TypeError("Unexpected branch choice fields.");
   }
   const base = receipt(input.base);
@@ -66,6 +68,14 @@ export async function recordBranchChoice(root, input, options = {}) {
     const { receipt: id, relation } = input.exception;
     exception = { receipt: id, relation };
   }
+  const links = {};
+  if (input.plan !== undefined) links.plan = receipt(input.plan);
+  if (input.failure !== undefined) {
+    if (!links.plan || !input.failure || Object.keys(input.failure).some(key => !["receipt", "scenario"].includes(key))) {
+      throw new TypeError("Supply a branch plan and a failure receipt with its scenario.");
+    }
+    links.failure = { receipt: receipt(input.failure.receipt), scenario: receipt(input.failure.scenario) };
+  }
   const parent = await read(root, "base", base, options);
   if (!parent || parent.selection.ref.repo !== ref.repo) throw new NavigationRefError("unknown");
   if (exception) {
@@ -73,9 +83,14 @@ export async function recordBranchChoice(root, input, options = {}) {
     if (!result.applicable) throw new TypeError("The branch exception is not applicable.");
   }
   return withProjectSnapshot(root, options, async snapshot => {
-    await checkLiveSources(root, snapshot, options);
-    return save(root, "branch", { base, selection: capture(snapshot, ref),
-      provider: provider && capture(snapshot, provider), exception }, options);
+    const inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: !!links.plan });
+    const choice = { base, selection: capture(snapshot, ref),
+      provider: provider && capture(snapshot, provider), exception, ...links };
+    if (links.plan) {
+      const evidence = await branchCandidate(root, snapshot, inputs, choice, options);
+      if (links.failure && evidence.failure.status !== "warning") throw new TypeError("Expected a current failure for this branch plan.");
+    }
+    return save(root, "branch", choice, options);
   });
 }
 
@@ -110,6 +125,22 @@ function responsibility(a, b) {
   return normalize(a.role) === normalize(b.role) ? "role" : null;
 }
 
+async function attachEvidence(root, snapshot, inputs, choice, side, options) {
+  if (choice.plan === undefined && choice.failure === undefined) return;
+  try {
+    receipt(choice.plan);
+    if (choice.failure) {
+      receipt(choice.failure.scenario);
+      receipt(choice.failure.receipt);
+    }
+    side.reuse = await branchCandidate(root, snapshot, inputs, choice, options);
+  } catch (error) {
+    throwIfAborted(options.signal);
+    if (!(error instanceof NavigationRefError || error instanceof TypeError)) throw error;
+    side.reuse = { status: "unknown" };
+  }
+}
+
 async function compare(root, input, resolution, options) {
   const keys = resolution ? ["left", "right", "ref", "decision", "reason"] : ["left", "right", "ref"];
   if (!input || Object.keys(input).some(key => !keys.includes(key))) throw new TypeError("Unexpected merge fields.");
@@ -127,7 +158,7 @@ async function compare(root, input, resolution, options) {
   const base = await read(root, "base", a.base, options);
   if (!base || [a, b, base].some(row => row.selection.ref.repo !== ref.repo)) return unknown("missing-base");
   return withProjectSnapshot(root, options, async snapshot => {
-    await checkLiveSources(root, snapshot, options);
+    const inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: !!(a.plan || b.plan) });
     const selected = capture(snapshot, ref);
     const lhs = inspect(snapshot, a, base);
     const rhs = inspect(snapshot, b, base);
@@ -146,6 +177,15 @@ async function compare(root, input, resolution, options) {
       else if (a.provider.path !== b.provider.path || delta(a.provider, b.provider).length) findings.push("divergent-provider");
     }
     if (stableJson(a.exception) !== stableJson(b.exception)) findings.push("exception-conflict");
+    await attachEvidence(root, snapshot, inputs, a, lhs, options);
+    await attachEvidence(root, snapshot, inputs, b, rhs, options);
+    const x = lhs.reuse, y = rhs.reuse;
+    if ((!distinct || findings.includes("possible-duplicate")) && x?.status === "recorded" && y?.status === "recorded" &&
+      (x.decision !== y.decision || (x.decision !== "new" && x.provider.id !== y.provider.id) ||
+        (x.provider.id === y.provider.id && x.eligibility !== y.eligibility &&
+          x.eligibility !== "unknown" && y.eligibility !== "unknown"))) {
+      findings.push("plan-conflict");
+    }
     const report = { schemaVersion: 1, advisory: true, status: "review", parents, base: a.base,
       anchor: base.selection.ref, left: lhs, right: rhs, ref, responsibility: same, findings };
     if (!resolution) return report;

@@ -303,15 +303,26 @@ export function reviewCombination(root: string, receipt: string, options?: Combi
   (CombinationResult & { status: "matches"; applicable: true; members: Omit<CombinationMember, "files">[] }))>;
 
 export type MergeSelection = SelectionEvidence & { hashes: IndexedCard["hashes"] };
-export interface BranchChoice {
+export interface BranchLinks {
+  plan?: string;
+  failure?: { receipt: string; scenario: string };
+}
+export type BranchReuse = { status: "unknown" } | {
+  status: "recorded"; plan: string; decision: ReuseIntent["decision"]; eligibility: NonNullable<ReuseIntent["eligibility"]>;
+  reason: string; provider: NavigationRef; current: ReuseCandidate | null;
+  failure: null | { status: "unknown" | "stale" } | { status: "warning" | "historical"; receipt: string;
+    scenario: string; kind: "functional" | "environment"; verification: string; provenance: "caller-reported" };
+};
+export interface BranchChoice extends BranchLinks {
   base: string; ref: NavigationRef; provider?: NavigationRef;
   exception?: { receipt: string; relation: ExceptionScope["relation"] } | null;
 }
 export interface MergeInput { left: string; right: string; ref: NavigationRef }
-export type MergeFinding = "possible-duplicate" | "divergent-implementation" | "different-provider" | "divergent-provider" | "exception-conflict";
+export type MergeFinding = "possible-duplicate" | "divergent-implementation" | "different-provider" | "divergent-provider" | "exception-conflict" | "plan-conflict";
 export type MergeDecision = { decision: "select" | "keep-independent"; reason: string };
 export interface MergeEndpoint { ref: NavigationRef; state: "retained" | "changed" | "missing"; changed: string[] }
 export interface MergeSide extends MergeEndpoint {
+  reuse?: BranchReuse;
   path: string; added: boolean; provider: MergeEndpoint | null; exception: NonNullable<BranchChoice["exception"]> | null;
 }
 export type MergeReport = { schemaVersion: 1; advisory: true; parents: [string, string]; findings: MergeFinding[] } & (
@@ -323,7 +334,7 @@ export type MergeReceipt<T> = { receipt: string; record: { schemaVersion: 1; sel
 export function recordMergeBase(root: string, ref: NavigationRef, options?: GenerationLockOptions):
   Promise<MergeReceipt<{ kind: "base"; ids: string[] }>>;
 export function recordBranchChoice(root: string, input: BranchChoice, options?: GenerationLockOptions):
-  Promise<MergeReceipt<{ kind: "branch"; base: string; provider: MergeSelection | null; exception: NonNullable<BranchChoice["exception"]> | null }>>;
+  Promise<MergeReceipt<BranchLinks & { kind: "branch"; base: string; provider: MergeSelection | null; exception: NonNullable<BranchChoice["exception"]> | null }>>;
 export function reviewMerge(root: string, input: MergeInput, options?: GenerationLockOptions): Promise<MergeReport>;
 export function resolveMerge(root: string, input: MergeInput & MergeDecision, options?: GenerationLockOptions):
   Promise<MergeReceipt<MergeDecision & { kind: "resolution"; base: string; parents: [string, string]; findings: MergeFinding[] }>>;

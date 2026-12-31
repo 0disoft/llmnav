@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.27.0
+
+Existing branch records need no migration. New [branch choices](merge.md) can link a plan and optional failure. Handle the additional `plan-conflict` finding and optional side-specific `reuse` results. Older clients cannot evaluate these links. Omit the new input fields on downgrade and preserve the original receipts for review with 1.27.0.
+
 ## Upgrading to 1.26.0
 
 No data migration is required. Enable `--explain-evidence` or `explainEvidence: true` for [analysis details](reuse.md). Remove the option before using older clients or servers. Stored graph inputs and receipts remain compatible.

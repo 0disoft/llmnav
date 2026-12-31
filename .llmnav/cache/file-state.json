@@ -6374,7 +6374,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "350dece27208a174412b7b20983a5d2639baaf784af73fe0bd46acc508c4579e",
+      "contentHash": "0d168c16223f5a77a69a21166f0565f8167432509b9b731f89ede6feb275f4c5",
       "declarations": [
         null
       ],
@@ -6389,7 +6389,7 @@
       ],
       "path": "src/decision-evidence.js",
       "semanticBytes": 561,
-      "sourceBytes": 9013
+      "sourceBytes": 9209
     },
     {
       "blocks": [
@@ -7663,7 +7663,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "9f23873a2b6cb9f1666dee43504c6810d231b29d14117332a65874f4cba9eb4a",
+      "contentHash": "8630a3c792ff184dd15438ba617e5413e35ef97d3d5070cb9cd8295f82384a3f",
       "declarations": [
         null
       ],
@@ -7679,7 +7679,7 @@
       ],
       "path": "src/failure.js",
       "semanticBytes": 557,
-      "sourceBytes": 6537
+      "sourceBytes": 7335
     },
     {
       "blocks": [
@@ -8629,14 +8629,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "ac3567c08a17d653d23a0446f6b0879608d3aa2504aaf0f3e21fc770059e3675",
+      "contentHash": "1560aad267ee1f5253b3c3d7f658cb8e68f52f27d08da974039272562a443d00",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 59379
+      "sourceBytes": 60028
     },
     {
       "blocks": [],
@@ -9293,22 +9293,24 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "e23b3a2385e0dc1c2e4d82ebb24f6a0e292b97b64e480260f0562c8c17809677",
+      "contentHash": "da3d44d500d526a27dba1d0c98224b9b51b1c51410cc150f5c81fd0d96d81e9f",
       "declarations": [
         null
       ],
       "imports": [
+        "./abort.js",
         "./changes.js",
         "./evidence-files.js",
         "./exception.js",
         "./navigation-ref.js",
+        "./reuse-candidates.js",
         "./search.js",
         "./selection.js",
         "./util.js"
       ],
       "path": "src/merge.js",
       "semanticBytes": 663,
-      "sourceBytes": 8805
+      "sourceBytes": 10959
     },
     {
       "blocks": [
@@ -10818,7 +10820,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3fbc787d8529d9dd84395cfc600c68375b041b575afaafcd03fccf3fb5a808f4",
+      "contentHash": "48e5e857a00780500ae6a9af36e259ebfcd9772bccd565f49a507efb89ada27e",
       "declarations": [
         null
       ],
@@ -10837,7 +10839,7 @@
       ],
       "path": "src/reuse-candidates.js",
       "semanticBytes": 617,
-      "sourceBytes": 6995
+      "sourceBytes": 8292
     },
     {
       "blocks": [
@@ -11641,7 +11643,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "fea932bb30fddf6de825635d1cc7a3356e4a03b86e668d2054d3485a7d278d8b",
+      "contentHash": "553fb1f96507a21e6efe279406ff285e162c21487d87988dfd0399bdaf3c2587",
       "declarations": [
         null
       ],
@@ -13119,7 +13121,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "3137194023775dad5505a51ae26f7ae84f6fd5babb0b06b66d3f61b8ad235d86",
+      "contentHash": "d3880da56e36f49283afe6d3fd51c8fd3fc4afc632442565334ec4ef8c68883a",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -13134,7 +13136,7 @@
       ],
       "path": "tests/merge.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12394
+      "sourceBytes": 17192
     },
     {
       "blocks": [],

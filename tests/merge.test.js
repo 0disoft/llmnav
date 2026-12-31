@@ -1,4 +1,4 @@
-import { recordHandoff, summarizeHandoff, rememberSelection, recordVerification, captureVerificationSnapshot, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
+import { planReuse, recordFailure, recordHandoff, summarizeHandoff, rememberSelection, recordVerification, captureVerificationSnapshot, buildDecisionIndex, revalidateDecisions } from "../src/index.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -196,4 +196,79 @@ test("independent responsibilities remain separate and revoked approvals cannot 
   await write(".llmnav/local/merges/base/" + base + ".json", "broken");
   assert.equal((await reviewMerge(root, { left: left.receipt, right: revised.receipt, ref: await ref("round") })).status,
     "undetermined");
+});
+
+test("parallel plans compare only linked reasons, failures and live candidate facts without resolving the merge", async t => {
+  const { root, write, git, cli, generate, ref, base } = await fixture(t);
+  const { receipt: selection } = await rememberSelection(root, await ref("fee"));
+  const plan = async (name, decision, reason) => (await planReuse(root, {
+    selection, targetId: "shop." + name, decision, reason,
+  })).receipt;
+  const north = await plan("north", "reuse", "Preserve rounding");
+  const unrelated = await plan("north", "new", "Unrelated experiment");
+  const south = await plan("south", "new", "Independent regional rule");
+  const branch = async name => {
+    git("checkout", "-qb", name, "main");
+    await write(name + ".js", code(name, "rounding"));
+    git("add", name + ".js");
+    git("commit", "-qm", name);
+    await generate();
+    return { base, ref: await ref(name), provider: await ref("fee") };
+  };
+  const a = await branch("north");
+  await write("failure.log", "rounding mismatch");
+  const snapshot = await captureVerificationSnapshot(root, ["north.js", "fee.js"], {
+    completeInputs: true, context: { reusePlan: north },
+  });
+  const verification = (await recordVerification(root, { snapshot, command: ["check-rounding"],
+    outcome: "failed", evidence: ["failure.log"] })).id;
+  const failed = await recordFailure(root, { ref: a.ref, plan: north, verification, kind: "functional",
+    approach: "round", conditions: "regional" });
+  const failure = { receipt: failed.receipt, scenario: failed.record.scenario };
+  await assert.rejects(recordBranchChoice(root, { ...a, failure }), /branch plan/);
+  await assert.rejects(recordBranchChoice(root, { ...a, plan: unrelated, failure }), /current failure/);
+  await assert.rejects(recordBranchChoice(root, { ...a, plan: south }), /match/);
+  await assert.rejects(recordBranchChoice(root, { ...a, provider: await ref("tax"), plan: north }), /match/);
+  await write("choice.json", JSON.stringify({ ...a, plan: north, failure }));
+  const left = cli("merge-branch", "--file", "choice.json").receipt;
+  const other = await recordBranchChoice(root, { ...a, plan: unrelated });
+  const live = await reviewMerge(root, { left, right: other.receipt, ref: a.ref });
+  assert.deepEqual(live.findings, ["plan-conflict"]);
+  assert.equal(live.left.reuse.failure.status, "warning");
+  assert.equal(live.right.reuse.failure, null);
+  for (const file of ["ids.jsonl", "order.lock"]) await rm(path.join(root, ".llmnav", file), { force: true });
+  const b = await branch("south");
+  const right = (await recordBranchChoice(root, { ...b, plan: south })).receipt;
+  git("merge", "--no-ff", "-qm", "combine", "north");
+  await generate();
+  const input = { left, right, ref: await ref("north") };
+  await write("merge.json", JSON.stringify(input));
+  const report = cli("merge-review", "--file", "merge.json");
+  assert.deepEqual(report, await reviewMerge(root, input));
+  assert.deepEqual(report, (await executeAgentOperation(root, "llmnav_merge", input)).data);
+  assert.deepEqual(report.findings, ["possible-duplicate", "plan-conflict"]);
+  assert.equal(report.left.reuse.reason, "Preserve rounding");
+  assert.equal(report.right.reuse.reason, "Independent regional rule");
+  assert.equal(report.left.reuse.failure.status, "historical");
+  assert.equal(report.left.reuse.failure.verification, verification);
+  assert.equal(report.left.reuse.current.graph.calls, 0);
+  assert.deepEqual(report.left.reuse.current.graph.evidence.gaps, ["no-analysis", "no-confirmed-call"]);
+  assert.ok(!JSON.stringify(report).includes("Unrelated experiment"));
+  await assert.rejects(readFile(path.join(root, ".llmnav/local/merges/resolution")), { code: "ENOENT" });
+  const saved = await resolveMerge(root, { ...input, decision: "select", reason: "Reviewer choice" });
+  const scope = await buildDecisionIndex(root, [{ kind: "merge", receipt: saved.receipt }]);
+  assert.equal(scope.complete, true);
+  assert.equal((await revalidateDecisions(root, scope.receipt)).checks.length, 0);
+  await write("failure.log", "changed");
+  assert.equal((await revalidateDecisions(root, scope.receipt)).checks[0].receipt, saved.receipt);
+
+  assert.equal((await reviewMerge(root, input)).left.reuse.failure.status, "stale");
+  await write(".llmnav/local/verifications/" + verification + ".json", "{}");
+  const damaged = await reviewMerge(root, input);
+  assert.deepEqual(damaged.left.reuse.failure, { status: "unknown" });
+  assert.equal(damaged.left.reuse.reason, "Preserve rounding");
+  await write(".llmnav/local/reuse/plans/" + north + ".json", "{}");
+  const missing = await reviewMerge(root, input);
+  assert.deepEqual(missing.left.reuse, { status: "unknown" });
+  assert.deepEqual(missing.findings, ["possible-duplicate"]);
 });

@@ -14,10 +14,10 @@ stability=contract
 import { explainEvidence } from "./analysis-languages.js";
 import { requireIdle } from "./combination.js";
 import { discoverProject } from "./discovery.js";
-import { readFailureWarnings, validateProposal, validateScenarioKeys } from "./failure.js";
-import { checkLiveSources } from "./navigation-ref.js";
+import { inspectBranchFailure, readFailureWarnings, validateProposal, validateScenarioKeys } from "./failure.js";
+import { checkLiveSources, validateRef } from "./navigation-ref.js";
 import { DEFAULT_RECALL_LIMIT, reuseHistory, validRecallLimit } from "./recall.js";
-import { graphFacts } from "./reuse.js";
+import { graphFacts, loadPlan, reuseIntent } from "./reuse.js";
 import { isExcludedScopeQuery, MissingIndexError, queryPreparedIndex, readCombinationSnapshot, withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { ID_PATTERN } from "./spec.js";
@@ -41,6 +41,23 @@ function candidate(snapshot, inputs, target, id, hit, history, explain) {
     Number(b.sameView) - Number(a.sameView) || compareText(a.receipt, b.receipt));
   return { ref, path, role: contract.role, owns: contract.owns, excludes: contract.excludes,
     searchReasons: hit?.reasons ?? [], previous: prior.slice(0, 3), morePrevious: prior.length > 3, graph, missing };
+}
+
+// Branch comparisons use only explicitly attached receipts, never ranked history.
+export async function branchCandidate(root, snapshot, inputs, choice, options) {
+  const { plan, failure, selection, provider } = choice;
+  const target = validateRef(selection.ref);
+  const record = await loadPlan(root, plan, options);
+  const { selection: selected, decision, eligibility, reason, targetId } = reuseIntent(record);
+  const previous = validateRef(record.before.provider.ref);
+  if (target.id !== targetId || previous.repo !== target.repo || (provider && provider.ref.id !== previous.id)) {
+    throw new TypeError("The plan must match the branch target and selected provider.");
+  }
+  const prior = { kind: "plan", receipt: plan, provider: previous, selection: selected, decision, eligibility, reason };
+  const current = snapshot.registry.byId.get(previous.id)?.state === "active" && snapshot.cardsById.has(previous.id)
+    ? candidate(snapshot, inputs, snapshot.cardsById.get(targetId), previous.id, null, [prior], true) : null;
+  return { status: "recorded", plan, decision, eligibility, reason, provider: previous, current,
+    failure: failure ? await inspectBranchFailure(root, snapshot, target, plan, failure, options) : null };
 }
 
 async function compare(root, snapshot, task, targetId, scenario, options) {

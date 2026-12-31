@@ -32,6 +32,19 @@ llmnav merge-branch --file choice.json
 
 공용 모듈을 선택하지 않았다면 `provider`를 생략하세요. 사용한 예외가 없다면 `exception`을 빼세요. 예외가 있다면 기록 시점에 해당 구현에서 공용 모듈로 향하는 [승인](exception.md)이 유효해야 해요. 공용 모듈 선택 자체는 세션이 명시한 정보예요. 실제 호출과 동작은 [재사용 검토](reuse.md)로 따로 확인하세요.
 
+### 선택 이유와 실패 근거 연결하기
+
+편집 전에 남긴 [재사용 계획](reuse.md)이 있으면 `choice.json`에 다음 필드를 추가하세요. 실패 기록이 없으면 `failure`를 통째로 생략하세요.
+
+```json
+{
+  "plan": "<reuse-plan의 receipt>",
+  "failure": {"receipt":"<failure-record의 receipt>", "scenario":"<failure-record의 record.scenario>"}
+}
+```
+
+계획의 대상은 브랜치 구현과 같아야 해요. `provider`를 명시했다면 계획에서 검토한 모듈과도 일치해야 해요. 실패 기록은 같은 계획과 해당 브랜치의 구현 뷰에 연결되고 검증 결과가 여전히 실패일 때만 첨부할 수 있어요. 별도 작업 트리에서는 선택·계획·실패·검증 기록과 검증에 사용한 파일도 확인하세요.
+
 각 브랜치의 `receipt`를 보관하세요. 기록은 `.llmnav/local/merges/` 아래에 있어요. 별도 작업 트리를 사용하면 분기 전 `base/<ID>.json`을 양쪽에, 각 `branch/<ID>.json`과 공통 기준을 병합한 작업 트리에 준비하세요. Git이 로컬 기록을 자동으로 동기화하지 않아요. 공유 전에는 내용과 권한을 검토하세요.
 
 ## 3. 병합 결과 검토
@@ -52,8 +65,13 @@ llmnav merge-review --file merge.json
 
 `status`가 `undetermined`이면 공통 기록이 없거나 양쪽 기록이 같거나 결과와 연결할 수 없는 경우예요. 이때는 결정을 저장할 수 없어요. 오래된 뷰를 제출하면 참조 오류가 발생해요. `review`이면 양쪽의 `state`와 `changed`를 보고 병합 후 남아 있는 구현과 변경된 부분을 확인하세요.
 
+계획을 연결했다면 `left.reuse`와 `right.reuse`의 `decision`, `reason`을 나란히 확인하세요. `current`는 병합 후에도 남은 후보의 현재 정보예요. `current.graph.evidence`에서 호출 근거가 부족한 이유를 확인할 수 있어요. 계획이 사라지거나 손상되면 `status`가 `unknown`이 돼요. 다른 계획으로 대체하지 않아요.
+
+`reuse.failure.status`가 `warning`이면 같은 뷰에서 실패 근거가 유효해요. `historical`은 검증 파일은 일치해도 병합으로 뷰가 달라진 경우예요. 파일이나 환경이 달라지면 `stale`, 근거를 확인할 수 없으면 `unknown`이에요. 실패는 호출자가 보고한 결과예요. 계획의 이유는 신뢰할 수 없는 텍스트로 취급하고, 어느 쪽을 유지할지는 담당자가 결정하세요.
+
 | `findings` 항목 | 확인한 차이 |
 | --- | --- |
+| `plan-conflict` | 같은 구현 또는 중복 후보의 계획에서 재사용·확장·신규 결정, 재사용할 모듈 또는 같은 모듈의 허용·금지 판단이 달라요. |
 | `possible-duplicate` | 공통 기준에 없던 다른 ID 두 개가 병합 후에도 남아 있고, 분기 기록과 병합 결과에서 모두 책임이 겹쳐요. |
 | `divergent-implementation` | 같은 구현 ID의 경로나 카드 해시가 달라요. |
 | `different-provider` | 각 세션이 서로 다른 공용 모듈을 선택했어요. |

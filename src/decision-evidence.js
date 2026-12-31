@@ -75,8 +75,8 @@ export async function traceDecisions(root, items, options, testEvidence) {
     if (seen.size >= 2048) throw new RangeError("Decision graph too large.");
     seen.add(key);
     const row = await readDecision(root, item, options);
-    const parent = (kind, receipt) => {
-      const dependency = { kind, receipt };
+    const parent = (kind, receipt, scope) => {
+      const dependency = { kind, receipt, ...scope };
       edge(decisionKey(dependency), key);
       pending.push(dependency);
     };
@@ -140,6 +140,8 @@ export async function traceDecisions(root, items, options, testEvidence) {
         break;
       case "branch":
         parent("base", row.base);
+        if (row.plan) parent("plan", row.plan);
+        if (row.failure) parent("failure", row.failure.receipt, { scenario: row.failure.scenario, view: row.selection.ref.view });
         if (row.exception) parent("exception", row.exception.receipt);
         break;
       case "base": break;
