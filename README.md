@@ -8,7 +8,7 @@ Find code by what it does, keep important business rules attached to stable IDs,
 
 ![A task becomes a ranked boundary with a stable ID, then a focused source read. LLMNav combines live discovery, reviewed meaning, and optional compiler facts.](docs/assets/navigation.svg)
 
-[Quick start](docs/quickstart.md) · [CLI reference](docs/cli.md) · [Agent integration](docs/agent-integration.md) · [Language analysis](docs/precise-analysis.md) · [Evaluation results](docs/token-cost-review.md) · [1.19 release review](docs/1.19-release-review.md)
+[Quick start](docs/quickstart.md) · [CLI reference](docs/cli.md) · [Agent integration](docs/agent-integration.md) · [Language analysis](docs/precise-analysis.md) · [Evaluation results](docs/token-cost-review.md) · [1.29 release review](docs/1.29-release-review.md)
 
 LLMNav is a local Node.js CLI and ESM library with **zero runtime dependencies**. Its core navigation needs no API key, hosted service, or embedding database. Node.js **22+** is required.
 

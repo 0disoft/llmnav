@@ -1,5 +1,9 @@
 # Roadmap
 
+## 1.20–1.29
+
+See the [1.29 release review](docs/1.29-release-review.md) for implementation status, compatibility checks, measurements and outstanding independent assessments. The earlier milestones below document the original plan.
+
 ## 0.1 — semantic foundation
 
 Implemented:
@@ -83,7 +87,7 @@ Implemented:
 * validation blocking before mutation and idempotent repeated writes
 * public CLI, ESM API, TypeScript declarations, and migration documentation
 
-## 1.0 criteria
+## Original 1.0 criteria
 
 The `llmnav/1` source protocol and schemaVersion 1 primary index already have compatibility guarantees. A 1.0 release requires evidence from multiple TypeScript, Go, Rust, Python, and mixed-language repositories, migration tooling, benchmark fixtures with published methodology, sustained Windows and Linux verification, and no unresolved high-severity parser or transaction ambiguity.
 
