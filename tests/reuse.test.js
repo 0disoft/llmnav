@@ -555,3 +555,22 @@ test("host-bound reuse tool matches CLI history limits and indexed candidates wi
   }
   assert.deepEqual(await files(), before);
 });
+
+test("a rehashed success claim cannot turn an unchanged implementation into completed work", async t => {
+  const { root, plan, verify } = await fixture(t);
+  const { saveLocalRecord, receiptDirectories } = await import("../src/evidence-files.js");
+  const id = await plan();
+  const ref = await resolveProjectRef(root, targetId);
+  const verification = await verify(id, 10);
+  const original = await reviewReuse(root, { plan: id, ref, verification });
+  assert.equal(original.status, "no-change");
+  assert.equal(original.test.status, "passed");
+  const altered = { ...original, status: "reuse-supported" };
+  const { receipt: report } = await saveLocalRecord(root, receiptDirectories.reuse, altered, {}, "Fixture");
+  const { receipt } = await recordHandoff(root, [{ title: "Check shared fee", report }]);
+  const scope = await buildDecisionIndex(root, [{ kind: "handoff", receipt }, { kind: "reuse", receipt: report }]);
+  const replay = await revalidateDecisions(root, scope.receipt, { mode: "full" });
+  assert.deepEqual(replay.checks.map(check => check.status), ["review", "no-change"]);
+  assert.equal((await resumeHandoff(root, receipt)).steps[0].status, "review");
+  assert.deepEqual((await summarizeHandoff(root, receipt)).complete, []);
+});

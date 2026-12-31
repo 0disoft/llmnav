@@ -1950,7 +1950,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "bfd2206d70d1c239bdd1f4b05ef37bd8d4baa30d2174d8fa19184d285fd821fd",
+        "body": "019a1a78d7136621dc92939b879d9b6d7de681a22f88371075ed08935c85e5b7",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -3414,8 +3414,8 @@
         "secret content storage"
       ],
       "hashes": {
-        "body": "8098a5fd74727cfe080014825d86996fdf14696c33504517570f7ba41d6425fb",
-        "semantic": "93f2edf7b7e0247311ed3845b4a739e91b491a9a99f8332e030ea0835e66da06",
+        "body": "263b07c54556aac2c044f2ad0bcd8e30f08eb11e973d1da95260aa2b3d5acb2e",
+        "semantic": "2320677cbb22b20897127cb693c9e03572c960187224da932f1673deb3131abd",
         "structure": "096599db1fc31f388085d896652c7baf06cd9a822c63c7aed30dfe58d01504d5"
       },
       "id": "llmnav.evidence.files",
@@ -3444,6 +3444,7 @@
         "visibility": null
       },
       "owns": [
+        "local receipt version checks",
         "decision receipt paths",
         "evidence path containment",
         "bounded byte fingerprints",
@@ -3518,7 +3519,7 @@
         "semantic card validation"
       ],
       "hashes": {
-        "body": "12a95610ec46ae49433a2a44f3839575b82c45792a1dcc57a523b7640b8ac310",
+        "body": "af34685f8d3885a73457a3b00f862e31c51cb79c29e425e6897d8a5a80b65cf1",
         "semantic": "5255b6e6382452bacdf57e95725b8fa39cb862a1ada3663339a1ca7ca845b172",
         "structure": "54cfcbb60b2dfb5b4b5858e0c68b290d78d7dbfab0e402b0aa4b7b1a3493964e"
       },
@@ -3986,7 +3987,7 @@
         "source edits"
       ],
       "hashes": {
-        "body": "c8ed8c852327380910ed3f35177e170e1c566005e5d27991a912b2c147e33bc5",
+        "body": "d6ea78b31ad7dcca00e180647a29c27fae3848a86d9a29b669e676272962df14",
         "semantic": "f888ae7219fad1124e1dab486157405e3a8fffc95d129736d56cc2abb4ec80e6",
         "structure": "b968893a0fa9de24a6dbde9a7fe3e759865858c564360762e5ad52f2615f3571"
       },
@@ -4040,7 +4041,7 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "996be50a04ea2665bf3f78f8e3ff3f95c96f231586a4cdc1beac04b36f016428",
+        "body": "8155afd072a1c3bdab559b71386def0eb121c1d986ae1bde9546ed851e64d1f7",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
         "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
       },
@@ -4304,7 +4305,7 @@
         "test execution"
       ],
       "hashes": {
-        "body": "bf8ee41ec5c33d3a43d3bc1a55c5432c363f6d73c5040b28217a07663f9b3bab",
+        "body": "b848f479fb2b183a40b1ae3522c140b54e9f645a17f27097ea4adfcc2eebbcf5",
         "semantic": "3554ae17c77774ec77ee1a9f801344fc35a14b0bbe96475b46004118f6e87f8d",
         "structure": "007d2776374a915ac66ae442f7c97d2c78f1f63af11ba618e540379d31ff43ea"
       },
@@ -4683,9 +4684,9 @@
         "validation result caching"
       ],
       "hashes": {
-        "body": "7454fd4062f817d94feeb21c7bc6c7861cef26767ab4c58c011be99c10c9a1ff",
+        "body": "350dece27208a174412b7b20983a5d2639baaf784af73fe0bd46acc508c4579e",
         "semantic": "86bec5470c1fabed0c138528a024470b617e9a1ed9a9d9316cf3be3afdf13bce",
-        "structure": "dbfa284d7741ff8c0a9bed1c33ca3d592bed9f1e985e544e9efee3ad0a0d7b8a"
+        "structure": "3c9ed1c85836d6577a49da6423b713a316bd95b4f49934d505d7409cad5e2150"
       },
       "id": "llmnav.decisions.evidence",
       "imports": [
@@ -4694,7 +4695,8 @@
         "./evidence-files.js",
         "./navigation-ref.js",
         "./search.js",
-        "./util.js"
+        "./util.js",
+        "./verification.js"
       ],
       "invariant": [
         "Incomplete records and unresolved cycles cannot support selective checks."
@@ -4738,7 +4740,7 @@
         "cached authorization"
       ],
       "hashes": {
-        "body": "4b500db35c7e4640db969c07adeec28805dee0bd9aab689c462ac22f2c880913",
+        "body": "48cb970900f2d2dffb3201c21accd58ba1344dd0dc149bfafbce7f3881c3d1f7",
         "semantic": "935c9fc9b91a04d87a419318d6ae8658eb2f86c6440f9d84eae85b09e588b471",
         "structure": "38f13b21fdc0fc611d0b0cd5a25feccaf2e12635a13cb3bf707f5982c9dc227b"
       },
@@ -5355,9 +5357,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.23.0",
+  "generatedBy": "llmnav@1.24.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "6fb61595de52b9a1cb097d8cea58a3d348c69d6473874e576061e15095ef6f80",
+  "sourceHash": "4522c4a5ca6724127d4e539974828b7055f163c3729e5358e7cc07b6709a48b2",
   "specVersion": "1"
 }

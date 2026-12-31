@@ -1761,6 +1761,22 @@
       "sourceBytes": 2979
     },
     {
+      "blocks": [],
+      "contentHash": "cfbb5dcc5f5a1fc9699ba59ed03c2f4e345871f90765ce30ec5a47936a38e59e",
+      "declarations": [],
+      "imports": [
+        "../tests/helpers/receipt-replay.js",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/receipt-replay.js",
+      "semanticBytes": 0,
+      "sourceBytes": 1425
+    },
+    {
       "blocks": [
         {
           "card": {
@@ -6253,7 +6269,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "7454fd4062f817d94feeb21c7bc6c7861cef26767ab4c58c011be99c10c9a1ff",
+      "contentHash": "350dece27208a174412b7b20983a5d2639baaf784af73fe0bd46acc508c4579e",
       "declarations": [
         null
       ],
@@ -6263,11 +6279,12 @@
         "./evidence-files.js",
         "./navigation-ref.js",
         "./search.js",
-        "./util.js"
+        "./util.js",
+        "./verification.js"
       ],
       "path": "src/decision-evidence.js",
       "semanticBytes": 561,
-      "sourceBytes": 9039
+      "sourceBytes": 9013
     },
     {
       "blocks": [
@@ -6381,7 +6398,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4b500db35c7e4640db969c07adeec28805dee0bd9aab689c462ac22f2c880913",
+      "contentHash": "48cb970900f2d2dffb3201c21accd58ba1344dd0dc149bfafbce7f3881c3d1f7",
       "declarations": [
         null
       ],
@@ -6401,7 +6418,7 @@
       ],
       "path": "src/decisions.js",
       "semanticBytes": 595,
-      "sourceBytes": 13268
+      "sourceBytes": 13283
     },
     {
       "blocks": [
@@ -7215,6 +7232,7 @@
               "Evidence paths remain inside the repository and open handles close after errors or cancellation."
             ],
             "owns": [
+              "local receipt version checks",
               "decision receipt paths",
               "evidence path containment",
               "bounded byte fingerprints",
@@ -7231,7 +7249,7 @@
             "stability": "architecture",
             "unknown": []
           },
-          "end": 495,
+          "end": 524,
           "endLine": 9,
           "entries": [
             {
@@ -7250,7 +7268,7 @@
               "key": "owns",
               "line": 4,
               "order": 2,
-              "value": "decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime"
+              "value": "local receipt version checks|decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime"
             },
             {
               "key": "excludes",
@@ -7281,7 +7299,7 @@
           "indent": "",
           "newline": "\n",
           "prefix": null,
-          "raw": "/* llmnav/1 module\nid=llmnav.evidence.files\nrole=Hash explicitly selected repository files for local provenance without retaining their contents.\nowns=decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime\nexcludes=semantic card validation|secret content storage\nsearch=local evidence file hashing|repository fingerprints\ninvariant=Evidence paths remain inside the repository and open handles close after errors or cancellation.\nstability=architecture\n*/",
+          "raw": "/* llmnav/1 module\nid=llmnav.evidence.files\nrole=Hash explicitly selected repository files for local provenance without retaining their contents.\nowns=local receipt version checks|decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime\nexcludes=semantic card validation|secret content storage\nsearch=local evidence file hashing|repository fingerprints\ninvariant=Evidence paths remain inside the repository and open handles close after errors or cancellation.\nstability=architecture\n*/",
           "scope": "module",
           "specVersion": "1",
           "start": 0,
@@ -7290,7 +7308,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "8098a5fd74727cfe080014825d86996fdf14696c33504517570f7ba41d6425fb",
+      "contentHash": "263b07c54556aac2c044f2ad0bcd8e30f08eb11e973d1da95260aa2b3d5acb2e",
       "declarations": [
         null
       ],
@@ -7303,8 +7321,8 @@
         "node:path"
       ],
       "path": "src/evidence-files.js",
-      "semanticBytes": 495,
-      "sourceBytes": 5512
+      "semanticBytes": 524,
+      "sourceBytes": 6127
     },
     {
       "blocks": [
@@ -8376,7 +8394,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "bf8ee41ec5c33d3a43d3bc1a55c5432c363f6d73c5040b28217a07663f9b3bab",
+      "contentHash": "b848f479fb2b183a40b1ae3522c140b54e9f645a17f27097ea4adfcc2eebbcf5",
       "declarations": [
         null
       ],
@@ -8392,7 +8410,7 @@
       ],
       "path": "src/handoff.js",
       "semanticBytes": 584,
-      "sourceBytes": 7399
+      "sourceBytes": 7479
     },
     {
       "blocks": [
@@ -8506,14 +8524,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "eb8bf11523ff46d0a08b2f8ab4636b0d422798179ec87cca29132f28ca1e6b9d",
+      "contentHash": "3da34a1ce759a1a946a8c35b7e2b81080b7fd23b496f22f69e255c6bbb8aa684",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 58574
+      "sourceBytes": 58594
     },
     {
       "blocks": [],
@@ -10827,7 +10845,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "996be50a04ea2665bf3f78f8e3ff3f95c96f231586a4cdc1beac04b36f016428",
+      "contentHash": "8155afd072a1c3bdab559b71386def0eb121c1d986ae1bde9546ed851e64d1f7",
       "declarations": [
         null
       ],
@@ -10844,7 +10862,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 11928
+      "sourceBytes": 11860
     },
     {
       "blocks": [
@@ -11386,7 +11404,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "c8ed8c852327380910ed3f35177e170e1c566005e5d27991a912b2c147e33bc5",
+      "contentHash": "d6ea78b31ad7dcca00e180647a29c27fae3848a86d9a29b669e676272962df14",
       "declarations": [
         null
       ],
@@ -11399,7 +11417,7 @@
       ],
       "path": "src/selection.js",
       "semanticBytes": 539,
-      "sourceBytes": 6355
+      "sourceBytes": 6228
     },
     {
       "blocks": [],
@@ -11516,7 +11534,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "bfd2206d70d1c239bdd1f4b05ef37bd8d4baa30d2174d8fa19184d285fd821fd",
+      "contentHash": "019a1a78d7136621dc92939b879d9b6d7de681a22f88371075ed08935c85e5b7",
       "declarations": [
         null
       ],
@@ -11952,7 +11970,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "12a95610ec46ae49433a2a44f3839575b82c45792a1dcc57a523b7640b8ac310",
+      "contentHash": "af34685f8d3885a73457a3b00f862e31c51cb79c29e425e6897d8a5a80b65cf1",
       "declarations": [
         null
       ],
@@ -11965,7 +11983,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 10002
+      "sourceBytes": 10014
     },
     {
       "blocks": [],
@@ -12774,6 +12792,24 @@
     },
     {
       "blocks": [],
+      "contentHash": "5797ed3a179495f8673e61672605820f257aa5851eca4d2c4cedff46e7be0da6",
+      "declarations": [],
+      "imports": [
+        "../../src/decision-evidence.js",
+        "../../src/index.js",
+        "../../src/util.js",
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "path": "tests/helpers/receipt-replay.js",
+      "semanticBytes": 0,
+      "sourceBytes": 8066
+    },
+    {
+      "blocks": [],
       "contentHash": "90dfd8b155d198ea5f0db9b9e35af6a946f76bfcea733b62f126f6a014565bd4",
       "declarations": [],
       "imports": [
@@ -13249,6 +13285,19 @@
     },
     {
       "blocks": [],
+      "contentHash": "172096bdbae0404ebf2564efd93cf960d1da8c27f62d315c44d72ac1e8f45857",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "./helpers/receipt-replay.js",
+        "node:test"
+      ],
+      "path": "tests/receipt-replay.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 305
+    },
+    {
+      "blocks": [],
       "contentHash": "58b9b6175721044b3c07f6ab2dff769366ea35d77065d2a7401ef766fd39572b",
       "declarations": [],
       "imports": [
@@ -13308,7 +13357,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "decd91774f511e9ac427743681f8e0eefc226dc34077330f40d67f77769739f9",
+      "contentHash": "342f7d049469bf38f25525ab4bc271cd7a653e7a2eed30f467a5c80dc923f42e",
       "declarations": [],
       "imports": [
         "../src/evidence-files.js",
@@ -13324,7 +13373,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 34800
+      "sourceBytes": 36053
     },
     {
       "blocks": [],

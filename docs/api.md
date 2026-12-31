@@ -501,6 +501,8 @@ Pass `{decisionCache: createDecisionCache(), cacheScope: {principal, authority, 
 
 `buildDecisionIndex(root, decisions, options)` replays the selected receipt list and returns a scope receipt, an optional derived index ID, completeness and baseline checks. `revalidateDecisions(root, receipt, {mode, repositories, explain: true})` adds optional `guidance` to fresh checks, skipped references and comparison metadata. Pass the scope receipt as the second argument. See [revalidation modes and limitations](revalidation.md).
 
+Set `readOnly: true` on `revalidateDecisions` to prevent a comparison mismatch from writing a discard marker. Use `mode: "full"` for an explicit replay of all decisions. A skipped item is not a fresh check.
+
 ## Joint repository verification
 
 `captureCombination(root, {members, completeInputs: true}, {repositories})` returns `{combination, snapshot}`. Run the integration test and use that snapshot with `recordVerification`. Pass its ID to `recordCombination(root, {combination, verification}, {repositories})`. Recheck the returned receipt using `reviewCombination(root, receipt, {repositories})` before reuse. See [host bindings and evidence limits](combination.md).

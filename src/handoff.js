@@ -11,9 +11,9 @@ stability=contract
 */
 
 import { throwIfAborted } from "./abort.js";
-import { receiptDirectories, readLocalRecordText, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readVersionedRecord, readReceiptText, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
-import { checkTest, loadPlan } from "./reuse.js";
+import { assess, checkTest, loadPlan, observeReuse } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
 import { describe, readPrevious } from "./selection.js";
 import { stableJson } from "./util.js";
@@ -64,16 +64,8 @@ export async function importHandoff(root, file, options = {}) {
   return recordHandoff(root, items, options);
 }
 
-async function readRecord(root, folder, id, options) {
-  const text = await readLocalRecordText(root, folder, handoffId(id), options, "Handoff evidence");
-  if (text === null) throw new NavigationRefError("unknown");
-  const record = JSON.parse(text);
-  if (record?.schemaVersion !== 1) throw new NavigationRefError("unknown");
-  return record;
-}
-
-async function fromReport(root, snapshot, id, options) {
-  const report = await readRecord(root, receiptDirectories.reuse, id, options);
+async function fromReport(root, snapshot, id, options, inputs) {
+  const report = await readVersionedRecord(root, receiptDirectories.reuse, id, options, "Handoff evidence");
   if (!["reuse-supported", "extension-supported", "separate-implementation"].includes(report.status) ||
     report.test?.status !== "passed") return { reason: "unsupported-report" };
   const plan = await loadPlan(root, handoffId(report.plan), options);
@@ -84,11 +76,15 @@ async function fromReport(root, snapshot, id, options) {
     stableJson(selectedRef) !== stableJson(plan.before.provider.ref) || report.selection !== plan.selection) {
     throw new NavigationRefError("unknown");
   }
-  const after = { provider: describe(snapshot, selectedRef.id), target: describe(snapshot, selectedId(snapshot, targetRef)) };
+  const after = await observeReuse(root, snapshot, selectedRef.id, selectedId(snapshot, targetRef), options, inputs);
   if (stableJson(after.provider) !== stableJson(report.after.provider) || stableJson(after.target) !== stableJson(report.after.target)) {
     throw new NavigationRefError("stale");
   }
   const test = await checkTest(root, verification, report.plan, after, options);
+  if (test.status === "passed" && (report.advisory !== true || report.decision !== plan.decision ||
+    report.eligibility !== plan.eligibility || assess(plan, after, test).status !== report.status)) {
+    return { reason: "unsupported-report" };
+  }
   return { selectedRef, targetRef, verification, provenance: test.provenance, reason: test.status };
 }
 
@@ -106,12 +102,12 @@ async function fromSelection(root, snapshot, step, options) {
 }
 
 export async function resumeHandoff(root, receipt, options = {}) {
-  const record = await readRecord(root, directory, receipt, options);
+  const record = await readVersionedRecord(root, directory, handoffId(receipt), options, "Handoff evidence");
   const steps = normalizeHandoffSteps(record.steps);
   return withProjectSnapshot(root, options, async snapshot => {
     if (record.repo !== snapshot.index.repositoryId) throw new NavigationRefError("stale");
-    let live = null;
-    try { await checkLiveSources(root, snapshot, options); }
+    let live = null, inputs;
+    try { inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: steps.some(step => step.report) }); }
     catch (error) {
       if (!(error instanceof NavigationRefError)) throw error;
       live = error.reason;
@@ -127,7 +123,7 @@ export async function resumeHandoff(root, receipt, options = {}) {
       let evidence = { reason: live };
       if (!live) {
         try {
-          evidence = step.report ? await fromReport(root, snapshot, step.report, options) :
+          evidence = step.report ? await fromReport(root, snapshot, step.report, options, inputs) :
             await fromSelection(root, snapshot, step, options);
         } catch (error) {
           throwIfAborted(options.signal);

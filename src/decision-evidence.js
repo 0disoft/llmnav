@@ -12,10 +12,11 @@ stability=contract
 
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { bindings, requireIdle } from "./combination.js";
-import { failureDirectory, localRecordPath, receiptDirectories, revocationPath, fingerprintFile, readLocalRecordText } from "./evidence-files.js";
+import { failureDirectory, localRecordPath, receiptDirectories, revocationPath, fingerprintFile, readVersionedRecord } from "./evidence-files.js";
 import { checkLiveSources } from "./navigation-ref.js";
 import { readCombinationSnapshot } from "./search.js";
 import { compareText, sha256, stableJson } from "./util.js";
+import { validateVerificationRecord } from "./verification.js";
 
 const hash = value => sha256(stableJson(value));
 export function decisionId(value) {
@@ -36,10 +37,8 @@ function directoryFor(item) {
 export async function readDecision(root, item, options) {
   const directory = directoryFor(item);
   const receipt = decisionId(item.receipt);
-  const text = await readLocalRecordText(root, directory, receipt, options, "Decision");
-  if (text === null || receipt !== item.receipt) throw new Error("Missing or modified decision.");
-  const row = JSON.parse(text);
-  if (row?.schemaVersion !== 1) throw new Error("Unknown decision version.");
+  const row = await readVersionedRecord(root, directory, receipt, options, "Decision");
+  if (receipt !== item.receipt) throw new Error("Modified decision request.");
   return row;
 }
 
@@ -93,6 +92,7 @@ export async function traceDecisions(root, items, options, testEvidence) {
         if (row.parentReceipt) parent("selection", row.parentReceipt);
         break;
       case "verification":
+        validateVerificationRecord(row);
         if (row.snapshot.completeInputs !== true || !row.evidence.length) throw new Error("Incomplete verification scope.");
         leaf("environment");
         for (const path of Object.keys(row.snapshot.sourceHashes)) leaf("file", path);

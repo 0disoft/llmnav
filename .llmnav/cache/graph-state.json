@@ -3450,6 +3450,20 @@
           "to": "llmnav/llmnav.evidence.files"
         },
         {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.decisions.evidence",
+          "id": "61b5359c4c6761707b6fc1914a705c533653223c0eafa564b766c463542ae712",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/decision-evidence.js",
+            "source": "src/decision-evidence.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.evidence.verification"
+        },
+        {
           "confidence": 1,
           "from": "llmnav/llmnav.decisions.evidence",
           "id": "5ba10e8ea6794f68a87b6fef3a354ec6a119e7a1ddfa469173a5512d2aa132cf",
@@ -3506,7 +3520,7 @@
           "to": "llmnav/llmnav.support.concurrency"
         }
       ],
-      "inputHash": "36be967226013c07b5f7c1985aabd2036370aa3f40b43be26c908f19dd11b018",
+      "inputHash": "a71e79646364ada7768d66d7c0f37429e90dbf77e0833be26430f488bd479157",
       "key": "card:llmnav/llmnav.decisions.evidence",
       "nodes": [
         {
@@ -3585,7 +3599,7 @@
           "semanticId": "llmnav.support.concurrency"
         }
       ],
-      "outputHash": "989d06b561a458882afa926a510dee23c1564821be545cd68a6ea52f406baac7"
+      "outputHash": "4493ab0204b2a70a22e417bddfb8a0170fdc4ba50f1e858d39c3b7c6a5870433"
     },
     {
       "edges": [

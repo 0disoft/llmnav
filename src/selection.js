@@ -10,7 +10,7 @@ rel=workflow>llmnav.search.reference
 stability=contract
 */
 
-import { receiptDirectories, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, readVersionedRecord, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
 import { cyclicRegistryIds, registryTargets } from "./registry.js";
 import { withProjectSnapshot } from "./search.js";
@@ -51,12 +51,10 @@ async function save(root, selection, parent, options) {
 
 export async function readPrevious(root, previous, options) {
   if (typeof previous !== "string") return { ref: previous, receipt: null, contract: null, path: null, bodyHash: null };
-  const text = await readLocalRecordText(root, directory, previous, options, "Selection");
-  if (text === null) throw new NavigationRefError("unknown");
+  const record = await readVersionedRecord(root, directory, previous, options, "Selection");
   try {
-    const record = JSON.parse(text);
     const value = record.contract;
-    if (record.schemaVersion !== 1 || typeof record.path !== "string" || !HASH.test(record.bodyHash) ||
+    if (typeof record.path !== "string" || !HASH.test(record.bodyHash) ||
       !["role", "scope", "stability"].every(key => typeof value[key] === "string") ||
       !LISTS.every(key => Array.isArray(value[key]) && value[key].every(item => typeof item === "string"))) {
       throw new NavigationRefError("unknown");

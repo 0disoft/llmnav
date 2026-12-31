@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.24.0] — 2027-01-01
+
+* Share receipt version and integrity checks across handoff and decision replay. Reassess saved reuse claims against the plan, current sources and test evidence before marking a step complete. Existing v1 records need no conversion.
+
 ## [1.23.0] — 2027-01-01
 
 * Add opt-in `duplicates --normalized` and `reviewDuplicates(root, { normalized: true })`. Consistent identifier renames produce separate advisory candidates. Exact warnings and the default JSON remain unchanged.

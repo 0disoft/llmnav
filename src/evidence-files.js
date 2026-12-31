@@ -1,7 +1,7 @@
 /* llmnav/1 module
 id=llmnav.evidence.files
 role=Hash explicitly selected repository files for local provenance without retaining their contents.
-owns=decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime
+owns=local receipt version checks|decision receipt paths|evidence path containment|bounded byte fingerprints|file handle lifetime
 excludes=semantic card validation|secret content storage
 search=local evidence file hashing|repository fingerprints
 invariant=Evidence paths remain inside the repository and open handles close after errors or cancellation.
@@ -89,6 +89,21 @@ export const localRecordPath = (directory, receipt) => directory + "/" + receipt
 export async function readLocalRecordText(root, directory, receipt, options, label) {
   const text = await readReceiptText(root, localRecordPath(directory, receipt), options, label);
   return text && sha256(text) === receipt ? text : null;
+}
+
+export function supportsReceipt(record) {
+  return record?.schemaVersion === 1;
+}
+
+// Validate the stored bytes before interpreting any links in the record.
+export async function readVersionedRecord(root, directory, receipt, options, label) {
+  const text = await readLocalRecordText(root, directory, receipt, options, label);
+  if (text === null) throw new NavigationRefError("unknown");
+  let record;
+  try { record = JSON.parse(text); }
+  catch { throw new NavigationRefError("unknown"); }
+  if (!supportsReceipt(record)) throw new NavigationRefError("unknown");
+  return record;
 }
 
 export async function saveLocalRecord(root, directory, record, options, label, recordLabel = label + " record") {

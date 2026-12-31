@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.24.0
+
+Keep original receipts and test logs. Before regenerating, use `llmnav revalidate <scope-receipt> --mode full` to replay an old scope and `llmnav resume <handoff-receipt>` to inspect each step. A conflicting saved success now requires review. Regenerating can change the selected view. Select explicitly and verify again when stale. No receipt migration is needed. If returning to 1.23.0, regenerate its cache and manually review positive reuse reports because that release can accept a contradictory status.
+
 ## Upgrading to 1.23.0
 
 Regenerate the baseline before editing. Add `--normalized` only if the consumer accepts the optional `normalizedWarnings` list. To roll back, remove the option, restore 1.22.0 and regenerate. No changes to receipts or source cards are required.

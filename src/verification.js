@@ -11,7 +11,7 @@ stability=contract
 
 import path from "node:path";
 import { mkdir } from "node:fs/promises";
-import { receiptDirectories, evidencePath, fingerprintFile, readReceiptText } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, fingerprintFile, readReceiptText, supportsReceipt } from "./evidence-files.js";
 import { atomicWrite, sha256, stableStringify } from "./util.js";
 import { mapWithConcurrency } from "./concurrency.js";
 
@@ -119,11 +119,11 @@ async function sourceMatch(root, hashes, options) {
 export function validateVerificationRecord(receipt) {
   validateSnapshot(receipt.snapshot);
   verificationCommand(receipt.command);
-  if (receipt.schemaVersion !== 1 || receipt.provenance !== "caller-reported" || !["passed", "failed", "unknown"].includes(receipt.outcome) || receipt.startedAt !== receipt.snapshot.capturedAt || typeof receipt.finishedAt !== "string" || receipt.finishedAt.length > 32 || !Number.isFinite(Date.parse(receipt.finishedAt)) || !["matches", "stale"].includes(receipt.recordingSourceMatch) || !Array.isArray(receipt.evidence) || receipt.evidence.length > 32 || receipt.evidence.some(item => typeof item.path !== "string" || !HASH.test(item.sha256))) throw new TypeError("Invalid verification receipt.");
+  if (!supportsReceipt(receipt) || receipt.provenance !== "caller-reported" || !["passed", "failed", "unknown"].includes(receipt.outcome) || receipt.startedAt !== receipt.snapshot.capturedAt || typeof receipt.finishedAt !== "string" || receipt.finishedAt.length > 32 || !Number.isFinite(Date.parse(receipt.finishedAt)) || !["matches", "stale"].includes(receipt.recordingSourceMatch) || !Array.isArray(receipt.evidence) || receipt.evidence.length > 32 || receipt.evidence.some(item => typeof item.path !== "string" || !HASH.test(item.sha256))) throw new TypeError("Invalid verification receipt.");
 }
 
 function validateSnapshot(snapshot) {
-  if (snapshot?.schemaVersion !== 1 || snapshot.scope !== "explicit-files" || typeof snapshot.completeInputs !== "boolean" || typeof snapshot.capturedAt !== "string" || snapshot.capturedAt.length > 32 || !Number.isFinite(Date.parse(snapshot.capturedAt)) || !snapshot.sourceHashes || Array.isArray(snapshot.sourceHashes) || Object.keys(snapshot.sourceHashes).length < 1 || Object.keys(snapshot.sourceHashes).length > 1000 || Object.values(snapshot.sourceHashes).some(hash => typeof hash !== "string" || !HASH.test(hash))) throw new TypeError("Invalid verification snapshot.");
+  if (!supportsReceipt(snapshot) || snapshot.scope !== "explicit-files" || typeof snapshot.completeInputs !== "boolean" || typeof snapshot.capturedAt !== "string" || snapshot.capturedAt.length > 32 || !Number.isFinite(Date.parse(snapshot.capturedAt)) || !snapshot.sourceHashes || Array.isArray(snapshot.sourceHashes) || Object.keys(snapshot.sourceHashes).length < 1 || Object.keys(snapshot.sourceHashes).length > 1000 || Object.values(snapshot.sourceHashes).some(hash => typeof hash !== "string" || !HASH.test(hash))) throw new TypeError("Invalid verification snapshot.");
   context(snapshot.environment);
   context(snapshot.context);
 }

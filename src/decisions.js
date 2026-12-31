@@ -15,7 +15,7 @@ import { throwIfAborted } from "./abort.js";
 import { cachedReplay, cacheRequest, explainChanges } from "./decision-cache.js";
 import { reviewCombination } from "./combination.js";
 import { DecisionInputError, affectedKeys, decisionId, decisionKey, readDecision, stamps, traceDecisions } from "./decision-evidence.js";
-import { evidencePath, readLocalRecordText, readReceiptText, saveLocalRecord } from "./evidence-files.js";
+import { evidencePath, readLocalRecordText, readReceiptText, saveLocalRecord, supportsReceipt } from "./evidence-files.js";
 import { reviewException } from "./exception.js";
 import { replayFailure } from "./failure.js";
 import { resumeHandoff } from "./handoff.js";
@@ -108,7 +108,7 @@ async function load(root, kind, id, options) {
   const text = await readLocalRecordText(root, directory + kind, decisionId(id), options, "Revalidation");
   if (text === null) throw new RevalidationRecordError("Missing or corrupt revalidation " + kind + ".");
   const record = JSON.parse(text);
-  if (record.schemaVersion !== 1) throw new RevalidationRecordError("Unsupported revalidation record.");
+  if (!supportsReceipt(record)) throw new RevalidationRecordError("Unsupported revalidation record.");
   return record;
 }
 

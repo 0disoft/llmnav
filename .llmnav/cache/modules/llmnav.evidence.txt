@@ -3,7 +3,7 @@ Read semantic cards before opening source. Resolve current paths and signatures 
 
 @llmnav.evidence.files
 role Hash explicitly selected repository files for local provenance without retaining their contents.
-owns decision receipt paths, evidence path containment, bounded byte fingerprints, file handle lifetime
+owns local receipt version checks, decision receipt paths, evidence path containment, bounded byte fingerprints, file handle lifetime
 excludes semantic card validation, secret content storage
 invariant Evidence paths remain inside the repository and open handles close after errors or cancellation.
 

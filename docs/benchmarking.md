@@ -242,6 +242,10 @@ With development dependencies installed, run `node benchmarks/duplicate-controls
 
 The result reports the corpus digest, number of comparisons, correct source matches, warnings on variants, precision and recall. These constructed controls test exact matching. They do not measure real-world duplicate intent. The release target of 90% precision and 70% recall on at least 50 independently reviewed copies and 50 independently reviewed near misses still requires a separate labeled sample.
 
+## Receipt replay across releases
+
+Run `node benchmarks/receipt-replay.js` in a full checkout with Git, tar and the locked TypeScript dependency. The script exports the pinned 1.9.0 and 1.19.0–1.23.0 writers into temporary directories. Each writes its own project index, selections, verification records, reuse plan and report, handoffs and decision scopes. The current reader checks 17 cases per writer, including missing and altered bytes, unsupported versions with valid IDs, an environment change and a conflicting report. The script checks receipt contents before and after each replay. Only temporary fixtures are changed. Verification outcomes are fixture data. The test does not run commands from saved records.
+
 ## Identifier rename controls
 
 Run `node benchmarks/normalized-duplicates.js` with the locked TypeScript development dependency. The compiler AST selects 100 pairs of same-named functions from the shipped compiler and library with matching node kinds and identifier suffix changes. The 100 negative pairs have different names and bodies but the same sequence of AST kinds. Each original goes into a temporary baseline, then each paired body is attached to an added symbol card. The comparison counts every unexpected source as a false positive and includes missed or excluded targets in the recall denominator. It also checks exact-report equality. These are automatic labels from one package. They do not establish duplicate intent or cross-language accuracy.

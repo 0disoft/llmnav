@@ -12,7 +12,7 @@ stability=contract
 */
 
 import { findAttachedDeclaration } from "./declaration.js";
-import { receiptDirectories, evidencePath, readLocalRecordText, saveLocalRecord } from "./evidence-files.js";
+import { receiptDirectories, evidencePath, readVersionedRecord, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
 import { parseLlmnavBlocks } from "./parser.js";
 import { withProjectSnapshot } from "./search.js";
@@ -93,8 +93,8 @@ export function graphFacts(snapshot, inputs, provider, target) {
   return facts;
 }
 
-async function observe(root, snapshot, providerId, targetId, options) {
-  const inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: true });
+export async function observeReuse(root, snapshot, providerId, targetId, options, liveInputs) {
+  const inputs = liveInputs ?? await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: true });
   const provider = snapshot.cardsById.get(providerId);
   const target = snapshot.cardsById.get(targetId);
   return {
@@ -115,7 +115,7 @@ export async function planReuse(root, input, options = {}) {
     if (!snapshot.cardsById.has(plan.targetId) && snapshot.registry.byId.has(plan.targetId)) {
       throw new TypeError("Target ID is reserved or inactive.");
     }
-    const before = await observe(root, snapshot, providerId, plan.targetId, options);
+    const before = await observeReuse(root, snapshot, providerId, plan.targetId, options);
     if (!before.provider || stableJson(before.provider.contract) !== stableJson(selected.contract) ||
       before.provider.bodyHash !== selected.bodyHash || before.provider.path !== selected.path) throw new NavigationRefError("unknown");
     return saveLocalRecord(root, receiptDirectories.plan, { schemaVersion: 1, ...plan, before }, options, "Reuse");
@@ -123,11 +123,9 @@ export async function planReuse(root, input, options = {}) {
 }
 
 export async function loadPlan(root, id, options) {
-  const text = await readLocalRecordText(root, receiptDirectories.plan, receiptId(id), options, "Reuse");
-  if (text === null) throw new NavigationRefError("unknown");
-  const plan = JSON.parse(text);
+  const plan = await readVersionedRecord(root, receiptDirectories.plan, receiptId(id), options, "Reuse");
   const selection = await readPrevious(root, reuseIntent(plan).selection, options);
-  if (plan.schemaVersion !== 1 || stableJson(plan.before?.provider?.ref) !== stableJson(selection.ref)) {
+  if (stableJson(plan.before?.provider?.ref) !== stableJson(selection.ref)) {
     throw new NavigationRefError("unknown");
   }
   return plan;
@@ -155,7 +153,7 @@ export function validateReuseInput(input) {
   return { ref: validateRef(input.ref), plan, selection, verification };
 }
 
-function assess(plan, after, test) {
+export function assess(plan, after, test) {
   const before = plan.before;
   const targetChanged = before.target?.bodyHash !== after.target.bodyHash;
   const providerChanged = before.provider.bodyHash !== after.provider?.bodyHash;
@@ -191,7 +189,7 @@ async function compare(root, input, options, record) {
   return withProjectSnapshot(root, options, async snapshot => {
     const targetId = selectedId(snapshot, ref);
     if (previous.ref.repo !== snapshot.index.repositoryId || (plan && targetId !== plan.targetId)) throw new NavigationRefError("stale");
-    const after = await observe(root, snapshot, previous.ref.id, targetId, options);
+    const after = await observeReuse(root, snapshot, previous.ref.id, targetId, options);
     if (!after.target) throw new NavigationRefError("unknown");
     const test = await checkTest(root, verification, id, after, options);
     const assessment = plan ? assess(plan, after, test) : { status: "historical", signals: null };

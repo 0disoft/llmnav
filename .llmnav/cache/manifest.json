@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "cb97f39e2c1bde3f4c632b6b8147d0e15a91f200011832bc6fd21616e2b3645b",
-    ".llmnav/cache/cards.jsonl": "ab3bb3c9db08b477732e1c18ed0b49be67f6214e7d83a72d5d1148fbb9e39783",
-    ".llmnav/cache/file-state.json": "389e34852cf68e077bd919e4a80fc256c5ac8b98def9f62735148a1a1d22e2dc",
-    ".llmnav/cache/graph-state.json": "7c1f5dcb00abbb373ffc38b2feaa04165a7a0a446fbc8d368a9bcc1ae1bfba09",
-    ".llmnav/cache/graph.json": "945631d2f8fdc9485242ab7536eebfe9017d1ec40a3c9e03b1629e445fd4f4c1",
-    ".llmnav/cache/index.json": "4f6f3d7b3e6b9990eb6855021793115e5225a7481476a7848afed55038e224c9",
+    ".llmnav/cache/cards.jsonl": "8f4cf414e6fb6c90c30d66f8bebb9a1c59c174b05f1a361c16bb3568dd11c97e",
+    ".llmnav/cache/file-state.json": "62e84149bf95b720a46538b7fc6aa42c3366c6dba0785fda4957e386702b347a",
+    ".llmnav/cache/graph-state.json": "c01a065ed48bfe26a62e18a7aff4725cb5f3dd5bfde3a41b5e99b7b958bf2f4d",
+    ".llmnav/cache/graph.json": "fef6aada1160bf9d1736556979859bd51ae95c5306449698de66925e52f00e38",
+    ".llmnav/cache/index.json": "e5fd94130a59e2338e786ed1206a73f6c853df8e56eeab58343ee9def32e9b53",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -21,7 +21,7 @@
     ".llmnav/cache/modules/llmnav.declaration.txt": "fa53f32e24d1663651cb9ce92e89c6b95c2d267360021b24305489ca3d05d293",
     ".llmnav/cache/modules/llmnav.diagnostics.txt": "ef77409a643d6758f97af4be34a82f1ae0c2216ba3f55b3ffbf40b64096e4757",
     ".llmnav/cache/modules/llmnav.eval.txt": "3784d65cbaed58cd947fdf0f1f0fb392aa2347bc3548a48d026112dc7c6c1bd9",
-    ".llmnav/cache/modules/llmnav.evidence.txt": "9e851e6df4e2833c642e99b304f91a73f8db6a03abd546ffaf3f243d155d6ac1",
+    ".llmnav/cache/modules/llmnav.evidence.txt": "7820036d298dc203c638caaa3eeaa1bf223cbe0f00c59e73d20fce3bd7e6d768",
     ".llmnav/cache/modules/llmnav.exception.txt": "049026da94663eb4425f42c45f3e23e8c3a361e9e1bba99e42099d5080cbb83b",
     ".llmnav/cache/modules/llmnav.failure.txt": "6555f86e13572858cab3a44f6d325abad509065233aa366fdd8fcdb639c474cd",
     ".llmnav/cache/modules/llmnav.graph.txt": "aa3a8b9ae3ec690b238fe22874e501f9a0e56ae34aa8b357a76786bd92fba158",
@@ -40,9 +40,9 @@
     ".llmnav/cache/modules/llmnav.structure.txt": "0c043fece53207afac80568255001961e621374bb982c9ff083e0b719f44c34b",
     ".llmnav/cache/modules/llmnav.support.txt": "3bc9ee9ea8e6768701f109cbd28ff8dc9e7e99ff763f6600a97e842e0f820318",
     ".llmnav/cache/modules/llmnav.syntax.txt": "a1f177762cc5a6e8d26ea4ca8c1ba36c840dbba98b0ed046ed4a1d19ed774916",
-    ".llmnav/cache/prompt-prefix.json": "1bffa4c3ab34751f1233736cb981335ed346a2978e151a5dc23e9591cd5246c9",
-    ".llmnav/cache/repo-core.txt": "8617153035d942e5fd1adf8840e331b207847200529f22add43d4f6cbef0dda6",
-    ".llmnav/cache/search-index.json": "f35142746d07099482e57b3a51e3f363ce9748caeb9fc59da0e90117a29b5ef5"
+    ".llmnav/cache/prompt-prefix.json": "77f5ade710a4fbf85eb75da4c4f9aa3d19e7a29797a6ed832b9c03e5a0e4b0db",
+    ".llmnav/cache/repo-core.txt": "6f935c2af2e2dd1061c99c6bcc1c39465fe43eb971c28d868c51481af1251176",
+    ".llmnav/cache/search-index.json": "b42259e82d6814f3a0b0ae34fb23e1532d076f400bb5ce6d86f65f5df2180713"
   },
   "graphSchemaVersion": 1,
   "graphStateSchemaVersion": 1,
@@ -170,6 +170,10 @@
       [
         "benchmarks/recall-pages.js",
         "02ed2cb48fde322067dd8fc59104c8b79649cf7ad3e203d29fb9a194adda7944"
+      ],
+      [
+        "benchmarks/receipt-replay.js",
+        "cfbb5dcc5f5a1fc9699ba59ed03c2f4e345871f90765ce30ec5a47936a38e59e"
       ],
       [
         "benchmarks/reuse-evaluation.js",
@@ -345,11 +349,11 @@
       ],
       [
         "src/decision-evidence.js",
-        "7454fd4062f817d94feeb21c7bc6c7861cef26767ab4c58c011be99c10c9a1ff"
+        "350dece27208a174412b7b20983a5d2639baaf784af73fe0bd46acc508c4579e"
       ],
       [
         "src/decisions.js",
-        "4b500db35c7e4640db969c07adeec28805dee0bd9aab689c462ac22f2c880913"
+        "48cb970900f2d2dffb3201c21accd58ba1344dd0dc149bfafbce7f3881c3d1f7"
       ],
       [
         "src/declaration.js",
@@ -381,7 +385,7 @@
       ],
       [
         "src/evidence-files.js",
-        "8098a5fd74727cfe080014825d86996fdf14696c33504517570f7ba41d6425fb"
+        "263b07c54556aac2c044f2ad0bcd8e30f08eb11e973d1da95260aa2b3d5acb2e"
       ],
       [
         "src/exception.js",
@@ -417,7 +421,7 @@
       ],
       [
         "src/handoff.js",
-        "bf8ee41ec5c33d3a43d3bc1a55c5432c363f6d73c5040b28217a07663f9b3bab"
+        "b848f479fb2b183a40b1ae3522c140b54e9f645a17f27097ea4adfcc2eebbcf5"
       ],
       [
         "src/incremental.js",
@@ -425,7 +429,7 @@
       ],
       [
         "src/index.d.ts",
-        "eb8bf11523ff46d0a08b2f8ab4636b0d422798179ec87cca29132f28ca1e6b9d"
+        "3da34a1ce759a1a946a8c35b7e2b81080b7fd23b496f22f69e255c6bbb8aa684"
       ],
       [
         "src/index.js",
@@ -509,7 +513,7 @@
       ],
       [
         "src/reuse.js",
-        "996be50a04ea2665bf3f78f8e3ff3f95c96f231586a4cdc1beac04b36f016428"
+        "8155afd072a1c3bdab559b71386def0eb121c1d986ae1bde9546ed851e64d1f7"
       ],
       [
         "src/runtime.js",
@@ -529,7 +533,7 @@
       ],
       [
         "src/selection.js",
-        "c8ed8c852327380910ed3f35177e170e1c566005e5d27991a912b2c147e33bc5"
+        "d6ea78b31ad7dcca00e180647a29c27fae3848a86d9a29b669e676272962df14"
       ],
       [
         "src/spec.d.ts",
@@ -537,7 +541,7 @@
       ],
       [
         "src/spec.js",
-        "bfd2206d70d1c239bdd1f4b05ef37bd8d4baa30d2174d8fa19184d285fd821fd"
+        "019a1a78d7136621dc92939b879d9b6d7de681a22f88371075ed08935c85e5b7"
       ],
       [
         "src/tokenizer.js",
@@ -557,7 +561,7 @@
       ],
       [
         "src/verification.js",
-        "12a95610ec46ae49433a2a44f3839575b82c45792a1dcc57a523b7640b8ac310"
+        "af34685f8d3885a73457a3b00f862e31c51cb79c29e425e6897d8a5a80b65cf1"
       ],
       [
         "tests/abort-signal.test.js",
@@ -736,6 +740,10 @@
         "2718f75d17123850a8d6d0601a046fe6c7be52aaf24cb425bcce9d252af336e1"
       ],
       [
+        "tests/helpers/receipt-replay.js",
+        "5797ed3a179495f8673e61672605820f257aa5851eca4d2c4cedff46e7be0da6"
+      ],
+      [
         "tests/helpers/source-scan-memory-worker.js",
         "90dfd8b155d198ea5f0db9b9e35af6a946f76bfcea733b62f126f6a014565bd4"
       ],
@@ -844,6 +852,10 @@
         "46088ce75d772512b18a8b5608950fcf28b0a9f6b2851ecd4b2fe7b5ab4cbfae"
       ],
       [
+        "tests/receipt-replay.test.js",
+        "172096bdbae0404ebf2564efd93cf960d1da8c27f62d315c44d72ac1e8f45857"
+      ],
+      [
         "tests/registry-resolution.test.js",
         "58b9b6175721044b3c07f6ab2dff769366ea35d77065d2a7401ef766fd39572b"
       ],
@@ -861,7 +873,7 @@
       ],
       [
         "tests/reuse.test.js",
-        "decd91774f511e9ac427743681f8e0eefc226dc34077330f40d67f77769739f9"
+        "342f7d049469bf38f25525ab4bc271cd7a653e7a2eed30f467a5c80dc923f42e"
       ],
       [
         "tests/rust-isolation.test.js",
@@ -932,9 +944,9 @@
   "promptBundleSchemaVersion": 1,
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "searchCardSetHash": "790d3f4716594a7b60f5db1e41df32ee95355e00f6a985532d79accede637937",
+  "searchCardSetHash": "1b8765983cc23b472b9f4938e16a3d4a51cf4ddfbf5dde7faef3b7f90accf020",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "6fb61595de52b9a1cb097d8cea58a3d348c69d6473874e576061e15095ef6f80",
+  "sourceHash": "4522c4a5ca6724127d4e539974828b7055f163c3729e5358e7cc07b6709a48b2",
   "specVersion": "1"
 }

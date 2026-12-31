@@ -279,7 +279,7 @@ export type RevalidationMode = "compare" | "incremental" | "full" | "cached";
 export function buildDecisionIndex(root: string, items: DecisionRef[], options?: DecisionOptions): Promise<{
   receipt: string; index: string | null; complete: boolean; checks: DecisionCheck[];
 }>;
-export function revalidateDecisions(root: string, receipt: string, options?: DecisionOptions & DecisionCacheOptions & { mode?: RevalidationMode; explain?: boolean }): Promise<{
+export function revalidateDecisions(root: string, receipt: string, options?: DecisionOptions & DecisionCacheOptions & { mode?: RevalidationMode; explain?: boolean; readOnly?: boolean }): Promise<{
   schemaVersion: 1; advisory: true; receipt: string; total: number; mode: RevalidationMode; reason: string | null;
   checks: DecisionCheck[]; skipped: DecisionRef[]; changed: string[]; shadowCount: number; missed: string[];
   guidance?: { input: string; decisions: string[]; action: "human-review" | "check-bindings" | "reviewSelection" | "review-contract" | "rerun-tests" | "review-evidence" | "rebuild-index" | "retry-full" | "regenerate" | "review-cache" | "restore-file" }[];
