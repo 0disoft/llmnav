@@ -295,10 +295,10 @@ Run after editing and **before regenerating** the baseline index. This optional 
 ## `llmnav reuse-candidates`
 
 ```sh
-llmnav reuse-candidates <target-id> "<task>" [--approach <key> --conditions <key>] [--json]
+llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--explain] [--approach <key> --conditions <key>] [--json]
 ```
 
-Compare up to three local providers before editing. The JSON response separates current contracts, historical reasons, compiler evidence and missing evidence. Source declarations never become automatic choices. Review a candidate and pass its current ref to `remember` before using `reuse-plan`. See the [reuse guide](reuse.md).
+Compare up to three local providers before editing. Use `--explain` to see history coverage. If `history.limitReached` is true, raise `--limit` (1–1024, default 256) to inspect more local records. The candidate count stays capped at three. The JSON response separates current contracts, historical reasons, compiler evidence and missing evidence. Source declarations never become automatic choices. Review a candidate and pass its current ref to `remember` before using `reuse-plan`. See the [reuse guide](reuse.md).
 
 ## `llmnav reuse-plan` and `llmnav reuse-review`
 

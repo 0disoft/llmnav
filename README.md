@@ -1,6 +1,6 @@
 # LLMNav
 
-LLMNav 1.19.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+LLMNav 1.20.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 
@@ -11,6 +11,8 @@ Find code by what it does, keep important business rules attached to stable IDs,
 [Quick start](docs/quickstart.md) · [CLI reference](docs/cli.md) · [Agent integration](docs/agent-integration.md) · [Language analysis](docs/precise-analysis.md) · [Evaluation results](docs/token-cost-review.md) · [1.19 release review](docs/1.19-release-review.md)
 
 LLMNav is a local Node.js CLI and ESM library with **zero runtime dependencies**. Its core navigation needs no API key, hosted service, or embedding database. Node.js **22+** is required.
+
+Before implementing a feature, run `llmnav reuse-candidates <target-id> "<task>" --explain`. If the history scan hit its limit, retry with `--limit 1024`. [Understand incomplete results](docs/reuse.md).
 
 Lost a local receipt ID? [Find saved plans, selections, reviews and handoffs](docs/cli.md#llmnav-recall) with `llmnav recall <repo/id> --view <view>` after selecting the current card.
 

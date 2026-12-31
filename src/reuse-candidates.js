@@ -14,7 +14,7 @@ stability=contract
 import { discoverProject } from "./discovery.js";
 import { readFailureWarnings, validateProposal, validateScenarioKeys } from "./failure.js";
 import { checkLiveSources } from "./navigation-ref.js";
-import { reuseHistory } from "./recall.js";
+import { DEFAULT_RECALL_LIMIT, reuseHistory, validRecallLimit } from "./recall.js";
 import { graphFacts } from "./reuse.js";
 import { isExcludedScopeQuery, MissingIndexError, queryPreparedIndex, withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
@@ -52,7 +52,7 @@ async function compare(root, snapshot, task, targetId, scenario, options) {
   if (isExcludedScopeQuery(task)) return { targetRef, candidates: [], historyIncomplete: false, failureReview };
   const hits = queryPreparedIndex(index, searchIndex, task, { lexicon, graph, top: 10, signal: options.signal });
   const matches = new Map(hits.map(hit => [hit.id, hit]));
-  const { history, incomplete } = await reuseHistory(root, index.repositoryId, targetId, [...matches.keys()], options.signal);
+  const { history, incomplete, stats } = await reuseHistory(root, index.repositoryId, targetId, [...matches.keys()], options);
   const active = id => id !== targetId && snapshot.cardsById.has(id) && snapshot.registry.byId.get(id)?.state === "active";
   const ranked = [...matches.keys()].filter(active);
   const past = [...history.keys()].filter(active).filter(id =>
@@ -62,7 +62,7 @@ async function compare(root, snapshot, task, targetId, scenario, options) {
   const ids = new Set([...ranked.slice(0, 1), ...(priorHit ? [priorHit] : []),
     ...ranked.filter(id => history.has(id)), ...past, ...ranked]);
   const candidates = [...ids].slice(0, 3).map(id => candidate(snapshot, inputs, target, id, matches.get(id), history.get(id) ?? []));
-  return { targetRef, candidates, historyIncomplete: incomplete, failureReview };
+  return { targetRef, candidates, historyIncomplete: incomplete, failureReview, ...(options.explain && { history: stats }) };
 }
 
 export async function findReuseCandidates(root, input, options = {}) {
@@ -70,15 +70,22 @@ export async function findReuseCandidates(root, input, options = {}) {
   if (typeof task !== "string" || !task.trim() || typeof targetId !== "string" || !ID_PATTERN.test(targetId)) {
     throw new TypeError("Supply a local target ID and a non-empty task.");
   }
+  const { limit = DEFAULT_RECALL_LIMIT, explain = false } = options;
+  if (!validRecallLimit(limit)) throw new TypeError("Expected a history limit from 1 to 1024.");
+  if (typeof explain !== "boolean") throw new TypeError("Expected a boolean explain option.");
   const scenario = approach === undefined && conditions === undefined ? null : { approach, conditions };
   if (scenario) validateScenarioKeys(approach, conditions);
   let result;
   try {
     result = await withProjectSnapshot(root, options, snapshot =>
-      compare(root, snapshot, task.trim(), targetId, scenario, options));
+      compare(root, snapshot, task.trim(), targetId, scenario, { ...options, limit, explain }));
   } catch (error) {
     if (!(error instanceof MissingIndexError)) throw error;
     result = { targetRef: null, candidates: [], historyIncomplete: true, failureReview: null };
+  }
+  if (explain && !result.history) {
+    result.history = { mode: result.historyIncomplete ? "missing-index" : "excluded", limit,
+      scanned: 0, limitReached: false, skipped: 0 };
   }
   const declarations = [];
   if (!result.candidates.length && !isExcludedScopeQuery(task)) {

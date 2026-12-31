@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.20.0] — 2027-01-01
+
+* Add optional history diagnostics and a configurable lookup limit to `reuse-candidates` and `findReuseCandidates`. Default output, ranking and stored receipts remain unchanged.
+
 ## [1.19.0] — 2026-12-31
 
 * Keep unavailable optional reviews separate from handoff completion, check live evidence last and validate both forms of resume options.

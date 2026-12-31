@@ -36,7 +36,7 @@ import { recordFailure, reviewFailure } from "./failure.js";
 import { reviewDuplicates } from "./duplicates.js";
 import { findReuseCandidates } from "./reuse-candidates.js";
 import { planReuse, reviewReuse, recordReuse, validateReuseInput } from "./reuse.js";
-import { recallRecords } from "./recall.js";
+import { DEFAULT_RECALL_LIMIT, recallRecords, validRecallLimit } from "./recall.js";
 import { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, resolveProjectRef, showProjectCard } from "./search.js";
@@ -68,7 +68,7 @@ const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   duplicates: new Set(["--root", "--json", "--python"]),
-  "reuse-candidates": new Set(["--root", "--json", "--approach", "--conditions"]),
+  "reuse-candidates": new Set(["--root", "--json", "--limit", "--explain", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
   "decision-index": new Set(["--root", "--repositories", "--file", "--json"]),
@@ -499,8 +499,11 @@ async function runReuse(command, root, args) {
   const ids = getPositionals(args);
   if (command === "reuse-candidates") {
     if (ids.length !== 2) throw usageError('Use reuse-candidates <target-id> "<task>".');
-    const result = await findReuseCandidates(root, { targetId: ids[0], task: ids[1],
-      approach: getOption(args, "--approach"), conditions: getOption(args, "--conditions") });
+    const limit = getOption(args, "--limit") === undefined ? DEFAULT_RECALL_LIMIT : parseCliIntegerOption(args, "--limit", NaN);
+    if (!validRecallLimit(limit)) throw usageError("Use --limit with an integer from 1 to 1024.");
+    const result = await findReuseCandidates(root, {
+      targetId: ids[0], task: ids[1], approach: getOption(args, "--approach"), conditions: getOption(args, "--conditions"),
+    }, { limit, explain: hasFlag(args, "--explain") });
     console.log(JSON.stringify(result, null, 2));
     return 0;
   }
@@ -572,7 +575,7 @@ async function runSelection(command, root, args, json) {
     if (command === "recall") {
       const result = await recallRecords(root, ref, {
         kind: getOption(args, "--kind"), top: parseCliIntegerOption(args, "--top", 3),
-        limit: parseCliIntegerOption(args, "--limit", 256), rebuildIndex: hasFlag(args, "--rebuild-index"),
+        limit: parseCliIntegerOption(args, "--limit", DEFAULT_RECALL_LIMIT), rebuildIndex: hasFlag(args, "--rebuild-index"),
       });
       if (json) console.log(JSON.stringify(result, null, 2));
       else {
@@ -978,7 +981,7 @@ Usage
   llmnav failure-record <repo/id> --view <view> --approach <key> --conditions <key> --kind <functional|environment> --reuse-plan <id> --verification <id>
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav duplicates [--python <executable>] [--json]
-  llmnav reuse-candidates <target-id> "<task>" [--approach <key> --conditions <key>] [--json]
+  llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--explain] [--approach <key> --conditions <key>] [--json]
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
   llmnav decision-index --file <decisions.json> [--repositories <absolute-file>]

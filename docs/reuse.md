@@ -5,9 +5,20 @@
 ## 구현 전에 후보 비교하기
 
 ```sh
-llmnav reuse-candidates orders.total "주문 금액에서 반올림 수수료 계산" --json
+llmnav reuse-candidates orders.total "주문 금액에서 반올림 수수료 계산" --explain --json
+llmnav reuse-candidates orders.total "주문 금액에서 반올림 수수료 계산" --limit 1024 --explain --json
 llmnav reuse-candidates orders.total "rounded service fee" --approach round-up --conditions usd-v2 --json
 ```
+
+1.20.0부터 `--explain`을 붙이면 `history`에 조회 범위가 나와요. 후보가 비어 있어도 `historyIncomplete`가 참이면 이전 구현이 없다고 단정하지 마세요.
+
+| 필드 | 읽는 법 |
+| --- | --- |
+| `mode` | `scan`은 기록 직접 조회, `used`는 로컬 기록 색인을 이용한 조회예요. `missing-index`는 기본 색인이 없어 `llmnav generate`가 필요하고, `excluded`는 제외 범위 검색이라 기록을 조회하지 않았어요. |
+| `limit`, `limitReached` | 기본 256, 최대 1024예요. 디렉터리 항목 열거와 연결된 기록 읽기에 각각 같은 상한을 적용해요. 상한 때문에 조회가 잘렸다면 한도를 늘려 다시 조회하세요. 최대치에서도 잘리면 결과는 여전히 일부예요. |
+| `scanned`, `skipped` | 연결 기록까지 포함해 읽기를 시도한 고유 기록 수와 검증하지 못해 제외한 상위 기록 수예요. 한도에 걸려도 제외될 수 있어요. 한도가 충분하면 누락·손상된 기록을 확인하세요. |
+
+조회는 기존 기록과 색인을 수정하지 않아요. `--limit`만 쓰면 기존 응답 형식을 유지해요.
 
 첫 인자는 수정할 로컬 의미 ID예요. 새 코드를 작성할 때는 아직 쓰지 않은 ID도 가능해요. 검색 상위 10건과 같은 대상의 과거 계획·검토를 대조해 대상 자신을 제외한 최대 세 모듈을 보여 줘요. 첫 검색 후보를 유지하고 이전에 검토한 제공자에게도 자리를 배정해요. 일반 선택 기록은 검색에 일치한 모듈에만 반영해요.
 

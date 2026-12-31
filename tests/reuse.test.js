@@ -409,12 +409,54 @@ test("pre-edit candidates preserve target-specific choices without saving, selec
   await assert.rejects(findReuseCandidates(root, { task, targetId }), { reason: "stale" });
 });
 
+test("candidate history distinguishes a bounded lookup from missing or damaged plans", async t => {
+  const { root, plan, cli, original } = await fixture(t);
+  const receipt = await plan();
+  await recordHandoff(root, [{ title: "Review fees" }]);
+  const input = { task: "unmatchedzz", targetId };
+  const lookup = options => findReuseCandidates(root, input, options);
+  const args = ["reuse-candidates", targetId, input.task];
+  const limited = cli(...args, "--limit", "1", "--explain");
+  assert.deepEqual(limited, await lookup({ limit: 1, explain: true }));
+  assert.equal(limited.historyIncomplete, true);
+  assert.equal(limited.history.limitReached, true);
+  assert.equal(limited.history.limit, 1);
+  assert.deepEqual(limited.candidates, []);
+  const full = await lookup({ limit: 1024, explain: true });
+  assert.deepEqual(cli(...args, "--explain", "--limit=1024"), full);
+  assert.deepEqual(full.history, { mode: "scan", limit: 1024, scanned: 2, limitReached: false, skipped: 0 });
+  assert.equal(full.historyIncomplete, false);
+  assert.equal(full.candidates[0].previous[0].receipt, receipt);
+  const { history, ...plain } = full;
+  assert.deepEqual(await lookup(), plain);
+  assert.deepEqual(cli(...args, "--limit", "1024"), plain);
+  for (const limit of [0, 1025, 1.5, null, "2"]) await assert.rejects(lookup({ limit }), TypeError);
+  await assert.rejects(lookup({ explain: "true" }), TypeError);
+  const invalid = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/llmnav.js", import.meta.url)),
+    ...args, "--limit", "1025"], { cwd: root, encoding: "utf8" });
+  assert.equal(invalid.status, 2);
+  assert.match(invalid.stderr, /--limit/u);
+  await recallRecords(root, original, { rebuildIndex: true });
+  const indexed = await lookup({ explain: true });
+  assert.deepEqual(indexed, { ...plain, history: { ...history, mode: "used", limit: 256 } });
+  const file = path.join(root, ".llmnav/local/reuse/plans", receipt + ".json");
+  await writeFile(file, "damaged");
+  const damaged = await lookup({ explain: true });
+  assert.equal(damaged.historyIncomplete, true);
+  assert.equal(damaged.history.limitReached, false);
+  assert.equal(damaged.history.skipped, 1);
+  assert.deepEqual(damaged.candidates, []);
+  assert.equal(await readFile(file, "utf8"), "damaged");
+});
+
 test("an explicitly excluded responsibility is searchable but cannot suggest a reuse provider", async t => {
   const { root, write, rebuild, cli } = await fixture(t);
   await write("lib.js", library(calculation).replace("stability=contract", "excludes=legacy rounding\nstability=contract"));
   await rebuild();
   const task = "excludes: legacy rounding";
   assert.equal(cli("query", task)[0].id, provider);
+  assert.deepEqual(cli("reuse-candidates", targetId, task, "--explain").history,
+    { mode: "excluded", limit: 256, scanned: 0, limitReached: false, skipped: 0 });
   const result = cli("reuse-candidates", targetId, task);
   assert.deepEqual(result.candidates, []);
   assert.deepEqual(result.declarations, []);
@@ -433,6 +475,9 @@ test("unindexed declarations never acquire semantic references and malformed ind
     assert.equal(result.declarations[0].id, undefined);
     assert.equal(result.declarations[0].ref, undefined);
     assert.equal(result.historyIncomplete, !generated);
+    const details = await findReuseCandidates(root, request, { explain: true });
+    assert.deepEqual(details.history, { mode: generated ? "scan" : "missing-index", limit: 256,
+      scanned: 0, limitReached: false, skipped: 0 });
   }
   await writeFile(path.join(root, ".llmnav/cache/index.json"), "{");
   await assert.rejects(findReuseCandidates(root, request), /Malformed primary index/u);

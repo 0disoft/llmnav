@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.20.0
+
+From 1.19.0, update the package and regenerate the local cache. No receipt, host or primary index conversion is required. The default reuse candidate response is unchanged. To roll back, remove the optional history flags and API options, restore 1.19.0 and regenerate.
+
 ## Upgrading to 1.19.0
 
 From 1.17.0, 1.16.0, 1.15.0, 1.14.0, 1.13.0, 1.12.0, 1.11.0, 1.10.0, 1.9.0 or 1.9.0-alpha.1, update the package and regenerate the cache. From 0.x, migrate the host and CLI together using the selection steps below. Pin `llmnav@0.20.11` if you still depend on ID-only calls. The following sections trace the changes introduced during development.

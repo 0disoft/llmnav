@@ -408,7 +408,9 @@ The last generated index is the baseline. Run before the next generation. Pass `
 ```js
 import { findReuseCandidates, rememberSelection, planReuse } from "llmnav";
 
-const review = await findReuseCandidates(root, { targetId: "orders.total", task: "rounded service fee" });
+const review = await findReuseCandidates(root, { targetId: "orders.total", task: "rounded service fee" },
+  { explain: true, limit: 512 });
+if (review.historyIncomplete) console.log(review.history);
 for (const item of review.candidates) console.log(item.role, item.excludes, item.missing);
 
 // Call only after an explicit choice and eligibility review.
@@ -418,7 +420,7 @@ async function saveChoice(candidate, decision, eligibility, reason) {
 }
 ```
 
-The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The MCP schema and tool list are unchanged.
+The third argument accepts a history `limit` (integer 1–1024, default 256) and `explain` (boolean, default false). Only explicit explanation adds `history` with `mode`, `limit`, `scanned`, `limitReached` and `skipped`. The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The MCP schema and tool list are unchanged.
 
 ## Recall saved work
 

@@ -456,13 +456,20 @@ export interface ReuseCandidate {
 }
 export function findReuseCandidates(root: string, input: { task: string; targetId: string } & (
   { approach: string; conditions: string } | { approach?: never; conditions?: never }
-), options?: GenerationLockOptions): Promise<{
+), options?: GenerationLockOptions & { limit?: number; explain?: boolean }): Promise<{
   schemaVersion: 1;
   advisory: true;
   targetId: string;
   targetRef: NavigationRef | null;
   candidates: ReuseCandidate[];
   historyIncomplete: boolean;
+  history?: {
+    mode: "scan" | "used" | "missing-index" | "excluded";
+    limit: number;
+    scanned: number;
+    limitReached: boolean;
+    skipped: number;
+  };
   failureReview: Awaited<ReturnType<typeof reviewFailure>> | null;
   declarations: SourceCandidate[];
 }>;

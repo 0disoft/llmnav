@@ -22,6 +22,9 @@ import { readPrevious } from "./selection.js";
 import { validateVerificationRecord } from "./verification.js";
 import { atomicWrite, compareText, sha256, stableJson } from "./util.js";
 
+export const DEFAULT_RECALL_LIMIT = 256;
+export const validRecallLimit = limit => Number.isSafeInteger(limit) && limit >= 1 && limit <= 1024;
+
 const kinds = ["handoff", "reuse", "plan", "selection"];
 const indexFile = ".llmnav/local/recall-index.json";
 
@@ -153,9 +156,9 @@ async function loadIndex(root, fingerprint, keys, ids, options) {
 
 export async function recallRecords(root, input, options = {}) {
   const ref = validateRef(input);
-  const { kind, limit = 256, top = 3, rebuildIndex = false, signal } = options;
+  const { kind, limit = DEFAULT_RECALL_LIMIT, top = 3, rebuildIndex = false, signal } = options;
   if (kind !== undefined && !kinds.includes(kind)) throw new TypeError("Expected handoff, reuse, plan or selection.");
-  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 1024 || !Number.isSafeInteger(top) || top < 1 || top > 100 ||
+  if (!validRecallLimit(limit) || !Number.isSafeInteger(top) || top < 1 || top > 100 ||
     typeof rebuildIndex !== "boolean") throw new TypeError("Expected limit 1..1024, top 1..100 and a boolean rebuildIndex.");
   return withProjectSnapshot(root, options, async snapshot => {
     if (ref.repo !== snapshot.index.repositoryId) throw new NavigationRefError("invalid");
@@ -213,9 +216,9 @@ async function scanRecords(root, repo, ids, types, { limit, rebuildIndex, signal
   return { entries, index, incomplete, limitReached, skipped, scanned: records.count() };
 }
 
-export async function reuseHistory(root, repo, targetId, matches, signal) {
-  const { entries, incomplete } = await scanRecords(root, repo, [targetId, ...matches],
-    ["selection", "plan", "reuse"], { limit: 256, rebuildIndex: false, signal });
+export async function reuseHistory(root, repo, targetId, matches, { limit, signal }) {
+  const { entries, incomplete, index, scanned, limitReached, skipped } = await scanRecords(root, repo, [targetId, ...matches],
+    ["selection", "plan", "reuse"], { limit, rebuildIndex: false, signal });
   const history = new Map();
   for (const { type, receipt, record } of entries) {
     const [provider, target] = record.refs;
@@ -229,5 +232,5 @@ export async function reuseHistory(root, repo, targetId, matches, signal) {
     items.push(source);
     history.set(provider.id, items);
   }
-  return { history, incomplete };
+  return { history, incomplete, stats: { mode: index, limit, scanned, limitReached, skipped } };
 }

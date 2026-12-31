@@ -5394,7 +5394,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a81d653910667c764f000f55c5ec56446ba4b23cae341a679792bdd67f40e78d",
+      "contentHash": "c1ce95873da15be1e97e9413359b01cb4d623a7ebf5fc7dcdaf3c03f45db16cc",
       "declarations": [
         null
       ],
@@ -5443,7 +5443,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 49898
+      "sourceBytes": 50286
     },
     {
       "blocks": [
@@ -8470,14 +8470,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "7350afdfbef7d068ed598c7b18945cdd97a68416a6b36076b854e8a9ee551019",
+      "contentHash": "5d0b0760dd9a53fc7be1a75b1cdc30b2139f0846e03e8700aaf97e82ddce3e02",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 58095
+      "sourceBytes": 58300
     },
     {
       "blocks": [],
@@ -10289,7 +10289,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a8b19a9cd86451b2e24c78afa5b636de4eafbc02553e333a5bf4fd9c2c777cd6",
+      "contentHash": "fb6c3d025d1918ac79bd1e3f71f54efb43b68a2024b8f6a20d9a5cd99891ae50",
       "declarations": [
         null
       ],
@@ -10308,7 +10308,7 @@
       ],
       "path": "src/recall.js",
       "semanticBytes": 575,
-      "sourceBytes": 10650
+      "sourceBytes": 10885
     },
     {
       "blocks": [
@@ -10658,7 +10658,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3f0b02cb0336eabcbac9cfe8697ef4bd15d7d748a8b72279f35573e198630d25",
+      "contentHash": "45da43abab891eb060c41c72b9324fcf8e4abbab3f783159a03ff87ec60f87f8",
       "declarations": [
         null
       ],
@@ -10675,7 +10675,7 @@
       ],
       "path": "src/reuse-candidates.js",
       "semanticBytes": 617,
-      "sourceBytes": 5384
+      "sourceBytes": 5938
     },
     {
       "blocks": [
@@ -11478,7 +11478,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "8498c3f10d6d2aa9cf76529bba57f882b2859a20c3d0127dde8b580cfea9287f",
+      "contentHash": "1238dc45297ea952c1152e6b491f157786c3a1293f53b9ab167ab131ae9d1614",
       "declarations": [
         null
       ],
@@ -13270,7 +13270,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "5b16353384fecb3ae87629defff5482c8936719a18ff80b8d07d910a6574c907",
+      "contentHash": "a42b4cbf26368de7223acb5a0e9856880ac192aa012e6c16ec27965074a28174",
       "declarations": [],
       "imports": [
         "../src/evidence-files.js",
@@ -13285,7 +13285,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 29170
+      "sourceBytes": 31853
     },
     {
       "blocks": [],
