@@ -10,6 +10,13 @@ llmnav reuse-candidates orders.total "주문 금액에서 반올림 수수료 �
 llmnav reuse-candidates orders.total "rounded service fee" --approach round-up --conditions usd-v2 --json
 ```
 
+기록이 1,024개를 넘으면 1.21.0의 페이지 조회로 기록 색인을 만든 뒤 후보를 확인하세요. 아래 첫 명령은 현재 선택한 카드의 ID와 뷰를 받아 저장소 전체의 기록 색인을 만들어요. 두 번째 명령의 `--limit`은 관련 기록과 연결된 근거를 읽는 한도예요. 색인이 없거나 오래됐다면 기존 한도 내에서 직접 조회해요. `--explain`의 `history.mode`가 `used`인지 확인하세요.
+
+```sh
+llmnav recall <repo/id> --view <view> --paged --rebuild-index --json
+llmnav reuse-candidates orders.total "rounded service fee" --indexed --explain --json
+```
+
 1.20.0부터 `--explain`을 붙이면 `history`에 조회 범위가 나와요. 후보가 비어 있어도 `historyIncomplete`가 참이면 이전 구현이 없다고 단정하지 마세요.
 
 | 필드 | 읽는 법 |

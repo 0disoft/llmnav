@@ -62,13 +62,13 @@ import { AUDIT_PRIORITIES, auditForOutput, auditHasFindings, auditProject, expla
 import { migrateProject } from "./migration.js";
 import { SEARCH_LIMITS } from "./policy.js";
 
-const VALUE_OPTIONS = new Set(["--limit", "--mode", "--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
+const VALUE_OPTIONS = new Set(["--cursor", "--limit", "--mode", "--repositories", "--combination", "--approach", "--conditions", "--kind", "--selection", "--decision", "--eligibility", "--reason", "--reuse-plan", "--verification", "--choose", "--candidate-view", "--view", "--root", "--format", "--top", "--depth", "--budget", "--max-edges", "--agents", "--file", "--fail-on", "--output", "--language", "--project", "--typescript", "--python", "--source-budget", "--offset", "--metadata-budget"]);
 
 const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
   duplicates: new Set(["--root", "--json", "--python"]),
-  "reuse-candidates": new Set(["--root", "--json", "--limit", "--explain", "--approach", "--conditions"]),
+  "reuse-candidates": new Set(["--indexed", "--root", "--json", "--limit", "--explain", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
   "decision-index": new Set(["--root", "--repositories", "--file", "--json"]),
@@ -98,7 +98,7 @@ const COMMAND_OPTIONS = Object.freeze({
   analyze: new Set(["--language", "--project", "--typescript", "--python", "--allow-errors", "--metadata", "--output", "--root", "--json"]),
   discover: new Set(["--precise", "--top", "--root", "--json", "--include-source", "--source-budget"]),
   query: new Set(["--top", "--root", "--json"]),
-  recall: new Set(["--view", "--kind", "--limit", "--top", "--rebuild-index", "--root", "--json"]),
+  recall: new Set(["--paged", "--cursor", "--view", "--kind", "--limit", "--top", "--rebuild-index", "--root", "--json"]),
   remember: new Set(["--view", "--root", "--json"]),
   reselect: new Set(["--view", "--choose", "--candidate-view", "--root", "--json"]),
   resolve: new Set(["--root", "--json"]),
@@ -503,7 +503,7 @@ async function runReuse(command, root, args) {
     if (!validRecallLimit(limit)) throw usageError("Use --limit with an integer from 1 to 1024.");
     const result = await findReuseCandidates(root, {
       targetId: ids[0], task: ids[1], approach: getOption(args, "--approach"), conditions: getOption(args, "--conditions"),
-    }, { limit, explain: hasFlag(args, "--explain") });
+    }, { limit, indexed: hasFlag(args, "--indexed"), explain: hasFlag(args, "--explain") });
     console.log(JSON.stringify(result, null, 2));
     return 0;
   }
@@ -574,6 +574,7 @@ async function runSelection(command, root, args, json) {
     const ref = parseSelection(ids[0], view);
     if (command === "recall") {
       const result = await recallRecords(root, ref, {
+        paged: hasFlag(args, "--paged") || getOption(args, "--cursor") !== undefined, cursor: getOption(args, "--cursor"),
         kind: getOption(args, "--kind"), top: parseCliIntegerOption(args, "--top", 3),
         limit: parseCliIntegerOption(args, "--limit", DEFAULT_RECALL_LIMIT), rebuildIndex: hasFlag(args, "--rebuild-index"),
       });
@@ -583,8 +584,9 @@ async function runSelection(command, root, args, json) {
         for (const item of result.candidates) {
           console.log([item.kind, item.receipt, item.sameView ? "same-view" : "other-view", item.summary].join(" "));
         }
-        if (result.limitReached) console.error("Incomplete lookup. Increase --limit if possible (maximum 1024).");
-        else if (result.incomplete) console.error(`Incomplete lookup. Check ${result.skipped} unreadable local record(s) or dependencies.`);
+        if (result.nextCursor) console.log("Repeat the lookup without --rebuild-index and add --cursor " + result.nextCursor);
+        if (result.limitReached && !result.nextCursor) console.error("Incomplete lookup. Increase --limit if possible (maximum 1024).");
+        else if (result.skipped) console.error(`Incomplete lookup. Check ${result.skipped} unreadable local record(s) or dependencies.`);
       }
       return 0;
     }
@@ -972,7 +974,7 @@ Usage
     TypeScript/JavaScript: [--project tsconfig.json] [--typescript path]; Python: [--python python3]
   llmnav discover "<text>" [--top <n>] [--include-source] [--source-budget <bytes>] [--root <path>] [--json]
   llmnav query "<task>" [--top ${SEARCH_LIMITS.top.default}]
-  llmnav recall <repo/id> --view <view> [--kind handoff|reuse|plan|selection] [--limit 256] [--top 3] [--rebuild-index] [--json]
+  llmnav recall <repo/id> --view <view> [--kind handoff|reuse|plan|selection] [--limit 256] [--top 3] [--paged] [--cursor <token>] [--rebuild-index] [--json]
   llmnav remember <repo/id> --view <view> [--json]
   llmnav reselect <receipt | repo/id --view view> [--choose <repo/id> --candidate-view <view>] [--json]
   llmnav resolve <semantic-id>
@@ -981,7 +983,7 @@ Usage
   llmnav failure-record <repo/id> --view <view> --approach <key> --conditions <key> --kind <functional|environment> --reuse-plan <id> --verification <id>
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
   llmnav duplicates [--python <executable>] [--json]
-  llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--explain] [--approach <key> --conditions <key>] [--json]
+  llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--indexed] [--explain] [--approach <key> --conditions <key>] [--json]
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]
   llmnav decision-index --file <decisions.json> [--repositories <absolute-file>]

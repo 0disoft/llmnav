@@ -133,3 +133,64 @@ test("a new plan target and a selection-backed handoff retain provenance without
   await rm(path.join(root, verification.path));
   assert.deepEqual((await recallRecords(root, current, { kind: "handoff" })).candidates, []);
 });
+
+test("pages cover exactly the same receipts with or without the index and reject stale cursors", async t => {
+  const root = await project(t);
+  const { ref, selection, handoff } = await save(root, tasks[0]);
+  const other = await save(root, tasks[1]);
+  const all = await recallRecords(root, ref, { top: 100 });
+  assert.equal(Object.hasOwn(all, "nextCursor"), false);
+  for (const rebuildIndex of [false, true]) {
+    const first = await recallRecords(root, ref, { paged: true, top: 1, rebuildIndex });
+    assert.equal(first.index, rebuildIndex ? "rebuilt" : "scan");
+    assert.equal(first.incomplete, true);
+    assert.equal(first.candidates[0].receipt, handoff);
+    const cursor = first.nextCursor;
+    assert.ok(cursor);
+    for (const options of [{ cursor, kind: "plan" }, { cursor, rebuildIndex: true }, { cursor: "bad" },
+      { cursor, paged: false }, { cursor: cursor + "a" }, { paged: 1 }]) {
+      await assert.rejects(recallRecords(root, ref, options), TypeError);
+    }
+    await assert.rejects(recallRecords(root, other.ref, { cursor }), /Restart/u);
+    const second = JSON.parse(execFileSync(process.execPath, [cli, "recall", ref.repo + "/" + ref.id,
+      "--view", ref.view, "--cursor", cursor, "--top", "2", "--json"], { cwd: root, encoding: "utf8" }));
+    assert.equal(second.index, rebuildIndex ? "used" : "scan");
+    assert.equal(second.candidates.length, 2);
+    const last = await recallRecords(root, ref, { cursor: second.nextCursor });
+    assert.equal(last.nextCursor, null);
+    assert.equal(last.incomplete, false);
+    assert.equal(last.candidates[0].receipt, selection);
+    const joined = [...first.candidates, ...second.candidates, ...last.candidates];
+    assert.deepEqual(joined.sort((a, b) => a.kind.localeCompare(b.kind)), all.candidates.sort((a, b) => a.kind.localeCompare(b.kind)));
+    const extra = await recordHandoff(root, [{ title: "New task" }]);
+    await assert.rejects(recallRecords(root, ref, { cursor }), /Restart/u);
+    await rm(path.join(root, local, "handoffs", extra.receipt + ".json"));
+  }
+});
+
+test("a page resumes at the first unverified receipt and cannot replace an index after damage", async t => {
+  const root = await project(t);
+  const { ref, selection } = await save(root, tasks[0]);
+  await assert.rejects(recallRecords(root, ref, { paged: true, limit: 1 }), /Increase --limit/u);
+  const first = await recallRecords(root, ref, { paged: true, limit: 4, top: 100 });
+  assert.equal(first.candidates.length, 4);
+  const other = await save(root, tasks[1]);
+  const partial = await recallRecords(root, ref, { paged: true, limit: 4, top: 100 });
+  assert.equal(partial.limitReached, true);
+  assert.equal(partial.skipped, 0);
+  assert.ok(partial.nextCursor);
+  const rest = await recallRecords(root, ref, { cursor: partial.nextCursor, limit: 32 });
+  const final = rest.nextCursor ? await recallRecords(root, ref, { cursor: rest.nextCursor, limit: 32 }) : null;
+  const matches = [...partial.candidates, ...rest.candidates, ...(final?.candidates ?? [])];
+  assert.deepEqual(matches, first.candidates);
+  await recallRecords(root, other.ref, { paged: true, rebuildIndex: true });
+  const original = await readFile(path.join(root, index), "utf8");
+  assert.doesNotMatch(original, /PRIVATE/u);
+  await writeFile(path.join(root, local, "selections", selection + ".json"), "{}");
+  const damaged = await recallRecords(root, ref, { paged: true });
+  assert.equal(damaged.index, "used");
+  assert.equal(damaged.skipped, 4);
+  assert.deepEqual(damaged.candidates, []);
+  await assert.rejects(recallRecords(root, ref, { paged: true, rebuildIndex: true }));
+  assert.equal(await readFile(path.join(root, index), "utf8"), original);
+});

@@ -420,7 +420,7 @@ async function saveChoice(candidate, decision, eligibility, reason) {
 }
 ```
 
-The third argument accepts a history `limit` (integer 1–1024, default 256) and `explain` (boolean, default false). Only explicit explanation adds `history` with `mode`, `limit`, `scanned`, `limitReached` and `skipped`. The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The MCP schema and tool list are unchanged.
+Use `indexed: true` to consult a large recall index before applying the history limit. The third argument accepts a history `limit` (integer 1–1024, default 256) and `explain` (boolean, default false). Only explicit explanation adds `history` with `mode`, `limit`, `scanned`, `limitReached` and `skipped`. The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The MCP schema and tool list are unchanged.
 
 ## Recall saved work
 
@@ -437,6 +437,20 @@ for (const candidate of result.candidates) {
 ```
 
 Use a current local ref. The result is advisory. Each candidate carries its kind, receipt, matching or historical view, view comparison and a short summary. `total` counts matches before the top limit. `scanned` counts distinct source records attempted, including dependencies. `skipped` counts rejected top-level records. `index` reports `scan`, `used` or `rebuilt`. Set `rebuildIndex: true` to request a full local index. See [limits and order](cli.md#llmnav-recall).
+
+For larger histories opt into pages. Each page has its own `total`. Preserve skipped-record warnings even after reaching the last page.
+
+```js
+let cursor;
+do {
+  const page = await recallRecords(root, ref, { paged: true, cursor, top: 20, limit: 512 });
+  if (page.skipped) console.warn("Unreadable records", page.skipped);
+  for (const match of page.candidates) console.log(match.kind, match.receipt);
+  cursor = page.nextCursor;
+} while (cursor);
+```
+
+Use `{ paged: true, rebuildIndex: true }` only on the initial call to request a compact index. On inventory changes discard the accumulated pages and restart.
 
 ## Selection history
 

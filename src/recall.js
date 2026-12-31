@@ -26,6 +26,7 @@ export const DEFAULT_RECALL_LIMIT = 256;
 export const validRecallLimit = limit => Number.isSafeInteger(limit) && limit >= 1 && limit <= 1024;
 
 const kinds = ["handoff", "reuse", "plan", "selection"];
+const catalogLimit = 16384;
 const indexFile = ".llmnav/local/recall-index.json";
 
 function requireRecord(valid) {
@@ -139,12 +140,17 @@ async function loadIndex(root, fingerprint, keys, ids, options) {
     const { absolute } = await evidencePath(root, indexFile);
     if (!(await lstat(absolute)).isFile()) return null;
     const { data, digest } = JSON.parse(await readReceiptText(root, indexFile, options));
-    if (data.version !== 1 || data.fingerprint !== fingerprint || digest !== sha256(stableJson(data))) return null;
+    if (![1, 2].includes(data.version) || data.fingerprint !== fingerprint || digest !== sha256(stableJson(data))) return null;
     const matches = [];
     for (const id of ids) {
       const group = data.byId[id] ?? [];
       if (!Array.isArray(group) || group.length > keys.length) return null;
-      matches.push(...group);
+      if (data.version === 2) {
+        for (const position of group) {
+          if (!Number.isSafeInteger(position) || position < 0 || position >= keys.length) return null;
+          matches.push(keys[position]);
+        }
+      } else matches.push(...group);
     }
     const available = new Set(keys);
     return matches.every(key => available.has(key)) ? [...new Set(matches)] : null;
@@ -160,10 +166,17 @@ export async function recallRecords(root, input, options = {}) {
   if (kind !== undefined && !kinds.includes(kind)) throw new TypeError("Expected handoff, reuse, plan or selection.");
   if (!validRecallLimit(limit) || !Number.isSafeInteger(top) || top < 1 || top > 100 ||
     typeof rebuildIndex !== "boolean") throw new TypeError("Expected limit 1..1024, top 1..100 and a boolean rebuildIndex.");
+  const { cursor, paged = cursor !== undefined } = options;
+  if (typeof paged !== "boolean" || (cursor !== undefined && (!paged || rebuildIndex ||
+    typeof cursor !== "string" || !/^[1-9][0-9]{0,4}\.[a-f0-9]{64}$/u.test(cursor)))) {
+    throw new TypeError("Use a recall cursor only on a subsequent page without rebuilding.");
+  }
   return withProjectSnapshot(root, options, async snapshot => {
     if (ref.repo !== snapshot.index.repositoryId) throw new NavigationRefError("invalid");
     selectedId(snapshot, ref);
-    const { entries, ...stats } = await scanRecords(root, ref.repo, [ref.id], kind ? [kind] : kinds, { limit, rebuildIndex, signal });
+    const page = paged ? { cursor, top, view: ref.view } : null;
+    const { entries, ...stats } = await scanRecords(root, ref.repo, [ref.id], kind ? [kind] : kinds,
+      { limit, rebuildIndex, signal, page });
     const candidates = [];
     for (const { type, receipt, record } of entries) {
       const views = new Set(record.refs.filter(item => item.id === ref.id).map(item => item.view));
@@ -171,54 +184,111 @@ export async function recallRecords(root, input, options = {}) {
       const view = views.has(ref.view) ? ref.view : [...views].sort()[0];
       candidates.push({ kind: type, receipt, view, sameView: view === ref.view, summary: record.summary });
     }
-    candidates.sort((a, b) => Number(b.sameView) - Number(a.sameView) ||
+    if (!paged) candidates.sort((a, b) => Number(b.sameView) - Number(a.sameView) ||
       kinds.indexOf(a.kind) - kinds.indexOf(b.kind) || compareText(a.receipt, b.receipt));
     return { ref, advisory: true, ...stats, total: candidates.length, candidates: candidates.slice(0, top) };
   });
 }
 
-async function scanRecords(root, repo, ids, types, { limit, rebuildIndex, signal }) {
-  const { keys, truncated } = await inventory(root, limit, signal);
-  const fingerprint = sha256(stableJson([repo, keys]));
-  const indexed = truncated || rebuildIndex ? null : await loadIndex(root, fingerprint, keys, ids, { signal });
+const fingerprintOf = (repo, keys) => sha256(stableJson([repo, keys]));
+
+async function checkInventory(root, repo, fingerprint, signal) {
+  const current = await inventory(root, catalogLimit, signal);
+  if (current.truncated || fingerprintOf(repo, current.keys) !== fingerprint) {
+    throw new Error("Receipt list changed during lookup. Restart without a cursor.");
+  }
+}
+
+async function saveIndex(root, data, signal) {
+  const text = stableJson({ data, digest: sha256(stableJson(data)) });
+  if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Recall index exceeds 1 MiB.");
+  const { absolute } = await evidencePath(root, indexFile);
+  await atomicWrite(root, absolute, text, { signal });
+}
+
+// Positions are valid only for the exact sorted inventory bound to this index.
+async function rebuildCatalog(root, repo, keys, fingerprint, signal) {
+  const byId = Object.create(null);
+  const records = reader(root, repo, catalogLimit * 2, { signal });
+  for (const [position, key] of keys.entries()) {
+    throwIfAborted(signal);
+    const [kind, receipt] = key.split(":");
+    const record = await records.read(kind, receipt);
+    for (const id of new Set(record.refs.map(item => item.id))) (byId[id] ??= []).push(position);
+  }
+  await checkInventory(root, repo, fingerprint, signal);
+  await saveIndex(root, { version: 2, fingerprint, byId }, signal);
+  return byId;
+}
+
+function pagePosition(page, fingerprint, ids, types, indexed) {
+  const scope = sha256(stableJson([fingerprint, ids, types, page.view, indexed]));
+  const encode = offset => offset + "." + sha256(scope + ":" + offset);
+  const start = page.cursor ? Number(page.cursor.split(".")[0]) : 0;
+  if (page.cursor && page.cursor !== encode(start)) {
+    throw new TypeError("Receipt inventory, selection or lookup mode changed. Restart without a cursor.");
+  }
+  return { start, encode };
+}
+
+async function scanRecords(root, repo, ids, types, { limit, rebuildIndex, signal, page, indexedOnly }) {
+  const large = page || indexedOnly;
+  const { keys, truncated } = await inventory(root, large ? catalogLimit : limit, signal);
+  if (page && truncated) throw new RangeError("Paged recall supports up to 16384 directory entries.");
+  const fingerprint = fingerprintOf(repo, keys);
+  let indexed = truncated || rebuildIndex ? null : await loadIndex(root, fingerprint, keys, ids, { signal });
+  if (indexedOnly && !indexed) return scanRecords(root, repo, ids, types, { limit, rebuildIndex, signal });
+  if (page && rebuildIndex) {
+    const byId = await rebuildCatalog(root, repo, keys, fingerprint, signal);
+    indexed = (byId[ids[0]] ?? []).map(position => keys[position]);
+  }
   const records = reader(root, repo, limit, { signal });
   const byId = Object.create(null);
   const entries = [];
+  const build = rebuildIndex && !page;
+  const candidates = indexed ?? keys;
+  const paging = page && pagePosition(page, fingerprint, ids, types, indexed);
   let skipped = 0;
-  for (const key of indexed ?? keys) {
+  let position = paging?.start ?? 0;
+  for (; position < candidates.length; position++) {
+    const key = candidates[position];
     const [type, receipt] = key.split(":");
-    if (!rebuildIndex && !types.includes(type)) continue;
+    if (!build && !types.includes(type)) continue;
+    if (page && entries.length === page.top) break;
     let record;
     try { record = await records.read(type, receipt); }
     catch (error) {
       throwIfAborted(signal);
       if (error.code && error.code !== "ENOENT") throw error;
+      if (page && records.exhausted()) {
+        if (position === paging.start) throw new RangeError("Increase --limit to read this receipt and its dependencies.");
+        break;
+      }
       skipped++;
       continue;
     }
-    if (rebuildIndex) {
+    if (build) {
       for (const id of new Set(record.refs.map(item => item.id))) (byId[id] ??= []).push(key);
     }
-    if (types.includes(type)) entries.push({ type, receipt, record });
+    if (types.includes(type) && (!page || record.refs.some(ref => ref.id === ids[0]))) entries.push({ type, receipt, record });
   }
   throwIfAborted(signal);
+  if (large) await checkInventory(root, repo, fingerprint, signal);
+  const nextCursor = page && position < candidates.length ? paging.encode(position) : null;
   const limitReached = truncated || records.exhausted();
-  const incomplete = limitReached || skipped > 0;
+  const incomplete = limitReached || skipped > 0 || nextCursor !== null;
   let index = indexed ? "used" : "scan";
-  if (rebuildIndex && !incomplete) {
-    const data = { version: 1, fingerprint, byId };
-    const text = stableJson({ data, digest: sha256(stableJson(data)) });
-    if (Buffer.byteLength(text) > 1024 * 1024) throw new RangeError("Recall index exceeds 1 MiB.");
-    const { absolute } = await evidencePath(root, indexFile);
-    await atomicWrite(root, absolute, text, { signal });
+  if (build && !incomplete) {
+    await saveIndex(root, { version: 1, fingerprint, byId }, signal);
     index = "rebuilt";
   }
-  return { entries, index, incomplete, limitReached, skipped, scanned: records.count() };
+  if (page && rebuildIndex) index = "rebuilt";
+  return { entries, index, incomplete, limitReached, skipped, scanned: records.count(), ...(page && { nextCursor }) };
 }
 
-export async function reuseHistory(root, repo, targetId, matches, { limit, signal }) {
+export async function reuseHistory(root, repo, targetId, matches, { limit, signal, indexed }) {
   const { entries, incomplete, index, scanned, limitReached, skipped } = await scanRecords(root, repo, [targetId, ...matches],
-    ["selection", "plan", "reuse"], { limit, rebuildIndex: false, signal });
+    ["selection", "plan", "reuse"], { limit, rebuildIndex: false, signal, indexedOnly: indexed });
   const history = new Map();
   for (const { type, receipt, record } of entries) {
     const [provider, target] = record.refs;

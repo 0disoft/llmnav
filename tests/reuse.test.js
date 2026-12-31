@@ -506,3 +506,24 @@ test("one previous provider remains visible among many task matches, with identi
   await recallRecords(root, ref, { rebuildIndex: true });
   assert.deepEqual(await findReuseCandidates(root, input), scan);
 });
+
+test("indexed history finds a plan beyond the directory limit and falls back on inventory change", async t => {
+  const { root, original, plan, cli } = await fixture(t);
+  const receipt = await plan();
+  for (let i = 0; i < 4; i++) await recordHandoff(root, [{ title: "Other task " + i }]);
+  const task = "unmatchedzz";
+  const lookup = () => findReuseCandidates(root, { task, targetId }, { limit: 2, indexed: true, explain: true });
+  const before = await lookup();
+  assert.equal(before.historyIncomplete, true);
+  assert.deepEqual(before.candidates, []);
+  await recallRecords(root, original, { paged: true, rebuildIndex: true });
+  const result = await lookup();
+  assert.equal(result.history.mode, "used");
+  assert.equal(result.history.scanned, 2);
+  assert.equal(result.historyIncomplete, false);
+  assert.equal(result.candidates[0].previous[0].receipt, receipt);
+  assert.deepEqual(cli("reuse-candidates", targetId, task, "--limit", "2", "--indexed", "--explain"), result);
+  await assert.rejects(findReuseCandidates(root, { task, targetId }, { indexed: 1 }), TypeError);
+  await recordHandoff(root, [{ title: "Invalidate the index" }]);
+  assert.deepEqual(await lookup(), before);
+});

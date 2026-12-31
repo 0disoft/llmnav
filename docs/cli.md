@@ -207,6 +207,18 @@ The default limit is 256 (1–1024), applied separately to directory entries and
 
 Only `--rebuild-index` writes `.llmnav/local/recall-index.json`. This optional file maps local IDs to receipt keys. A missing, damaged or outdated index falls back to scanning. Even indexed hits require original evidence. Delete just this file to revert to scanning. Keep the original receipts private and intact.
 
+### Page through large histories
+
+```sh
+llmnav recall <repo/id> --view <view> --paged --top 20 --limit 512 --json
+llmnav recall <repo/id> --view <view> --cursor <nextCursor> --top 20 --limit 512 --json
+llmnav recall <repo/id> --view <view> --paged --rebuild-index --json
+```
+
+Use `--paged` for the first page. Repeat the same ID, view and kind with the returned cursor until `nextCursor` is null, even when a page has no matches. Do not repeat `--rebuild-index`. Pages follow sorted kind and receipt keys, independent of view rank. Each page reports its own match count in `total` and remains incomplete while a cursor exists. Check `skipped` on **every** page. A changed file list, target or candidate sequence invalidates the cursor. Discard earlier pages and restart. Records are verified when visited, so edits to an already visited file require a fresh lookup.
+
+Each page inventories up to 16,384 directory entries and verifies up to `--limit` distinct records including dependencies. If a single receipt cannot fit, retry that page with a higher limit. Only the explicit paged rebuild reads the full catalog (up to 32,768 distinct records with dependencies) before returning the first page. It stores positions in the fingerprinted, sorted list, subject to the same 1 MiB index cap. Missing evidence or an oversized index prevents replacement. A missing or invalid index allows read-only paging by scan. Rebuilding may take longer than an ordinary lookup.
+
 ## `llmnav reselect`
 
 ```sh
@@ -295,10 +307,10 @@ Run after editing and **before regenerating** the baseline index. This optional 
 ## `llmnav reuse-candidates`
 
 ```sh
-llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--explain] [--approach <key> --conditions <key>] [--json]
+llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--indexed] [--explain] [--approach <key> --conditions <key>] [--json]
 ```
 
-Compare up to three local providers before editing. Use `--explain` to see history coverage. If `history.limitReached` is true, raise `--limit` (1–1024, default 256) to inspect more local records. The candidate count stays capped at three. The JSON response separates current contracts, historical reasons, compiler evidence and missing evidence. Source declarations never become automatic choices. Review a candidate and pass its current ref to `remember` before using `reuse-plan`. See the [reuse guide](reuse.md).
+Compare up to three local providers before editing. Use `--explain` to see history coverage. If `history.limitReached` is true, raise `--limit` (1–1024, default 256) to inspect more local records. The candidate count stays capped at three. With `--indexed`, check the full catalog for a matching index before applying the record limit to relevant histories. Without a usable index this falls back to the original bounded scan. The JSON response separates current contracts, historical reasons, compiler evidence and missing evidence. Source declarations never become automatic choices. Review a candidate and pass its current ref to `remember` before using `reuse-plan`. See the [reuse guide](reuse.md).
 
 ## `llmnav reuse-plan` and `llmnav reuse-review`
 

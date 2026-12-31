@@ -70,15 +70,16 @@ export async function findReuseCandidates(root, input, options = {}) {
   if (typeof task !== "string" || !task.trim() || typeof targetId !== "string" || !ID_PATTERN.test(targetId)) {
     throw new TypeError("Supply a local target ID and a non-empty task.");
   }
-  const { limit = DEFAULT_RECALL_LIMIT, explain = false } = options;
+  const { limit = DEFAULT_RECALL_LIMIT, explain = false, indexed = false } = options;
   if (!validRecallLimit(limit)) throw new TypeError("Expected a history limit from 1 to 1024.");
+  if (typeof indexed !== "boolean") throw new TypeError("Expected a boolean indexed option.");
   if (typeof explain !== "boolean") throw new TypeError("Expected a boolean explain option.");
   const scenario = approach === undefined && conditions === undefined ? null : { approach, conditions };
   if (scenario) validateScenarioKeys(approach, conditions);
   let result;
   try {
     result = await withProjectSnapshot(root, options, snapshot =>
-      compare(root, snapshot, task.trim(), targetId, scenario, { ...options, limit, explain }));
+      compare(root, snapshot, task.trim(), targetId, scenario, { ...options, limit, explain, indexed }));
   } catch (error) {
     if (!(error instanceof MissingIndexError)) throw error;
     result = { targetRef: null, candidates: [], historyIncomplete: true, failureReview: null };

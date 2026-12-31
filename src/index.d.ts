@@ -456,7 +456,7 @@ export interface ReuseCandidate {
 }
 export function findReuseCandidates(root: string, input: { task: string; targetId: string } & (
   { approach: string; conditions: string } | { approach?: never; conditions?: never }
-), options?: GenerationLockOptions & { limit?: number; explain?: boolean }): Promise<{
+), options?: GenerationLockOptions & { limit?: number; indexed?: boolean; explain?: boolean }): Promise<{
   schemaVersion: 1;
   advisory: true;
   targetId: string;
@@ -546,6 +546,7 @@ export interface SelectionReview {
 }
 export type RecallKind = "handoff" | "reuse" | "plan" | "selection";
 export interface RecallResult {
+  nextCursor?: string | null;
   ref: NavigationRef;
   advisory: true;
   index: "scan" | "used" | "rebuilt";
@@ -563,7 +564,7 @@ export interface RecallResult {
   }>;
 }
 export function recallRecords(root: string, ref: NavigationRef, options?: GenerationLockOptions & {
-  kind?: RecallKind; limit?: number; top?: number; rebuildIndex?: boolean;
+  kind?: RecallKind; limit?: number; top?: number; rebuildIndex?: boolean; paged?: boolean; cursor?: string;
 }): Promise<RecallResult>;
 
 export function rememberSelection(root: string, ref: NavigationRef, options?: GenerationLockOptions): Promise<SelectionReceipt>;
