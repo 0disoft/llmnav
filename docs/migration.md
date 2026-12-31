@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.26.0
+
+No data migration is required. Enable `--explain-evidence` or `explainEvidence: true` for [analysis details](reuse.md). Remove the option before using older clients or servers. Stored graph inputs and receipts remain compatible.
+
 ## Upgrading to 1.25.0
 
 The existing `phraseCandidates: true` session option and `mcp --phrase-candidates` flag remain opt-in. Large sessions can report more full scans during preparation. Do not rely on filtering starting on a specific query. No tool, receipt or index format changes are required. To roll back, disable the option or restore 1.24.0 and regenerate the cache.

@@ -111,6 +111,7 @@ const CONTRACTS = [
 const reuseCandidates = tool("reuse_candidates", "independent",
   "Compare providers before editing. Read local history only. Check historyIncomplete and missing evidence. Candidates never grant approval.", {
     targetId: stringProperty("Local semantic ID of the intended consumer."),
+    explainEvidence: { type: "boolean", description: "Include analyzer capabilities and gaps in each available graph.", default: false },
     task: stringProperty("Describe the behavior needed before editing."),
     limit: integerProperty("History read limit.", RECALL_LIMITS.minimum, RECALL_LIMITS.maximum, RECALL_LIMITS.default),
     indexed: { type: "boolean", description: "Use an existing compact history index when current.", default: false },

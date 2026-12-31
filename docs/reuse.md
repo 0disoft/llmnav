@@ -169,3 +169,16 @@ node benchmarks/reuse-pilot.js ../pilot-candidates ../nav-ref . --reuse-candidat
 위에서 준비한 1.9.0 작업본과 깨끗한 후보 작업본을 사용해요. 후보 조건에서만 생성과 후보 검토를 수행하고 그 시간을 시도 예산에 포함해요. 자동 대조에서는 기존 역할 문구로 규칙 파일을 찾고 정해진 패치를 적용해요. 모델명을 추가하면 실제 과제 문장으로 조회한 후보를 모델에 제공해요. 모델 성과를 판단하려면 두 검토자의 독립 판정이 필요해요. 자동 대조 통과율로 재사용률 상승이나 중복 감소를 추정하지 마세요.
 
 모든 대조와 모델 실험이 끝나면 `git worktree remove ../nav-ref`로 위에서 만든 기준 작업본을 정리하세요.
+
+## 분석기가 확인한 범위 읽기
+
+```sh
+llmnav analyze --language typescript --explain-evidence --json
+llmnav reuse-candidates orders.total "service fee" --explain-evidence --json
+```
+
+분석 결과의 `evidence.supports`는 분석기가 확인할 수 있는 항목이에요. JavaScript·TypeScript·Go는 선언, 참조, 호출을 구분해요. 예를 들어 `return fee`는 참조이고 `return fee()`는 호출이에요. Python·Rust는 선언 구문만 확인하므로 `syntax-only`가 표시돼요. 호출 수가 0이어도 실제로 호출하지 않았다고 단정할 수 없어요. 동적 호출과 런타임 실행 여부도 보장하지 않아요.
+
+후보별 `graph.evidence.adapters`에서 입력 파일별로 `gaps`를 확인하세요. `reference-only`는 참조만 발견한 경우예요. `source-coverage`면 두 파일이 모두 분석 대상인지, `provider-definition`이나 `target-definition`이면 선언 위치가 일치하는지 확인하세요. `uncertainCalls`는 확인된 호출 수에 포함되지 않아요.
+
+읽기 전용 `reuse-review`에도 같은 옵션을 붙이면 `after.graph.evidence`에서 확인할 수 있어요. `--record`와 함께 사용할 수 없어요. 설명은 재사용 판정에 영향을 주지 않으며 `analyze --output`으로 저장한 그래프에도 들어가지 않아요.

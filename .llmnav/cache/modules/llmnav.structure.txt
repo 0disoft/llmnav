@@ -97,3 +97,10 @@ owns Rust worker input decoding, analysis result transport, analysis error trans
 excludes type checking, application execution, process lifecycle ownership
 invariant The worker parses source as data and its parent owns deadlines, cancellation and process exit.
 rel workflow>llmnav.structure.rust, workflow>llmnav.structure.rust-process
+
+@llmnav.structure.capabilities
+role Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations.
+owns language file patterns, analysis identifier prefixes, generator precision and supported evidence
+excludes call site validation, reuse decisions
+invariant A recognized generator describes supported evidence but cannot establish an individual call.
+rel workflow>llmnav.structure.analyze, workflow>llmnav.reuse.review

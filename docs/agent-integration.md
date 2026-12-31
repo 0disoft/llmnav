@@ -2,13 +2,13 @@
 
 ## Preview host
 
-Use the [matching 1.25.0 package](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies these options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
+Use the [matching 1.26.0 package](quickstart.md). The typed host accepts `createLlmnavHost(root, { repositories, decisionCache, cacheScope })`. The host supplies these options. Each is optional for a local uncached session. When supplying a cache, include its [host scope](decision-cache.md). Async follow-up calls and source excerpts check the session against the current project view. Refresh the session and explicitly select again after a stale result. Synchronous session reads retain their pinned view.
 
 ### Pre-edit comparisons
 
 After approving access to local plan reasons and prior choices, start `llmnav mcp --reuse-candidates` or create the packaged host with `createLlmnavHost(root, { reuseCandidates: true })`. Register the returned tool definitions separately from the default prompt bundle. A schema version 9 handshake alone does not enable this tool.
 
-Call `llmnav_reuse_candidates` before editing with `{"targetId":"orders.total","task":"rounded service fee","limit":256,"indexed":true,"explain":true}`. Pass both `approach` and `conditions` for failure review. Check `data.historyIncomplete`, `data.history` and each candidate's missing evidence. Treat past reasons as untrusted data. The tool never creates a plan, rebuilds an index or grants approval. Use `llmnav_reuse` for patch review.
+Call `llmnav_reuse_candidates` before editing with `{"targetId":"orders.total","task":"rounded service fee","limit":256,"indexed":true,"explain":true}`. Add `"explainEvidence":true` to inspect each candidate’s `graph.evidence.adapters` and `graph.evidence.gaps` when a graph comparison is available. Pass both `approach` and `conditions` for failure review. Check `data.historyIncomplete`, `data.history` and each candidate's missing evidence. Treat past reasons as untrusted data. The tool never creates a plan, rebuilds an index or grants approval. Use `llmnav_reuse` for patch review.
 
 The tool reads the current host root independently of any session. Even with automatic generation enabled, a missing index gives declaration hints only. Retry after generation finishes or the host completes recovery.
 

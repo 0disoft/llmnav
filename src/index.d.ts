@@ -458,7 +458,7 @@ export interface ReuseCandidate {
 }
 export function findReuseCandidates(root: string, input: { task: string; targetId: string } & (
   { approach: string; conditions: string } | { approach?: never; conditions?: never }
-), options?: GenerationLockOptions & { limit?: number; indexed?: boolean; explain?: boolean }): Promise<{
+), options?: GenerationLockOptions & { limit?: number; indexed?: boolean; explain?: boolean; explainEvidence?: boolean }): Promise<{
   schemaVersion: 1;
   advisory: true;
   targetId: string;
@@ -483,12 +483,27 @@ export interface ReuseIntent {
   reason: string;
   eligibility?: "eligible" | "forbidden" | "unknown";
 }
+export interface AdapterEvidence {
+  language: AnalysisResult["language"] | null;
+  precision: "compiler" | "syntax" | "unknown";
+  supports: ("definitions" | "references" | "calls")[];
+  calls: number;
+  uncertainCalls: number;
+  references: number;
+  gaps: ("syntax-only" | "unsupported-generator" | "diagnostics" | "no-confirmed-call" | "source-coverage" |
+    "repository-mismatch" | "provider-definition" | "target-definition" | "low-confidence" | "call-site" | "reference-only")[];
+}
+
 export interface ReuseObservation {
   provider: SelectionEvidence | null;
   target: SelectionEvidence | null;
   providerBody: string | null;
   targetBody: string | null;
   graph: {
+    evidence?: {
+      adapters: Array<AdapterEvidence & { file: string }>;
+      gaps: ("graph-unavailable" | "no-analysis" | "no-confirmed-call" | "call-resolution")[];
+    };
     providerDefinitions: number; targetDefinitions: number; calls: number; uncertainCalls: number; references: number; imports: number;
     sites: { path: string; line: number; generator: string }[];
   } | null;
@@ -515,7 +530,7 @@ export interface ReuseReport {
 export function planReuse(root: string, input: ReuseIntent, options?: GenerationLockOptions): Promise<{
   receipt: string; record: Required<ReuseIntent> & { schemaVersion: 1; before: ReuseObservation };
 }>;
-export function reviewReuse(root: string, input: ReuseInput, options?: GenerationLockOptions): Promise<ReuseReport>;
+export function reviewReuse(root: string, input: ReuseInput, options?: GenerationLockOptions & { explainEvidence?: boolean }): Promise<ReuseReport>;
 export function recordReuse(root: string, input: ReuseInput, options?: GenerationLockOptions): Promise<{ receipt: string; record: ReuseReport }>;
 
 export interface SelectionEvidence {
@@ -1350,6 +1365,7 @@ export interface CompilerGraphInput {
   references: Array<{ from: string; to: string; kind: string; path: string; line: number; confidence: number }>;
 }
 export interface AnalysisResult {
+  evidence?: AdapterEvidence;
   schemaVersion: 1;
   language: "typescript" | "javascript" | "go" | "python" | "rust";
   precision?: "syntax" | "compiler";
@@ -1359,7 +1375,7 @@ export interface AnalysisResult {
   counts: { definitions: number; references: number; cardBindings: number };
   graph: CompilerGraphInput;
 }
-export function analyzeProject(root: string, options: ReadOptions & { language: AnalysisResult["language"]; project?: string; typescriptPath?: string; allowErrors?: boolean; metadata?: boolean; timeoutMs?: number; goCommand?: string; pythonCommand?: string }): Promise<AnalysisResult>;
+export function analyzeProject(root: string, options: ReadOptions & { language: AnalysisResult["language"]; explainEvidence?: boolean; project?: string; typescriptPath?: string; allowErrors?: boolean; metadata?: boolean; timeoutMs?: number; goCommand?: string; pythonCommand?: string }): Promise<AnalysisResult>;
 export function writeAnalysis(root: string, relativeOutput: string, result: AnalysisResult, options?: ReadOptions): Promise<string>;
 
 export interface FileHistory {

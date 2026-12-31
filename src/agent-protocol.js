@@ -69,7 +69,7 @@ const OPERATIONS = bindOperations([
   ["failure", async (input, root, options) => ({ data: await reviewFailure(root, input, options) })],
   ["reuse_candidates", async (input, root, options) => ({
     data: await findReuseCandidates(root, input, {
-      readOnly: true, signal: options.signal, limit: input.limit, indexed: input.indexed, explain: input.explain,
+      readOnly: true, signal: options.signal, explainEvidence: input.explainEvidence, limit: input.limit, indexed: input.indexed, explain: input.explain,
     }),
   })],
   ["reuse", async (input, root, options) => ({ data: await reviewReuse(root, input, options) })],

@@ -75,3 +75,4 @@
 {"query":"reuse candidates compare modules before coding","expected":["llmnav.reuse.candidates"]}
 {"query":"duplicate body scan copied function warnings","expected":["llmnav.reuse.duplicates"]}
 {"query":"group verified work and next actions for a new session","expected":["llmnav.handoff.summary"]}
+{"query":"language adapter capabilities and syntax-only evidence gaps","expected":["llmnav.structure.capabilities"]}

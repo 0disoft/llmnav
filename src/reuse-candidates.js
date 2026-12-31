@@ -11,6 +11,7 @@ rel=workflow>llmnav.failure.review
 stability=contract
 */
 
+import { explainEvidence } from "./analysis-languages.js";
 import { requireIdle } from "./combination.js";
 import { discoverProject } from "./discovery.js";
 import { readFailureWarnings, validateProposal, validateScenarioKeys } from "./failure.js";
@@ -22,10 +23,10 @@ import { describe } from "./selection.js";
 import { ID_PATTERN } from "./spec.js";
 import { compareText } from "./util.js";
 
-function candidate(snapshot, inputs, target, id, hit, history) {
+function candidate(snapshot, inputs, target, id, hit, history, explain) {
   const provider = snapshot.cardsById.get(id);
   const { ref, path, contract } = describe(snapshot, id);
-  const graph = target ? graphFacts(snapshot, inputs, provider, target) : null;
+  const graph = target ? graphFacts(snapshot, inputs, provider, target, explain) : null;
   const missing = [];
   if (!target) missing.push("target-card");
   else {
@@ -62,7 +63,7 @@ async function compare(root, snapshot, task, targetId, scenario, options) {
   const priorHit = ranked.find(id => past.includes(id)) ?? past[0];
   const ids = new Set([...ranked.slice(0, 1), ...(priorHit ? [priorHit] : []),
     ...ranked.filter(id => history.has(id)), ...past, ...ranked]);
-  const candidates = [...ids].slice(0, 3).map(id => candidate(snapshot, inputs, target, id, matches.get(id), history.get(id) ?? []));
+  const candidates = [...ids].slice(0, 3).map(id => candidate(snapshot, inputs, target, id, matches.get(id), history.get(id) ?? [], options.explainEvidence));
   return { targetRef, candidates, historyIncomplete: incomplete, failureReview, ...(options.explain && { history: stats }) };
 }
 
@@ -88,6 +89,7 @@ async function withReadOnlySnapshot(root, options, operation) {
 }
 
 export async function findReuseCandidates(root, input, options = {}) {
+  const showEvidence = explainEvidence(options);
   const { task, targetId, scenario } = validateCandidateInput(input);
   const { limit = DEFAULT_RECALL_LIMIT, explain = false, indexed = false } = options;
   if (!validRecallLimit(limit)) throw new TypeError("Expected a history limit from 1 to 1024.");
@@ -97,7 +99,7 @@ export async function findReuseCandidates(root, input, options = {}) {
   try {
     const read = options.readOnly ? withReadOnlySnapshot : withProjectSnapshot;
     result = await read(root, options, snapshot =>
-      compare(root, snapshot, task.trim(), targetId, scenario, { ...options, limit, explain, indexed }));
+      compare(root, snapshot, task.trim(), targetId, scenario, { ...options, limit, explain, indexed, explainEvidence: showEvidence }));
   } catch (error) {
     if (!(error instanceof MissingIndexError)) throw error;
     result = { targetRef: null, candidates: [], historyIncomplete: true, failureReview: null };

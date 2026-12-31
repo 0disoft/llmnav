@@ -527,7 +527,7 @@ Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps
 
 ## Agent operation protocol
 
-For [pre-edit comparisons](agent-integration.md#pre-edit-comparisons), use `getAgentToolDefinitions({ reuseCandidates: true })` and `executeAgentOperation(root, "llmnav_reuse_candidates", { targetId, task, explain: true }, { reuseCandidates: true })`. The host controls both switches. Without execution consent the call returns LNVAP001. Unknown input fields, including root overrides, return LNVAP002. Optional input fields are `limit` (1–1024, default 256), `indexed`, `explain` (both default false), and paired `approach` and `conditions`. The envelope's data matches `findReuseCandidates`.
+For [pre-edit comparisons](agent-integration.md#pre-edit-comparisons), use `getAgentToolDefinitions({ reuseCandidates: true })` and `executeAgentOperation(root, "llmnav_reuse_candidates", { targetId, task, explain: true }, { reuseCandidates: true })`. The host controls both switches. Without execution consent the call returns LNVAP001. Unknown input fields, including root overrides, return LNVAP002. Optional input fields are `limit` (1–1024, default 256), `indexed`, `explain`, `explainEvidence` (all default false), and paired `approach` and `conditions`. The envelope's data matches `findReuseCandidates`.
 
 `getAgentToolDefinitions()` returns defensive copies of eighteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
@@ -625,7 +625,9 @@ Discovery keeps at most `top` ranking candidates in a stable bounded heap rather
 
 ## Compiler analysis
 
-`analyzeProject(root, { language, project?, typescriptPath?, pythonCommand?, allowErrors?, metadata?, signal?, timeoutMs? })` supports TypeScript, JavaScript, Go, Python and Rust. It returns diagnostics and schema 2 graph input (schema 3 with metadata). Python/Rust expose syntax precision and limitations rather than compiler resolution. `writeAnalysis` rechecks source freshness before atomic publication; `discoverProject(root, task, { precise: true })` searches configured saved definitions with explicit provenance. See [analysis support](precise-analysis.md).
+Pass `explainEvidence: true` in the options for `analyzeProject` (result.evidence), `findReuseCandidates` (candidate.graph?.evidence) or `reviewReuse` (result.after.graph?.evidence). The latter two group [capabilities and gaps](reuse.md) by input file.
+
+`analyzeProject(root, { language, project?, typescriptPath?, pythonCommand?, allowErrors?, metadata?, explainEvidence?, signal?, timeoutMs? })` supports TypeScript, JavaScript, Go, Python and Rust. It returns diagnostics and schema 2 graph input (schema 3 with metadata). Python/Rust expose syntax precision and limitations rather than compiler resolution. `writeAnalysis` rechecks source freshness before atomic publication; `discoverProject(root, task, { precise: true })` searches configured saved definitions with explicit provenance. See [analysis support](precise-analysis.md).
 
 ## Local provenance
 

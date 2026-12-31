@@ -99,3 +99,4 @@
 {"id":"llmnav.reuse.candidates","state":"active"}
 {"id":"llmnav.reuse.duplicates","state":"active"}
 {"id":"llmnav.handoff.summary","state":"active"}
+{"id":"llmnav.structure.capabilities","state":"active"}

@@ -309,7 +309,7 @@ Run after editing and **before regenerating** the baseline index. This optional 
 ## `llmnav reuse-candidates`
 
 ```sh
-llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--indexed] [--explain] [--approach <key> --conditions <key>] [--json]
+llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--indexed] [--explain] [--explain-evidence] [--approach <key> --conditions <key>] [--json]
 ```
 
 Compare up to three local providers before editing. Use `--explain` to see history coverage. If `history.limitReached` is true, raise `--limit` (1–1024, default 256) to inspect more local records. The candidate count stays capped at three. With `--indexed`, check the full catalog for a matching index before applying the record limit to relevant histories. Without a usable index this falls back to the original bounded scan. The JSON response separates current contracts, historical reasons, compiler evidence and missing evidence. Source declarations never become automatic choices. Review a candidate and pass its current ref to `remember` before using `reuse-plan`. See the [reuse guide](reuse.md).
@@ -319,8 +319,8 @@ Compare up to three local providers before editing. Use `--explain` to see histo
 ```sh
 llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
 llmnav snapshot <files...> --reuse-plan <plan> --complete-inputs --output <snapshot.json>
-llmnav reuse-review <repo/id> --view <view> --reuse-plan <plan> [--verification <receipt>] [--record]
-llmnav reuse-review <repo/id> --view <view> --selection <receipt> [--record]
+llmnav reuse-review <repo/id> --view <view> --reuse-plan <plan> [--verification <receipt>] [--record | --explain-evidence]
+llmnav reuse-review <repo/id> --view <view> --selection <receipt> [--record | --explain-evidence]
 ```
 
 Use the current selection receipt before editing. After editing, refresh the compiler analysis and index, then explicitly resolve the target. Snapshot only complete test inputs with the complete flag. Attach the resulting snapshot and test log via record-verification. The plan ID becomes the verification context. Historical observations use the last form. A successful review exits zero even for warnings. Only --record persists a report. See [the detailed workflow](reuse.md).
@@ -481,7 +481,7 @@ Works before initialization or generation. Searches selected source paths, heuri
 
 ## Compiler analysis
 
-`llmnav analyze --language <typescript|javascript|go|python|rust> [--project tsconfig.json] [--typescript <compiler.js>] [--python python] [--allow-errors] [--metadata] [--output .llmnav/imports/code.json] [--json]` runs opt-in analysis. It writes only with `--output`. `--metadata` emits optional schema 3 types, signatures, parameters and ownership; Python/Rust are explicitly partial syntax analyses. `discover --precise` requires configured, fresh saved inputs. See [analysis support](precise-analysis.md).
+`llmnav analyze --language <typescript|javascript|go|python|rust> [--explain-evidence] [--project tsconfig.json] [--typescript <compiler.js>] [--python python] [--allow-errors] [--metadata] [--output .llmnav/imports/code.json] [--json]` runs opt-in analysis. It writes only with `--output`. `--metadata` emits optional schema 3 types, signatures, parameters and ownership; Python/Rust are explicitly partial syntax analyses. `discover --precise` requires configured, fresh saved inputs. See [analysis support](precise-analysis.md).
 
 ## Local history and verification
 

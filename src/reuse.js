@@ -11,6 +11,7 @@ rel=workflow>llmnav.graph.generate
 stability=contract
 */
 
+import { adapterEvidence, compilerGenerator, explainEvidence } from "./analysis-languages.js";
 import { findAttachedDeclaration } from "./declaration.js";
 import { receiptDirectories, evidencePath, readVersionedRecord, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
@@ -22,7 +23,6 @@ import { normalizeNewlines, readSourceText, sha256, stableJson } from "./util.js
 import { inspectVerification } from "./verification.js";
 
 const HASH = /^[0-9a-f]{64}$/u;
-const compiler = /^llmnav-(?:javascript|typescript|go)@1;/u;
 
 function receiptId(value) {
   if (typeof value !== "string" || !HASH.test(value)) throw new TypeError("Expected a local receipt ID.");
@@ -57,21 +57,35 @@ async function bodyFingerprint(root, snapshot, card, options) {
   return body.length >= 12 ? sha256(body) : null;
 }
 
-export function graphFacts(snapshot, inputs, provider, target) {
+export function graphFacts(snapshot, inputs, provider, target, explain = false) {
   const repo = snapshot.index.repositoryId;
   const to = repo + "/" + provider.id;
   const from = repo + "/" + target.id;
   const sources = new Set();
   const facts = { providerDefinitions: 0, targetDefinitions: 0, calls: 0, uncertainCalls: 0, references: 0, imports: 0, sites: [] };
-  if (!snapshot.graph) return facts;
+  const adapters = explain ? new Map() : null;
+  if (explain) facts.evidence = { adapters: [], gaps: [] };
+  if (!snapshot.graph) {
+    if (explain) facts.evidence.gaps.push("graph-unavailable");
+    return facts;
+  }
   for (const input of inputs) {
-    if (input.repositoryId !== repo || !compiler.test(input.generator) ||
-      !input.evidencePaths?.has(provider.location.path) || !input.evidencePaths.has(target.location.path)) continue;
+    const local = input.repositoryId === repo;
+    const covered = input.evidencePaths?.has(provider.location.path) && input.evidencePaths.has(target.location.path);
+    const evidence = explain ? { file: input.file, ...adapterEvidence(input.generator) } : null;
+    if (evidence) {
+      adapters.set(input.file, evidence);
+      if (!local) evidence.gaps.push("repository-mismatch");
+      if (!covered) evidence.gaps.push("source-coverage");
+    }
+    if (!local || !covered || !compilerGenerator.test(input.generator)) continue;
     const bound = (card, key) => input.definitions.some(def => def.id === key && def.path === card.location.path &&
       def.line === card.location.declarationLine && card.location.symbol &&
       (def.symbol === card.location.symbol || def.symbol.endsWith("." + card.location.symbol)));
     const hasProvider = bound(provider, to);
     const hasTarget = bound(target, from);
+    if (evidence && !hasProvider) evidence.gaps.push("provider-definition");
+    if (evidence && !hasTarget) evidence.gaps.push("target-definition");
     if (hasProvider) facts.providerDefinitions++;
     if (hasTarget) facts.targetDefinitions++;
     if (hasProvider && hasTarget) sources.add(input.file);
@@ -79,28 +93,47 @@ export function graphFacts(snapshot, inputs, provider, target) {
   for (const edge of snapshot.graph.edges) {
     if (edge.from !== from || edge.to !== to) continue;
     if (edge.kind === "imports") facts.imports++;
-    if (edge.kind === "references") facts.references++;
     const p = edge.provenance;
+    const evidence = adapters?.get(p.source);
+    if (edge.kind === "references") {
+      facts.references++;
+      if (evidence) evidence.references++;
+    }
     if (edge.kind !== "calls") continue;
-    if (edge.confidence !== 1 || p.type !== "generated-index" ||
-      p.path !== target.location.path || !p.line || !sources.has(p.source)) {
+    const validSite = p.type === "generated-index" && p.path === target.location.path && p.line;
+    if (edge.confidence !== 1 || !validSite || !sources.has(p.source)) {
       facts.uncertainCalls++;
+      if (evidence) {
+        evidence.uncertainCalls++;
+        if (edge.confidence !== 1 && !evidence.gaps.includes("low-confidence")) evidence.gaps.push("low-confidence");
+        if (!validSite && !evidence.gaps.includes("call-site")) evidence.gaps.push("call-site");
+      }
       continue;
     }
+    if (evidence) evidence.calls++;
     facts.calls++;
     if (facts.sites.length < 8) facts.sites.push({ path: p.path, line: p.line, generator: p.generator });
+  }
+  if (explain) {
+    facts.evidence.adapters = [...adapters.values()];
+    if (!adapters.size) facts.evidence.gaps.push("no-analysis");
+    if (!facts.calls) facts.evidence.gaps.push("no-confirmed-call");
+    if (facts.uncertainCalls) facts.evidence.gaps.push("call-resolution");
+    for (const item of adapters.values()) {
+      if (!item.calls && !item.gaps.length) item.gaps.push(item.references ? "reference-only" : "no-confirmed-call");
+    }
   }
   return facts;
 }
 
-export async function observeReuse(root, snapshot, providerId, targetId, options, liveInputs) {
+export async function observeReuse(root, snapshot, providerId, targetId, options, liveInputs, explain = false) {
   const inputs = liveInputs ?? await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: true });
   const provider = snapshot.cardsById.get(providerId);
   const target = snapshot.cardsById.get(targetId);
   return {
     provider: provider ? describe(snapshot, providerId) : null,
     target: target ? describe(snapshot, targetId) : null,
-    graph: provider && target ? graphFacts(snapshot, inputs, provider, target) : null,
+    graph: provider && target ? graphFacts(snapshot, inputs, provider, target, explain) : null,
     providerBody: await bodyFingerprint(root, snapshot, provider, options),
     targetBody: await bodyFingerprint(root, snapshot, target, options),
   };
@@ -183,13 +216,14 @@ export function assess(plan, after, test) {
 }
 
 async function compare(root, input, options, record) {
+  const explain = !record && explainEvidence(options);
   const { plan: id, selection, ref, verification } = validateReuseInput(input);
   const plan = id ? await loadPlan(root, id, options) : null;
   const previous = plan ? plan.before.provider : await readPrevious(root, selection, options);
   return withProjectSnapshot(root, options, async snapshot => {
     const targetId = selectedId(snapshot, ref);
     if (previous.ref.repo !== snapshot.index.repositoryId || (plan && targetId !== plan.targetId)) throw new NavigationRefError("stale");
-    const after = await observeReuse(root, snapshot, previous.ref.id, targetId, options);
+    const after = await observeReuse(root, snapshot, previous.ref.id, targetId, options, undefined, explain);
     if (!after.target) throw new NavigationRefError("unknown");
     const test = await checkTest(root, verification, id, after, options);
     const assessment = plan ? assess(plan, after, test) : { status: "historical", signals: null };

@@ -338,3 +338,10 @@ owns patch controls, blind review packets, pinned reference checkout
 excludes human adjudication, release approval
 invariant Each original must fail the new check and each reference patch must pass before trials start.
 rel workflow>llmnav.eval.reuse
+
+@llmnav.structure.capabilities
+role Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations.
+owns language file patterns, analysis identifier prefixes, generator precision and supported evidence
+excludes call site validation, reuse decisions
+invariant A recognized generator describes supported evidence but cannot establish an individual call.
+rel workflow>llmnav.structure.analyze, workflow>llmnav.reuse.review

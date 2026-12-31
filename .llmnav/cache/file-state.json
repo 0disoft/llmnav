@@ -4413,7 +4413,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "29662a5730aed71f68993627b1f0750d6a015df95ffab83b4a5de21c8d010bae",
+      "contentHash": "94e08a0eaa8400eb0a0b20dcbb4a85c4363525ebe2ebb996634c9b26487f88dd",
       "declarations": [
         null
       ],
@@ -4444,7 +4444,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 16046
+      "sourceBytes": 16086
     },
     {
       "blocks": [
@@ -4539,7 +4539,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "cd3ff10235976b690ec98543d520b13a8772641a3ed952b7f97691f9742e56cd",
+      "contentHash": "f70e9e320b9f02f992db0120fd407d123a4ad42cf96acd4007f155fcf60ba1fd",
       "declarations": [
         null
       ],
@@ -4548,7 +4548,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 447,
-      "sourceBytes": 11493
+      "sourceBytes": 11631
     },
     {
       "blocks": [
@@ -4653,13 +4653,117 @@
       "sourceBytes": 11045
     },
     {
-      "blocks": [],
-      "contentHash": "83f58e9d5f560ff6ed7f1a3d5df7d1d1e9251da380e33833153925fb925eb92d",
-      "declarations": [],
+      "blocks": [
+        {
+          "card": {
+            "effect": [],
+            "excludes": [
+              "call site validation",
+              "reuse decisions"
+            ],
+            "id": "llmnav.structure.capabilities",
+            "invariant": [
+              "A recognized generator describes supported evidence but cannot establish an individual call."
+            ],
+            "owns": [
+              "language file patterns",
+              "analysis identifier prefixes",
+              "generator precision and supported evidence"
+            ],
+            "rel": [
+              "workflow>llmnav.structure.analyze",
+              "workflow>llmnav.reuse.review"
+            ],
+            "risk": [],
+            "role": "Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations.",
+            "scope": "module",
+            "search": [
+              "analyzer support matrix",
+              "syntax-only evidence gaps",
+              "unsupported generator"
+            ],
+            "stability": "architecture",
+            "unknown": []
+          },
+          "end": 585,
+          "endLine": 11,
+          "entries": [
+            {
+              "key": "id",
+              "line": 2,
+              "order": 0,
+              "value": "llmnav.structure.capabilities"
+            },
+            {
+              "key": "role",
+              "line": 3,
+              "order": 1,
+              "value": "Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations."
+            },
+            {
+              "key": "owns",
+              "line": 4,
+              "order": 2,
+              "value": "language file patterns|analysis identifier prefixes|generator precision and supported evidence"
+            },
+            {
+              "key": "excludes",
+              "line": 5,
+              "order": 3,
+              "value": "call site validation|reuse decisions"
+            },
+            {
+              "key": "search",
+              "line": 6,
+              "order": 4,
+              "value": "analyzer support matrix|syntax-only evidence gaps|unsupported generator"
+            },
+            {
+              "key": "invariant",
+              "line": 7,
+              "order": 5,
+              "value": "A recognized generator describes supported evidence but cannot establish an individual call."
+            },
+            {
+              "key": "rel",
+              "line": 8,
+              "order": 6,
+              "value": "workflow>llmnav.structure.analyze"
+            },
+            {
+              "key": "rel",
+              "line": 9,
+              "order": 7,
+              "value": "workflow>llmnav.reuse.review"
+            },
+            {
+              "key": "stability",
+              "line": 10,
+              "order": 8,
+              "value": "architecture"
+            }
+          ],
+          "filePath": "src/analysis-languages.js",
+          "indent": "",
+          "newline": "\n",
+          "prefix": null,
+          "raw": "/* llmnav/1 module\nid=llmnav.structure.capabilities\nrole=Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations.\nowns=language file patterns|analysis identifier prefixes|generator precision and supported evidence\nexcludes=call site validation|reuse decisions\nsearch=analyzer support matrix|syntax-only evidence gaps|unsupported generator\ninvariant=A recognized generator describes supported evidence but cannot establish an individual call.\nrel=workflow>llmnav.structure.analyze\nrel=workflow>llmnav.reuse.review\nstability=architecture\n*/",
+          "scope": "module",
+          "specVersion": "1",
+          "start": 0,
+          "startLine": 1,
+          "style": "block",
+          "syntaxErrors": []
+        }
+      ],
+      "contentHash": "05a9297acf997e2fd8e484ff81a3e245c29a088eac82b33ea15baf33ba5e8801",
+      "declarations": [
+        null
+      ],
       "imports": [],
       "path": "src/analysis-languages.js",
-      "semanticBytes": 0,
-      "sourceBytes": 556
+      "semanticBytes": 585,
+      "sourceBytes": 2127
     },
     {
       "blocks": [
@@ -4769,7 +4873,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "29bb97c961beff3cb9fb8286a7b89bb165f264d4a5f3593e83b4b65344b75508",
+      "contentHash": "900576954bdcc6a9c343555491a2c917852fc0d00e2b5e9d640457e43db46c57",
       "declarations": [
         null
       ],
@@ -4789,7 +4893,7 @@
       ],
       "path": "src/analysis.js",
       "semanticBytes": 661,
-      "sourceBytes": 9624
+      "sourceBytes": 10310
     },
     {
       "blocks": [
@@ -5446,7 +5550,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4a656c86ff0e28362ba3e7e7da9b4c628799acfa2ef3914834bef0e6e308347d",
+      "contentHash": "acf086aacc3ea8bf90028a5b5207d73eded0d337a571c897280a6bda5475c3fe",
       "declarations": [
         null
       ],
@@ -5495,7 +5599,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 50978
+      "sourceBytes": 51426
     },
     {
       "blocks": [
@@ -8525,14 +8629,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "3da34a1ce759a1a946a8c35b7e2b81080b7fd23b496f22f69e255c6bbb8aa684",
+      "contentHash": "ac3567c08a17d653d23a0446f6b0879608d3aa2504aaf0f3e21fc770059e3675",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 58594
+      "sourceBytes": 59379
     },
     {
       "blocks": [],
@@ -10714,11 +10818,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ab7102cbe6be5d7d267e667ee19f90935222fe7a0e208c6f8890e691ae38c9f1",
+      "contentHash": "3fbc787d8529d9dd84395cfc600c68375b041b575afaafcd03fccf3fb5a808f4",
       "declarations": [
         null
       ],
       "imports": [
+        "./analysis-languages.js",
         "./combination.js",
         "./discovery.js",
         "./failure.js",
@@ -10732,7 +10837,7 @@
       ],
       "path": "src/reuse-candidates.js",
       "semanticBytes": 617,
-      "sourceBytes": 6813
+      "sourceBytes": 6995
     },
     {
       "blocks": [
@@ -10846,11 +10951,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "8155afd072a1c3bdab559b71386def0eb121c1d986ae1bde9546ed851e64d1f7",
+      "contentHash": "caec2ff123f775931908eb5d8fe532b116215719ee0658adddabfba218f4abd3",
       "declarations": [
         null
       ],
       "imports": [
+        "./analysis-languages.js",
         "./declaration.js",
         "./evidence-files.js",
         "./navigation-ref.js",
@@ -10863,7 +10969,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 11860
+      "sourceBytes": 13583
     },
     {
       "blocks": [
@@ -11535,7 +11641,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "a77ddcf77629e5aa2fdcd74aea9e68c24bca2d1fa1202949333b9af62aee0fe2",
+      "contentHash": "fea932bb30fddf6de825635d1cc7a3356e4a03b86e668d2054d3485a7d278d8b",
       "declarations": [
         null
       ],
@@ -12100,6 +12206,25 @@
       "path": "tests/analysis-bindings.test.js",
       "semanticBytes": 0,
       "sourceBytes": 4136
+    },
+    {
+      "blocks": [],
+      "contentHash": "e0401c5eac2df5c312e2ace052ec27523cffe3f5d41eee8c15e11f73e8f77daf",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "../src/reuse.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:test",
+        "node:url"
+      ],
+      "path": "tests/analysis-evidence.test.js",
+      "semanticBytes": 0,
+      "sourceBytes": 9186
     },
     {
       "blocks": [],

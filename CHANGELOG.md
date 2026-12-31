@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.26.0] — 2027-01-01
+
+- Added optional analyzer capabilities and evidence gaps to analysis, reuse candidates and read-only reuse reviews. Existing graph files, receipts and reuse decisions stay unchanged.
+
 ## [1.25.0] — 2027-01-01
 
 * Build the opt-in session phrase filter in bounded slices. Searches scan all documents until both passes finish. A successful refresh cancels queued work for the previous snapshot.

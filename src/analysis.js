@@ -11,7 +11,7 @@ stability=architecture
 */
 
 import path from "node:path";
-import { analysisFilePattern, analysisIdPrefix } from "./analysis-languages.js";
+import { adapterEvidence, analysisFilePattern, analysisIdPrefix, explainEvidence } from "./analysis-languages.js";
 import { analyzePython } from "./adapters/python.js";
 import { analyzeRust } from "./adapters/rust.js";
 import { throwIfAborted } from "./abort.js";
@@ -25,6 +25,7 @@ import { assertNoSymlinkTraversal, atomicWrite, compareText, outputMatchesInput,
 
 export async function analyzeProject(root, options = {}) {
   root = path.resolve(root);
+  const explain = explainEvidence(options);
   const matches = analysisFilePattern(options.language);
   const project = await scanProject(root, options);
   const errors = validateProject(project).filter(item => item.severity === "error");
@@ -56,8 +57,22 @@ export async function analyzeProject(root, options = {}) {
   normalizeGraphInput(graph);
   const cardIds = new Set(project.records.map(record => record.card.id));
   return { schemaVersion: 1, language: options.language, compiler: raw.compiler, diagnostics: raw.diagnostics,
+    ...(explain && { evidence: analysisEvidence(graph, raw.diagnostics) }),
     ...(raw.precision ? { precision: raw.precision, limitations: raw.limitations } : {}),
     counts: { definitions: graph.definitions.length, references: graph.references.length, cardBindings: graph.definitions.filter(item => cardIds.has(item.id)).length }, graph };
+}
+
+function analysisEvidence(graph, diagnostics) {
+  const result = adapterEvidence(graph.generator);
+  if (diagnostics.length) result.gaps.push("diagnostics");
+  for (const edge of graph.references) {
+    if (edge.kind === "references") result.references++;
+    if (edge.kind !== "calls") continue;
+    if (result.precision === "compiler" && edge.confidence === 1) result.calls++;
+    else result.uncertainCalls++;
+  }
+  if (result.precision === "compiler" && !result.calls) result.gaps.push("no-confirmed-call");
+  return result;
 }
 
 export function createCardBindingLookup(records) {

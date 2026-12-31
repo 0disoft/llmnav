@@ -99,3 +99,4 @@ llmnav.history.recall
 llmnav.reuse.candidates
 llmnav.reuse.duplicates
 llmnav.handoff.summary
+llmnav.structure.capabilities

@@ -395,7 +395,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "4a656c86ff0e28362ba3e7e7da9b4c628799acfa2ef3914834bef0e6e308347d",
+        "body": "acf086aacc3ea8bf90028a5b5207d73eded0d337a571c897280a6bda5475c3fe",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "97343bfd89f2e48cfc787691e10f53e7781534d00adaae1193987014a9739e59"
       },
@@ -1358,7 +1358,7 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "29662a5730aed71f68993627b1f0750d6a015df95ffab83b4a5de21c8d010bae",
+        "body": "94e08a0eaa8400eb0a0b20dcbb4a85c4363525ebe2ebb996634c9b26487f88dd",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
         "structure": "30ddd0573adf2fbd4500592edaff08cbd5d20f2740b221d10ea4c06080f1e8be"
       },
@@ -1483,7 +1483,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "cd3ff10235976b690ec98543d520b13a8772641a3ed952b7f97691f9742e56cd",
+        "body": "f70e9e320b9f02f992db0120fd407d123a4ad42cf96acd4007f155fcf60ba1fd",
         "semantic": "ea4a5af13db1b73b21b0c34f0a0ce6b10b050e9e013c350cc8c0dcbbbae02bbb",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1950,7 +1950,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "a77ddcf77629e5aa2fdcd74aea9e68c24bca2d1fa1202949333b9af62aee0fe2",
+        "body": "fea932bb30fddf6de825635d1cc7a3356e4a03b86e668d2054d3485a7d278d8b",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -2738,7 +2738,7 @@
         "runtime dispatch inference"
       ],
       "hashes": {
-        "body": "29bb97c961beff3cb9fb8286a7b89bb165f264d4a5f3593e83b4b65344b75508",
+        "body": "900576954bdcc6a9c343555491a2c917852fc0d00e2b5e9d640457e43db46c57",
         "semantic": "ce76a06283424c975a5df061ca3b0b998fa5a9527818092f05a83e2473cb6917",
         "structure": "8f2b8ca3e85e3fbfa558624d5daee026ab94d308acbdacec969ca11f12c6af00"
       },
@@ -4041,12 +4041,13 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "8155afd072a1c3bdab559b71386def0eb121c1d986ae1bde9546ed851e64d1f7",
+        "body": "caec2ff123f775931908eb5d8fe532b116215719ee0658adddabfba218f4abd3",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
-        "structure": "5e02bc5d5c753d37f1751e28532bd3e8035a43cf2630a25dff8889159503c036"
+        "structure": "b7a918d79b5d55cfcf1d18dc25ffb43d4026eeef2ae05a599b1e4627ac816433"
       },
       "id": "llmnav.reuse.review",
       "imports": [
+        "./analysis-languages.js",
         "./declaration.js",
         "./evidence-files.js",
         "./navigation-ref.js",
@@ -5172,12 +5173,13 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "ab7102cbe6be5d7d267e667ee19f90935222fe7a0e208c6f8890e691ae38c9f1",
+        "body": "3fbc787d8529d9dd84395cfc600c68375b041b575afaafcd03fccf3fb5a808f4",
         "semantic": "d06820ce35605cf70758829e1a93148950a00532f212cfff6df5d3369d81dd89",
-        "structure": "4a77c75fae1ce5ede9ca30e64bb3b05135a68cd24de878e41e67f2322b4ee516"
+        "structure": "9ebc36b52d335fcf58c3841188ffb770de44f5d9fb9ea7fb2975c7109e10d012"
       },
       "id": "llmnav.reuse.candidates",
       "imports": [
+        "./analysis-languages.js",
         "./combination.js",
         "./discovery.js",
         "./failure.js",
@@ -5345,11 +5347,58 @@
         "remaining work summary"
       ],
       "stability": "contract"
+    },
+    {
+      "boundaries": [],
+      "excludes": [
+        "call site validation",
+        "reuse decisions"
+      ],
+      "hashes": {
+        "body": "05a9297acf997e2fd8e484ff81a3e245c29a088eac82b33ea15baf33ba5e8801",
+        "semantic": "b8d57eb7c1589e54a514d5c8052c5c3ee5a1ce2f3f4a7064df781fb71e5a095c",
+        "structure": "89ddacf9f6d5913793d447808ccc26062af56fdb40193a67c86d379b46141b8c"
+      },
+      "id": "llmnav.structure.capabilities",
+      "imports": [],
+      "invariant": [
+        "A recognized generator describes supported evidence but cannot establish an individual call."
+      ],
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/analysis-languages.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "owns": [
+        "language file patterns",
+        "analysis identifier prefixes",
+        "generator precision and supported evidence"
+      ],
+      "rel": [
+        "workflow>llmnav.structure.analyze",
+        "workflow>llmnav.reuse.review"
+      ],
+      "role": "Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations.",
+      "scope": "module",
+      "search": [
+        "analyzer support matrix",
+        "syntax-only evidence gaps",
+        "unsupported generator"
+      ],
+      "stability": "architecture"
     }
   ],
   "contractFingerprints": {
     "configuration": {
-      "sha256": "b90a63318256413a478f100485fe41318a1ad6dfc3f4ba99f6aba4087b91bb95"
+      "sha256": "29e3c7e4b9edb4a3b9547c22f062c0f5138a48f004a3fa7b95c27ec041d12587"
     },
     "exportedApi": {
       "count": 5,
@@ -5357,9 +5406,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.25.0",
+  "generatedBy": "llmnav@1.26.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "6d25e32fe6f0fb2ff515d486199510d22482065626eef86b4986cafed72376e7",
+  "sourceHash": "3f8f7f7ce391b2f1868162670ad2f98a4c8f3ce2998216eedebc3fd8f3058d24",
   "specVersion": "1"
 }

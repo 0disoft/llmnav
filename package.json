@@ -1,6 +1,6 @@
 {
   "name": "llmnav",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "A deterministic semantic navigation layer for LLM coding agents.",
   "type": "module",
   "bin": {

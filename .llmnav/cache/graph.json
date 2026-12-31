@@ -3433,6 +3433,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.graph.import",
+      "id": "919ad8c88f1f7ffd695025457aa9fbca2a5edbfbcec6d77bff9224bbddf8e535",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/graph-input.js",
+        "source": "src/graph-input.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.capabilities"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.graph.import",
       "id": "d11b4f9faed4de51ab01f50bc6118a9bdf5205cd9a415d92f26970613c905948",
       "kind": "imports",
       "provenance": {
@@ -5406,6 +5420,20 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.candidates",
+      "id": "4c38a7f2ae97e04bc267300c572fff6ed3b0e081697349de64622d8ff8d99ad9",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse-candidates.js",
+        "source": "src/reuse-candidates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.capabilities"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.reuse.duplicates",
       "id": "24bbea72311f253e684bd7857021314656dbc301794b3381eeda985546d48c8b",
       "kind": "imports",
@@ -5529,6 +5557,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.structure.analyze"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "ee48b9396226ad2847a654bc82fa44dcd28ef31f8d3dcd4e9adee0c11d674a9d",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.capabilities"
     },
     {
       "confidence": 0.85,
@@ -5725,6 +5767,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.review",
+      "id": "bd0ed7784ada985b4e237867b777ca11666e729b31e094a3e94aea01adb6020a",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse.js",
+        "source": "src/reuse.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.capabilities"
     },
     {
       "confidence": 0.85,
@@ -6583,6 +6639,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.structure.analyze",
+      "id": "542b1ce59ccda179c4c48813c928d8beffb4f96c02739309da63d0693434e728",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/analysis.js",
+        "source": "src/analysis.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.structure.capabilities"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.structure.analyze",
       "id": "2bf2c7e26b145eb309241ee2cf67bd3b4fee812cd85d7eb11dc9dcf9236e6a5c",
       "kind": "imports",
       "provenance": {
@@ -6663,6 +6733,34 @@
         "type": "source-card"
       },
       "to": "llmnav/llmnav.index.generate"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.structure.capabilities",
+      "id": "2fa12a02aa1e3e2817f346a5ed848d12c5226aa1af47c98e8cf419ed48c001df",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/analysis-languages.js",
+        "source": "src/analysis-languages.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.reuse.review"
+    },
+    {
+      "confidence": 1,
+      "from": "llmnav/llmnav.structure.capabilities",
+      "id": "2ac0799920f8db3ba9b062430bfe6cf1016cda9d61becc839e66a33d4be705a0",
+      "kind": "workflow",
+      "provenance": {
+        "generator": null,
+        "line": 1,
+        "path": "src/analysis-languages.js",
+        "source": "src/analysis-languages.js",
+        "type": "source-card"
+      },
+      "to": "llmnav/llmnav.structure.analyze"
     },
     {
       "confidence": 1,
@@ -9051,6 +9149,28 @@
     {
       "definitions": [],
       "external": false,
+      "key": "llmnav/llmnav.structure.capabilities",
+      "location": {
+        "declarationLine": null,
+        "endLine": 11,
+        "exported": null,
+        "kind": null,
+        "language": null,
+        "path": "src/analysis-languages.js",
+        "receiver": null,
+        "signature": null,
+        "startLine": 1,
+        "symbol": null,
+        "visibility": null
+      },
+      "repositoryId": "llmnav",
+      "role": "Describe language adapter capabilities and distinguish compiler evidence from syntax-only declarations.",
+      "semanticId": "llmnav.structure.capabilities",
+      "unresolved": false
+    },
+    {
+      "definitions": [],
+      "external": false,
       "key": "llmnav/llmnav.structure.compiler-process",
       "location": {
         "declarationLine": null,
@@ -9469,11 +9589,11 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "8f26686e94ea7b5657b5660a87a2f644f350ff29be0e0c827423974e3651fe24",
+  "sourceHash": "e82169fda369b399e983ca2f8fd46458dd60389c75cb42154dbc59d656830746",
   "stats": {
-    "edgeCount": 513,
+    "edgeCount": 520,
     "importedIndexCount": 0,
-    "nodeCount": 101,
+    "nodeCount": 102,
     "unresolvedNodeCount": 0
   }
 }
