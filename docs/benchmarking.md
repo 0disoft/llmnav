@@ -256,7 +256,22 @@ With TypeScript 6.0.3 the default run found 93/100, with no unexpected matches. 
 
 Run `node benchmarks/phrase-search.js` from the checkout. Each fixture runs in separate Node processes with filtering off and on. The benchmark checks ordered IDs, scores and reasons by digest, including warmup and extra common, short and multilingual probes. It reports first query and maximum warmup latency separately from repeated p95 (milliseconds), process peak RSS (KiB), and document visits in the timed queries. Session loading is outside query timing but included in peak RSS.
 
-Opt in only for long-lived sessions with sparse phrases. Starting in 1.19.0, sessions below 1,000 cards stay on the full scan even when enabled. Four-unit windows use the existing normalized UTF-16 fields. A hash collision can add candidates, but each candidate must still match within one field. Buckets covering more than a quarter of the documents are ignored. With no selective bucket or if typed arrays would exceed 16 MiB, the session scans normally. The eighth qualifying query builds the lists synchronously. Refresh drops them.
+Opt in only for long-lived sessions with sparse phrases. Starting in 1.19.0, sessions below 1,000 cards stay on the full scan even when enabled. Four-unit windows use the existing normalized UTF-16 fields. A hash collision can add candidates, but each candidate must still match within one field. Buckets covering more than a quarter of the documents are ignored. With no selective bucket or if typed arrays would exceed 16 MiB, the session scans normally. The eighth qualifying query starts counting windows. A second pass fills the candidate lists. Each slice processes at most 2,048 document visits and 262,144 windows, including any work carried across passes. Synchronous queries advance one slice each. Between requests, Node can run a slice per event-loop turn. The scheduled work does not keep the process alive. Until the complete table is available, every eligible query still scans the full document list. Session refresh cancels pending work when it publishes a new snapshot.
+
+Use `node benchmarks/phrase-search.js --large` for the 50,000-card fixture alone. Five process pairs alternate which mode runs first. Compare the medians of their first query times against the 5% target. The benchmark checks two mid-build probes, allows 128 event-loop turns before the timed series, and compares all result digests. `preparationMs` includes those turns and four foreground searches. `extraBytes` samples ArrayBuffer growth from just before preparation against the 16 MiB filter budget. Process peak RSS also includes parsing, session construction and garbage collection.
+
+Local 1.25.0 results on Node 24.24.0 Linux, 50,000 synthetic cards, median of five process pairs. All pairs agreed on IDs, scores, reasons and order.
+
+| Metric | Full scan | Filter enabled |
+| --- | ---: | ---: |
+| First query (ms) | 26.96 | 23.21 |
+| Slowest foreground warmup query (ms) | 46.25 | 67.07 |
+| Warmup interval including background work (ms) | 115.36 | 358.91 |
+| Repeated sparse queries p95 (ms) | 27.60 | 0.057 |
+| Documents visited over 100 timed queries | 5,000,000 | 1,164 |
+| Additional filter buffers (MiB) | 0 | 3.22 |
+
+The first-query median met the 5% budget, but individual pairs exceeded it. The first seven eligible requests do not build the filter. Treat the measured first-query difference as run variation. The 16 MiB limit applies to the filter arrays. Whole-process peak RSS varied between runs and can differ by more than that limit. Preparation still consumes CPU and can make short sessions slower. Keep the option off unless the workload benefits from repeated sparse queries.
 
 Historical 1.16.0 Node 24.24.0 Linux observations before the small-session cutoff, median of three runs per mode. Synthetic queries look up 100 distinct operation codes. The 100-card checkout uses 76 mixed evaluation queries.
 

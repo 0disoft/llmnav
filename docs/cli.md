@@ -464,7 +464,7 @@ Prints a schemaVersion 1 editor integration envelope containing a VS Code `tasks
 
 Use `--explain-revalidation` to include [next actions](revalidation.md) in revalidation responses without changing tool inputs.
 
-Use `--phrase-candidates` for repeated sparse searches in large projects. It is off by default. In sessions with at least 1,000 cards, the eighth eligible search builds a temporary filter and may take longer. No index files or MCP tool schemas change. See [measurements](benchmarking.md#session-phrase-search).
+Use `--phrase-candidates` for repeated sparse searches in large projects. It is off by default. In sessions with at least 1,000 cards, the eighth eligible search starts a temporary filter. Searches use the full scan until the filter is ready. Preparation continues between requests. No index files or MCP tool schemas change. See [measurements](benchmarking.md#session-phrase-search).
 
 Use `llmnav mcp --auto-generate` for on-request source freshness. Without the flag the host runs generation explicitly. See [editor integration](editor-integration.md#source-freshness-for-mcp).
 

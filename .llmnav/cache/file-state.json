@@ -1479,7 +1479,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "1e7befd74612202e449962a418397d4cfb1ecda463ebf73fcb4bc69ae90dc892",
+      "contentHash": "3fee0fba342cef9a7ed1aa9cba9ed0c75d6f75e42a9f8e4f48694d631e90471e",
       "declarations": [],
       "imports": [
         "../src/search.js",
@@ -1490,11 +1490,12 @@
         "node:fs/promises",
         "node:os",
         "node:path",
+        "node:timers/promises",
         "node:url"
       ],
       "path": "benchmarks/phrase-search.js",
       "semanticBytes": 0,
-      "sourceBytes": 2985
+      "sourceBytes": 4454
     },
     {
       "blocks": [],
@@ -9668,14 +9669,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "bd5e8ec9e65e29a730ae9d0209f5217c497a841eb17a694b0dbf1ab0b46b8941",
+      "contentHash": "831106c7dc5e44ad445fcac6bf2af13a51ef8c402c0b3cd3b49c0e768781d127",
       "declarations": [],
       "imports": [
         "./abort.js"
       ],
       "path": "src/phrase-candidates.js",
       "semanticBytes": 0,
-      "sourceBytes": 2568
+      "sourceBytes": 4093
     },
     {
       "blocks": [
@@ -11273,7 +11274,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "320ba26f94c2d54e99041ec4189574858193de6c4acbe7c1f51700eaa9a93bca",
+      "contentHash": "48f469c50bf29af6881c1821f1d5226d3f74180d1feb16d098c7421ab5d87027",
       "declarations": [
         null
       ],
@@ -11297,7 +11298,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 44383
+      "sourceBytes": 44611
     },
     {
       "blocks": [
@@ -11534,7 +11535,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "019a1a78d7136621dc92939b879d9b6d7de681a22f88371075ed08935c85e5b7",
+      "contentHash": "a77ddcf77629e5aa2fdcd74aea9e68c24bca2d1fa1202949333b9af62aee0fe2",
       "declarations": [
         null
       ],
@@ -13429,7 +13430,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "706af6674dd8f97a04080d1b71e465a009c33b03e077f7227be495163639e2e2",
+      "contentHash": "81c3e2149f1de4fb3e162e27b46bb163a4e7c7c030eb1f52b6678a028381481b",
       "declarations": [],
       "imports": [
         "../src/inverted-index.js",
@@ -13440,11 +13441,12 @@
         "node:fs/promises",
         "node:os",
         "node:path",
-        "node:test"
+        "node:test",
+        "node:timers/promises"
       ],
       "path": "tests/search.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 17780
+      "sourceBytes": 22213
     },
     {
       "blocks": [],

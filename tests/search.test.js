@@ -362,3 +362,88 @@ test("phrase index discards interrupted builds and falls back at the allocation 
   assert.throws(() => lookup(documents, "word1", { get aborted() { return ++checks > 12; } }), { name: "AbortError" });
   assert.deepEqual([...lookup(documents, "word1")], [1]);
 });
+
+test("large phrase filters stay unpublished through both passes and finish between requests", async () => {
+  const { createPhraseCandidates } = await import("../src/phrase-candidates.js");
+  const { setImmediate: nextTurn } = await import("node:timers/promises");
+  const documents = Array.from({ length: 5000 }, () => ["", ["common"]]);
+  for (const i of [0, 2047, 2048, 4999]) documents[i][1].push("abababab", "abab");
+  const lookup = createPhraseCandidates();
+  for (let i = 0; i < 7; i++) assert.equal(lookup(documents, "abab"), null);
+  for (let i = 0; i < 4; i++) assert.equal(lookup(documents, "abab"), null);
+  assert.deepEqual([...lookup(documents, "abab")], [0, 2047, 2048, 4999]);
+  assert.equal(lookup(documents, "common"), null);
+  const idle = createPhraseCandidates();
+  const controller = new AbortController();
+  for (let i = 0; i < 8; i++) assert.equal(idle(documents, "abab", controller.signal), null);
+  controller.abort();
+  for (let i = 0; i < 6; i++) await nextTurn();
+  assert.deepEqual([...idle(documents, "abab")], [0, 2047, 2048, 4999]);
+});
+
+test("long fields yield within a document and cancelling a later slice restarts the filter", async () => {
+  const { createPhraseCandidates } = await import("../src/phrase-candidates.js");
+  const documents = Array.from({ length: 20 }, () => ["", ["base"]]);
+  documents[10][1].push("x".repeat(300000) + "한글🙂");
+  const lookup = createPhraseCandidates();
+  for (let i = 0; i < 8; i++) assert.equal(lookup(documents, "한글🙂"), null);
+  assert.throws(() => lookup(documents, "한글🙂", AbortSignal.abort()), { name: "AbortError" });
+  assert.equal(lookup(documents, "한글🙂"), null);
+  assert.equal(lookup(documents, "한글🙂"), null);
+  assert.deepEqual([...lookup(documents, "한글🙂")], [10]);
+});
+
+test("refresh replaces an unfinished phrase filter without losing newly matching cards", async t => {
+  const { mkdtemp, mkdir, writeFile, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { createProjectSession } = await import("../src/search.js");
+  const root = await mkdtemp(join(tmpdir(), "llmnav-refresh-phrases-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cache = join(root, ".llmnav", "cache");
+  await mkdir(cache, { recursive: true });
+  await writeFile(join(root, ".llmnav/config.json"), '{"repositoryId":"synthetic"}');
+  const cards = Array.from({ length: 5000 }, (_, i) => ({
+    id: "scope.item" + i, role: "common phrase", search: [], rel: [],
+  }));
+  cards[1].search.push("uniquephrase");
+  const save = () => writeFile(join(cache, "index.json"), JSON.stringify({ schemaVersion: 1, repositoryId: "synthetic", cards }));
+  await save();
+  const session = await createProjectSession(root, { phraseCandidates: true });
+  const metrics = {};
+  const ids = () => session.query("uniquephrase", { metrics }).map(row => row.id);
+  for (let i = 0; i < 8; i++) assert.deepEqual(ids(), ["scope.item1"]);
+  assert.equal(metrics.phraseDocumentsScanned, cards.length);
+  cards[4999].search.push("uniquephrase");
+  await save();
+  await session.refresh();
+  for (let i = 0; i < 12; i++) {
+    assert.deepEqual(ids(), ["scope.item1", "scope.item4999"]);
+    if (i < 11) assert.equal(metrics.phraseDocumentsScanned, cards.length);
+  }
+  assert.equal(metrics.phraseDocumentsScanned, 2);
+});
+
+test("interleaved phrase builders isolate their snapshots and stop queued work on discard", async () => {
+  const { createPhraseCandidates } = await import("../src/phrase-candidates.js");
+  const { setImmediate: nextTurn } = await import("node:timers/promises");
+  const left = createPhraseCandidates(), right = createPhraseCandidates();
+  const a = Array.from({ length: 4096 }, () => ["", ["common"]]);
+  const b = a.slice();
+  a[4095] = ["", ["unique"]];
+  b[2049] = ["", ["unique"]];
+  let reads = 0;
+  Object.defineProperty(a, 2048, { get() { reads++; return ["", ["common"]]; } });
+  for (let i = 0; i < 8; i++) {
+    assert.equal(left(a, "unique"), null);
+    assert.equal(right(b, "unique"), null);
+  }
+  left.stop();
+  for (let i = 0; i < 4; i++) await nextTurn();
+  assert.equal(reads, 0);
+  assert.deepEqual([...right(b, "unique")], [2049]);
+  assert.equal(left(a, "unique"), null);
+  for (let i = 0; i < 4; i++) await nextTurn();
+  assert.deepEqual([...left(a, "unique")], [4095]);
+  assert.equal(reads, 2);
+});

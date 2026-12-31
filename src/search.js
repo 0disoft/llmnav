@@ -247,6 +247,7 @@ export async function createProjectSession(root, options = {}) {
       const next = await loadSessionSnapshot(root, { ...sessionOptions, ...refreshOptions, withPromptBundle });
       throwIfAborted(refreshOptions.signal);
       if (sequence < publishedRefresh) return session;
+      sessionSearchMetadataCache.get(snapshot.index)?.phraseCandidates?.stop();
       snapshot = next;
       sessionSnapshots.set(session, snapshot);
       if (withPromptBundle) {
@@ -523,12 +524,15 @@ function scoreFieldVector(vector, idf) {
 function scoreExactPhrases(searchIndex, normalizedQuery, { byId, phraseCandidates }, resultsById, metrics, signal) {
   if (normalizedQuery.length < SEARCH_RANK.exactPhraseMinimumQueryLength) return;
   const candidates = phraseCandidates?.(searchIndex.documents, normalizedQuery, signal);
-  for (const cardIndex of candidates ?? searchIndex.documents.keys()) {
+  const length = candidates?.length ?? searchIndex.documents.length;
+  const matches = field => field.includes(normalizedQuery);
+  for (let position = 0; position < length; position++) {
+    const cardIndex = candidates ? candidates[position] : position;
     const document = searchIndex.documents[cardIndex];
     throwIfAborted(signal);
     if (metrics) metrics.phraseDocumentsScanned += 1;
     const phrases = Array.isArray(document) && Array.isArray(document[1]) ? document[1] : [];
-    if (!phrases.some((field) => field.includes(normalizedQuery))) continue;
+    if (!phrases.some(matches)) continue;
     const card = byId.get(searchIndex.cardIds[cardIndex]);
     if (card) addScore(resultsById, card, SEARCH_RANK.exactPhrase, "exact phrase");
   }
