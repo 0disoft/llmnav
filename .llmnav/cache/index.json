@@ -395,7 +395,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "dfedd25432e7172b8de0d90502dba1e0a13ddf339d710f98b46712e2b77a96b6",
+        "body": "4a656c86ff0e28362ba3e7e7da9b4c628799acfa2ef3914834bef0e6e308347d",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "97343bfd89f2e48cfc787691e10f53e7781534d00adaae1193987014a9739e59"
       },
@@ -776,7 +776,7 @@
         "repository search"
       ],
       "hashes": {
-        "body": "2761a8e3720df1af4ceebfa2a6874c69abe17728dfaabdb8a22d164b6ca295ac",
+        "body": "67bc56ca4d595351c023450873e422e636b2da001038428f60030b0c88cca629",
         "semantic": "6fe19b8340b0f5a5ba89cf953692dfd02bb937b04718dfc19ea14b936de5fb80",
         "structure": "c26d5c5ab74ee1426d430bc6478c89d8576940f74e5926212eb5f9e49a174e3d"
       },
@@ -1950,7 +1950,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "25e39255a71b7b035dcbcf77f51c550f873874e1fada90831f7eb3522d3f01ba",
+        "body": "bfd2206d70d1c239bdd1f4b05ef37bd8d4baa30d2174d8fa19184d285fd821fd",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -5230,9 +5230,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "d9745c495d1012a8c5d95f2262bb8471bc562263786da65df59e76a395303d44",
-        "semantic": "f6f29eef39c0f2da0e5534a93a2abb7801c0535fcbfea40d40ffb4951b48fc1e",
-        "structure": "24e2d46ee31be6e701ab1ecacc4ddd2a130acda70c13d8458499fff3c8e3bdfd"
+        "body": "fb5743ccb250717f6d991917c302041b2d8bbef4ee1a4012b3f26205c9322dca",
+        "semantic": "88f67224964adbadc05a10b7ae8dca943ccbdd66fbf572f48b52202a681439cb",
+        "structure": "1896426c5ba20d4cb1f04d6094eab6e15c571ec018f9b91e300d68c2cdaafaaf"
       },
       "id": "llmnav.reuse.duplicates",
       "imports": [
@@ -5243,6 +5243,7 @@
         "./audit.js",
         "./changes.js",
         "./declaration.js",
+        "./parser.js",
         "./project.js",
         "./search.js",
         "./util.js",
@@ -5275,7 +5276,7 @@
         "workflow>llmnav.declaration.extract",
         "workflow>llmnav.structure.python"
       ],
-      "role": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+      "role": "Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.",
       "scope": "module",
       "search": [
         "duplicate body scan",
@@ -5354,9 +5355,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.22.0",
+  "generatedBy": "llmnav@1.23.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "6ab08b1a49f023b16e25050618b7f9b994fef0a2dd2d141eddd24b4a0cdd841f",
+  "sourceHash": "6fb61595de52b9a1cb097d8cea58a3d348c69d6473874e576061e15095ef6f80",
   "specVersion": "1"
 }

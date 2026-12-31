@@ -5560,6 +5560,20 @@
     },
     {
       "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.duplicates",
+      "id": "893fe80240acdba464c3791189252d03a7952e1ad282d18ce6469c84d71e1c2e",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/duplicates.js",
+        "source": "src/duplicates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.syntax.parse"
+    },
+    {
+      "confidence": 0.85,
       "from": "llmnav/llmnav.reuse.review",
       "id": "b0989bb799eb427284b5802a5ed15471b5aa08e8c0f3b732efdfb201467c9596",
       "kind": "imports",
@@ -8730,7 +8744,7 @@
         "visibility": null
       },
       "repositoryId": "llmnav",
-      "role": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+      "role": "Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.",
       "semanticId": "llmnav.reuse.duplicates",
       "unresolved": false
     },
@@ -9441,9 +9455,9 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "d102d6d1387b859340586e9d25ba400dc88809f2f79555d32329e39805cb2c52",
+  "sourceHash": "73c8533a7559eb46175cd1d9e0fc665a55720c9ff03b8976b801c0b3e5fb24f8",
   "stats": {
-    "edgeCount": 511,
+    "edgeCount": 512,
     "importedIndexCount": 0,
     "nodeCount": 101,
     "unresolvedNodeCount": 0

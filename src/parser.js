@@ -259,6 +259,34 @@ const LITERAL_STATE_SCANNERS = {
   backtick: scanQuotedLiteral,
 };
 
+// Keep literals opaque when comparing bodies. Reuse the card scanner's regex and quote states.
+export function* bodyTokens(source, filePath) {
+  const scan = createLiteralScan(source, filePath);
+  const python = scan.extension === ".py";
+  const token = /[$_\p{ID_Start}][$\p{ID_Continue}]*|[0-9][\w.]*|>>>?=?|<<=?|[<>]=|===?|!==?|=>|:=|::|\?\.|\+\+|--|&&|\|\||\*\*|\/\/?=?|[+*%&|^?-]=|\S/uy;
+  for (scan.index = 0; scan.index < source.length; scan.index++) {
+    const start = scan.index;
+    if (python && source[start - 1] === "\n" && /[ \t]/u.test(source[start])) {
+      while (/[ \t]/u.test(source[scan.index + 1])) scan.index++;
+      yield source.slice(start, scan.index + 1);
+      continue;
+    }
+    if (!python || source[start] !== "/") scanNormalUnit(scan);
+    if (scan.state !== "normal") {
+      const comment = scan.state.endsWith("-comment");
+      while (scan.state !== "normal" && ++scan.index < source.length) LITERAL_STATE_SCANNERS[scan.state](scan);
+      if (!comment) yield source.slice(start, scan.index + 1);
+      else if (source[scan.index] === "\n") yield "\n";
+    } else if (source[start] === "\n") yield "\n";
+    else if (!/\s/u.test(source[start])) {
+      token.lastIndex = start;
+      const value = token.exec(source)[0];
+      scan.index = start + value.length - 1;
+      yield value;
+    }
+  }
+}
+
 export function buildLiteralMask(source, filePath) {
   const scan = createLiteralScan(source, filePath);
   const mask = new Uint8Array(source.length);

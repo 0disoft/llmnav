@@ -401,6 +401,8 @@ for (const { target, matches, total } of report.warnings) {
 }
 ```
 
+Pass `{ normalized: true }` to add `report.normalizedWarnings` with the same entry shape as `warnings`. Only candidates with a changed identifier appear there. Each list has its own per-target limit of ten matches. The field is absent by default.
+
 The last generated index is the baseline. Run before the next generation. Pass `{ pythonCommand: "python3" }` to enable Python AST ranges. Check `counts.unavailable` for unsupported targets and `excluded` for filtered declarations. The comparison never writes reuse receipts or establishes a call. See [CLI behavior](cli.md#llmnav-duplicates).
 
 ## Compare reuse candidates

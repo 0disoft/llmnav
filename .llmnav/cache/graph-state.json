@@ -10577,9 +10577,23 @@
             "type": "local-import"
           },
           "to": "llmnav/llmnav.support.abort"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.reuse.duplicates",
+          "id": "893fe80240acdba464c3791189252d03a7952e1ad282d18ce6469c84d71e1c2e",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/duplicates.js",
+            "source": "src/duplicates.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.syntax.parse"
         }
       ],
-      "inputHash": "177f06d8e5eb2554c75dfd8dddf127ba8942c15a42d4fbe14921baf4e2d24be1",
+      "inputHash": "400a6d2fe0dda6f9fd7e3eb6fe2405fa43f53aa80d1c8b616691ecbf5a95eaac",
       "key": "card:llmnav/llmnav.reuse.duplicates",
       "nodes": [
         {
@@ -10636,7 +10650,7 @@
             "visibility": null
           },
           "repositoryId": "llmnav",
-          "role": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+          "role": "Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.",
           "semanticId": "llmnav.reuse.duplicates"
         },
         {
@@ -10683,9 +10697,18 @@
           "repositoryId": "llmnav",
           "role": null,
           "semanticId": "llmnav.support.abort"
+        },
+        {
+          "definitions": [],
+          "external": false,
+          "key": "llmnav/llmnav.syntax.parse",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.syntax.parse"
         }
       ],
-      "outputHash": "e37603fdc07d4b2fcde15f192f53e6cba5c5c3119ebe31d11a2fea682011c337"
+      "outputHash": "27e3bf87a9fda6e5e3112410bdd3a6cbe7fb31a95521bddc537c41a91c53fa63"
     },
     {
       "edges": [

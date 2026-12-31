@@ -41,7 +41,7 @@
     ],
     "volatileContextAfter": true
   },
-  "bundleHash": "136136be469b50657c076ca0f7a3f4f29a36f3cbe8f8c1483a14422d60747c61",
+  "bundleHash": "442de76dc0cd5afb45b24f72e139451e7bf4dbaa7209cdf9a06b06f34f3ac805",
   "partitions": [
     {
       "cacheBoundaryAfter": true,
@@ -280,10 +280,10 @@
     {
       "cacheBoundaryAfter": true,
       "cacheScope": "module",
-      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.reuse\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.reuse.review\nrole Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.\nowns reuse plans, patch evidence, duplicate implementation review\nexcludes automatic patch enforcement, test execution, semantic equivalence proofs\ninvariant Imports and caller claims alone never establish a new call to the selected implementation.\nrel workflow>llmnav.selection.review, workflow>llmnav.evidence.verification, workflow>llmnav.graph.generate\n\n@llmnav.reuse.candidates\nrole Compare current module responsibilities and call evidence with prior reuse choices before editing a target.\nowns pre-edit candidate ranking, historical reasons, missing reuse evidence\nexcludes automatic approval, plan recording, semantic equivalence proofs\ninvariant Historical choices and heuristic declarations cannot establish permission or a current call.\nrel workflow>llmnav.history.recall, workflow>llmnav.reuse.review, workflow>llmnav.failure.review\n\n@llmnav.reuse.duplicates\nrole Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.\nowns change-scoped duplicate warnings, body range checks, non-production exclusions\nexcludes call evidence, reuse approval, source mutation\ninvariant Only current source ranges can produce warnings and a body match never proves a call.\nrel workflow>llmnav.index.changes, workflow>llmnav.declaration.extract, workflow>llmnav.structure.python\n",
-      "contentHash": "4623576eb3d4c4b80a053fd8ddd184114aa8d98b4d65f57214af4dca08c48add",
+      "content": "llmnav-catalog/1 repository=llmnav catalog=llmnav.reuse\nRead semantic cards before opening source. Resolve current paths and signatures with llmnav query or show.\n\n@llmnav.reuse.review\nrole Compare planned module reuse with changed definitions, compiler calls and applicable behavior test receipts.\nowns reuse plans, patch evidence, duplicate implementation review\nexcludes automatic patch enforcement, test execution, semantic equivalence proofs\ninvariant Imports and caller claims alone never establish a new call to the selected implementation.\nrel workflow>llmnav.selection.review, workflow>llmnav.evidence.verification, workflow>llmnav.graph.generate\n\n@llmnav.reuse.candidates\nrole Compare current module responsibilities and call evidence with prior reuse choices before editing a target.\nowns pre-edit candidate ranking, historical reasons, missing reuse evidence\nexcludes automatic approval, plan recording, semantic equivalence proofs\ninvariant Historical choices and heuristic declarations cannot establish permission or a current call.\nrel workflow>llmnav.history.recall, workflow>llmnav.reuse.review, workflow>llmnav.failure.review\n\n@llmnav.reuse.duplicates\nrole Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.\nowns change-scoped duplicate warnings, body range checks, non-production exclusions\nexcludes call evidence, reuse approval, source mutation\ninvariant Only current source ranges can produce warnings and a body match never proves a call.\nrel workflow>llmnav.index.changes, workflow>llmnav.declaration.extract, workflow>llmnav.structure.python\n",
+      "contentHash": "f2ef1bc7ff6ac88b50db7a8ae2d712a9a8c77928fd594630830c9b073d9fcf72",
       "contentType": "text/plain",
-      "estimatedTokens": 410,
+      "estimatedTokens": 419,
       "id": "module:llmnav.reuse"
     },
     {

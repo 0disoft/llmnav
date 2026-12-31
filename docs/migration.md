@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.23.0
+
+Regenerate the baseline before editing. Add `--normalized` only if the consumer accepts the optional `normalizedWarnings` list. To roll back, remove the option, restore 1.22.0 and regenerate. No changes to receipts or source cards are required.
+
 ## Upgrading to 1.22.0
 
 Regenerate the project cache after updating. The default tool list stays unchanged. Enable [pre-edit comparisons](agent-integration.md#pre-edit-comparisons) only for trusted hosts allowed to read local decision history. To roll back, remove the host option or flag, reinstall 1.21.0 and regenerate. No record migration is needed.

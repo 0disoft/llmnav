@@ -428,8 +428,10 @@ export interface DuplicateReview {
     matches: DuplicateLocation[];
     total: number;
   }>;
+  normalizedWarnings?: DuplicateReview["warnings"];
 }
 export function reviewDuplicates(root: string, options?: GenerationLockOptions & {
+  normalized?: boolean;
   pythonCommand?: string;
 }): Promise<DuplicateReview>;
 

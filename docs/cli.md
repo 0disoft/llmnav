@@ -299,8 +299,10 @@ Both commands print JSON. A warning exits zero. See [recording and reviewing fai
 ## `llmnav duplicates`
 
 ```sh
-llmnav duplicates [--python <executable>] [--json]
+llmnav duplicates [--normalized] [--python <executable>] [--json]
 ```
+
+Add `--normalized` to receive `normalizedWarnings` for consistent identifier renames. Exact matches stay in `warnings`. Review both lists manually. This command cannot establish equivalent behavior.
 
 Run after editing and **before regenerating** the baseline index. This optional JSON report looks for exact function bodies copied into added or modified symbol cards. Use a trusted Python 3.9+ executable to include Python AST ranges. Warnings are advisory and exit successfully. A missing or incompatible baseline, invalid cards or failed Python analysis stops the check. See [scope and exclusions](reuse.md).
 

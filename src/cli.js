@@ -67,7 +67,7 @@ const VALUE_OPTIONS = new Set(["--cursor", "--limit", "--mode", "--repositories"
 const COMMAND_OPTIONS = Object.freeze({
   "failure-record": new Set(["--root", "--json", "--view", "--approach", "--conditions", "--kind", "--reuse-plan", "--verification"]),
   "failure-review": new Set(["--root", "--json", "--view", "--approach", "--conditions"]),
-  duplicates: new Set(["--root", "--json", "--python"]),
+  duplicates: new Set(["--root", "--json", "--python", "--normalized"]),
   "reuse-candidates": new Set(["--indexed", "--root", "--json", "--limit", "--explain", "--approach", "--conditions"]),
   "reuse-plan": new Set(["--root", "--json", "--selection", "--decision", "--reason", "--eligibility"]),
   "reuse-review": new Set(["--root", "--json", "--reuse-plan", "--selection", "--view", "--verification", "--record"]),
@@ -151,8 +151,8 @@ export async function runCli(argv) {
       return 0;
     }
     case "duplicates": {
-      if (getPositionals(args).length) throw usageError("Use duplicates [--python <executable>] [--json].");
-      const result = await reviewDuplicates(root, { pythonCommand: getOption(args, "--python") });
+      if (getPositionals(args).length) throw usageError("Use duplicates [--normalized] [--python <executable>] [--json].");
+      const result = await reviewDuplicates(root, { normalized: hasFlag(args, "--normalized"), pythonCommand: getOption(args, "--python") });
       console.log(JSON.stringify(result, null, 2));
       return 0;
     }
@@ -982,7 +982,7 @@ Usage
   llmnav history <file> [--json]
   llmnav failure-record <repo/id> --view <view> --approach <key> --conditions <key> --kind <functional|environment> --reuse-plan <id> --verification <id>
   llmnav failure-review <repo/id> --view <view> --approach <key> --conditions <key>
-  llmnav duplicates [--python <executable>] [--json]
+  llmnav duplicates [--normalized] [--python <executable>] [--json]
   llmnav reuse-candidates <target-id> "<task>" [--limit 256] [--indexed] [--explain] [--approach <key> --conditions <key>] [--json]
   llmnav reuse-plan <target-id> --selection <receipt> --decision <reuse|extend|new> --reason <text> [--eligibility <eligible|forbidden|unknown>]
   llmnav reuse-review <repo/id> --view <view> (--reuse-plan <id> [--verification <id>] | --selection <receipt>) [--record]

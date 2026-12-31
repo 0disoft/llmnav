@@ -102,7 +102,7 @@
     "llmnav.support.runtime",
     "llmnav.syntax.parse"
   ],
-  "cardSetHash": "81ca249eb1dfd1e2db975c121077d4d73e12d13442189fc44e949043eccc950f",
+  "cardSetHash": "790d3f4716594a7b60f5db1e41df32ee95355e00f6a985532d79accede637937",
   "documentCount": 101,
   "documents": [
     [
@@ -974,9 +974,9 @@
       ]
     ],
     [
-      "18db50db8f2e3c5132c09844f7947d0f6ae9dfb4dc05e23c4b28bdba54c53da7",
+      "9876d0258e4a2cee15db9b309c9a435690d785cd83d843bfe4ad247855cdc57a",
       [
-        "report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+        "report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.",
         "duplicate body scan",
         "copied function warnings",
         "changed implementation clones",
@@ -3228,7 +3228,7 @@
         68,
         [
           1,
-          1,
+          2,
           5,
           1
         ]
@@ -14455,6 +14455,15 @@
     [
       [
         98,
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    [
+      [
+        68,
         [
           1,
           1
@@ -20183,6 +20192,15 @@
     ],
     [
       [
+        68,
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    [
+      [
         23,
         [
           5,
@@ -20774,6 +20792,13 @@
     [
       [
         50,
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        68,
         [
           1,
           1
@@ -33741,6 +33766,7 @@
     "idempotency",
     "idempotencykey",
     "idempotent",
+    "identifier",
     "identify",
     "identity",
     "ids",
@@ -33938,6 +33964,7 @@
     "none",
     "normalization",
     "normalize",
+    "normalized",
     "not",
     "number",
     "object",

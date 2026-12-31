@@ -1462,6 +1462,23 @@
     },
     {
       "blocks": [],
+      "contentHash": "81b7508b3415a8b3a0e33275dc7f96783df280ddba3b526ca538f10f75bec4e8",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "../src/util.js",
+        "node:assert/strict",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "typescript"
+      ],
+      "path": "benchmarks/normalized-duplicates.js",
+      "semanticBytes": 0,
+      "sourceBytes": 4333
+    },
+    {
+      "blocks": [],
       "contentHash": "1e7befd74612202e449962a418397d4cfb1ecda463ebf73fcb4bc69ae90dc892",
       "declarations": [],
       "imports": [
@@ -5412,7 +5429,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "dfedd25432e7172b8de0d90502dba1e0a13ddf339d710f98b46712e2b77a96b6",
+      "contentHash": "4a656c86ff0e28362ba3e7e7da9b4c628799acfa2ef3914834bef0e6e308347d",
       "declarations": [
         null
       ],
@@ -5461,7 +5478,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 50889
+      "sourceBytes": 50978
     },
     {
       "blocks": [
@@ -6763,7 +6780,7 @@
               "workflow>llmnav.structure.python"
             ],
             "risk": [],
-            "role": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.",
+            "role": "Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.",
             "scope": "module",
             "search": [
               "duplicate body scan",
@@ -6773,7 +6790,7 @@
             "stability": "contract",
             "unknown": []
           },
-          "end": 621,
+          "end": 656,
           "endLine": 12,
           "entries": [
             {
@@ -6786,7 +6803,7 @@
               "key": "role",
               "line": 3,
               "order": 1,
-              "value": "Report exact function body matches between changed symbol cards and existing implementations before regenerating the index."
+              "value": "Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index."
             },
             {
               "key": "owns",
@@ -6841,7 +6858,7 @@
           "indent": "",
           "newline": "\n",
           "prefix": null,
-          "raw": "/* llmnav/1 module\nid=llmnav.reuse.duplicates\nrole=Report exact function body matches between changed symbol cards and existing implementations before regenerating the index.\nowns=change-scoped duplicate warnings|body range checks|non-production exclusions\nexcludes=call evidence|reuse approval|source mutation\nsearch=duplicate body scan|copied function warnings|changed implementation clones\ninvariant=Only current source ranges can produce warnings and a body match never proves a call.\nrel=workflow>llmnav.index.changes\nrel=workflow>llmnav.declaration.extract\nrel=workflow>llmnav.structure.python\nstability=contract\n*/",
+          "raw": "/* llmnav/1 module\nid=llmnav.reuse.duplicates\nrole=Report exact and optional identifier-normalized function body matches between changed symbol cards and existing implementations before regenerating the index.\nowns=change-scoped duplicate warnings|body range checks|non-production exclusions\nexcludes=call evidence|reuse approval|source mutation\nsearch=duplicate body scan|copied function warnings|changed implementation clones\ninvariant=Only current source ranges can produce warnings and a body match never proves a call.\nrel=workflow>llmnav.index.changes\nrel=workflow>llmnav.declaration.extract\nrel=workflow>llmnav.structure.python\nstability=contract\n*/",
           "scope": "module",
           "specVersion": "1",
           "start": 0,
@@ -6850,7 +6867,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d9745c495d1012a8c5d95f2262bb8471bc562263786da65df59e76a395303d44",
+      "contentHash": "fb5743ccb250717f6d991917c302041b2d8bbef4ee1a4012b3f26205c9322dca",
       "declarations": [
         null
       ],
@@ -6862,6 +6879,7 @@
         "./audit.js",
         "./changes.js",
         "./declaration.js",
+        "./parser.js",
         "./project.js",
         "./search.js",
         "./util.js",
@@ -6869,8 +6887,8 @@
         "node:path"
       ],
       "path": "src/duplicates.js",
-      "semanticBytes": 621,
-      "sourceBytes": 7387
+      "semanticBytes": 656,
+      "sourceBytes": 12161
     },
     {
       "blocks": [
@@ -8488,14 +8506,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "16092a203b9b5b4f23c4899f66e30eb80e19fc8cd13f5a4bc6f132ba0f5ba513",
+      "contentHash": "eb8bf11523ff46d0a08b2f8ab4636b0d422798179ec87cca29132f28ca1e6b9d",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 58498
+      "sourceBytes": 58574
     },
     {
       "blocks": [],
@@ -9617,7 +9635,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "2761a8e3720df1af4ceebfa2a6874c69abe17728dfaabdb8a22d164b6ca295ac",
+      "contentHash": "67bc56ca4d595351c023450873e422e636b2da001038428f60030b0c88cca629",
       "declarations": [
         null
       ],
@@ -9628,7 +9646,7 @@
       ],
       "path": "src/parser.js",
       "semanticBytes": 336,
-      "sourceBytes": 21708
+      "sourceBytes": 23046
     },
     {
       "blocks": [],
@@ -11498,7 +11516,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "25e39255a71b7b035dcbcf77f51c550f873874e1fada90831f7eb3522d3f01ba",
+      "contentHash": "bfd2206d70d1c239bdd1f4b05ef37bd8d4baa30d2174d8fa19184d285fd821fd",
       "declarations": [
         null
       ],
@@ -12405,7 +12423,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "cba54e7870a3acfd2140a51802e98f967492aae3a23d2439b82c1b9019385f3c",
+      "contentHash": "fe6bbc17d35ff52b6686428f752e0d4d14f8a206c270d5321d9db26e79b010c0",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12419,7 +12437,7 @@
       ],
       "path": "tests/duplicates.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 7257
+      "sourceBytes": 12375
     },
     {
       "blocks": [],

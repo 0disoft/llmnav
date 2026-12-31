@@ -242,6 +242,12 @@ With development dependencies installed, run `node benchmarks/duplicate-controls
 
 The result reports the corpus digest, number of comparisons, correct source matches, warnings on variants, precision and recall. These constructed controls test exact matching. They do not measure real-world duplicate intent. The release target of 90% precision and 70% recall on at least 50 independently reviewed copies and 50 independently reviewed near misses still requires a separate labeled sample.
 
+## Identifier rename controls
+
+Run `node benchmarks/normalized-duplicates.js` with the locked TypeScript development dependency. The compiler AST selects 100 pairs of same-named functions from the shipped compiler and library with matching node kinds and identifier suffix changes. The 100 negative pairs have different names and bodies but the same sequence of AST kinds. Each original goes into a temporary baseline, then each paired body is attached to an added symbol card. The comparison counts every unexpected source as a false positive and includes missed or excluded targets in the recall denominator. It also checks exact-report equality. These are automatic labels from one package. They do not establish duplicate intent or cross-language accuracy.
+
+With TypeScript 6.0.3 the default run found 93/100, with no unexpected matches. Use `node benchmarks/normalized-duplicates.js --nested` to include functions inside other function declarations during sampling. That stress sample found 83/100 and one unexpected match (98.8% precision). Both runs enforce 90% precision and 70% recall. Single renamed calls remain outside the heuristic. Both samples were used to refine the rules. The two samples overlap and should not be pooled.
+
 ## Session phrase search
 
 Run `node benchmarks/phrase-search.js` from the checkout. Each fixture runs in separate Node processes with filtering off and on. The benchmark checks ordered IDs, scores and reasons by digest, including warmup and extra common, short and multilingual probes. It reports first query and maximum warmup latency separately from repeated p95 (milliseconds), process peak RSS (KiB), and document visits in the timed queries. Session loading is outside query timing but included in peak RSS.

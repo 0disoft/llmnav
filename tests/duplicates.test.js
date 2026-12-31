@@ -123,3 +123,75 @@ test("two new copies alone are not an existing provider, and match lists are sta
   await write(".llmnav/cache/index.json", "{}");
   await assert.rejects(reviewDuplicates(root), /Incompatible primary index/u);
 });
+
+test("normalized warnings require consistent renames and keep exact evidence separate", async t => {
+  const { root, write, generate } = await fixture(t);
+  const original = 'const fee = x.price * 37; return adjust(fee, x, "x } fee", /fee+/g);';
+  const copy = 'const cost = y.price * 37; return adjust(cost, y, "x } fee", /fee+/g);';
+  const renamed = (id, text) => fn(id, text).replace("(x)", "(y)");
+  await write("base.js", fn("original", original) + fn("same", original));
+  await generate();
+  assert.deepEqual((await reviewDuplicates(root, { normalized: true })).normalizedWarnings, []);
+  await write("other.js", renamed("copy", copy) + fn("exact", original) +
+    renamed("literal", copy.replace("x } fee", "y } cost")) + renamed("numeric", copy.replace("37", "38")) +
+    renamed("operator", copy.replace("*", "+")) + renamed("call", copy.replace("adjust", "charge")) +
+    renamed("member", copy.replace(".price", ".rate")) + renamed("regex", copy.replace("/fee+", "/cost+")) +
+    renamed("binding", copy.replace("cost, y", "cost, cost")) + fn("format", original.replace(" * ", "*")));
+  await write("examples/skip.js", renamed("skip", copy));
+  const exact = await reviewDuplicates(root);
+  assert.equal(Object.hasOwn(exact, "normalizedWarnings"), false);
+  const result = await reviewDuplicates(root, { normalized: true });
+  const { normalizedWarnings, ...unchanged } = result;
+  assert.deepEqual(unchanged, exact);
+  assert.deepEqual(exact.warnings.map(w => w.target.id), ["fees.exact"]);
+  assert.deepEqual(normalizedWarnings.map(w => w.target.id), ["fees.copy"]);
+  assert.deepEqual(normalizedWarnings[0].matches.map(m => m.id), ["fees.original", "fees.same"]);
+  assert.doesNotMatch(JSON.stringify(result), /x [}] fee|adjust/u);
+  assert.deepEqual(JSON.parse(execFileSync(process.execPath, [cli, "duplicates", "--normalized", "--json"], { cwd: root })), result);
+  await assert.rejects(reviewDuplicates(root, { normalized: 1 }), TypeError);
+  await generate();
+  assert.deepEqual((await reviewDuplicates(root, { normalized: true })).normalizedWarnings, []);
+});
+
+test("normalized matches respect language boundaries and cap location lists", async t => {
+  const { root, write, generate } = await fixture(t);
+  await write("base.ts", Array.from({ length: 12 }, (_, i) =>
+    "function base" + i + "(x: number) { const fee = x * 42; return fee + x; }\n").join(""));
+  await write("base.go", "package fees\nfunc Original(x int) int { fee := x * 42; return fee + x }\n");
+  await write("base.rs", 'fn original(x: i32) -> i32 { let fee = x * 42; log(r#"x"#); fee + x }\n');
+  await generate();
+  await write("next.js", fn("cross", "const cost = x * 42; return cost + x;"));
+  await write("next.ts", header("ts") + "function next(y: number) { const cost = y * 42; return cost + y; }\n");
+  await write("next.go", "package fees\n" + header("go") + "func Next(y int) int { cost := y * 42; return cost + y }\n");
+  await write("next.rs", header("rs") + 'fn next(y: i32) -> i32 { let cost = y * 42; log(r#"x"#); cost + y }\n');
+  const result = await reviewDuplicates(root, { normalized: true });
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(result.normalizedWarnings.map(w => [w.target.language, w.total]), [["go", 1], ["rust", 1], ["typescript", 12]]);
+  assert.deepEqual(result.normalizedWarnings[2].matches.map(m => m.line), Array.from({ length: 10 }, (_, i) => i + 1));
+});
+
+test("normalized Python preserves floor division, string contents and indentation", { skip: !python }, async t => {
+  const { root, write, generate } = await fixture(t);
+  await write("base.py", 'def base(x):\n    fee = x // 17\n    if fee:\n        log("fee")\n    return fee\n');
+  await generate();
+  const py = id => "# llmnav/1 symbol\n# id=fees." + id + "\n# role=Calculate order charges.\n# stability=contract\n# /llmnav\n";
+  const code = '(y):\n    cost = y // 17\n    if cost:\n        log("fee")\n    return cost\n';
+  await write("next.py", py("ok") + "def ok" + code + py("number") + "def number" + code.replace("17", "18") +
+    py("nested") + "def nested" + code.replace("    return", "        return"));
+  const report = await reviewDuplicates(root, { normalized: true, pythonCommand: python });
+  assert.deepEqual(report.normalizedWarnings.map(w => w.target.id), ["fees.ok"]);
+});
+
+test("renamed callees require repeated consistent calls and matching member evidence", async t => {
+  const { root, write, generate } = await fixture(t);
+  const original = "if (x.bad) warn(x.code); return warn(x.detail);";
+  await write("base.js", fn("base", original) + fn("plain", "warn(x); return warn(x * 2);"));
+  await generate();
+  await write("cases.js", fn("renamed", original.replaceAll("warn", "report")) +
+    fn("partial", original.replace("warn", "report")) +
+    fn("field", original.replaceAll("warn", "report").replace("detail", "reason")) +
+    fn("weak", "report(x); return report(x * 2);"));
+  const result = await reviewDuplicates(root, { normalized: true });
+  assert.deepEqual(result.warnings, []);
+  assert.deepEqual(result.normalizedWarnings.map(w => w.target.id), ["fees.renamed"]);
+});

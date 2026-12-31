@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.23.0] — 2027-01-01
+
+* Add opt-in `duplicates --normalized` and `reviewDuplicates(root, { normalized: true })`. Consistent identifier renames produce separate advisory candidates. Exact warnings and the default JSON remain unchanged.
+
 ## [1.22.0] — 2027-01-01
 
 * Hosts can opt into the read-only `llmnav_reuse_candidates` tool for pre-edit comparisons. The default 18 tools, generated prompt bundle tool list and schema version 9 stay unchanged.

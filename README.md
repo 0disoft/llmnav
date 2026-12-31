@@ -1,6 +1,6 @@
 # LLMNav
 
-LLMNav 1.22.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+LLMNav 1.23.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 
@@ -81,7 +81,7 @@ Already know the file and identifier? A direct read or exact text search is usua
 | Resume interrupted work | `llmnav handoff` then `llmnav resume <receipt> --summary` | [Step evidence, review and pending work](docs/handoff.md) |
 | Retrying a failed approach | `llmnav failure-record` after review, then `llmnav failure-review` | [Failure evidence and retry conditions](docs/failure.md) |
 | Find providers before editing | `llmnav reuse-candidates <target-id> "<task>"` | [Candidate evidence](docs/reuse.md) |
-| Review possible duplicate implementations | `llmnav duplicates` | [Limits and options](docs/cli.md#llmnav-duplicates) |
+| Review possible duplicate implementations | `llmnav duplicates [--normalized]` | [Limits and options](docs/cli.md#llmnav-duplicates) |
 | Evidence that an edit reused a selected module | `llmnav reuse-plan` before editing, then `llmnav reuse-review` | [Call changes, duplicate leads and applicable tests](docs/reuse.md) |
 | A module that moved, split or changed | `llmnav reselect <receipt>` | [Current candidates and contract changes](docs/cli.md#llmnav-reselect) |
 | A selected reference | `llmnav show <repo/id> --view <view>` | Its role, rules, and generated location |
