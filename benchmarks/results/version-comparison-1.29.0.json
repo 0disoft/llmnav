@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "name": "baseline",
+    "version": "1.19.0",
+    "commit": "ce6b8c32ed5cb19459b859db6181604bf7f849ad",
+    "total": 12,
+    "passed": 12,
+    "found": 12,
+    "timedOut": 0,
+    "ignored": 0
+  },
+  "candidate": {
+    "name": "candidate",
+    "version": "1.29.0",
+    "commit": "9e3fc75e59719b1b8e7440f01037a4b0a344e25b",
+    "total": 12,
+    "passed": 12,
+    "found": 12,
+    "timedOut": 0,
+    "ignored": 0
+  },
+  "corpus": "fe495b1168b05b91abe43d387cc9ba46732f3c93208537411e2ae8466d371bf7",
+  "settings": {
+    "mode": "control",
+    "model": "scripted-v1",
+    "permissions": "workspace-write",
+    "command": "node check.mjs",
+    "timeoutMs": 10000
+  },
+  "samples": {
+    "eligible": {
+      "count": 4,
+      "minimum": null,
+      "sufficient": false
+    },
+    "forbidden": {
+      "count": 4,
+      "minimum": null,
+      "sufficient": false
+    },
+    "resume": {
+      "count": 4,
+      "minimum": null,
+      "sufficient": false
+    }
+  },
+  "missingReviews": 24,
+  "metrics": null,
+  "criteria": {
+    "reuseGain": {
+      "value": null,
+      "target": 0.15,
+      "status": "undetermined",
+      "reason": "scripted-control"
+    },
+    "duplicateReduction": {
+      "value": null,
+      "target": 0.3,
+      "status": "undetermined",
+      "reason": "scripted-control"
+    },
+    "reworkReduction": {
+      "value": null,
+      "target": 0.3,
+      "status": "undetermined",
+      "reason": "scripted-control"
+    },
+    "forbiddenDelta": {
+      "value": null,
+      "target": 0,
+      "status": "undetermined",
+      "reason": "scripted-control"
+    }
+  },
+  "resume": null,
+  "status": "undetermined"
+}
