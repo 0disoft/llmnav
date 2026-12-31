@@ -399,7 +399,7 @@ export interface HandoffSummary {
   next: HandoffSummaryStep[];
   guidance: { scope: string; input: string; action: string }[];
   warnings: Awaited<ReturnType<typeof reviewFailure>>["warnings"];
-  merge: null | { ref: NavigationRef; parents: [string, string]; findings: MergeFinding[];
+  merge: null | { planUnavailable?: true; ref: NavigationRef; parents: [string, string]; findings: MergeFinding[];
     exceptions: { receipt: string; status: string; consumer: NavigationRef; provider: NavigationRef | null }[] };
   combination: Extract<Awaited<ReturnType<typeof reviewCombination>>, { applicable: true }> | null;
   unavailable: (keyof HandoffEvidence)[];

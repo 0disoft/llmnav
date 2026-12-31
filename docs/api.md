@@ -422,7 +422,7 @@ async function saveChoice(candidate, decision, eligibility, reason) {
 }
 ```
 
-Use `indexed: true` to consult a large recall index before applying the history limit. The third argument accepts a history `limit` (integer 1–1024, default 256) and `explain` (boolean, default false). Only explicit explanation adds `history` with `mode`, `limit`, `scanned`, `limitReached` and `skipped`. The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The MCP schema and tool list are unchanged.
+Use `indexed: true` to consult a large recall index before applying the history limit. The third argument accepts a history `limit` (integer 1–1024, default 256) and `explain` (boolean, default false). Only explicit explanation adds `history` with `mode`, `limit`, `scanned`, `limitReached` and `skipped`. The optional `approach` and `conditions` keys must be supplied together. Historical choices are advisory. See the [field guide](reuse.md). The default MCP list stays at 18 tools under schema 9. Enable the optional nineteenth tool with [explicit host consent](agent-integration.md#pre-edit-comparisons).
 
 ## Recall saved work
 
@@ -519,7 +519,7 @@ Set `readOnly: true` on `revalidateDecisions` to prevent a comparison mismatch f
 
 `recordHandoff(root, steps)` and `importHandoff(root, markdownPath)` return `{receipt, record}`. Pass the local receipt ID to `resumeHandoff(root, receipt)` for an ordered list in `steps`. Each item has `status` and `reason`. For ordinary steps, pass `{completeInputs: true, context: {selection, targetView: ref.view}}` when capturing all test inputs. See [handoff examples and limits](handoff.md).
 
-Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps into `complete`, `review` and `next`. Optional evidence is checked against the target. `findHandoffSummaries(root, ref)` returns a read-only `lookup` and up to three independently rechecked `summaries`. Pass `groupByReason: true` to either summary function for a top-level `groups` array across the returned receipts. See [evidence fields](handoff.md).
+Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps into `complete`, `review` and `next`. Optional evidence is checked against the target. A linked plan conflict or an unreadable attached plan (`merge.planUnavailable`) sends a passing step to human review. `findHandoffSummaries(root, ref)` returns a read-only `lookup` and up to three independently rechecked `summaries`. Pass `groupByReason: true` to either summary function for a top-level `groups` array across the returned receipts. See [evidence fields](handoff.md).
 
 ## Failure review
 

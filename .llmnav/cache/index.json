@@ -395,7 +395,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "1fc56cdc41d36cf693010842d6f5a0c206ab80f6e04bd147b0164c79984bc71c",
+        "body": "ddd619dc0213b4d913f433bf3ab6542f47c5a1586387b713918c834c16e187de",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "97343bfd89f2e48cfc787691e10f53e7781534d00adaae1193987014a9739e59"
       },
@@ -5114,7 +5114,7 @@
         "automatic selection"
       ],
       "hashes": {
-        "body": "fe6eace015722b87669182458bd3d16985f2cbb762d3fc8b5673ab48431174a8",
+        "body": "2fe7e85125ea4c01833030eb081369c907e72542b2a1a8f4894121992046039f",
         "semantic": "33682f49e5ce696736ba006ae6d5bb89fa37082d0259eeed6ca09f7adf6b21c7",
         "structure": "0f9c445aa230950f0f369c8f89841dfc1c8f02cda89f77cbb7c54a5403f66b26"
       },
@@ -5299,7 +5299,7 @@
         "approval renewal"
       ],
       "hashes": {
-        "body": "43a6cc58af0e7dc8a9a578840aa65da28776076e7cf66903c85fa877e417926d",
+        "body": "6eac7bdf083c78e685b0c5803a6dddeaae67d6aa9ebd207e4b1571b104ca6dda",
         "semantic": "db6233b1108d37770503f86c24758d51195a168431c8907b8cba21cab3767ce8",
         "structure": "99ab8b8a5dc2c256f922e74286dd943dd280f5178b035a11a19198ed32339af2"
       },
@@ -5411,6 +5411,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "017acbd86571c9fec08c58f1cef4b5e4f0aa76f159c5741f00b76f2dc7f076b6",
+  "sourceHash": "66200d4651b5ef913a20c2ed13e2bef285e7b758a14e04b0746d8621653f8dff",
   "specVersion": "1"
 }

@@ -6,7 +6,8 @@ The npm package follows Semantic Versioning. The `llmnav/N` source protocol is v
 
 ## [1.29.0] — 2027-01-01
 
-- Added paired version comparisons for reuse and handoff studies. Scripted controls, missing reviews and insufficient samples cannot establish model improvements. Runtime APIs and receipt formats are unchanged.
+- Added paired version comparisons for reuse and handoff studies. Scripted controls, missing reviews and insufficient samples cannot establish model improvements. Receipt formats are unchanged.
+- Handoff summaries now require human review for linked plan conflicts and unreadable branch plans. Invalid recall and candidate arguments return CLI status 2. Paged index rebuilds identify the record whose evidence failed validation.
 
 ## [1.28.0] — 2027-01-01
 

@@ -255,6 +255,20 @@ test("parallel plans compare only linked reasons, failures and live candidate fa
   assert.deepEqual(report.left.reuse.current.graph.evidence.gaps, ["no-analysis", "no-confirmed-call"]);
   assert.ok(!JSON.stringify(report).includes("Unrelated experiment"));
   await assert.rejects(readFile(path.join(root, ".llmnav/local/merges/resolution")), { code: "ENOENT" });
+  const current = await rememberSelection(root, input.ref);
+  const checked = await captureVerificationSnapshot(root, ["north.js"], { completeInputs: true,
+    context: { selection: current.receipt, targetView: input.ref.view } });
+  await write("merged.log", "passed");
+  const passing = await recordVerification(root, { snapshot: checked, command: ["check-merged"],
+    outcome: "passed", evidence: ["merged.log"] });
+  const handoff = await recordHandoff(root, [{ title: "Review rounding", selection: current.receipt,
+    ref: input.ref, verification: passing.id }]);
+  const linked = () => summarizeHandoff(root, handoff.receipt, { evidence: { merge: input }, groupByReason: true });
+  assert.equal((await summarizeHandoff(root, handoff.receipt)).complete.length, 1);
+  const conflict = await linked();
+  assert.deepEqual(conflict.complete, []);
+  assert.deepEqual(conflict.groups, [{ status: "review", reason: "plan-conflict", action: "human-review",
+    items: [{ receipt: handoff.receipt, position: 1, title: "Review rounding" }] }]);
   const saved = await resolveMerge(root, { ...input, decision: "select", reason: "Reviewer choice" });
   const scope = await buildDecisionIndex(root, [{ kind: "merge", receipt: saved.receipt }]);
   assert.equal(scope.complete, true);
@@ -271,4 +285,7 @@ test("parallel plans compare only linked reasons, failures and live candidate fa
   const missing = await reviewMerge(root, input);
   assert.deepEqual(missing.left.reuse, { status: "unknown" });
   assert.deepEqual(missing.findings, ["possible-duplicate"]);
+  const unavailable = await linked();
+  assert.deepEqual(unavailable.complete, []);
+  assert.equal(unavailable.groups[0].reason, "plan-unavailable");
 });

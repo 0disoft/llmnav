@@ -217,7 +217,7 @@ llmnav recall <repo/id> --view <view> --paged --rebuild-index --json
 
 Use `--paged` for the first page. Repeat the same ID, view and kind with the returned cursor until `nextCursor` is null, even when a page has no matches. Do not repeat `--rebuild-index`. Pages follow sorted kind and receipt keys, independent of view rank. Each page reports its own match count in `total` and remains incomplete while a cursor exists. Check `skipped` on **every** page. A changed file list, target or candidate sequence invalidates the cursor. Discard earlier pages and restart. Records are verified when visited, so edits to an already visited file require a fresh lookup.
 
-Each page inventories up to 16,384 directory entries and verifies up to `--limit` distinct records including dependencies. If a single receipt cannot fit, retry that page with a higher limit. Only the explicit paged rebuild reads the full catalog (up to 32,768 distinct records with dependencies) before returning the first page. It stores positions in the fingerprinted, sorted list, subject to the same 1 MiB index cap. Missing evidence or an oversized index prevents replacement. A missing or invalid index allows read-only paging by scan. Rebuilding may take longer than an ordinary lookup.
+Each page inventories up to 16,384 directory entries and verifies up to `--limit` distinct records including dependencies. If a single receipt cannot fit, retry that page with a higher limit. Only the explicit paged rebuild reads the full catalog (up to 32,768 distinct records with dependencies) before returning the first page. It stores positions in the fingerprinted, sorted list, subject to the same 1 MiB index cap. Missing evidence or an oversized index prevents replacement. For a rejected receipt, check the reported kind, ID and linked evidence before rebuilding. Malformed cursor or limit arguments exit with status 2. A changed inventory requires restarting from the first page. A missing or invalid index allows read-only paging by scan. Rebuilding may take longer than an ordinary lookup.
 
 ## `llmnav reselect`
 
@@ -481,7 +481,7 @@ Works before initialization or generation. Searches selected source paths, heuri
 
 ## Compiler analysis
 
-`llmnav analyze --language <typescript|javascript|go|python|rust> [--explain-evidence] [--project tsconfig.json] [--typescript <compiler.js>] [--python python] [--allow-errors] [--metadata] [--output .llmnav/imports/code.json] [--json]` runs opt-in analysis. It writes only with `--output`. `--metadata` emits optional schema 3 types, signatures, parameters and ownership; Python/Rust are explicitly partial syntax analyses. `discover --precise` requires configured, fresh saved inputs. See [analysis support](precise-analysis.md).
+`llmnav analyze --language <typescript|javascript|go|python|rust> [--explain-evidence] [--project tsconfig.json] [--typescript <compiler.js>] [--python python] [--allow-errors] [--metadata] [--output .llmnav/imports/code.json] [--json]` runs opt-in analysis. It writes only with `--output`. Adding `--explain-evidence` prints the JSON result including analyzer capabilities and gaps even when writing a file. The file contains only the importable graph. `--metadata` emits optional schema 3 types, signatures, parameters and ownership; Python/Rust are explicitly partial syntax analyses. `discover --precise` requires configured, fresh saved inputs. See [analysis support](precise-analysis.md).
 
 ## Local history and verification
 

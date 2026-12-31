@@ -194,3 +194,20 @@ test("analyze --json publishes a compiler graph and precise discovery returns us
   assert.ok(Buffer.byteLength(JSON.stringify(show.metadata)) <= 2000);
   assert.equal(run(["show", ...selection()]).metadata, undefined);
 });
+
+test("recall and candidate usage errors identify the invalid option before reading a project", () => {
+  const recall = ["recall", "demo/demo.fee", "--view", "0".repeat(64)];
+  for (const [args, hint] of [
+    [[...recall, "--limit", "1025"], /--limit/u],
+    [[...recall, "--top", "0"], /--top/u],
+    [[...recall, "--cursor", "bad"], /--cursor/u],
+    [[...recall, "--cursor", "1." + "f".repeat(64), "--rebuild-index"], /without --rebuild-index/u],
+    [["reuse-candidates", "demo.fee", "compute", "--conditions", "only"], /approach and conditions/u],
+  ]) {
+    const result = spawnSync(process.execPath, ["bin/llmnav.js", ...args], {
+      cwd: new URL("..", import.meta.url), encoding: "utf8",
+    });
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, hint);
+  }
+});

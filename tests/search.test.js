@@ -320,7 +320,12 @@ test("session phrase candidates preserve ties, field boundaries and Unicode acro
   const session = await createProjectSession(root, { phraseCandidates: true });
   const metrics = {};
   const check = query => assert.deepEqual(session.query(query, { metrics }), full.query(query));
-  for (let i = 0; i < 7; i++) check("ababa");
+  for (let i = 0; i < 8; i++) check("abc");
+  assert.equal(metrics.phraseDocumentsScanned, 0);
+  for (let i = 0; i < 7; i++) {
+    check("ababa");
+    assert.equal(metrics.phraseDocumentsScanned, cards.length);
+  }
   assert.equal(metrics.phraseDocumentsScanned, cards.length);
   for (const query of ["ababa", "ＡＢ🙂한글", "글검색a", "한글검색", "🙂한글"]) {
     check(query);

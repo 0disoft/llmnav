@@ -34,9 +34,9 @@ import { generateProject } from "./generator.js";
 import { renderCompactCard } from "./card-render.js";
 import { recordFailure, reviewFailure } from "./failure.js";
 import { reviewDuplicates } from "./duplicates.js";
-import { findReuseCandidates } from "./reuse-candidates.js";
+import { findReuseCandidates, validateCandidateInput } from "./reuse-candidates.js";
 import { planReuse, reviewReuse, recordReuse, validateReuseInput } from "./reuse.js";
-import { DEFAULT_RECALL_LIMIT, recallRecords, validRecallLimit } from "./recall.js";
+import { DEFAULT_RECALL_LIMIT, recallRecords, validateRecallOptions, validRecallLimit } from "./recall.js";
 import { rememberSelection, reviewSelection, reselectProjectRef } from "./selection.js";
 import { NavigationRefError, validateRef } from "./navigation-ref.js";
 import { buildContext, queryProject, resolveProjectRef, showProjectCard } from "./search.js";
@@ -505,9 +505,11 @@ async function runReuse(command, root, args) {
     if (ids.length !== 2) throw usageError('Use reuse-candidates <target-id> "<task>".');
     const limit = getOption(args, "--limit") === undefined ? DEFAULT_RECALL_LIMIT : parseCliIntegerOption(args, "--limit", NaN);
     if (!validRecallLimit(limit)) throw usageError("Use --limit with an integer from 1 to 1024.");
-    const result = await findReuseCandidates(root, {
+    const input = {
       targetId: ids[0], task: ids[1], approach: getOption(args, "--approach"), conditions: getOption(args, "--conditions"),
-    }, { limit, explainEvidence, indexed: hasFlag(args, "--indexed"), explain: hasFlag(args, "--explain") });
+    };
+    validateUsage(validateCandidateInput, input);
+    const result = await findReuseCandidates(root, input, { limit, explainEvidence, indexed: hasFlag(args, "--indexed"), explain: hasFlag(args, "--explain") });
     console.log(JSON.stringify(result, null, 2));
     return 0;
   }
@@ -578,11 +580,13 @@ async function runSelection(command, root, args, json) {
     if (command === "reselect" && view === undefined) return await runReselect(root, ids[0], args, json);
     const ref = parseSelection(ids[0], view);
     if (command === "recall") {
-      const result = await recallRecords(root, ref, {
+      const options = {
         paged: hasFlag(args, "--paged") || getOption(args, "--cursor") !== undefined, cursor: getOption(args, "--cursor"),
         kind: getOption(args, "--kind"), top: parseCliIntegerOption(args, "--top", 3),
         limit: parseCliIntegerOption(args, "--limit", DEFAULT_RECALL_LIMIT), rebuildIndex: hasFlag(args, "--rebuild-index"),
-      });
+      };
+      validateUsage(validateRecallOptions, options);
+      const result = await recallRecords(root, ref, options);
       if (json) console.log(JSON.stringify(result, null, 2));
       else {
         console.log(`Historical candidates only: ${result.candidates.length}/${result.total} (index=${result.index}). Recheck before use.`);
@@ -892,6 +896,14 @@ function parseCliIntegerOption(args, name, fallback) {
   if (value === undefined) return fallback;
   if (!/^-?\d+$/u.test(value)) throw usageError(`Option ${name} requires an integer.`);
   return parseInteger(value, fallback);
+}
+
+function validateUsage(validate, value) {
+  try { validate(value); }
+  catch (error) {
+    if (!(error instanceof TypeError)) throw error;
+    throw usageError(error.message);
+  }
 }
 
 function usageError(message) {

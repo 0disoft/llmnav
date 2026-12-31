@@ -161,17 +161,22 @@ async function loadIndex(root, fingerprint, keys, ids, options) {
   }
 }
 
+export function validateRecallOptions(options) {
+  const { kind, limit = DEFAULT_RECALL_LIMIT, top = 3, rebuildIndex = false, cursor, paged = cursor !== undefined } = options;
+  if (kind !== undefined && !kinds.includes(kind)) throw new TypeError("Expected handoff, reuse, plan or selection.");
+  if (!validRecallLimit(limit)) throw new TypeError("Use --limit with an integer from 1 to 1024.");
+  if (!Number.isSafeInteger(top) || top < 1 || top > 100) throw new TypeError("Use --top with an integer from 1 to 100.");
+  if (typeof rebuildIndex !== "boolean" || typeof paged !== "boolean") throw new TypeError("Expected boolean rebuildIndex and paged options.");
+  if (cursor !== undefined && (!paged || rebuildIndex || typeof cursor !== "string" ||
+    !/^[1-9][0-9]{0,4}\.[a-f0-9]{64}$/u.test(cursor))) {
+    throw new TypeError("Use the previous nextCursor as --cursor without --rebuild-index.");
+  }
+  return { kind, limit, top, rebuildIndex, cursor, paged, signal: options.signal };
+}
+
 export async function recallRecords(root, input, options = {}) {
   const ref = validateRef(input);
-  const { kind, limit = DEFAULT_RECALL_LIMIT, top = 3, rebuildIndex = false, signal } = options;
-  if (kind !== undefined && !kinds.includes(kind)) throw new TypeError("Expected handoff, reuse, plan or selection.");
-  if (!validRecallLimit(limit) || !Number.isSafeInteger(top) || top < 1 || top > 100 ||
-    typeof rebuildIndex !== "boolean") throw new TypeError("Expected limit 1..1024, top 1..100 and a boolean rebuildIndex.");
-  const { cursor, paged = cursor !== undefined } = options;
-  if (typeof paged !== "boolean" || (cursor !== undefined && (!paged || rebuildIndex ||
-    typeof cursor !== "string" || !/^[1-9][0-9]{0,4}\.[a-f0-9]{64}$/u.test(cursor)))) {
-    throw new TypeError("Use a recall cursor only on a subsequent page without rebuilding.");
-  }
+  const { kind, limit, top, rebuildIndex, cursor, paged, signal } = validateRecallOptions(options);
   return withProjectSnapshot(root, options, async snapshot => {
     if (ref.repo !== snapshot.index.repositoryId) throw new NavigationRefError("invalid");
     selectedId(snapshot, ref);
@@ -214,7 +219,14 @@ async function rebuildCatalog(root, repo, keys, fingerprint, signal) {
   for (const [position, key] of keys.entries()) {
     throwIfAborted(signal);
     const [kind, receipt] = key.split(":");
-    const record = await records.read(kind, receipt);
+    let record;
+    try { record = await records.read(kind, receipt); }
+    catch (error) {
+      throwIfAborted(signal);
+      if (!(error instanceof NavigationRefError || error instanceof TypeError || error.code === "ENOENT")) throw error;
+      throw new Error("Cannot rebuild the recall index. Check " + kind + " " + receipt +
+        " and its dependencies. The previous index was not replaced.", { cause: error });
+    }
     for (const id of new Set(record.refs.map(item => item.id))) (byId[id] ??= []).push(position);
   }
   await checkInventory(root, repo, fingerprint, signal);

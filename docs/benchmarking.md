@@ -244,7 +244,7 @@ The result reports the corpus digest, number of comparisons, correct source matc
 
 ## Receipt replay across releases
 
-Run `node benchmarks/receipt-replay.js` in a full checkout with Git, tar and the locked TypeScript dependency. The script exports the pinned 1.9.0 and 1.19.0–1.23.0 writers into temporary directories. Each writes its own project index, selections, verification records, reuse plan and report, handoffs and decision scopes. The current reader checks 17 cases per writer, including missing and altered bytes, unsupported versions with valid IDs, an environment change and a conflicting report. The script checks receipt contents before and after each replay. Only temporary fixtures are changed. Verification outcomes are fixture data. The test does not run commands from saved records.
+Run `node benchmarks/receipt-replay.js` in a full checkout with Git, tar and the locked TypeScript dependency. The script exports the pinned 1.9.0 and 1.19.0–1.28.0 writers into temporary directories. Each writes its own project index, selections, verification records, reuse plan and report, handoffs and decision scopes. The current reader checks 17 cases per writer, including missing and altered bytes, unsupported versions with valid IDs, an environment change and a conflicting report. The script checks receipt contents before and after each replay. Only temporary fixtures are changed. Verification outcomes are fixture data. The test does not run commands from saved records.
 
 ## Identifier rename controls
 

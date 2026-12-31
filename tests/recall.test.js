@@ -191,6 +191,6 @@ test("a page resumes at the first unverified receipt and cannot replace an index
   assert.equal(damaged.index, "used");
   assert.equal(damaged.skipped, 4);
   assert.deepEqual(damaged.candidates, []);
-  await assert.rejects(recallRecords(root, ref, { paged: true, rebuildIndex: true }));
+  await assert.rejects(recallRecords(root, ref, { paged: true, rebuildIndex: true }), /dependencies.*not replaced/u);
   assert.equal(await readFile(path.join(root, index), "utf8"), original);
 });

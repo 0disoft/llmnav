@@ -67,7 +67,9 @@ async function mergeEvidence(root, input, options) {
     }
     exceptions.push({ receipt, status, consumer: side.ref, provider: side.provider?.ref ?? null });
   }
-  return { ref: report.ref, parents: report.parents, findings: report.findings, exceptions };
+  const planUnavailable = [report.left, report.right].some(side => side.reuse?.status === "unknown");
+  return { ref: report.ref, parents: report.parents, findings: report.findings, exceptions,
+    ...(planUnavailable && { planUnavailable }) };
 }
 
 function reviewAction(step) {
@@ -163,12 +165,15 @@ async function fillSummary(root, result, summary, linked, options) {
   for (const [index, checked] of result.steps.entries()) {
     const step = linked[index] ? { ...linked[index], ...checked } : await originalRefs(root, checked, options);
     const item = { position: index + 1, ...step };
-    const merge = summary.merge;
+    const merge = same(step.targetRef ?? step.ref, summary.merge?.ref) ? summary.merge : null;
     if (step.status === "pending") summary.next.push(item);
-    else if (merge && same(step.targetRef ?? step.ref, merge.ref) && merge.exceptions.some(entry => entry.status !== "applicable")) {
+    else if (merge && merge.exceptions.some(entry => entry.status !== "applicable")) {
       summary.review.push({ ...item, status: "review", reason: "exception-review", action: "human-review" });
     } else if (step.status === "review") summary.review.push({ ...item, action: reviewAction(checked) });
-    else summary.complete.push(item);
+    else if (merge && (merge.planUnavailable || merge.findings.includes("plan-conflict"))) {
+      summary.review.push({ ...item, status: "review", reason: merge.planUnavailable ? "plan-unavailable" : "plan-conflict",
+        action: "human-review" });
+    } else summary.complete.push(item);
   }
   throwIfAborted(options.signal);
 }
