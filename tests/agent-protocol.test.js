@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -360,3 +360,48 @@ export function rotateSession(): void {}
   const initialized = await initializeProject(root, { agents: ["none"] });
   assert.equal(initialized.ok, true);
 }
+
+test("reuse candidate access requires explicit host consent for both listing and execution", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-tool-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const name = "llmnav_reuse_candidates";
+  const input = { targetId: "fees.checkout", task: "calculate fee" };
+  const defaults = getAgentToolDefinitions();
+  const enabled = getAgentToolDefinitions({ reuseCandidates: true });
+  assert.deepEqual(enabled.slice(0, -1), defaults);
+  assert.equal(enabled.at(-1).name, name);
+  assert.deepEqual(enabled.at(-1).inputSchema.required, ["targetId", "task"]);
+  assert.deepEqual(getAgentToolDefinitions({ reuseCandidates: "true" }), defaults);
+  assert.equal((await executeAgentOperation(root, name, input)).error.code, "LNVAP001");
+  const request = (server, method, params) => server.handleMessage({ jsonrpc: "2.0", id: 1, method, params });
+  const call = async (server, args) => JSON.parse((await request(server, "tools/call",
+    { name, arguments: args })).result.content[0].text);
+  const options = { root, autoGenerate: true };
+  const disabled = createMcpServer(options);
+  options.reuseCandidates = true;
+  assert.equal((await call(disabled, { ...input, reuseCandidates: true })).error.code, "LNVAP001");
+  const server = createMcpServer(options);
+  const old = (await request(disabled, "tools/list")).result.tools;
+  const tools = (await request(server, "tools/list")).result.tools;
+  assert.equal(old.length, defaults.length);
+  assert.deepEqual(tools.slice(0, -1), old);
+  assert.equal(tools.at(-1).name, name);
+  assert.equal(tools.at(-1).annotations.readOnlyHint, true);
+  for (const patch of [{ root: ".." }, { repositories: [] }, { rebuildIndex: true }, { reuseCandidates: true },
+    { limit: 0 }, { limit: 1025 }, { indexed: 1 }, { targetId: "../other" }, { approach: "only" }, { task: " " }]) {
+    assert.equal((await call(server, { ...input, ...patch })).error.code, "LNVAP002");
+  }
+  await writeFile(path.join(root, "fee.js"), "export function calculateFee() {}\n");
+  const result = await call(server, { ...input, explain: true, limit: 1024 });
+  assert.equal(result.ok, true, JSON.stringify(result.error));
+  assert.equal(result.data.history.mode, "missing-index");
+  assert.equal(result.data.history.limit, 1024);
+  assert.deepEqual(await readdir(root), ["fee.js"]);
+  await mkdir(path.join(root, ".llmnav"));
+  const journal = path.join(root, ".llmnav/generation-transaction.json");
+  await writeFile(journal, "pending");
+  const busy = await call(server, input);
+  assert.equal(busy.ok, false);
+  assert.match(busy.error.message, /generation is in progress/u);
+  assert.equal(await readFile(journal, "utf8"), "pending");
+});

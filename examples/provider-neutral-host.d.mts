@@ -16,5 +16,5 @@ export interface LlmnavHost {
   refresh(): Promise<LlmnavHost>;
 }
 
-export function createLlmnavHost(root: string, options?: DecisionCacheOptions & { repositories?: RepositoryBinding[] }): Promise<LlmnavHost>;
+export function createLlmnavHost(root: string, options?: DecisionCacheOptions & { repositories?: RepositoryBinding[]; reuseCandidates?: boolean }): Promise<LlmnavHost>;
 export function selectPromptPartitions(bundle: PromptPrefixBundle, moduleIds?: string[]): PromptPrefixPartition[];

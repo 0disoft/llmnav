@@ -110,8 +110,8 @@ const COMMAND_OPTIONS = Object.freeze({
   audit: new Set(["--root", "--json", "--summary", "--fail-on", "--output"]),
   explain: new Set(["--root", "--json"]),
   spec: new Set(["--root", "--json"]),
-  tools: new Set(["--json"]),
-  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache", "--phrase-candidates", "--explain-revalidation"]),
+  tools: new Set(["--json", "--reuse-candidates"]),
+  mcp: new Set(["--root", "--auto-generate", "--repositories", "--decision-cache", "--phrase-candidates", "--explain-revalidation", "--reuse-candidates"]),
   bundle: new Set(["--root", "--json"]),
   editor: new Set(["--json"]),
   help: new Set(["--root", "--json"]),
@@ -131,7 +131,7 @@ export async function runCli(argv) {
   const args = argv.slice(1);
   validateOptions(command, args);
   const json = hasFlag(args, "--json");
-  if (command === "tools") return runTools(json);
+  if (command === "tools") return runTools(json, args);
   if (command === "mcp") return runMcp(args);
   if (command === "editor") return runEditor(args);
   const rootOption = getOption(args, "--root");
@@ -793,8 +793,8 @@ function runSpec(json) {
   return 0;
 }
 
-function runTools(json) {
-  const definitions = getAgentToolDefinitions();
+function runTools(json, args) {
+  const definitions = getAgentToolDefinitions({ reuseCandidates: hasFlag(args, "--reuse-candidates") });
   if (json) console.log(JSON.stringify({ schemaVersion: 1, tools: definitions }, null, 2));
   else {
     for (const definition of definitions) console.log(`${definition.name}\t${definition.description}`);
@@ -847,7 +847,7 @@ async function runMcp(args) {
     decisionCache: createDecisionCache(),
     cacheScope: { principal: "stdio-client", authority: "dedicated-server", environment: "local" },
   } : {};
-  return serveMcpStdio({ root, ...cache, explainRevalidation: hasFlag(args, "--explain-revalidation"), phraseCandidates: hasFlag(args, "--phrase-candidates"), repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
+  return serveMcpStdio({ root, ...cache, reuseCandidates: hasFlag(args, "--reuse-candidates"), explainRevalidation: hasFlag(args, "--explain-revalidation"), phraseCandidates: hasFlag(args, "--phrase-candidates"), repositories: await hostRepositories(args), autoGenerate: hasFlag(args, "--auto-generate") });
 }
 
 async function runBundle(root, json) {
@@ -1012,8 +1012,8 @@ Usage
   llmnav audit [--summary] [--output path] [--fail-on none|high|medium|low]
   llmnav explain <file>
   llmnav spec
-  llmnav tools [--json]
-  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates] [--explain-revalidation]
+  llmnav tools [--reuse-candidates] [--json]
+  llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates] [--explain-revalidation] [--reuse-candidates]
   llmnav bundle [--json]
   llmnav editor vscode
 

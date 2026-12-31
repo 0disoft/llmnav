@@ -54,7 +54,8 @@ export function createMcpServer(options = {}) {
       phraseCandidates: options.phraseCandidates,
     })
     : null;
-  const tools = getAgentToolDefinitions().map(definition => toMcpTool(definition, options.autoGenerate === true));
+  options = { ...options, reuseCandidates: options.reuseCandidates === true };
+  const tools = getAgentToolDefinitions(options).map(definition => toMcpTool(definition, options.autoGenerate === true));
   const requestTimeoutMs = options.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
   if (!Number.isInteger(requestTimeoutMs) || requestTimeoutMs < 0 || requestTimeoutMs > MAX_TIMER_DELAY_MS) {
     throw new TypeError(`createMcpServer requires a non-negative integer requestTimeoutMs: ${requestTimeoutMs}.`);
@@ -125,13 +126,14 @@ async function callTool(id, params, root, session, sessionCache, requestTimeoutM
   try {
     throwIfAborted(options.signal);
     const operation = Promise.resolve().then(async () => {
-      const invalid = validateAgentOperationInput(params.name, input);
+      const invalid = validateAgentOperationInput(params.name, input, options);
       if (invalid !== null) return invalid;
       const activeSession = requiresProjectSession(params.name)
         ? await resolveSession(session, sessionCache, controller.signal) : null;
       throwIfAborted(controller.signal);
       return executeAgentOperation(root, params.name, input, {
         ...(activeSession === null ? {} : { session: activeSession }),
+        reuseCandidates: options.reuseCandidates,
         repositories: options.repositories,
         decisionCache: options.decisionCache,
         cacheScope: options.cacheScope,

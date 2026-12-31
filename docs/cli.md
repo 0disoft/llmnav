@@ -429,15 +429,15 @@ Prints the active source specification version, canonical key order, stability v
 ## `llmnav tools`
 
 ```sh
-llmnav tools [--json]
+llmnav tools [--reuse-candidates] [--json]
 ```
 
-Prints the fixed provider-neutral tool definitions for `query`, `resolve`, `show`, `context`, `check`, `explain`, `audit`, `discover`, `history`, `verification`, `reselect` and `reuse`. Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
+Prints the 18 default provider-neutral tool definitions. Add `--reuse-candidates` to append `llmnav_reuse_candidates`. Listing it does not enable execution. Start MCP with the same flag or [enable it at the host](agent-integration.md#pre-edit-comparisons). Each definition carries schemaVersion 9; JSON output wraps the ordered definitions in a schemaVersion 1 command envelope. Tool inputs reject unknown fields and never accept a repository root; a trusted host binds repository scope when it calls the library dispatcher. MCP/provider-neutral `llmnav_query` additionally supports [bounded cross-file source windows](api.md#agent-operation-protocol); these parameters do not change CLI `query` options.
 
 ## `llmnav mcp`
 
 ```sh
-llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates] [--explain-revalidation]
+llmnav mcp [--root <path>] [--auto-generate] [--repositories <absolute-file>] [--decision-cache] [--phrase-candidates] [--explain-revalidation] [--reuse-candidates]
 ```
 
 Use [decision caching](decision-cache.md) only in a dedicated single-user MCP process.

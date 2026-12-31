@@ -563,6 +563,20 @@
     {
       "confidence": 0.85,
       "from": "llmnav/llmnav.agent.protocol",
+      "id": "b1ca019b1f4715a649b1c55daab523b8359d7c67df086a89b449dba74e9a09c0",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/agent-protocol.js",
+        "source": "src/agent-protocol.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.reuse.candidates"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.agent.protocol",
       "id": "5ab2d270bff5ad80db63224da781cdd2bc1cf1355967fc9eabb061e6960c2c42",
       "kind": "imports",
       "provenance": {
@@ -3907,6 +3921,20 @@
       "to": "llmnav/llmnav.support.abort"
     },
     {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.history.recall",
+      "id": "a2d703a2c1b0b61ab7df32be6f2a46a77eddc0c6369ed4287276e9167f168990",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/recall.js",
+        "source": "src/recall.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.policy"
+    },
+    {
       "confidence": 1,
       "from": "llmnav/llmnav.index.changes",
       "id": "bfafa02edf8b80db9163ccc11320ca3ebc2b245963c7f4fd77b5197895efff75",
@@ -5193,6 +5221,20 @@
         "type": "local-import"
       },
       "to": "llmnav/llmnav.spec.contract"
+    },
+    {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.reuse.candidates",
+      "id": "f537686c61d4ed8b135f5b3fb7df1bb4521beed71a81c1d1f56aa29efd6b15aa",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/reuse-candidates.js",
+        "source": "src/reuse-candidates.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.combination.review"
     },
     {
       "confidence": 0.85,
@@ -9399,9 +9441,9 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "52f0282c1bed93727e9aeb1a119a0adb2cbda8126b4bc635dea17fd65a543ca9",
+  "sourceHash": "d102d6d1387b859340586e9d25ba400dc88809f2f79555d32329e39805cb2c52",
   "stats": {
-    "edgeCount": 508,
+    "edgeCount": 511,
     "importedIndexCount": 0,
     "nodeCount": 101,
     "unresolvedNodeCount": 0

@@ -15,8 +15,8 @@ import {
   getAgentToolDefinitions,
 } from "llmnav";
 
-export async function createLlmnavHost(root, { repositories, decisionCache, cacheScope } = {}) {
-  const toolDefinitions = getAgentToolDefinitions();
+export async function createLlmnavHost(root, { repositories, decisionCache, cacheScope, reuseCandidates = false } = {}) {
+  const toolDefinitions = getAgentToolDefinitions({ reuseCandidates });
   if (!toolDefinitions.some(tool => tool.name === "llmnav_resolve") ||
     !["llmnav_show", "llmnav_context"].every(name =>
       toolDefinitions.some(tool => tool.name === name && tool.inputSchema?.required?.includes("ref"))) ||
@@ -35,7 +35,7 @@ export async function createLlmnavHost(root, { repositories, decisionCache, cach
       return selectPromptPartitions(bundle, moduleIds);
     },
     execute(call) {
-      return executeAgentOperation(root, call.name, call.input ?? {}, { session, repositories, decisionCache, cacheScope });
+      return executeAgentOperation(root, call.name, call.input ?? {}, { session, repositories, decisionCache, cacheScope, reuseCandidates });
     },
     async refresh() {
       const sequence = ++refreshSequence;

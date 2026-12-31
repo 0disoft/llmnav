@@ -2420,7 +2420,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d85e956ab43f6d84b8da7926c341052fcee9b886244ac1fc7e1b67857c096dbd",
+      "contentHash": "4c1276ab386e0806d4aea5d302b60b6c00bacd4d086c542e7c67c0a08df00040",
       "declarations": [
         null
       ],
@@ -2429,7 +2429,7 @@
       ],
       "path": "examples/provider-neutral-host.mjs",
       "semanticBytes": 566,
-      "sourceBytes": 2906
+      "sourceBytes": 2967
     },
     {
       "blocks": [
@@ -4379,7 +4379,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d55a80272c835687dc3bcca8107b0d5bcae5664808124d1de14288027bded942",
+      "contentHash": "29662a5730aed71f68993627b1f0750d6a015df95ffab83b4a5de21c8d010bae",
       "declarations": [
         null
       ],
@@ -4402,6 +4402,7 @@
         "./navigation-ref.js",
         "./policy.js",
         "./query-source.js",
+        "./reuse-candidates.js",
         "./reuse.js",
         "./search.js",
         "./selection.js",
@@ -4409,7 +4410,7 @@
       ],
       "path": "src/agent-protocol.js",
       "semanticBytes": 528,
-      "sourceBytes": 15404
+      "sourceBytes": 16046
     },
     {
       "blocks": [
@@ -4504,7 +4505,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "151c792046000e300d06eee3370fe5105916436cade9913c5cb9e8a73b3d46d4",
+      "contentHash": "cd3ff10235976b690ec98543d520b13a8772641a3ed952b7f97691f9742e56cd",
       "declarations": [
         null
       ],
@@ -4513,7 +4514,7 @@
       ],
       "path": "src/agent-tools.js",
       "semanticBytes": 447,
-      "sourceBytes": 10394
+      "sourceBytes": 11493
     },
     {
       "blocks": [
@@ -5411,7 +5412,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f46a2b60d45deb44c81b00394a6803e7d65928e55c64789618519f8bb0a19057",
+      "contentHash": "dfedd25432e7172b8de0d90502dba1e0a13ddf339d710f98b46712e2b77a96b6",
       "declarations": [
         null
       ],
@@ -5460,7 +5461,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 50681
+      "sourceBytes": 50889
     },
     {
       "blocks": [
@@ -8487,14 +8488,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "59caf0ffa4a9093f2880e818b79e8e9167ad5b632a951bb93c9083b6aea2e7a8",
+      "contentHash": "16092a203b9b5b4f23c4899f66e30eb80e19fc8cd13f5a4bc6f132ba0f5ba513",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 58383
+      "sourceBytes": 58498
     },
     {
       "blocks": [],
@@ -9015,7 +9016,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "fd71a02ab0b5f1111e9f99fe2ba31225542e8cb18ce61647ecb17a0138c74af8",
+      "contentHash": "290e36f3ecedebb7d06ff5a5ca4aa6fea3d68c90a068ee4cf253283b41a7852a",
       "declarations": [
         null
       ],
@@ -9037,7 +9038,7 @@
       ],
       "path": "src/mcp.js",
       "semanticBytes": 667,
-      "sourceBytes": 17718
+      "sourceBytes": 17863
     },
     {
       "blocks": [
@@ -9749,14 +9750,14 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f89737ba2a4cb2300a543f9f8c44dd2aae73b55185eeb7c6f08c39da2aa7fc2a",
+      "contentHash": "8f492c263cf3b239899eec6b8f3ce2da59126b3d293e302e4485e7d7ec826115",
       "declarations": [
         null
       ],
       "imports": [],
       "path": "src/policy.js",
       "semanticBytes": 590,
-      "sourceBytes": 3240
+      "sourceBytes": 3330
     },
     {
       "blocks": [
@@ -10306,7 +10307,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "69ffe03536ed8f8e2ae9bc0e7aa04310d37b14f6a75d01c755667dbced284b3b",
+      "contentHash": "fe6eace015722b87669182458bd3d16985f2cbb762d3fc8b5673ab48431174a8",
       "declarations": [
         null
       ],
@@ -10316,6 +10317,7 @@
         "./evidence-files.js",
         "./handoff.js",
         "./navigation-ref.js",
+        "./policy.js",
         "./reuse.js",
         "./search.js",
         "./selection.js",
@@ -10325,7 +10327,7 @@
       ],
       "path": "src/recall.js",
       "semanticBytes": 575,
-      "sourceBytes": 14446
+      "sourceBytes": 14546
     },
     {
       "blocks": [
@@ -10675,11 +10677,12 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "4c5bf36164d66084b2d8ff1e1215a707805578788e134d32e9569cba9965da86",
+      "contentHash": "ab7102cbe6be5d7d267e667ee19f90935222fe7a0e208c6f8890e691ae38c9f1",
       "declarations": [
         null
       ],
       "imports": [
+        "./combination.js",
         "./discovery.js",
         "./failure.js",
         "./navigation-ref.js",
@@ -10692,7 +10695,7 @@
       ],
       "path": "src/reuse-candidates.js",
       "semanticBytes": 617,
-      "sourceBytes": 6059
+      "sourceBytes": 6813
     },
     {
       "blocks": [
@@ -11495,7 +11498,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "1dd4b11e0f998a5ab6f29f999e9680cd402b84caaf926ac10efa3ba3fdaa31a1",
+      "contentHash": "25e39255a71b7b035dcbcf77f51c550f873874e1fada90831f7eb3522d3f01ba",
       "declarations": [
         null
       ],
@@ -12029,7 +12032,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b1d97cfff9bbc4cd5156935d01774cba1bf65d557332ffded1f6cd25722b50d3",
+      "contentHash": "32c10e6e66c0d249aa8ba4f4a656aa858d02afd33127062060a12b1ad713d944",
       "declarations": [],
       "imports": [
         "../src/agent-protocol.js",
@@ -12046,7 +12049,7 @@
       ],
       "path": "tests/agent-protocol.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 16286
+      "sourceBytes": 19030
     },
     {
       "blocks": [],
@@ -13287,11 +13290,12 @@
     },
     {
       "blocks": [],
-      "contentHash": "5b8dc37a2411fd57db4523065fb102ca62f667394f9c8742390c321bb85a7746",
+      "contentHash": "decd91774f511e9ac427743681f8e0eefc226dc34077330f40d67f77769739f9",
       "declarations": [],
       "imports": [
         "../src/evidence-files.js",
         "../src/index.js",
+        "../src/mcp.js",
         "node:assert/strict",
         "node:child_process",
         "node:fs/promises",
@@ -13302,7 +13306,7 @@
       ],
       "path": "tests/reuse.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 33049
+      "sourceBytes": 34800
     },
     {
       "blocks": [],

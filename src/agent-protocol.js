@@ -17,6 +17,7 @@ import { reviewMerge, validateMerge } from "./merge.js";
 import { reviewException, validateException } from "./exception.js";
 import { handoffId, resumeHandoff } from "./handoff.js";
 import { reviewFailure, validateProposal } from "./failure.js";
+import { findReuseCandidates, validateCandidateInput } from "./reuse-candidates.js";
 import { reviewReuse, validateReuseInput } from "./reuse.js";
 import { reviewSelection, validatePrevious } from "./selection.js";
 import { discoverProject } from "./discovery.js";
@@ -66,6 +67,11 @@ const OPERATIONS = bindOperations([
   ["exception", async (input, root, options) => ({ data: await reviewException(root, input, options) })],
   ["resume", async (input, root, options) => ({ data: await resumeHandoff(root, input.receipt, options) })],
   ["failure", async (input, root, options) => ({ data: await reviewFailure(root, input, options) })],
+  ["reuse_candidates", async (input, root, options) => ({
+    data: await findReuseCandidates(root, input, {
+      readOnly: true, signal: options.signal, limit: input.limit, indexed: input.indexed, explain: input.explain,
+    }),
+  })],
   ["reuse", async (input, root, options) => ({ data: await reviewReuse(root, input, options) })],
   ["reselect", async (input, root, options) => ({ data: await reviewSelection(root, input.receipt ?? input.ref, options) })],
   ["show", handleShow],
@@ -79,11 +85,11 @@ function bindOperations(entries) {
   const handlers = new Map(entries);
   if (handlers.size !== entries.length) throw new Error("Duplicate agent operation handler.");
   const operations = new Map();
-  for (const { operation, definition, requiresSession } of getAgentToolContracts()) {
+  for (const { operation, definition, requiresSession, optIn } of getAgentToolContracts()) {
     const handler = handlers.get(operation);
     if (operations.has(definition.name)) throw new Error("Duplicate agent tool: " + definition.name);
     if (typeof handler !== "function") throw new Error("Missing agent handler: " + operation);
-    operations.set(definition.name, { operation, inputSchema: definition.inputSchema, requiresSession, handler });
+    operations.set(definition.name, { operation, inputSchema: definition.inputSchema, requiresSession, optIn, handler });
     handlers.delete(operation);
   }
   if (handlers.size) throw new Error("Unregistered agent handlers: " + [...handlers.keys()].join(", "));
@@ -96,12 +102,12 @@ export function requiresProjectSession(name) {
 
 // Transports can reject invalid input before preparing repository state.
 // Execution revalidates caller-owned arguments after asynchronous preparation.
-export function validateAgentOperationInput(name, input = {}) {
-  return resolveRequest(name, input).failure ?? null;
+export function validateAgentOperationInput(name, input = {}, options = {}) {
+  return resolveRequest(name, input, options).failure ?? null;
 }
 
 export async function executeAgentOperation(root, name, input = {}, options = {}) {
-  const request = resolveRequest(name, input);
+  const request = resolveRequest(name, input, options);
   if (request.failure) return request.failure;
   try {
     throwIfAborted(options.signal);
@@ -124,9 +130,9 @@ export async function executeAgentOperation(root, name, input = {}, options = {}
   }
 }
 
-function resolveRequest(name, input) {
+function resolveRequest(name, input, options) {
   const contract = OPERATIONS.get(String(name));
-  if (!contract) {
+  if (!contract || (contract.optIn && options[contract.optIn] !== true)) {
     return {
       failure: failure(
         "unknown",
@@ -148,6 +154,10 @@ function resolveRequest(name, input) {
       else if (operation === "merge") validateMerge(input);
       else validateException(input);
     }
+    catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
+  }
+  if (operation === "reuse_candidates") {
+    try { validateCandidateInput(input); }
     catch (error) { return { failure: failure(operation, AGENT_OPERATION_ERROR_CODES.invalidInput, error.message) }; }
   }
   if (operation === "reuse" || operation === "failure") {

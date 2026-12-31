@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.22.0
+
+Regenerate the project cache after updating. The default tool list stays unchanged. Enable [pre-edit comparisons](agent-integration.md#pre-edit-comparisons) only for trusted hosts allowed to read local decision history. To roll back, remove the host option or flag, reinstall 1.21.0 and regenerate. No record migration is needed.
+
 ## Upgrading to 1.21.0
 
 Update the package and regenerate the project cache. Original receipts and the existing recall index still work. Only an explicit paged rebuild writes the compact v2 recall index. To roll back, stop using the new options, restore 1.20.0 and regenerate. Earlier readers ignore v2 and scan within their original limits. You can rebuild the old index if the history fits. Never delete original receipts to reset a cursor.

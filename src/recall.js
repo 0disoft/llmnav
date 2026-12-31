@@ -16,14 +16,15 @@ import { decisionId, readDecision } from "./decision-evidence.js";
 import { evidencePath, readReceiptText, receiptDirectories } from "./evidence-files.js";
 import { normalizeHandoffSteps } from "./handoff.js";
 import { NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
+import { RECALL_LIMITS } from "./policy.js";
 import { reuseIntent } from "./reuse.js";
 import { withProjectSnapshot } from "./search.js";
 import { readPrevious } from "./selection.js";
 import { validateVerificationRecord } from "./verification.js";
 import { atomicWrite, compareText, sha256, stableJson } from "./util.js";
 
-export const DEFAULT_RECALL_LIMIT = 256;
-export const validRecallLimit = limit => Number.isSafeInteger(limit) && limit >= 1 && limit <= 1024;
+export const DEFAULT_RECALL_LIMIT = RECALL_LIMITS.default;
+export const validRecallLimit = limit => Number.isSafeInteger(limit) && limit >= RECALL_LIMITS.minimum && limit <= RECALL_LIMITS.maximum;
 
 const kinds = ["handoff", "reuse", "plan", "selection"];
 const catalogLimit = 16384;

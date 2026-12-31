@@ -523,6 +523,8 @@ Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps
 
 ## Agent operation protocol
 
+For [pre-edit comparisons](agent-integration.md#pre-edit-comparisons), use `getAgentToolDefinitions({ reuseCandidates: true })` and `executeAgentOperation(root, "llmnav_reuse_candidates", { targetId, task, explain: true }, { reuseCandidates: true })`. The host controls both switches. Without execution consent the call returns LNVAP001. Unknown input fields, including root overrides, return LNVAP002. Optional input fields are `limit` (1–1024, default 256), `indexed`, `explain` (both default false), and paired `approach` and `conditions`. The envelope's data matches `findReuseCandidates`.
+
 `getAgentToolDefinitions()` returns defensive copies of eighteen schemaVersion 9 tool definitions in fixed order. Their JSON Schema inputs reject unknown fields and deliberately omit the repository root.
 
 ```js

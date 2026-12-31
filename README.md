@@ -1,6 +1,6 @@
 # LLMNav
 
-LLMNav 1.21.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
+LLMNav 1.22.0 is a breaking upgrade from 0.x. Follow the [selection migration guide](docs/migration.md) before upgrading a 0.x host. Published 0.x clients use different lookup arguments.
 
 **Give coding agents a map of your codebase.**
 
@@ -13,6 +13,8 @@ Find code by what it does, keep important business rules attached to stable IDs,
 LLMNav is a local Node.js CLI and ESM library with **zero runtime dependencies**. Its core navigation needs no API key, hosted service, or embedding database. Node.js **22+** is required.
 
 Before implementing a feature, run `llmnav reuse-candidates <target-id> "<task>" --explain`. If the history scan hit its limit, retry with `--limit 1024`. [Understand incomplete results](docs/reuse.md).
+
+Agent hosts can enable [read-only pre-edit comparisons](docs/agent-integration.md#pre-edit-comparisons) with `llmnav mcp --reuse-candidates`.
 
 For larger histories, run `llmnav recall <repo/id> --view <view> --paged --rebuild-index --json` once, then use `reuse-candidates --indexed` with your target and task. [Page through saved choices](docs/cli.md#llmnav-recall).
 

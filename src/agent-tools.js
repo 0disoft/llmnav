@@ -8,7 +8,7 @@ rel=workflow>llmnav.agent.protocol
 stability=contract
 */
 
-import { AUDIT_LIMITS, DISCOVERY_SOURCE_LIMITS, METADATA_LIMITS, QUERY_SOURCE_LIMITS, SEARCH_LIMITS } from "./policy.js";
+import { AUDIT_LIMITS, DISCOVERY_SOURCE_LIMITS, METADATA_LIMITS, QUERY_SOURCE_LIMITS, RECALL_LIMITS, SEARCH_LIMITS } from "./policy.js";
 
 export const AGENT_TOOL_SCHEMA_VERSION = 9;
 
@@ -108,13 +108,25 @@ const CONTRACTS = [
   }, ["receipt"]),
 ];
 
-export function getAgentToolDefinitions() {
-  return structuredClone(CONTRACTS.map(contract => contract.definition));
+const reuseCandidates = tool("reuse_candidates", "independent",
+  "Compare providers before editing. Read local history only. Check historyIncomplete and missing evidence. Candidates never grant approval.", {
+    targetId: stringProperty("Local semantic ID of the intended consumer."),
+    task: stringProperty("Describe the behavior needed before editing."),
+    limit: integerProperty("History read limit.", RECALL_LIMITS.minimum, RECALL_LIMITS.maximum, RECALL_LIMITS.default),
+    indexed: { type: "boolean", description: "Use an existing compact history index when current.", default: false },
+    explain: { type: "boolean", description: "Include history mode, read counts, limit and skipped records.", default: false },
+    approach: stringProperty("Non-secret approach key. Requires conditions."),
+    conditions: stringProperty("Non-secret reproduction key. Requires approach."),
+  }, ["targetId", "task"]);
+
+export function getAgentToolDefinitions(options = {}) {
+  const contracts = options.reuseCandidates === true ? [...CONTRACTS, reuseCandidates] : CONTRACTS;
+  return structuredClone(contracts.map(contract => contract.definition));
 }
 
 // Internal only. Keep routing metadata out of host schemas and generated prompt bundles.
 export function getAgentToolContracts() {
-  return structuredClone(CONTRACTS);
+  return structuredClone([...CONTRACTS, { ...reuseCandidates, optIn: "reuseCandidates" }]);
 }
 
 function tool(operation, session, description, properties, required = []) {

@@ -657,7 +657,7 @@ export interface LlmnavConfig {
 
 export interface AgentToolDefinition {
   schemaVersion: 9;
-  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge" | "llmnav_combination" | "llmnav_revalidate";
+  name: "llmnav_verification" | "llmnav_history" | "llmnav_query" | "llmnav_resolve" | "llmnav_show" | "llmnav_context" | "llmnav_check" | "llmnav_explain" | "llmnav_audit" | "llmnav_discover" | "llmnav_reselect" | "llmnav_reuse" | "llmnav_failure" | "llmnav_resume" | "llmnav_exception" | "llmnav_merge" | "llmnav_combination" | "llmnav_revalidate" | "llmnav_reuse_candidates";
   description: string;
   inputSchema: {
     type: "object";
@@ -669,7 +669,7 @@ export interface AgentToolDefinition {
 
 export interface AgentOperationResult<T = unknown> {
   schemaVersion: 1;
-  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "combination" | "revalidate" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
+  operation: "verification" | "history" | "query" | "resolve" | "reselect" | "reuse" | "failure" | "resume" | "exception" | "merge" | "combination" | "revalidate" | "reuse_candidates" | "show" | "context" | "check" | "explain" | "audit" | "discover" | "unknown";
   ok: boolean;
   data: T | null;
   error: { code: string; message: string; data?: unknown } | null;
@@ -1175,8 +1175,8 @@ export function installAgentInstructions(root: string, adapters?: string[]): Pro
 export function diagnosticsToEditor(diagnostics: Diagnostic[]): EditorDiagnosticReport;
 export function renderEditorDiagnostics(diagnostics: Diagnostic[]): string;
 export function getEditorIntegration(name: "vscode"): { schemaVersion: 1; editor: "vscode"; target: ".vscode/tasks.json"; config: Record<string, unknown> };
-export function getAgentToolDefinitions(): AgentToolDefinition[];
-export function executeAgentOperation(root: string, name: string, input?: Record<string, unknown>, options?: GenerationLockOptions & DecisionCacheOptions & { explain?: boolean; session?: ProjectSession; repositories?: RepositoryBinding[] }): Promise<AgentOperationResult>;
+export function getAgentToolDefinitions(options?: { reuseCandidates?: boolean }): AgentToolDefinition[];
+export function executeAgentOperation(root: string, name: string, input?: Record<string, unknown>, options?: GenerationLockOptions & DecisionCacheOptions & { reuseCandidates?: boolean; explain?: boolean; session?: ProjectSession; repositories?: RepositoryBinding[] }): Promise<AgentOperationResult>;
 export function buildPromptPrefixBundle(input: { repositoryId: string; toolDefinitions: AgentToolDefinition[]; agentProtocol: string; repositoryCore: string; modules?: Array<{ id: string; content: string }> }): PromptPrefixBundle;
 export function isCompatiblePromptPrefixBundle(bundle: unknown, repositoryId?: string): bundle is PromptPrefixBundle;
 export function loadPromptPrefixBundle(root: string): Promise<PromptPrefixBundle>;

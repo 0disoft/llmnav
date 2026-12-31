@@ -11,12 +11,13 @@ rel=workflow>llmnav.failure.review
 stability=contract
 */
 
+import { requireIdle } from "./combination.js";
 import { discoverProject } from "./discovery.js";
 import { readFailureWarnings, validateProposal, validateScenarioKeys } from "./failure.js";
 import { checkLiveSources } from "./navigation-ref.js";
 import { DEFAULT_RECALL_LIMIT, reuseHistory, validRecallLimit } from "./recall.js";
 import { graphFacts } from "./reuse.js";
-import { isExcludedScopeQuery, MissingIndexError, queryPreparedIndex, withProjectSnapshot } from "./search.js";
+import { isExcludedScopeQuery, MissingIndexError, queryPreparedIndex, readCombinationSnapshot, withProjectSnapshot } from "./search.js";
 import { describe } from "./selection.js";
 import { ID_PATTERN } from "./spec.js";
 import { compareText } from "./util.js";
@@ -65,20 +66,37 @@ async function compare(root, snapshot, task, targetId, scenario, options) {
   return { targetRef, candidates, historyIncomplete: incomplete, failureReview, ...(options.explain && { history: stats }) };
 }
 
-export async function findReuseCandidates(root, input, options = {}) {
+export function validateCandidateInput(input) {
   const { task, targetId, approach, conditions } = input ?? {};
   if (typeof task !== "string" || !task.trim() || typeof targetId !== "string" || !ID_PATTERN.test(targetId)) {
     throw new TypeError("Supply a local target ID and a non-empty task.");
   }
+  const scenario = approach === undefined && conditions === undefined ? null : { approach, conditions };
+  if (scenario) validateScenarioKeys(approach, conditions);
+  return { task, targetId, scenario };
+}
+
+async function withReadOnlySnapshot(root, options, operation) {
+  await requireIdle(root);
+  const snapshot = await readCombinationSnapshot(root, options);
+  const result = await operation(snapshot);
+  await requireIdle(root);
+  const current = await readCombinationSnapshot(root, options);
+  await requireIdle(root);
+  if (snapshot.view !== current.view) throw new Error("Project changed during candidate lookup. Retry the request.");
+  return result;
+}
+
+export async function findReuseCandidates(root, input, options = {}) {
+  const { task, targetId, scenario } = validateCandidateInput(input);
   const { limit = DEFAULT_RECALL_LIMIT, explain = false, indexed = false } = options;
   if (!validRecallLimit(limit)) throw new TypeError("Expected a history limit from 1 to 1024.");
   if (typeof indexed !== "boolean") throw new TypeError("Expected a boolean indexed option.");
   if (typeof explain !== "boolean") throw new TypeError("Expected a boolean explain option.");
-  const scenario = approach === undefined && conditions === undefined ? null : { approach, conditions };
-  if (scenario) validateScenarioKeys(approach, conditions);
   let result;
   try {
-    result = await withProjectSnapshot(root, options, snapshot =>
+    const read = options.readOnly ? withReadOnlySnapshot : withProjectSnapshot;
+    result = await read(root, options, snapshot =>
       compare(root, snapshot, task.trim(), targetId, scenario, { ...options, limit, explain, indexed }));
   } catch (error) {
     if (!(error instanceof MissingIndexError)) throw error;

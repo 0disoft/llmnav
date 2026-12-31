@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The npm package follows Semantic Versioning. The `llmnav/N` source protocol is versioned independently.
 
+## [1.22.0] — 2027-01-01
+
+* Hosts can opt into the read-only `llmnav_reuse_candidates` tool for pre-edit comparisons. The default 18 tools, generated prompt bundle tool list and schema version 9 stay unchanged.
+
 ## [1.21.0] — 2027-01-01
 
 * Page through local history with inventory-bound recall cursors. Build an optional compact index for up to 16,384 directory entries and use it for pre-edit reuse checks with `--indexed`. Existing lookup defaults and original receipts stay unchanged.

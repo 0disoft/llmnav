@@ -527,3 +527,31 @@ test("indexed history finds a plan beyond the directory limit and falls back on 
   await recordHandoff(root, [{ title: "Invalidate the index" }]);
   assert.deepEqual(await lookup(), before);
 });
+
+test("host-bound reuse tool matches CLI history limits and indexed candidates without changing records", async t => {
+  const { root, plan, original, cli } = await fixture(t);
+  const { createMcpServer } = await import("../src/mcp.js");
+  const receipt = await plan();
+  await recordHandoff(root, [{ title: "Unrelated" }]);
+  await recallRecords(root, original, { paged: true, rebuildIndex: true });
+  const local = path.join(root, ".llmnav/local");
+  const files = async () => Promise.all((await readdir(local, { recursive: true })).sort()
+    .filter(file => file.endsWith(".json")).map(async file => [file, await readFile(path.join(local, file), "utf8")]));
+  const before = await files();
+  const server = createMcpServer({ root, reuseCandidates: true, autoGenerate: true });
+  const name = "llmnav_reuse_candidates";
+  const task = "unmatchedzz";
+  for (const indexed of [false, true]) {
+    const input = { targetId, task, limit: 2, indexed, explain: true, approach: "round", conditions: "usd" };
+    const expected = cli("reuse-candidates", targetId, task, "--limit", "2", "--explain",
+      "--approach", "round", "--conditions", "usd", ...(indexed ? ["--indexed"] : []));
+    if (indexed) assert.equal(expected.candidates[0].previous[0].receipt, receipt);
+    else assert.equal(expected.historyIncomplete, true);
+    const result = await executeAgentOperation(root, name, input, { reuseCandidates: true });
+    assert.equal(result.ok, true);
+    assert.deepEqual(result.data, expected);
+    const reply = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: input } });
+    assert.deepEqual(JSON.parse(reply.result.content[0].text), result);
+  }
+  assert.deepEqual(await files(), before);
+});

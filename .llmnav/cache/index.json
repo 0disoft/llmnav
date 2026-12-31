@@ -395,7 +395,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "f46a2b60d45deb44c81b00394a6803e7d65928e55c64789618519f8bb0a19057",
+        "body": "dfedd25432e7172b8de0d90502dba1e0a13ddf339d710f98b46712e2b77a96b6",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "97343bfd89f2e48cfc787691e10f53e7781534d00adaae1193987014a9739e59"
       },
@@ -1358,9 +1358,9 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "d55a80272c835687dc3bcca8107b0d5bcae5664808124d1de14288027bded942",
+        "body": "29662a5730aed71f68993627b1f0750d6a015df95ffab83b4a5de21c8d010bae",
         "semantic": "ce30fe54e5dab8eb3cda8e1e6afdcee3489c3f62267d99ff85257f4c819d21a4",
-        "structure": "7ea55cb3aba4b2365f3e97cc3194c776ab80ee41a5a2f62cb35b538b46e2ad0b"
+        "structure": "30ddd0573adf2fbd4500592edaff08cbd5d20f2740b221d10ea4c06080f1e8be"
       },
       "id": "llmnav.agent.protocol",
       "imports": [
@@ -1382,6 +1382,7 @@
         "./navigation-ref.js",
         "./policy.js",
         "./query-source.js",
+        "./reuse-candidates.js",
         "./reuse.js",
         "./search.js",
         "./selection.js",
@@ -1482,7 +1483,7 @@
         "repository scope"
       ],
       "hashes": {
-        "body": "151c792046000e300d06eee3370fe5105916436cade9913c5cb9e8a73b3d46d4",
+        "body": "cd3ff10235976b690ec98543d520b13a8772641a3ed952b7f97691f9742e56cd",
         "semantic": "ea4a5af13db1b73b21b0c34f0a0ce6b10b050e9e013c350cc8c0dcbbbae02bbb",
         "structure": "f7288c1ea4e3c498c7ca4e1d62c455c8e07d1cc102615842d2b06c21bc8cc503"
       },
@@ -1949,7 +1950,7 @@
         "source parsing"
       ],
       "hashes": {
-        "body": "1dd4b11e0f998a5ab6f29f999e9680cd402b84caaf926ac10efa3ba3fdaa31a1",
+        "body": "25e39255a71b7b035dcbcf77f51c550f873874e1fada90831f7eb3522d3f01ba",
         "semantic": "59aa3e9e793d505ecdf110fec023c201aaee0154d2f6c9cf71afe1bbf71a7be5",
         "structure": "e213e073414c75bc75df1c8669a7045096142b6c0845694191893d90bf23e3c2"
       },
@@ -1997,7 +1998,7 @@
         "model-selected repository roots"
       ],
       "hashes": {
-        "body": "d85e956ab43f6d84b8da7926c341052fcee9b886244ac1fc7e1b67857c096dbd",
+        "body": "4c1276ab386e0806d4aea5d302b60b6c00bacd4d086c542e7c67c0a08df00040",
         "semantic": "7ddc913aae938e8dcdeba2e7c1ba7a102fe88af9a4790c863b5fa8c24b3c9c13",
         "structure": "926240ed9207ce8468e7dd278266c6a22790c021a1ac96ac9aff4bd61e41855a"
       },
@@ -2277,7 +2278,7 @@
         "index preparation"
       ],
       "hashes": {
-        "body": "fd71a02ab0b5f1111e9f99fe2ba31225542e8cb18ce61647ecb17a0138c74af8",
+        "body": "290e36f3ecedebb7d06ff5a5ca4aa6fea3d68c90a068ee4cf253283b41a7852a",
         "semantic": "27353c21e442ab2e82f1729de2ce8d5050e2b297ca7e9f232f148945e717e6f7",
         "structure": "605e615bfd8f1ced92a0f7543090b6c9c0ffc3f1c0dcee413c6f474a5bc4fa4f"
       },
@@ -2428,7 +2429,7 @@
         "agent transport"
       ],
       "hashes": {
-        "body": "f89737ba2a4cb2300a543f9f8c44dd2aae73b55185eeb7c6f08c39da2aa7fc2a",
+        "body": "8f492c263cf3b239899eec6b8f3ce2da59126b3d293e302e4485e7d7ec826115",
         "semantic": "b244749b801867c5f8b291b42300ef51fa4bee7fb85c3630a0dcc3c346e54c95",
         "structure": "79d75218e26f6313afbe080aa88e5ab3e9fb12e97d17ac3c2168c1c1ccf0c935"
       },
@@ -5108,9 +5109,9 @@
         "automatic selection"
       ],
       "hashes": {
-        "body": "69ffe03536ed8f8e2ae9bc0e7aa04310d37b14f6a75d01c755667dbced284b3b",
+        "body": "fe6eace015722b87669182458bd3d16985f2cbb762d3fc8b5673ab48431174a8",
         "semantic": "33682f49e5ce696736ba006ae6d5bb89fa37082d0259eeed6ca09f7adf6b21c7",
-        "structure": "03f3b72d5d43bb7b9465f2f2edeb2c5c1599e6a4cbd691787e4d34b2f56056dc"
+        "structure": "0f9c445aa230950f0f369c8f89841dfc1c8f02cda89f77cbb7c54a5403f66b26"
       },
       "id": "llmnav.history.recall",
       "imports": [
@@ -5119,6 +5120,7 @@
         "./evidence-files.js",
         "./handoff.js",
         "./navigation-ref.js",
+        "./policy.js",
         "./reuse.js",
         "./search.js",
         "./selection.js",
@@ -5168,12 +5170,13 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "4c5bf36164d66084b2d8ff1e1215a707805578788e134d32e9569cba9965da86",
+        "body": "ab7102cbe6be5d7d267e667ee19f90935222fe7a0e208c6f8890e691ae38c9f1",
         "semantic": "d06820ce35605cf70758829e1a93148950a00532f212cfff6df5d3369d81dd89",
-        "structure": "c043c9e2fb16cf50de6feb962e5c14dda5a21b732ddd04d867f23fbb2b7dffb4"
+        "structure": "4a77c75fae1ce5ede9ca30e64bb3b05135a68cd24de878e41e67f2322b4ee516"
       },
       "id": "llmnav.reuse.candidates",
       "imports": [
+        "./combination.js",
         "./discovery.js",
         "./failure.js",
         "./navigation-ref.js",
@@ -5351,9 +5354,9 @@
     },
     "schemaVersion": 1
   },
-  "generatedBy": "llmnav@1.21.0",
+  "generatedBy": "llmnav@1.22.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "0f8c922f03c5f93b079d71d01cb8818502423048ac932951711cbf2ed4654399",
+  "sourceHash": "6ab08b1a49f023b16e25050618b7f9b994fef0a2dd2d141eddd24b4a0cdd841f",
   "specVersion": "1"
 }

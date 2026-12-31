@@ -10,6 +10,8 @@ rel=workflow>llmnav.audit.coverage
 stability=architecture
 */
 
+export const RECALL_LIMITS = Object.freeze({ minimum: 1, maximum: 1024, default: 256 });
+
 export const SEARCH_RANK = Object.freeze({
   exactSemanticId: 1000,
   semanticIdPhrase: 100,
