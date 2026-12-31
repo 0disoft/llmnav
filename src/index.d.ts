@@ -385,7 +385,14 @@ export interface HandoffEvidence {
   combination?: string;
 }
 export type HandoffSummaryStep = Awaited<ReturnType<typeof resumeHandoff>>["steps"][number] & { position: number };
+export interface HandoffActionGroup {
+  status: "review" | "pending";
+  reason: string;
+  action: string;
+  items: { receipt: string; position: number; title: string }[];
+}
 export interface HandoffSummary {
+  groups?: HandoffActionGroup[];
   schemaVersion: 1; advisory: true; receipt: string;
   complete: HandoffSummaryStep[];
   review: (HandoffSummaryStep & { action: string })[];
@@ -397,9 +404,9 @@ export interface HandoffSummary {
   combination: Extract<Awaited<ReturnType<typeof reviewCombination>>, { applicable: true }> | null;
   unavailable: (keyof HandoffEvidence)[];
 }
-export function summarizeHandoff(root: string, receipt: string, options?: DecisionOptions & { evidence?: HandoffEvidence }): Promise<HandoffSummary>;
-export function findHandoffSummaries(root: string, ref: NavigationRef, options?: GenerationLockOptions): Promise<{
-  lookup: RecallResult; summaries: HandoffSummary[];
+export function summarizeHandoff(root: string, receipt: string, options?: DecisionOptions & { evidence?: HandoffEvidence; groupByReason?: boolean }): Promise<HandoffSummary>;
+export function findHandoffSummaries(root: string, ref: NavigationRef, options?: GenerationLockOptions & { groupByReason?: boolean }): Promise<{
+  groups?: HandoffActionGroup[]; lookup: RecallResult; summaries: HandoffSummary[];
 }>;
 
 export interface FailureProposal { ref: NavigationRef; approach: string; conditions: string }

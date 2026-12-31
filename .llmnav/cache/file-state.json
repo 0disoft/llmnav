@@ -1053,6 +1053,23 @@
       "sourceBytes": 3963
     },
     {
+      "blocks": [],
+      "contentHash": "e2dd26aa03425f13f37b56cbc1b4b47d9085ff9dc163e52503f94a3adb0af0d3",
+      "declarations": [],
+      "imports": [
+        "../src/index.js",
+        "node:assert/strict",
+        "node:child_process",
+        "node:fs/promises",
+        "node:os",
+        "node:path",
+        "node:url"
+      ],
+      "path": "benchmarks/handoff-groups.js",
+      "semanticBytes": 0,
+      "sourceBytes": 4043
+    },
+    {
       "blocks": [
         {
           "card": {
@@ -5550,7 +5567,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "acf086aacc3ea8bf90028a5b5207d73eded0d337a571c897280a6bda5475c3fe",
+      "contentHash": "1fc56cdc41d36cf693010842d6f5a0c206ab80f6e04bd147b0164c79984bc71c",
       "declarations": [
         null
       ],
@@ -5599,7 +5616,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 51426
+      "sourceBytes": 51681
     },
     {
       "blocks": [
@@ -8499,7 +8516,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "b848f479fb2b183a40b1ae3522c140b54e9f645a17f27097ea4adfcc2eebbcf5",
+      "contentHash": "2c6ff8571c82363771959a2b11919823c608cdcc895c6aa3137d304954ca6036",
       "declarations": [
         null
       ],
@@ -8515,7 +8532,7 @@
       ],
       "path": "src/handoff.js",
       "semanticBytes": 584,
-      "sourceBytes": 7479
+      "sourceBytes": 8937
     },
     {
       "blocks": [
@@ -8629,14 +8646,14 @@
     },
     {
       "blocks": [],
-      "contentHash": "1560aad267ee1f5253b3c3d7f658cb8e68f52f27d08da974039272562a443d00",
+      "contentHash": "5926102ebe801c512cfc2a803500e78f52f1311742110f0c3ec034bb98c22a82",
       "declarations": [],
       "imports": [
         "./spec.js"
       ],
       "path": "src/index.d.ts",
       "semanticBytes": 0,
-      "sourceBytes": 60028
+      "sourceBytes": 60320
     },
     {
       "blocks": [],
@@ -10687,7 +10704,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f4f60198c26b4a26eef691539bb39b99c52909a78dbe386769dffc9fb400c076",
+      "contentHash": "43a6cc58af0e7dc8a9a578840aa65da28776076e7cf66903c85fa877e417926d",
       "declarations": [
         null
       ],
@@ -10706,7 +10723,7 @@
       ],
       "path": "src/resume-summary.js",
       "semanticBytes": 555,
-      "sourceBytes": 7837
+      "sourceBytes": 9359
     },
     {
       "blocks": [
@@ -11643,7 +11660,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "553fb1f96507a21e6efe279406ff285e162c21487d87988dfd0399bdaf3c2587",
+      "contentHash": "791dc320a4259b97e6f0d59a069dae5e7e79f7f96a85a5bdbb20760ee75666d5",
       "declarations": [
         null
       ],
@@ -12888,7 +12905,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "f1a337aa48cb832299efcc659443edd1cad1700c0d11e3fe4499fe056dc7ac99",
+      "contentHash": "7a7163e1139e53244a3eaded61f1b461762ee0b12d072328918d742a327b3ee0",
       "declarations": [],
       "imports": [
         "../src/index.js",
@@ -12902,7 +12919,7 @@
       ],
       "path": "tests/handoff.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 12793
+      "sourceBytes": 15867
     },
     {
       "blocks": [],

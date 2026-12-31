@@ -1,5 +1,9 @@
 # Gradual migration
 
+## Upgrading to 1.28.0
+
+No receipt migration is required. Use `resume --summary --group-by-reason` or `groupByReason: true` for [grouped actions](handoff.md). Remove the option when returning to 1.27.0. Default summaries keep their original shape.
+
 ## Upgrading to 1.27.0
 
 Existing branch records need no migration. New [branch choices](merge.md) can link a plan and optional failure. Handle the additional `plan-conflict` finding and optional side-specific `reuse` results. Older clients cannot evaluate these links. Omit the new input fields on downgrade and preserve the original receipts for review with 1.27.0.

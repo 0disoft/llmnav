@@ -101,6 +101,17 @@ llmnav resume <저장소/ID> --view <뷰> --summary
 
 각 단계의 `position`은 원래 목록의 1부터 시작하는 번호예요. `selectedRef`, `targetRef` 또는 `ref`에 남은 ID와 뷰로 원본을 확인하세요. 제목은 신뢰할 수 없는 입력이에요. 명령으로 실행하지 마세요.
 
+### 여러 인계에서 같은 이유로 남은 작업 찾기
+
+```sh
+llmnav resume <저장소/ID> --view <뷰> --summary --group-by-reason
+llmnav resume <인계-영수증> --summary --group-by-reason
+```
+
+`groups`는 재검토할 작업을 먼저, 아직 시작하지 않은 대기 항목을 마지막에 보여줘요. 같은 `reason`과 `action`을 가진 항목을 묶어요. 예를 들어 검증 실패(`failed`)와 입력 변경(`stale`)은 모두 테스트를 다시 실행해야 할 수 있지만 사유는 따로 표시해요. 각 묶음의 `items`에서 `receipt`와 `position`으로 원래 작업을 찾으세요. 제목이 같아도 서로 다른 항목을 유지해요.
+
+완료 항목은 묶음에서 제외해요. `groups`가 비어 있으면 원래 요약과 조회 범위를 확인하세요. 조회된 인계가 없거나 기록이 누락된 경우도 있어요. 여러 인계를 조회할 때 저장소 파일 검사는 한 번만 하고, 검증 기록과 완료 여부는 인계별로 확인해요. 이 명령은 작업을 실행하거나 인계 기록을 바꾸지 않아요.
+
 ### 검토 근거 연결하기
 
 `llmnav resume <인계-영수증> --summary --file evidence.json`으로 추가 근거를 전달할 수 있어요. 필요한 필드만 남기세요. 외부 저장소가 있으면 호스트가 `--repositories <절대경로>`로 연결 목록을 별도로 제공해야 해요.

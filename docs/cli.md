@@ -281,8 +281,8 @@ llmnav snapshot <files...> --selection <receipt> --view <post-edit-view> --compl
 llmnav handoff --file <steps.json>
 llmnav handoff --file <list.md> --markdown
 llmnav resume <handoff-receipt>
-llmnav resume <handoff-receipt> --summary [--file <evidence.json>] [--repositories <absolute-file>]
-llmnav resume <repo/id> --view <view> --summary
+llmnav resume <handoff-receipt> --summary [--group-by-reason] [--file <evidence.json>] [--repositories <absolute-file>]
+llmnav resume <repo/id> --view <view> --summary [--group-by-reason]
 ```
 
 Save a local list and recheck each step against current files. Markdown imports start unverified. See [step formats and examples](handoff.md).

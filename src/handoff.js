@@ -101,39 +101,74 @@ async function fromSelection(root, snapshot, step, options) {
   return { selectedRef: previous.ref, targetRef: ref, verification, reason, ...(test.provenance && { provenance: test.provenance }) };
 }
 
-export async function resumeHandoff(root, receipt, options = {}) {
+async function readHandoff(root, receipt, options) {
   const record = await readVersionedRecord(root, directory, handoffId(receipt), options, "Handoff evidence");
-  const steps = normalizeHandoffSteps(record.steps);
+  return { receipt, repo: record.repo, steps: normalizeHandoffSteps(record.steps) };
+}
+
+async function liveEvidence(root, snapshot, options, includeEvidencePaths) {
+  try { return { inputs: await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths }) }; }
+  catch (error) {
+    if (!(error instanceof NavigationRefError)) throw error;
+    return { live: error.reason };
+  }
+}
+
+export async function resumeHandoff(root, receipt, options = {}) {
+  const record = await readHandoff(root, receipt, options);
   return withProjectSnapshot(root, options, async snapshot => {
     if (record.repo !== snapshot.index.repositoryId) throw new NavigationRefError("stale");
-    let live = null, inputs;
-    try { inputs = await checkLiveSources(root, snapshot, { ...options, includeEvidencePaths: steps.some(step => step.report) }); }
-    catch (error) {
-      if (!(error instanceof NavigationRefError)) throw error;
-      live = error.reason;
-    }
-    const results = [];
-    const used = new Set();
-    for (const step of steps) {
-      throwIfAborted(options.signal);
-      if (!step.report && !step.selection) {
-        results.push({ ...step, status: step.unverified ? "review" : "pending", reason: step.unverified ? "unverified" : "pending" });
-        continue;
-      }
-      let evidence = { reason: live };
-      if (!live) {
-        try {
-          evidence = step.report ? await fromReport(root, snapshot, step.report, options, inputs) :
-            await fromSelection(root, snapshot, step, options);
-        } catch (error) {
-          throwIfAborted(options.signal);
-          evidence = { reason: error instanceof NavigationRefError ? error.reason : "unknown" };
-        }
-      }
-      if (evidence.reason === "passed" && used.has(evidence.verification)) evidence.reason = "duplicate-evidence";
-      if (evidence.reason === "passed") used.add(evidence.verification);
-      results.push({ ...step, ...evidence, status: evidence.reason === "passed" ? "complete" : "review" });
-    }
-    return { schemaVersion: 1, receipt, advisory: true, steps: results };
+    const evidence = await liveEvidence(root, snapshot, options, record.steps.some(step => step.report));
+    return checkSteps(root, snapshot, record, evidence, options);
   });
+}
+
+// Share only the project view and source scan. Verification and duplicate checks stay local to each receipt.
+export async function resumeCandidates(root, lookup, options) {
+  if (!lookup.candidates.length) return [];
+  return withProjectSnapshot(root, options, async snapshot => {
+    selectedId(snapshot, lookup.ref);
+    const records = [];
+    for (const { receipt } of lookup.candidates) {
+      try {
+        const record = await readHandoff(root, receipt, options);
+        if (record.repo !== snapshot.index.repositoryId) throw new NavigationRefError("stale");
+        records.push(record);
+      } catch (error) {
+        throwIfAborted(options.signal);
+        if (!(error instanceof NavigationRefError)) throw error;
+        lookup.incomplete = true;
+      }
+    }
+    const evidence = await liveEvidence(root, snapshot, options, records.some(row => row.steps.some(step => step.report)));
+    const results = [];
+    for (const record of records) results.push(await checkSteps(root, snapshot, record, evidence, options));
+    return results;
+  });
+}
+
+async function checkSteps(root, snapshot, { receipt, steps }, { live, inputs }, options) {
+  const results = [];
+  const used = new Set();
+  for (const step of steps) {
+    throwIfAborted(options.signal);
+    if (!step.report && !step.selection) {
+      results.push({ ...step, status: step.unverified ? "review" : "pending", reason: step.unverified ? "unverified" : "pending" });
+      continue;
+    }
+    let evidence = { reason: live };
+    if (!live) {
+      try {
+        evidence = step.report ? await fromReport(root, snapshot, step.report, options, inputs) :
+          await fromSelection(root, snapshot, step, options);
+      } catch (error) {
+        throwIfAborted(options.signal);
+        evidence = { reason: error instanceof NavigationRefError ? error.reason : "unknown" };
+      }
+    }
+    if (evidence.reason === "passed" && used.has(evidence.verification)) evidence.reason = "duplicate-evidence";
+    if (evidence.reason === "passed") used.add(evidence.verification);
+    results.push({ ...step, ...evidence, status: evidence.reason === "passed" ? "complete" : "review" });
+  }
+  return { schemaVersion: 1, receipt, advisory: true, steps: results };
 }

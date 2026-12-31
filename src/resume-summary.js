@@ -16,7 +16,7 @@ import { readDecision } from "./decision-evidence.js";
 import { RevalidationRecordError, revalidateDecisions } from "./decisions.js";
 import { reviewException } from "./exception.js";
 import { reviewFailure, validateProposal } from "./failure.js";
-import { handoffId, normalizeHandoffSteps, resumeHandoff } from "./handoff.js";
+import { handoffId, normalizeHandoffSteps, resumeCandidates, resumeHandoff } from "./handoff.js";
 import { reviewMerge } from "./merge.js";
 import { NavigationRefError, selectedId, selectionRef, validateRef } from "./navigation-ref.js";
 import { withProjectSnapshot } from "./search.js";
@@ -78,16 +78,42 @@ function reviewAction(step) {
   return "review-evidence";
 }
 
+function grouping(options) {
+  if (options.groupByReason !== undefined && typeof options.groupByReason !== "boolean") {
+    throw new TypeError("Expected a boolean groupByReason option.");
+  }
+  return options.groupByReason === true;
+}
+
+function actionGroups(summaries) {
+  const groups = new Map();
+  for (const field of ["review", "next"]) {
+    for (const summary of summaries) {
+      for (const { reason, action = "pending", title, position, status } of summary[field]) {
+        const key = reason + ":" + action;
+        if (!groups.has(key)) groups.set(key, { status, reason, action, items: [] });
+        groups.get(key).items.push({ receipt: summary.receipt, position, title });
+      }
+    }
+  }
+  return [...groups.values()];
+}
+
+function emptySummary(receipt) {
+  return { schemaVersion: 1, advisory: true, receipt, complete: [], review: [], next: [],
+    guidance: [], warnings: [], merge: null, combination: null, unavailable: [] };
+}
+
 export async function summarizeHandoff(root, receipt, options = {}) {
   handoffId(receipt);
+  const grouped = grouping(options);
   const evidence = options.evidence === undefined ? {} : structuredClone(options.evidence);
   if (!evidence || typeof evidence !== "object" || Array.isArray(evidence) ||
     Object.keys(evidence).some(key => !["scope", "failure", "merge", "combination"].includes(key))) {
     throw new TypeError("Expected optional scope, failure, merge or combination evidence.");
   }
 
-  const summary = { schemaVersion: 1, advisory: true, receipt, complete: [], review: [], next: [],
-    guidance: [], warnings: [], merge: null, combination: null, unavailable: [] };
+  const summary = emptySummary(receipt);
   if (evidence.scope !== undefined) {
     const checked = await optionalReview(() => revalidateDecisions(root, evidence.scope, {
       ...options, mode: "compare", explain: true, readOnly: true, decisionCache: undefined,
@@ -129,6 +155,11 @@ export async function summarizeHandoff(root, receipt, options = {}) {
   }
   // Read live completion evidence last. An optional review may span a source or log change.
   const result = await resumeHandoff(root, receipt, options);
+  await fillSummary(root, result, summary, linked, options);
+  return grouped ? { groups: actionGroups([summary]), ...summary } : summary;
+}
+
+async function fillSummary(root, result, summary, linked, options) {
   for (const [index, checked] of result.steps.entries()) {
     const step = linked[index] ? { ...linked[index], ...checked } : await originalRefs(root, checked, options);
     const item = { position: index + 1, ...step };
@@ -140,20 +171,28 @@ export async function summarizeHandoff(root, receipt, options = {}) {
     else summary.complete.push(item);
   }
   throwIfAborted(options.signal);
-  return summary;
 }
 
 export async function findHandoffSummaries(root, ref, options = {}) {
+  const grouped = grouping(options);
   const lookup = await recallRecords(root, ref, { ...options, kind: "handoff", top: 3, rebuildIndex: false });
   const summaries = [];
+  if (grouped && options.evidence === undefined) {
+    for (const result of await resumeCandidates(root, lookup, options)) {
+      const summary = emptySummary(result.receipt);
+      await fillSummary(root, result, summary, [], options);
+      summaries.push(summary);
+    }
+    return { groups: actionGroups(summaries), lookup, summaries };
+  }
   for (const candidate of lookup.candidates) {
     try {
-      summaries.push(await summarizeHandoff(root, candidate.receipt, options));
+      summaries.push(await summarizeHandoff(root, candidate.receipt, { ...options, groupByReason: false }));
     } catch (error) {
       throwIfAborted(options.signal);
       if (!(error instanceof NavigationRefError)) throw error;
       lookup.incomplete = true;
     }
   }
-  return { lookup, summaries };
+  return { ...(grouped && { groups: actionGroups(summaries) }), lookup, summaries };
 }

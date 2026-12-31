@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
-    ".llmnav/cache/cards.jsonl": "4585ac0f455f60b4d94bb9884bc2af2b9a1b135838b8deb408fe2ec1ddc5932b",
-    ".llmnav/cache/file-state.json": "e4b859c7adcd050ecbb7be25828db25feb211e45bf7a4ed0d9f97506555ccaa4",
+    ".llmnav/cache/cards.jsonl": "4cc091caca3fcd2b23ddb97e42b2f1695b8b3da9f2476e577ad8da222df3cfa4",
+    ".llmnav/cache/file-state.json": "ae1ee295ce7b3e963e75cef1f55d430a7b7497496f440f6434f973b926ac45c7",
     ".llmnav/cache/graph-state.json": "4f9aac9dbc099b3bc8a65002fefc67b75a90cb0bf2f4617e5eada884b98922ab",
     ".llmnav/cache/graph.json": "9417cbbacc33a5672692605980eafdead5e46ec38a6c9feded31610440ff37f3",
-    ".llmnav/cache/index.json": "590a54a365ef17f77244121485964466b7454d447238d47107fccba6539f57a8",
+    ".llmnav/cache/index.json": "c758d187306fdd39d52aaaa8a04aeca2c1ca216820862ab03a3ca4603abb1a48",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -118,6 +118,10 @@
       [
         "benchmarks/handoff-evaluation.js",
         "146fd00e1331ed64ad60df8e3ddc73b0921d3cb0d1b8ff60281d8b6337ca6d39"
+      ],
+      [
+        "benchmarks/handoff-groups.js",
+        "e2dd26aa03425f13f37b56cbc1b4b47d9085ff9dc163e52503f94a3adb0af0d3"
       ],
       [
         "benchmarks/local-analysis.js",
@@ -321,7 +325,7 @@
       ],
       [
         "src/cli.js",
-        "acf086aacc3ea8bf90028a5b5207d73eded0d337a571c897280a6bda5475c3fe"
+        "1fc56cdc41d36cf693010842d6f5a0c206ab80f6e04bd147b0164c79984bc71c"
       ],
       [
         "src/code-metadata.js",
@@ -421,7 +425,7 @@
       ],
       [
         "src/handoff.js",
-        "b848f479fb2b183a40b1ae3522c140b54e9f645a17f27097ea4adfcc2eebbcf5"
+        "2c6ff8571c82363771959a2b11919823c608cdcc895c6aa3137d304954ca6036"
       ],
       [
         "src/incremental.js",
@@ -429,7 +433,7 @@
       ],
       [
         "src/index.d.ts",
-        "1560aad267ee1f5253b3c3d7f658cb8e68f52f27d08da974039272562a443d00"
+        "5926102ebe801c512cfc2a803500e78f52f1311742110f0c3ec034bb98c22a82"
       ],
       [
         "src/index.js",
@@ -505,7 +509,7 @@
       ],
       [
         "src/resume-summary.js",
-        "f4f60198c26b4a26eef691539bb39b99c52909a78dbe386769dffc9fb400c076"
+        "43a6cc58af0e7dc8a9a578840aa65da28776076e7cf66903c85fa877e417926d"
       ],
       [
         "src/reuse-candidates.js",
@@ -541,7 +545,7 @@
       ],
       [
         "src/spec.js",
-        "553fb1f96507a21e6efe279406ff285e162c21487d87988dfd0399bdaf3c2587"
+        "791dc320a4259b97e6f0d59a069dae5e7e79f7f96a85a5bdbb20760ee75666d5"
       ],
       [
         "src/tokenizer.js",
@@ -737,7 +741,7 @@
       ],
       [
         "tests/handoff.test.js",
-        "f1a337aa48cb832299efcc659443edd1cad1700c0d11e3fe4499fe056dc7ac99"
+        "7a7163e1139e53244a3eaded61f1b461762ee0b12d072328918d742a327b3ee0"
       ],
       [
         "tests/helpers/query-benchmark-worker.js",
@@ -951,6 +955,6 @@
   "searchCardSetHash": "f984df1d4f1427983e3cf9f728f035b7121708ebead6588e6990a12b206b8cdd",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "837518c054b018996e5a6b1994c159f2dbe560afd77abbb439dc81650d802ab7",
+  "sourceHash": "376dad2f2a4b16feb39a10e930c694530b078f6443fcf3266a97c48c296ac7fe",
   "specVersion": "1"
 }

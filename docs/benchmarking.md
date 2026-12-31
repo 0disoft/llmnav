@@ -282,3 +282,9 @@ Historical 1.16.0 Node 24.24.0 Linux observations before the small-session cutof
 | 50,000 | 21.38 | 0.047 | 174.13 | 0.53% |
 
 All paired result digests matched. The first query does not build the filter, but one 50,000-card pair measured 24.55 ms versus 27.17 ms (+10.7%). First-query variation exceeded the 5% rollout threshold. The option remains off by default. Short sessions may never recover the build cost. These timings do not measure transport, token usage or end-to-end coding tasks.
+
+## 인계 재개 후 첫 행동 조회 시간
+
+`node benchmarks/handoff-groups.js /path/to/1.27.0/bin/llmnav.js`로 이전 CLI와 비교해요. 경로를 생략하면 현재 CLI의 기본 요약과 이유별 묶음을 비교해요. 601개 소스 파일과 인계 3건을 사용하고, 즉시 재개·입력 일부 변경·브랜치 전환을 모사한 소스 변경을 각각 5회씩 실행해요. 매번 새 프로세스를 띄우고 실행 순서를 번갈아 바꿔요.
+
+측정 구간은 CLI 시작부터 JSON을 읽어 첫 행동과 영수증, 순번을 찾을 때까지예요. 각 결과를 예상 행동과 대조하고 두 버전의 요약 및 완료 목록을 확인해요. 사람이 판단하거나 작업을 실행하는 시간은 포함하지 않아요.

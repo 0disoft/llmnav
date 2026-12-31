@@ -85,7 +85,7 @@ const COMMAND_OPTIONS = Object.freeze({
   "exception-revoke": new Set(["--root", "--json"]),
   "exception-import": new Set(["--file", "--root", "--json"]),
   handoff: new Set(["--file", "--markdown", "--root", "--json"]),
-  resume: new Set(["--root", "--json", "--summary", "--view", "--file", "--repositories"]),
+  resume: new Set(["--root", "--json", "--summary", "--group-by-reason", "--view", "--file", "--repositories"]),
   snapshot: new Set(["--selection", "--view", "--reuse-plan", "--root", "--json", "--output", "--complete-inputs"]),
   "record-verification": new Set(["--root", "--json", "--file"]),
   verification: new Set(["--root", "--json", "--details", "--metadata-budget"]),
@@ -248,6 +248,8 @@ export async function runCli(argv) {
       const ids = getPositionals(args);
       if (ids.length !== 1) throw usageError("Use resume <receipt> or resume <repo/id> --view <view> --summary.");
       const summary = hasFlag(args, "--summary");
+      const groupByReason = hasFlag(args, "--group-by-reason");
+      if (groupByReason && !summary) throw usageError("Use --group-by-reason with --summary.");
       const view = getOption(args, "--view");
       const file = getOption(args, "--file");
       const bindings = getOption(args, "--repositories");
@@ -255,8 +257,8 @@ export async function runCli(argv) {
       if (view && (file || bindings)) throw usageError("Select a handoff receipt before supplying evidence.");
       if (summary && !view && ids[0].includes("/")) throw usageError("Supply --view from the same query or resolve result as <repo/id>.");
       const result = !summary ? await resumeHandoff(root, ids[0]) :
-        view ? await findHandoffSummaries(root, parseSelection(ids[0], view)) :
-          await summarizeHandoff(root, ids[0], { evidence: file ? await readCommandJson(root, file, "--file") : {},
+        view ? await findHandoffSummaries(root, parseSelection(ids[0], view), { groupByReason }) :
+          await summarizeHandoff(root, ids[0], { groupByReason, evidence: file ? await readCommandJson(root, file, "--file") : {},
             repositories: await hostRepositories(args) });
       console.log(JSON.stringify(result, null, 2));
       return 0;
@@ -1003,8 +1005,8 @@ Usage
   llmnav exception-revoke <receipt>
   llmnav exception-import --file <list.md>
   llmnav handoff --file <steps.json|list.md> [--markdown] [--json]
-  llmnav resume <receipt> [--summary [--file <evidence.json>] [--repositories <absolute-file>]] [--json]
-  llmnav resume <repo/id> --view <view> --summary [--json]
+  llmnav resume <receipt> [--summary [--group-by-reason] [--file <evidence.json>] [--repositories <absolute-file>]] [--json]
+  llmnav resume <repo/id> --view <view> --summary [--group-by-reason] [--json]
   llmnav snapshot <file>... [--reuse-plan <id> | --selection <id> --view <view>] [--complete-inputs] [--output <snapshot.json>] [--json]
   llmnav record-verification --file <manifest.json> [--json]
   llmnav verification <receipt-id> [--details] [--metadata-budget 4000] [--json]

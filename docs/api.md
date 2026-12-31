@@ -519,7 +519,7 @@ Set `readOnly: true` on `revalidateDecisions` to prevent a comparison mismatch f
 
 `recordHandoff(root, steps)` and `importHandoff(root, markdownPath)` return `{receipt, record}`. Pass the local receipt ID to `resumeHandoff(root, receipt)` for an ordered list in `steps`. Each item has `status` and `reason`. For ordinary steps, pass `{completeInputs: true, context: {selection, targetView: ref.view}}` when capturing all test inputs. See [handoff examples and limits](handoff.md).
 
-Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps into `complete`, `review` and `next`. Optional evidence is checked against the target. `findHandoffSummaries(root, ref)` returns a read-only `lookup` and up to three independently rechecked `summaries`. See [evidence fields](handoff.md).
+Use `summarizeHandoff(root, receipt, { evidence, repositories })` to group steps into `complete`, `review` and `next`. Optional evidence is checked against the target. `findHandoffSummaries(root, ref)` returns a read-only `lookup` and up to three independently rechecked `summaries`. Pass `groupByReason: true` to either summary function for a top-level `groups` array across the returned receipts. See [evidence fields](handoff.md).
 
 ## Failure review
 

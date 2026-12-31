@@ -195,3 +195,49 @@ test("untrusted lists, tampering, failed checks and missing receipts never claim
     assert.equal((await executeAgentOperation(root, "llmnav_resume", input)).error.code, "LNVAP002");
   }
 });
+
+test("reason groups preserve receipt positions and independent live checks across sessions", async t => {
+  const { root, write, cli, selection, ref, verify } = await fixture(t);
+  const verified = { title: "Fee", selection, ref, verification: await verify("rate.txt") };
+  const failed = { title: "Fee", selection, ref, verification: await verify("fee.mjs", { outcome: "failed" }) };
+  const pending = { title: "Check rules" };
+  const first = await recordHandoff(root, [verified, pending, { ...pending, unverified: true }]);
+  const second = await recordHandoff(root, [pending, failed, verified]);
+  const third = await recordHandoff(root, [verified]);
+  const options = { groupByReason: true };
+  const lookup = () => cli("resume", "shop/shop.fee", "--view", ref.view, "--summary", "--group-by-reason");
+  const before = lookup();
+  assert.deepEqual(before, await findHandoffSummaries(root, ref, options));
+  assert.deepEqual(before.summaries, (await findHandoffSummaries(root, ref)).summaries);
+  assert.equal(before.summaries.length, 3);
+  assert.ok(before.summaries.every(row => row.complete.length === 1));
+  assert.deepEqual(before.groups.at(-1), { status: "pending", reason: "pending", action: "pending",
+    items: before.summaries.filter(row => row.next.length).map(row => ({
+      receipt: row.receipt, position: row.receipt === first.receipt ? 2 : 1, title: pending.title,
+    })) });
+  assert.equal(before.groups.length, 3);
+  assert.deepEqual((await summarizeHandoff(root, third.receipt, options)).groups, []);
+  await write("rate.txt", "1");
+  const after = lookup();
+  assert.ok(after.summaries.every(row => !row.complete.length));
+  assert.deepEqual(after.summaries, (await findHandoffSummaries(root, ref)).summaries);
+  const stale = after.groups.find(group => group.reason === "stale");
+  assert.equal(stale.action, "rerun-tests");
+  assert.deepEqual(stale.items, after.summaries.map(row => ({
+    receipt: row.receipt, position: row.receipt === second.receipt ? 3 : 1, title: verified.title,
+  })));
+  assert.deepEqual(after.groups.find(group => group.reason === "failed"), {
+    status: "review", reason: "failed", action: "rerun-tests",
+    items: [{ receipt: second.receipt, position: 2, title: failed.title }],
+  });
+  const single = cli("resume", first.receipt, "--summary", "--group-by-reason");
+  assert.deepEqual(single, await summarizeHandoff(root, first.receipt, options));
+  assert.deepEqual(single.groups.map(group => group.reason), ["stale", "unverified", "pending"]);
+  assert.deepEqual(single.groups.flatMap(group => group.items.map(item => item.position)), [1, 3, 2]);
+  await assert.rejects(findHandoffSummaries(root, ref, { groupByReason: 1 }), TypeError);
+  await assert.rejects(summarizeHandoff(root, first.receipt, { groupByReason: null }), TypeError);
+  const invalid = spawnSync(process.execPath, [fileURLToPath(new URL("../bin/llmnav.js", import.meta.url)),
+    "resume", first.receipt, "--group-by-reason"], { cwd: root, encoding: "utf8" });
+  assert.equal(invalid.status, 2);
+  assert.match(invalid.stderr, /--summary/u);
+});
