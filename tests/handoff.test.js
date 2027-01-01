@@ -71,6 +71,42 @@ test("handoff rejects verification completed before capture but accepts equal ti
   }
 });
 
+test("a reported pass without a log cannot complete a handoff or seed an incremental decision", async t => {
+  const { root, cli, selection, ref, verify } = await fixture(t);
+  const context = { selection, targetView: ref.view };
+  const verified = await verify("rate.txt");
+  const { receipt } = await getVerification(root, verified, { context, details: true });
+  const { snapshot, command, outcome } = receipt;
+  assert.equal(snapshot.completeInputs, true);
+  const unproven = await recordVerification(root, { snapshot, command, outcome }, {
+    now: () => Date.parse(receipt.finishedAt),
+  });
+  for (const [verification, covered] of [[verified, true], [unproven.id, false]]) {
+    const check = await getVerification(root, verification, { context });
+    assert.equal(check.outcome, "passed");
+    assert.equal(check.sourceMatch, "matches");
+    assert.equal(check.environmentMatch, "matches");
+    assert.equal(check.evidenceMatch, covered ? "matches" : "unknown");
+    assert.equal(check.applicability, covered ? "matches" : "unknown");
+
+    const { receipt: handoff } = await recordHandoff(root, [{ title: "Fee", selection, ref, verification }]);
+    const [step] = (await resumeHandoff(root, handoff)).steps;
+    assert.equal(step.status, covered ? "complete" : "review");
+    assert.equal(step.reason, covered ? "passed" : "unknown");
+    const scope = await buildDecisionIndex(root, [{ kind: "handoff", receipt: handoff }]);
+    assert.equal(scope.complete, covered);
+    assert.equal(scope.checks[0].status, step.status);
+    if (!covered) {
+      assert.equal(scope.index, null);
+      const replay = cli("revalidate", scope.receipt, "--mode", "incremental");
+      assert.equal(replay.mode, "full");
+      assert.equal(replay.reason, "incomplete");
+      assert.deepEqual(replay.skipped, []);
+      assert.deepEqual(replay.checks, scope.checks);
+    }
+  }
+});
+
 test("handoff coverage survives a verification larger than the public detail budget", async t => {
   const { root, write, selection, ref, verify } = await fixture(t);
   const verification = await verify("rate.txt", { command: Array(17).fill("x".repeat(3900)) });
