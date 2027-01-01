@@ -24,6 +24,26 @@ test("snapshot treats every argument after -- as an input path, even output and 
   }
 });
 
+test("snapshot consumes short flag names as output values and honors standalone flags", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-short-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  await writeFile(path.join(root, "source.txt"), "original");
+  const run = (...args) => spawnSync(process.execPath, [cli, "snapshot", "source.txt", ...args],
+    { cwd: root, encoding: "utf8" });
+  for (const name of ["-h", "-v"]) {
+    const standalone = run("--output", name, name);
+    assert.equal(standalone.status, 0, standalone.stderr);
+    assert.match(standalone.stdout, name === "-h" ? /^llmnav /u : /^\d+\./u);
+    assert.ok(!(await readdir(root)).includes(name));
+    const result = run("--output", name, "--json");
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), { path: name, sourceCount: 1 });
+    const snapshot = JSON.parse(await readFile(path.join(root, name), "utf8"));
+    assert.deepEqual(Object.keys(snapshot.sourceHashes), ["source.txt"]);
+  }
+});
+
 test("snapshot rejects output aliases of its inputs without changing the source", async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-snapshot-overlap-"));
   t.after(() => rm(root, { recursive: true, force: true }));

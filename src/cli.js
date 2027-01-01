@@ -970,7 +970,12 @@ function getOption(args, name) {
 }
 
 function hasFlag(args, name) {
-  return optionArguments(args).includes(name);
+  const options = optionArguments(args);
+  for (let index = 0; index < options.length; index++) {
+    if (options[index] === name) return true;
+    if (VALUE_OPTIONS.has(options[index]) && !options[index + 1]?.startsWith("--")) index++;
+  }
+  return false;
 }
 
 function escapeWorkflow(value) {
