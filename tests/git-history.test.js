@@ -4,6 +4,7 @@ import { mkdtemp, rm, writeFile, symlink } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
 import { getFileHistory } from "../src/git-history.js";
 import { fingerprintFile } from "../src/evidence-files.js";
 
@@ -46,6 +47,26 @@ test("file history handles unborn repositories, same-HEAD changes, staging, rena
   await rm(path.join(root, "renamed.ts"));
   assert.equal((await getFileHistory(root, "renamed.ts")).worktreeHash, null);
 });
+test("deepening a shallow clone refreshes file history without moving HEAD", async t => {
+  const origin = await temporary(t);
+  const clone = await temporary(t);
+  git(origin, "init", "-q");
+  for (const file of ["base.ts", "target.ts", "other.ts"]) {
+    await writeFile(path.join(origin, file), file);
+    git(origin, "add", file);
+    git(origin, "commit", "-qm", file);
+  }
+  git(origin, "clone", "-q", "--depth=1", pathToFileURL(origin).href, clone);
+  const first = await getFileHistory(clone, "target.ts");
+  assert.equal(first.historyComplete, false);
+  assert.equal(first.lastChange.commit, first.head);
+  git(clone, "fetch", "-q", "--deepen=1");
+  const deeper = await getFileHistory(clone, "target.ts");
+  assert.equal(deeper.head, first.head);
+  assert.equal(deeper.historyComplete, false);
+  assert.equal(deeper.lastChange.commit, git(origin, "rev-parse", "HEAD~1"));
+});
+
 test("history does not mistake cancellation or a missing executable for a non-Git folder", async t => {
   const root = await temporary(t);
   const gitCommand = path.join(root, "not a git repository", "git");

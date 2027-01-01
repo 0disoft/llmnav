@@ -39,14 +39,16 @@ export async function getFileHistory(root, file, options = {}) {
   const staged = await git(["ls-files", "--stage", "-z", "--", relative]);
   const status = await git(["status", "--porcelain=v1", "-z", "--untracked-files=all", "--", relative]);
   const shallow = (await git(["rev-parse", "--is-shallow-repository"])).trim() === "true";
-  const key = JSON.stringify([root, head, relative, shallow]);
-  let lastChange = historyCache.get(key);
+  const key = shallow ? null : JSON.stringify([root, head, relative]);
+  let lastChange = key === null ? undefined : historyCache.get(key);
   if (lastChange === undefined) {
     const log = head ? await git(["log", "-1", "--follow", "--format=%H%x00%cI", head, "--", relative]) : "";
     const [commit, committedAt] = log.trim().split("\0");
     lastChange = commit ? { commit, committedAt, scope: "file" } : null;
-    if (historyCache.size >= CACHE_LIMIT) historyCache.delete(historyCache.keys().next().value);
-    historyCache.set(key, lastChange);
+    if (key !== null) {
+      if (historyCache.size >= CACHE_LIMIT) historyCache.delete(historyCache.keys().next().value);
+      historyCache.set(key, lastChange);
+    }
   }
   const worktreeHash = await fingerprintFile(root, relative, options);
   const code = status.slice(0, 2), untracked = staged === "" && worktreeHash !== null;
