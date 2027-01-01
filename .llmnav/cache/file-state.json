@@ -7342,7 +7342,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "63eb938cb5ee7ffce7586a4d072b67c9c17900cdf9a3699a0a8ac14c33bfbe68",
+      "contentHash": "08ba11d8e49222fb2f47259419c448d4b2d2e6b23aebf8ce1897a2aa123e6664",
       "declarations": [
         null
       ],
@@ -7355,7 +7355,7 @@
       ],
       "path": "src/evaluation.js",
       "semanticBytes": 405,
-      "sourceBytes": 5916
+      "sourceBytes": 5491
     },
     {
       "blocks": [
@@ -11416,7 +11416,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "48f469c50bf29af6881c1821f1d5226d3f74180d1feb16d098c7421ab5d87027",
+      "contentHash": "d5956965ca34ea5b98cb886e570640595d9bce1a73913e06c81f935ca2265d13",
       "declarations": [
         null
       ],
@@ -11440,7 +11440,7 @@
       ],
       "path": "src/search.js",
       "semanticBytes": 464,
-      "sourceBytes": 44611
+      "sourceBytes": 45150
     },
     {
       "blocks": [
@@ -12651,7 +12651,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b6b413804f279ff1f31e913373166076c320d1c809f43729212f553a1719ca42",
+      "contentHash": "c7c85479ca5e95bb05444404618aadd6085eb5955b66d2df4bdb55cc574be2b5",
       "declarations": [],
       "imports": [
         "../src/evaluation.js",
@@ -12667,7 +12667,7 @@
       ],
       "path": "tests/evaluation-diagnostics.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 4510
+      "sourceBytes": 4946
     },
     {
       "blocks": [],

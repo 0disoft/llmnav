@@ -11,7 +11,7 @@ stability=architecture
 import path from "node:path";
 import { loadConfig } from "./config.js";
 import { SEARCH_LIMITS } from "./policy.js";
-import { evaluationAliasTargets, loadSearchData, queryPreparedIndex } from "./search.js";
+import { loadEvaluationSearch } from "./search.js";
 import { assertNoSymlinkTraversal, parseJsonLines, readText } from "./util.js";
 
 export async function evaluateProject(root, options = {}) {
@@ -20,7 +20,7 @@ export async function evaluateProject(root, options = {}) {
     throw new RangeError("minimumCases must be a non-negative safe integer.");
   }
   const { config } = await loadConfig(root);
-  const { index, lexicon, searchIndex, graph } = await loadSearchData(root);
+  const search = await loadEvaluationSearch(root);
   const queryPath = path.resolve(root, options.file ?? config.evaluation.queryFile);
   await assertNoSymlinkTraversal(root, queryPath, "evaluation query file");
   const parsed = parseJsonLines(await readText(queryPath, ""), queryPath);
@@ -29,7 +29,6 @@ export async function evaluateProject(root, options = {}) {
   }
 
   const cases = [];
-  const known = options.diagnose ? new Set(index.cards.map(card => card.id)) : null;
   for (const record of parsed.records) {
     const expectNoResults = record?.expectNoResults === true;
     const expected = expectNoResults ? [] : record?.expected;
@@ -47,8 +46,7 @@ export async function evaluateProject(root, options = {}) {
         metrics: emptyMetrics(),
       };
     }
-    const results = queryPreparedIndex(index, searchIndex, record.query, { top: Math.max(options.top ?? 5, 5), lexicon, graph });
-    const ids = results.map((result) => result.id);
+    const ids = search.ids(record.query, Math.max(options.top ?? 5, 5));
     const firstRank = expectNoResults ? -1 : ids.findIndex((id) => expected.includes(id));
     const noResultPass = expectNoResults && ids.length === 0;
     const item = {
@@ -60,8 +58,8 @@ export async function evaluateProject(root, options = {}) {
       passAt1: noResultPass || firstRank === 0,
       passAt5: noResultPass || (firstRank >= 0 && firstRank < 5),
     };
-    if (known && !item.passAt1) {
-      item.diagnostic = diagnose(item, known, index, searchIndex, lexicon, graph);
+    if (options.diagnose && !item.passAt1) {
+      item.diagnostic = diagnose(item, search);
     }
     cases.push(item);
   }
@@ -92,19 +90,18 @@ export async function evaluateProject(root, options = {}) {
   return { ok, status, minimumCases, errors: [], cases, metrics, thresholds: config.evaluation };
 }
 
-function diagnose(item, known, index, searchIndex, lexicon, graph) {
+function diagnose(item, search) {
   const { expected, query, expectNoResults } = item;
-  const targets = evaluationAliasTargets(lexicon, query);
+  const targets = search.aliasTargets(query);
   const aliasTargets = targets ?? [];
   if (expectNoResults) return { reason: "unexpected-result", aliasTargets };
-  if (!expected.some(id => known.has(id))) return { reason: "unknown-expected-id", aliasTargets };
+  if (!expected.some(search.has)) return { reason: "unknown-expected-id", aliasTargets };
 
   // A wider diagnostic search must not change the requested result window or MRR.
   let rank = item.rank;
   const limit = SEARCH_LIMITS.top.maximum;
   if (rank === null && item.actual.length >= 5 && item.actual.length < limit) {
-    const results = queryPreparedIndex(index, searchIndex, query, { top: limit, lexicon, graph });
-    const position = results.findIndex(hit => expected.includes(hit.id));
+    const position = search.ids(query, limit).findIndex(id => expected.includes(id));
     if (position >= 0) rank = position + 1;
   }
   if (rank !== null) return { reason: "rank-displaced", rank, aliasTargets };

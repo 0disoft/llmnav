@@ -444,9 +444,18 @@ export function isExcludedScopeQuery(query) {
   return EXCLUDED_SCOPE.test(query);
 }
 
-export function evaluationAliasTargets(lexicon, query) {
-  if (isExcludedScopeQuery(query)) return null;
-  return [...matchingAliasReasons(prepareAliases(lexicon), normalizeSearchText(query)).keys()];
+// Keep the loaded objects private so repeated evaluation queries can reuse their lookups.
+export async function loadEvaluationSearch(root) {
+  const { index, lexicon, searchIndex, graph } = await loadSearchData(root);
+  const metadata = prepareSearchMetadata(index, lexicon, graph);
+  sessionSearchMetadataCache.set(index, metadata);
+  preparedSearchIndexCache.set(searchIndex, prepareCompactSearchIndex(searchIndex));
+  return {
+    has: id => metadata.byId.has(id),
+    aliasTargets: query => isExcludedScopeQuery(query) ? null :
+      [...matchingAliasReasons(metadata.aliases, normalizeSearchText(query)).keys()],
+    ids: (query, top) => queryPreparedIndex(index, searchIndex, query, { top, lexicon, graph }).map(hit => hit.id),
+  };
 }
 
 function queryExcludedScope(index, query, top) {

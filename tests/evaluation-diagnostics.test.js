@@ -42,7 +42,19 @@ test("diagnostics use the project's own aliases, preserve scope and never change
   const file = "diagnostics.jsonl";
   await writeFile(path.join(root, file), records.map(item => JSON.stringify(item)).join("\n") + "\n");
   const plain = await evaluateProject(root, { file });
-  const result = await evaluateProject(root, { file, diagnose: true });
+  // Count work for one card across all queries, including the wider diagnostic lookup.
+  const normalize = String.prototype.normalize;
+  let result, preparations = 0;
+  try {
+    String.prototype.normalize = function (form) {
+      if (form === "NFKC" && String(this) === ids[0]) preparations++;
+      return normalize.call(this, form);
+    };
+    result = await evaluateProject(root, { file, diagnose: true });
+  } finally {
+    String.prototype.normalize = normalize;
+  }
+  assert.equal(preparations, 1);
   assert.deepEqual(result.cases.map(item => item.diagnostic?.reason), [
     "no-alias-match", "alias-target-mismatch", "alias-target-mismatch", "unknown-expected-id",
     "rank-displaced", "excluded-scope-miss", "unexpected-result", undefined, undefined,
