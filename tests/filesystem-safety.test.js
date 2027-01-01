@@ -4,7 +4,7 @@ import { syncBuiltinESMExports } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { captureVerificationSnapshot, recordVerification } from "../src/verification.js";
+import { captureVerificationSnapshot, getVerification, recordVerification } from "../src/verification.js";
 import { fingerprintFile, readLocalRecordText, readReceiptText, saveLocalRecord } from "../src/evidence-files.js";
 import { persistStatHints } from "../src/incremental.js";
 import { generateProject } from "../src/generator.js";
@@ -473,4 +473,39 @@ test("cancellation during verification staging leaves no published or temporary 
   assert.deepEqual(await readdir(directory), []);
   const saved = await recordVerification(root, input);
   assert.deepEqual(await readdir(directory), [saved.id + ".json"]);
+});
+
+test("cancellation during a missing receipt open or successful evidence close reaches the caller", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-cancel-read-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const id = "0".repeat(64);
+  assert.equal((await getVerification(root, id)).reason, "receipt-not-found");
+  await writeFile(path.join(root, "evidence"), "ok");
+  const original = fs.open;
+  const reason = new Error("cancel evidence lookup");
+  let closes = 0;
+  for (const lookup of [getVerification, readReceiptText, fingerprintFile]) {
+    const controller = new AbortController();
+    const mock = t.mock.method(fs, "open", async (...args) => {
+      if (lookup === getVerification) {
+        try { return await original(...args); }
+        finally { controller.abort(reason); }
+      }
+      const handle = await original(...args);
+      return {
+        stat: () => handle.stat(),
+        read: (...params) => handle.read(...params),
+        close: async () => { closes++; await handle.close(); controller.abort(reason); },
+      };
+    });
+    syncBuiltinESMExports();
+    try {
+      const file = lookup === getVerification ? id : "evidence";
+      await assert.rejects(lookup(root, file, { signal: controller.signal }), error => error === reason);
+    } finally {
+      mock.mock.restore();
+      syncBuiltinESMExports();
+    }
+  }
+  assert.equal(closes, 2);
 });

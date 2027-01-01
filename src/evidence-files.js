@@ -48,7 +48,11 @@ async function readEvidenceFile(root, file, options, read) {
   const { absolute } = await evidencePath(root, file);
   let handle;
   try { handle = await open(absolute, "r"); }
-  catch (error) { if (error.code === "ENOENT") return null; throw error; }
+  catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    throwIfAborted(options.signal);
+    return null;
+  }
   let result;
   try {
     result = await read(handle);
@@ -60,6 +64,7 @@ async function readEvidenceFile(root, file, options, read) {
     throw cause;
   }
   await handle.close();
+  throwIfAborted(options.signal);
   return result;
 }
 
