@@ -460,33 +460,35 @@ function indexedCard(record) {
   const imports = record.imports?.slice();
   const boundaries = detectBoundaries(record);
   const semanticPayload = stableJson(canonical);
+  const { relativePath, declaration } = record;
+  const identity = {
+    symbol: declaration?.symbol ?? null,
+    kind: declaration?.kind ?? null,
+  };
+  const attributes = {
+    signature: declaration?.signature ?? null,
+    language: declaration?.language ?? null,
+    exported: declaration?.exported ?? null,
+    visibility: declaration?.visibility ?? null,
+    receiver: declaration?.receiver ?? null,
+  };
   const structurePayload = stableJson({
-    path: record.relativePath,
+    path: relativePath,
     scope: record.block.scope,
-    symbol: record.declaration?.symbol ?? null,
-    kind: record.declaration?.kind ?? null,
-    signature: record.declaration?.signature ?? null,
-    language: record.declaration?.language ?? null,
-    exported: record.declaration?.exported ?? null,
-    visibility: record.declaration?.visibility ?? null,
-    receiver: record.declaration?.receiver ?? null,
+    ...identity,
+    ...attributes,
     imports,
     boundaries,
   });
   return {
     ...canonical,
     location: {
-      path: record.relativePath,
+      path: relativePath,
       startLine: record.block.startLine,
       endLine: record.block.endLine,
-      symbol: record.declaration?.symbol ?? null,
-      kind: record.declaration?.kind ?? null,
-      declarationLine: record.declaration?.line ?? null,
-      signature: record.declaration?.signature ?? null,
-      language: record.declaration?.language ?? null,
-      exported: record.declaration?.exported ?? null,
-      visibility: record.declaration?.visibility ?? null,
-      receiver: record.declaration?.receiver ?? null,
+      ...identity,
+      declarationLine: declaration?.line ?? null,
+      ...attributes,
     },
     imports,
     boundaries,

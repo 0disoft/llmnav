@@ -8050,7 +8050,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "3fbf44dea60849308dba3ec10f61f9b834dd40092a289a68ebef78b476071cf7",
+      "contentHash": "b92b4413ee0b9e20b8d6de80a7473f5fd572f888b53c2f89ba2a7e4d882e2fb6",
       "declarations": [
         null
       ],
@@ -8083,7 +8083,7 @@
       ],
       "path": "src/generator.js",
       "semanticBytes": 476,
-      "sourceBytes": 23366
+      "sourceBytes": 23102
     },
     {
       "blocks": [
@@ -13009,7 +13009,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "4f9887c63194604c719fa61ea6f18d7537fbae4f146c7121eedb059ca0656fc4",
+      "contentHash": "ca4956ddbf9bfd955c5ffcb3c8fa88f314d146ca84de5485ed92ebee45b50c4e",
       "declarations": [],
       "imports": [
         "../src/generator.js",
@@ -13025,7 +13025,7 @@
       ],
       "path": "tests/incremental.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 11935
+      "sourceBytes": 13057
     },
     {
       "blocks": [],

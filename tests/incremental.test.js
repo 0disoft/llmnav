@@ -10,6 +10,27 @@ import { sha256, stableStringify } from "../src/util.js";
 import { changeSyntheticCard, createSyntheticProject } from "./helpers/synthetic.js";
 
 
+test("card structure tracks signature changes but ignores line shifts", async context => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-card-structure-"));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  await createSyntheticProject(root, { fileCount: 1, cardsPerFile: 1 });
+  const file = path.join(root, "src", "fixture-000000.ts");
+  const source = await readFile(file, "utf8");
+  const first = (await generateProject(root)).index.cards[0];
+
+  await writeFile(file, "\n" + source);
+  const shifted = (await generateProject(root)).index.cards[0];
+  assert.equal(shifted.location.declarationLine, first.location.declarationLine + 1);
+  assert.equal(shifted.hashes.structure, first.hashes.structure);
+
+  await writeFile(file, "\n" + source.replace("(): number", "(value: number): number"));
+  const result = await generateProject(root);
+  const updated = result.index.cards[0];
+  assert.match(updated.location.signature, /value: number/u);
+  assert.notEqual(updated.hashes.structure, shifted.hashes.structure);
+  assert.ok(result.changedCards[0].dimensions.includes("structure"));
+});
+
 test("file and card indexes update incrementally without changing deterministic output", async (context) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-incremental-"));
   context.after(() => rm(root, { recursive: true, force: true }));
