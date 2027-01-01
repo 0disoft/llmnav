@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
-    ".llmnav/cache/cards.jsonl": "fc3aabfd44845ce7ef54c1d80486eab6473a29e87893873b03975ca69b2bd726",
-    ".llmnav/cache/file-state.json": "9b304938f6c90699c7c51f0d7ecdfdeb401e1c689730167fabe906c1510504c5",
+    ".llmnav/cache/cards.jsonl": "cf6985e9e8a52ab99b092ee16dbc19cc3953ab5417b0d8fabcb3d70204034510",
+    ".llmnav/cache/file-state.json": "f4660d126d96b3900a9ad18bc076370f448fea4c4f679a732624302e08256e7e",
     ".llmnav/cache/graph-state.json": "4f9aac9dbc099b3bc8a65002fefc67b75a90cb0bf2f4617e5eada884b98922ab",
     ".llmnav/cache/graph.json": "9417cbbacc33a5672692605980eafdead5e46ec38a6c9feded31610440ff37f3",
-    ".llmnav/cache/index.json": "fa4e102e01f5c7384d7615b212bf7f0c845dbbef0fc14b4f5afb40200c1d58a5",
+    ".llmnav/cache/index.json": "c5da8e69b307d3fd8c31d599ef1eb8748448c77ca28689c25d51e7bec7e50705",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -569,7 +569,7 @@
       ],
       [
         "src/verification.js",
-        "0d609b1a161e17fde15ade0f4fe7a46f8382be82b9b7cfeaa7d89dd033aed06d"
+        "73da3fb5e323658581d5a671467b1e109c9b6864453b1c28d8f337c29b0be50b"
       ],
       [
         "tests/abort-signal.test.js",
@@ -949,7 +949,7 @@
       ],
       [
         "tests/verification.test.js",
-        "2fdafac30a7a8eecee3b4253d20287643b6ce7458b6bee77a227820d4f548daf"
+        "46af6a7d1b10763db178f87d8f336c1567d93728d85b44e99ad5af3c2e3f1590"
       ],
       [
         "tests/version-comparison.test.js",
@@ -963,6 +963,6 @@
   "searchCardSetHash": "f984df1d4f1427983e3cf9f728f035b7121708ebead6588e6990a12b206b8cdd",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "9037e8ae69d598a99ee6201b6995e9a6c24399b73fdf6c2f7c21bac1a546e53f",
+  "sourceHash": "d05539d24dcd2de4541a60f2d529f35b1cec20f02c009c2fef6fa7705d9b9876",
   "specVersion": "1"
 }

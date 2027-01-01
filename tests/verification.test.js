@@ -142,3 +142,23 @@ test("parallel immutable receipts retain all results, detect tampering and rejec
   assert.equal((await getVerification(root, "0".repeat(64))).status, "unknown");
   await assert.rejects(getVerification(root, "../../outside"), /ID/u);
 });
+
+test("normalized evidence aliases cannot mask conflicting hashes in existing receipts", async t => {
+  const root = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["source.ts"], { completeInputs: true });
+  const { receipt, path: file } = await recordVerification(root, {
+    snapshot, command: ["test"], outcome: "passed", evidence: ["./test.log", "test.log"],
+  });
+  const current = receipt.evidence[0];
+  const previous = { path: "test.log", sha256: sha256("previous run") };
+  for (const evidence of [[previous, current], [current, previous], [current, current]]) {
+    const text = stableStringify({ ...receipt, evidence });
+    const id = sha256(text);
+    await writeFile(path.join(root, path.dirname(file), id + ".json"), text);
+    const result = await getVerification(root, id);
+    const expected = evidence.includes(previous) ? "stale" : "matches";
+    assert.equal(result.evidenceMatch, expected);
+    assert.equal(result.applicability, expected);
+  }
+  assert.deepEqual(receipt.evidence, [{ path: "test.log", sha256: sha256("PASS\n") }]);
+});

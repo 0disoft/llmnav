@@ -54,6 +54,7 @@ export async function recordVerification(root, input, options = {}) {
   const evidence = [];
   for (const file of [...new Set(files)].sort()) {
     const { relative } = await evidencePath(root, file);
+    if (evidence.some(item => item.path === relative)) continue;
     const hash = await fingerprintFile(root, relative, options);
     if (!hash) throw new Error(`Verification evidence is missing: ${relative}`);
     evidence.push({ path: relative, sha256: hash });
@@ -101,14 +102,23 @@ export async function inspectVerification(root, id, options) {
   const basicEnvironment = stableStringify(environment()) === stableStringify(receipt.snapshot.environment);
   const knownContext = !Object.keys(receipt.snapshot.context).length || requestedContext !== undefined;
   const environmentMatch = !basicEnvironment ? "stale" : !knownContext ? "unknown" : stableStringify(requestedContext ?? {}) === stableStringify(receipt.snapshot.context) ? "matches" : "stale";
-  const evidenceHashes = Object.fromEntries(receipt.evidence.map(item => [item.path, item.sha256]));
-  const evidenceMatch = receipt.evidence.length ? await sourceMatch(root, evidenceHashes, options) : "unknown";
+  const evidenceMatch = await matchEvidence(root, receipt.evidence, options);
   const stale = sources === "stale" || environmentMatch === "stale" || evidenceMatch === "stale" || receipt.recordingSourceMatch === "stale";
   const result = { schemaVersion: 1, id, status: "available", outcome: receipt.outcome, provenance: receipt.provenance,
     startedAt: receipt.startedAt, finishedAt: receipt.finishedAt, scope: receipt.snapshot.scope, sourceCount: Object.keys(receipt.snapshot.sourceHashes).length,
     sourceMatch: sources, environmentMatch, evidenceMatch,
     applicability: stale ? "stale" : receipt.snapshot.completeInputs && environmentMatch === "matches" && evidenceMatch === "matches" ? "matches" : "unknown" };
   return { ...result, receipt };
+}
+
+async function matchEvidence(root, evidence, options) {
+  if (!evidence.length) return "unknown";
+  const hashes = Object.create(null);
+  for (const item of evidence) {
+    if (Object.hasOwn(hashes, item.path) && hashes[item.path] !== item.sha256) return "stale";
+    hashes[item.path] = item.sha256;
+  }
+  return sourceMatch(root, hashes, options);
 }
 
 async function sourceMatch(root, hashes, options) {
