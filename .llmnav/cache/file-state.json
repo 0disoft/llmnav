@@ -7573,7 +7573,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "15f51157f2fe850417ee61db1daff538b43d8fb493c49429b3d9ee6bd401fb0e",
+      "contentHash": "b0ae91effb4d18d299d59c7f551c64217c648b561f8cff20b8410b9cc11fb1e4",
       "declarations": [
         null
       ],
@@ -7588,7 +7588,7 @@
       ],
       "path": "src/exception.js",
       "semanticBytes": 623,
-      "sourceBytes": 8095
+      "sourceBytes": 8131
     },
     {
       "blocks": [
@@ -12681,10 +12681,11 @@
     },
     {
       "blocks": [],
-      "contentHash": "9d4df0c70ddef2bb2b8d45e804bda9c9b60141c056169434fe17f5814dcc332a",
+      "contentHash": "e3bf44516c906e75698b714e9326c88880c6b7f04540c0633f7cbcef4b81bf9f",
       "declarations": [],
       "imports": [
         "../src/index.js",
+        "../src/util.js",
         "node:assert/strict",
         "node:child_process",
         "node:fs/promises",
@@ -12695,7 +12696,7 @@
       ],
       "path": "tests/exception.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 8445
+      "sourceBytes": 9881
     },
     {
       "blocks": [],

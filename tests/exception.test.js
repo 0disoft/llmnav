@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { sha256, stableStringify } from "../src/util.js";
 import { fileURLToPath } from "node:url";
 import { createDecisionCache, buildDecisionIndex, revalidateDecisions, generateProject, resolveProjectRef, approveException, reviewException, revokeException,
   resumeHandoff, executeAgentOperation } from "../src/index.js";
@@ -131,5 +132,28 @@ test("unverified directions, missing reviewer, unsafe paths and invalid expiry c
     { provider: input.consumer }, { relation: "policy" }, { relation: "calls" },
     { consumer: input.provider, provider: input.consumer }]) {
     await assert.rejects(approveException(root, { ...input, ...patch }), TypeError);
+  }
+});
+
+test("second-precision approval records use inclusive start and exclusive expiry in live and cached reviews", async t => {
+  const { root, input, write } = await setup(t);
+  const { consumer, provider, relation } = input;
+  const approvedAt = "2030-01-01T00:00:00Z";
+  const { record } = await approveException(root, input, { now: () => Date.parse(approvedAt) });
+  const text = stableStringify({ ...record, approvedAt, expiresAt });
+  const receipt = sha256(text);
+  await write(".llmnav/local/exceptions/" + receipt + ".json", text);
+  const request = { receipt, consumer, provider, relation };
+  const index = await buildDecisionIndex(root, [{ kind: "exception", receipt }], { now: () => Date.parse(approvedAt) });
+  const cache = { decisionCache: createDecisionCache(), cacheScope: { principal: "owner", authority: "shop", environment: "test" } };
+  for (const [instant, expected] of [
+    [Date.parse(approvedAt) - 1, "unverified"], [Date.parse(approvedAt), "applicable"],
+    [Date.parse(expiresAt) - 1, "applicable"], [Date.parse(expiresAt), "expired"],
+    [Date.parse(expiresAt) + 1000, "expired"],
+  ]) {
+    const now = () => instant;
+    assert.equal((await reviewException(root, request, { now })).status, expected);
+    const result = await revalidateDecisions(root, index.receipt, { ...cache, now });
+    assert.equal(result.checks[0].status, expected);
   }
 });

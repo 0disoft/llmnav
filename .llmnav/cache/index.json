@@ -4413,7 +4413,7 @@
         "automatic successor approval"
       ],
       "hashes": {
-        "body": "15f51157f2fe850417ee61db1daff538b43d8fb493c49429b3d9ee6bd401fb0e",
+        "body": "b0ae91effb4d18d299d59c7f551c64217c648b561f8cff20b8410b9cc11fb1e4",
         "semantic": "510ddfcb09a7cd9a66fc0fdc43a7b6b499c79ab6325931e75ccd55628d4ee79a",
         "structure": "e555281a16be350d5cf1b05184b62f4b8721b793ad479f6f038d74c12e01490d"
       },
@@ -5411,6 +5411,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "d05539d24dcd2de4541a60f2d529f35b1cec20f02c009c2fef6fa7705d9b9876",
+  "sourceHash": "92021cb7299b3601b4c67d013da7e465a5901496e2886a94dd5595cc3b46ee41",
   "specVersion": "1"
 }

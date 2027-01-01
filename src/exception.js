@@ -148,9 +148,9 @@ export async function reviewException(root, input, options = {}) {
   return withProjectSnapshot(root, options, async snapshot => {
     const current = await observe(root, snapshot, pair, record.evidence.dependencies.map(item => item.path), options);
     if (await readReceiptText(root, revocationPath(receipt), options) !== null) return result("revoked");
-    const now = time(options);
-    if (now >= record.expiresAt) return result("expired");
-    if (now < record.approvedAt || !current) return result("unverified");
+    const now = Date.parse(time(options));
+    if (now >= Date.parse(record.expiresAt)) return result("expired");
+    if (now < Date.parse(record.approvedAt) || !current) return result("unverified");
     for (const key of ["consumer", "provider", "relation", "dependencies"]) {
       if (stableJson(current[key]) !== stableJson(record.evidence[key])) return result(key + "-changed");
     }
