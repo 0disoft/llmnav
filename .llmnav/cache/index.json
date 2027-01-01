@@ -3415,7 +3415,7 @@
         "secret content storage"
       ],
       "hashes": {
-        "body": "a0720ce863e1a9119ef8c2e91261a375d474947162c21cf9ed28ca2b19337211",
+        "body": "ff2f453567a715fc186f0df28abbca8f5d46f5ec774df2175122115d6d4631c2",
         "semantic": "2320677cbb22b20897127cb693c9e03572c960187224da932f1673deb3131abd",
         "structure": "096599db1fc31f388085d896652c7baf06cd9a822c63c7aed30dfe58d01504d5"
       },
@@ -5115,7 +5115,7 @@
         "automatic selection"
       ],
       "hashes": {
-        "body": "2fe7e85125ea4c01833030eb081369c907e72542b2a1a8f4894121992046039f",
+        "body": "325c622c220914c3685e8c2cd502bc2946ab5848e36735ee5e7988b5ddd8ef39",
         "semantic": "33682f49e5ce696736ba006ae6d5bb89fa37082d0259eeed6ca09f7adf6b21c7",
         "structure": "0f9c445aa230950f0f369c8f89841dfc1c8f02cda89f77cbb7c54a5403f66b26"
       },
@@ -5412,6 +5412,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "b62bc8ce2b7f89a8a64fc488fc41ea15a9153e09fda9999ec8cc0bd0eb28a974",
+  "sourceHash": "2ef759cf04f8cd70ec36c93077feb4e58e09756214c024653f253c6b7be9b009",
   "specVersion": "1"
 }

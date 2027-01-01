@@ -57,7 +57,8 @@ async function inventory(root, limit, signal) {
 }
 
 // Keep the receipt graph shallow. A handoff may link reports, but never another handoff.
-function reader(root, repo, limit, options) {
+function reader(root, repo, limit, { signal }) {
+  const options = { signal, requireRegularFile: true };
   const records = new Map();
   let exhausted = false;
   function local(input) {
@@ -78,8 +79,6 @@ function reader(root, repo, limit, options) {
   }
   async function inspect(kind, receipt) {
     throwIfAborted(options.signal);
-    const { absolute } = await evidencePath(root, receiptDirectories[kind] + "/" + receipt + ".json");
-    requireRecord((await lstat(absolute)).isFile());
     if (kind === "selection") {
       const selected = await readPrevious(root, receipt, options);
       return { refs: [local(selected.ref)], summary: "saved-selection" };

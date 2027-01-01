@@ -9,7 +9,7 @@ stability=architecture
 */
 
 import path from "node:path";
-import { open } from "node:fs/promises";
+import { lstat, open } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { throwIfAborted } from "./abort.js";
 import { NavigationRefError } from "./navigation-ref.js";
@@ -46,6 +46,7 @@ export async function evidencePath(root, file) {
 async function readEvidenceFile(root, file, options, read) {
   throwIfAborted(options.signal);
   const { absolute } = await evidencePath(root, file);
+  if (options.requireRegularFile && !(await lstat(absolute)).isFile()) throw new NavigationRefError("unknown");
   let handle;
   try { handle = await open(absolute, "r"); }
   catch (error) {

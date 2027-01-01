@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
-    ".llmnav/cache/cards.jsonl": "5136099ea66c47c0feaf03ab172d6e1273b26847a55982f2dfaa99ec6f34ab21",
-    ".llmnav/cache/file-state.json": "a52a18243d86bb391574be28743fcdcd955334950a8c2defc3a7e520ac5ad93a",
+    ".llmnav/cache/cards.jsonl": "bcd0549508ddac676ec438b21fd0d96c122ab4a92e1d7f9b308527b86c27095d",
+    ".llmnav/cache/file-state.json": "9eb272c59ff4e3e06ba5db08c8597871689fb2c2f57e9df2666e1b8dd93c39ca",
     ".llmnav/cache/graph-state.json": "62d8ba22a877038e2c2f332a3f7fd34640dff4bcae5d567cf96a2afac980937b",
     ".llmnav/cache/graph.json": "bec9f92dfb3d2f43d83ee758fbc466ee12e93015fa07b6406cf2e2f548338e72",
-    ".llmnav/cache/index.json": "a5f9e16ab0df863e332d5c6418bc4b676df8dfa96f87384607cf4c7506ef73bb",
+    ".llmnav/cache/index.json": "1c79f31c241cc5a0d23ba323e89b13dee44f2bc213a01adbc08a0e2dc1238a00",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -393,7 +393,7 @@
       ],
       [
         "src/evidence-files.js",
-        "a0720ce863e1a9119ef8c2e91261a375d474947162c21cf9ed28ca2b19337211"
+        "ff2f453567a715fc186f0df28abbca8f5d46f5ec774df2175122115d6d4631c2"
       ],
       [
         "src/exception.js",
@@ -505,7 +505,7 @@
       ],
       [
         "src/recall.js",
-        "2fe7e85125ea4c01833030eb081369c907e72542b2a1a8f4894121992046039f"
+        "325c622c220914c3685e8c2cd502bc2946ab5848e36735ee5e7988b5ddd8ef39"
       ],
       [
         "src/registry.js",
@@ -861,7 +861,7 @@
       ],
       [
         "tests/recall.test.js",
-        "ffaf01bfdb02993d173360672182f7e004cc5aa87e5600fc5ff88ac45d60ccd8"
+        "37e54b04177c001cc934bc51b68aeb330a5b24884f2658b1e60f8c87c9ca478e"
       ],
       [
         "tests/receipt-replay.test.js",
@@ -963,6 +963,6 @@
   "searchCardSetHash": "f984df1d4f1427983e3cf9f728f035b7121708ebead6588e6990a12b206b8cdd",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "b62bc8ce2b7f89a8a64fc488fc41ea15a9153e09fda9999ec8cc0bd0eb28a974",
+  "sourceHash": "2ef759cf04f8cd70ec36c93077feb4e58e09756214c024653f253c6b7be9b009",
   "specVersion": "1"
 }

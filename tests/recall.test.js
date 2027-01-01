@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
+import fs, { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -62,6 +63,35 @@ test("four pilot resume targets recover the saved handoff without receipt input,
   }
   await rm(path.join(root, index));
   assert.deepEqual(await recallRecords(root, saved[0].ref), scan);
+});
+
+test("recall checks the selection directory once per unique dependency and rejects non-files", async t => {
+  const root = await project(t);
+  const { ref, selection, handoff } = await save(root, tasks[0]);
+  const directory = path.join(root, local, "selections");
+  const file = path.join(directory, selection + ".json");
+  const inspect = fs.lstat;
+  let visits = 0;
+  const mock = t.mock.method(fs, "lstat", async (target, ...args) => {
+    if (target === directory) visits++;
+    return inspect(target, ...args);
+  });
+  syncBuiltinESMExports();
+  try {
+    const result = await recallRecords(root, ref);
+    assert.equal(result.total, 4);
+    assert.equal(result.candidates[0].receipt, handoff);
+    assert.equal(visits, 2, "one inventory check and one shared selection read");
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
+  await rm(file);
+  await mkdir(file);
+  const damaged = await recallRecords(root, ref);
+  assert.equal(damaged.incomplete, true);
+  assert.equal(damaged.skipped, 3);
+  assert.deepEqual(damaged.candidates, []);
 });
 
 test("damaged index falls back without repair, corrupt and missing dependencies cannot surface as matches", async t => {
