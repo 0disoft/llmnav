@@ -37,6 +37,25 @@ test("supported signals without listener removal cannot crash subprocess consume
   assert.equal(result.stdout, "completed");
 });
 
+test("stdin I/O failure requests termination before the compiler deadline", async () => {
+  const children = channel("child_process");
+  const failure = Object.assign(new Error("pipe write failed"), { code: "EIO" });
+  let killedOnError;
+  const inject = ({ process: child }) => child.once("spawn", () => {
+    child.stdin.once("error", () => { killedOnError = child.killed; });
+    child.stdin.destroy(failure);
+  });
+  children.subscribe(inject);
+  try {
+    await assert.rejects(runCompiler(process.execPath, ["-e", "setTimeout(() => {}, 10000)"], {
+      input: "x".repeat(1024 * 1024), timeoutMs: 3000,
+    }), error => error === failure);
+    assert.equal(killedOnError, true);
+  } finally {
+    children.unsubscribe(inject);
+  }
+});
+
 test("output pipe failures stop the compiler and reject with the original I/O error", async () => {
   const children = channel("child_process");
   for (const stream of ["stdout", "stderr"]) {

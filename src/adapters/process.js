@@ -48,7 +48,7 @@ export async function runCompiler(command, args, options = {}) {
     const timer = setTimeout(() => stop(Object.assign(new Error("Compiler analysis timed out."), { code: "LNV102" })), timeoutMs);
     options.signal?.addEventListener("abort", onAbort, { once: true });
     child.on("error", error => { failure ??= error; });
-    child.stdin.on("error", error => { if (error.code !== "EPIPE") failure ??= error; });
+    child.stdin.on("error", error => { if (error.code !== "EPIPE") stop(error); });
     child.stdout.on("error", stop);
     child.stderr.on("error", stop);
     child.stdout.setEncoding("utf8");
