@@ -3520,7 +3520,7 @@
         "semantic card validation"
       ],
       "hashes": {
-        "body": "2207c0bc8ff585778729fa25cd094a7fd59f4d24509bc44854ca3a3b668a75fe",
+        "body": "2c976ce5cc2d4065b3d54e2f96c172dc8b9125d690fb096aa3d247a0ec169a43",
         "semantic": "5255b6e6382452bacdf57e95725b8fa39cb862a1ada3663339a1ca7ca845b172",
         "structure": "54cfcbb60b2dfb5b4b5858e0c68b290d78d7dbfab0e402b0aa4b7b1a3493964e"
       },
@@ -4744,14 +4744,15 @@
         "cached authorization"
       ],
       "hashes": {
-        "body": "48cb970900f2d2dffb3201c21accd58ba1344dd0dc149bfafbce7f3881c3d1f7",
+        "body": "eb8d1c3aa0fb5fb58eaa3058c3a95ba2fb419cf2a325e27fbcf9869094122d7a",
         "semantic": "935c9fc9b91a04d87a419318d6ae8658eb2f86c6440f9d84eae85b09e588b471",
-        "structure": "38f13b21fdc0fc611d0b0cd5a25feccaf2e12635a13cb3bf707f5982c9dc227b"
+        "structure": "87056d83f723b855327682d016ad6c3f0ac3763170ff9955a9e2eb79d8026fe0"
       },
       "id": "llmnav.decisions.revalidate",
       "imports": [
         "./abort.js",
         "./combination.js",
+        "./concurrency.js",
         "./decision-cache.js",
         "./decision-evidence.js",
         "./evidence-files.js",
@@ -5412,6 +5413,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "2ef759cf04f8cd70ec36c93077feb4e58e09756214c024653f253c6b7be9b009",
+  "sourceHash": "f8f88bda223e69bf72626812672f219dba5cc52ac9f340e5da956eb26eaf8a63",
   "specVersion": "1"
 }

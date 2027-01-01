@@ -6536,13 +6536,14 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "48cb970900f2d2dffb3201c21accd58ba1344dd0dc149bfafbce7f3881c3d1f7",
+      "contentHash": "eb8d1c3aa0fb5fb58eaa3058c3a95ba2fb419cf2a325e27fbcf9869094122d7a",
       "declarations": [
         null
       ],
       "imports": [
         "./abort.js",
         "./combination.js",
+        "./concurrency.js",
         "./decision-cache.js",
         "./decision-evidence.js",
         "./evidence-files.js",
@@ -6556,7 +6557,7 @@
       ],
       "path": "src/decisions.js",
       "semanticBytes": 595,
-      "sourceBytes": 13283
+      "sourceBytes": 14013
     },
     {
       "blocks": [
@@ -12112,7 +12113,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "2207c0bc8ff585778729fa25cd094a7fd59f4d24509bc44854ca3a3b668a75fe",
+      "contentHash": "2c976ce5cc2d4065b3d54e2f96c172dc8b9125d690fb096aa3d247a0ec169a43",
       "declarations": [
         null
       ],
@@ -12125,7 +12126,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 10555
+      "sourceBytes": 10702
     },
     {
       "blocks": [],
@@ -12520,7 +12521,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "a91ea98360d3374b14ccb6ab6d78459c69257926dfe4a4771a1b19266b260ed6",
+      "contentHash": "01c7fe47c8eed31e79f0205dc3ea225928452edff197ff52058e94cc715d32a4",
       "declarations": [],
       "imports": [
         "../benchmarks/decision-revalidation.js",
@@ -12532,6 +12533,7 @@
         "node:assert/strict",
         "node:child_process",
         "node:fs/promises",
+        "node:module",
         "node:os",
         "node:path",
         "node:test",
@@ -12539,7 +12541,7 @@
       ],
       "path": "tests/decisions.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 18563
+      "sourceBytes": 20109
     },
     {
       "blocks": [],

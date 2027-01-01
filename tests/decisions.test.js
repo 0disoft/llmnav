@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cp, mkdtemp, realpath, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
+import fs, { cp, mkdtemp, realpath, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -313,4 +314,39 @@ test("replay detects a replaced shared receipt and a changed log between passes"
   assert.equal(replaced.checks.find(check => check.kind === "reuse").status, "unknown");
   await writeFile(file, original);
   assert.deepEqual((await revalidateDecisions(root, scope.receipt, options)).checks, scope.checks);
+});
+
+test("verification replay overlaps receipts but shares a single file limit across all inputs", async t => {
+  const { root, items } = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["a", "b", "c"], { completeInputs: true });
+  for (let i = 0; i < 12; i++) {
+    const { id } = await recordVerification(root, { snapshot, command: ["test", String(i)],
+      outcome: i % 2 ? "passed" : "failed", evidence: ["a.log", "b.log", "c.log"] });
+    items.push({ kind: "verification", receipt: id });
+  }
+  const scope = await buildDecisionIndex(root, items);
+  assert.equal(scope.complete, true);
+  const open = fs.open;
+  let active = 0, peak = 0;
+  const mock = t.mock.method(fs, "open", async (...args) => {
+    peak = Math.max(peak, ++active);
+    const handle = await open(...args);
+    return {
+      stat: () => handle.stat(),
+      read: (...params) => handle.read(...params),
+      close: async () => { await handle.close(); active--; },
+    };
+  });
+  syncBuiltinESMExports();
+  try {
+    const full = await revalidateDecisions(root, scope.receipt, { mode: "full" });
+    assert.deepEqual(full.checks, scope.checks);
+    assert.equal(full.checks.filter(check => check.status === "failed").length, 6);
+    assert.equal(full.checks.filter(check => check.status === "passed").length, 9);
+    assert.equal(active, 0);
+    assert.ok(peak > 3 && peak <= 8, "concurrent reads: " + peak);
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
 });

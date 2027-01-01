@@ -90,19 +90,19 @@ export async function getVerification(root, id, options = {}) {
 }
 
 // Internal decisions need verified input coverage even when the public details exceed the output budget.
-export async function inspectVerification(root, id, options) {
+export async function inspectVerification(root, id, options, schedule = read => read()) {
   if (typeof id !== "string" || !HASH.test(id)) throw new TypeError("Verification ID must be a SHA-256 hash.");
   const requestedContext = options.context === undefined ? undefined : context(options.context ?? {});
-  const text = await readReceiptText(root, `${DIRECTORY}/${id}.json`, options);
+  const text = await schedule(() => readReceiptText(root, `${DIRECTORY}/${id}.json`, options));
   if (text === null) return { schemaVersion: 1, id, status: "unknown", reason: "receipt-not-found", applicability: "unknown" };
   if (sha256(text) !== id) throw new Error("Verification receipt integrity mismatch.");
   const receipt = JSON.parse(text);
   validateVerificationRecord(receipt);
-  const sources = await sourceMatch(root, receipt.snapshot.sourceHashes, options);
+  const sources = await sourceMatch(root, receipt.snapshot.sourceHashes, options, schedule);
   const basicEnvironment = stableStringify(environment()) === stableStringify(receipt.snapshot.environment);
   const knownContext = !Object.keys(receipt.snapshot.context).length || requestedContext !== undefined;
   const environmentMatch = !basicEnvironment ? "stale" : !knownContext ? "unknown" : stableStringify(requestedContext ?? {}) === stableStringify(receipt.snapshot.context) ? "matches" : "stale";
-  const evidenceMatch = await matchEvidence(root, receipt.evidence, options);
+  const evidenceMatch = await matchEvidence(root, receipt.evidence, options, schedule);
   const stale = sources === "stale" || environmentMatch === "stale" || evidenceMatch === "stale" || receipt.recordingSourceMatch === "stale";
   const result = { schemaVersion: 1, id, status: "available", outcome: receipt.outcome, provenance: receipt.provenance,
     startedAt: receipt.startedAt, finishedAt: receipt.finishedAt, scope: receipt.snapshot.scope, sourceCount: Object.keys(receipt.snapshot.sourceHashes).length,
@@ -111,19 +111,19 @@ export async function inspectVerification(root, id, options) {
   return { ...result, receipt };
 }
 
-async function matchEvidence(root, evidence, options) {
+async function matchEvidence(root, evidence, options, schedule) {
   if (!evidence.length) return "unknown";
   const hashes = Object.create(null);
   for (const item of evidence) {
     if (Object.hasOwn(hashes, item.path) && hashes[item.path] !== item.sha256) return "stale";
     hashes[item.path] = item.sha256;
   }
-  return sourceMatch(root, hashes, options);
+  return sourceMatch(root, hashes, options, schedule);
 }
 
-async function sourceMatch(root, hashes, options) {
+async function sourceMatch(root, hashes, options, schedule = read => read()) {
   const files = Object.keys(hashes);
-  const current = await mapWithConcurrency(files, 8, file => fingerprintFile(root, file, options), { signal: options.signal });
+  const current = await mapWithConcurrency(files, DEFAULT_IO_CONCURRENCY, file => schedule(() => fingerprintFile(root, file, options)), { signal: options.signal });
   return files.every((file, i) => current[i] === hashes[file]) ? "matches" : "stale";
 }
 function validateCompletion(snapshot, finishedAt) {

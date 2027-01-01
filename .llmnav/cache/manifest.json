@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
-    ".llmnav/cache/cards.jsonl": "bcd0549508ddac676ec438b21fd0d96c122ab4a92e1d7f9b308527b86c27095d",
-    ".llmnav/cache/file-state.json": "9eb272c59ff4e3e06ba5db08c8597871689fb2c2f57e9df2666e1b8dd93c39ca",
-    ".llmnav/cache/graph-state.json": "62d8ba22a877038e2c2f332a3f7fd34640dff4bcae5d567cf96a2afac980937b",
-    ".llmnav/cache/graph.json": "bec9f92dfb3d2f43d83ee758fbc466ee12e93015fa07b6406cf2e2f548338e72",
-    ".llmnav/cache/index.json": "1c79f31c241cc5a0d23ba323e89b13dee44f2bc213a01adbc08a0e2dc1238a00",
+    ".llmnav/cache/cards.jsonl": "6ccb74e2219f7fc529693858c78323f91a5b8df473f882001cacdff49f5db2f9",
+    ".llmnav/cache/file-state.json": "25cc7e59909c3f36580d9ff519b68f1af39c9b1ed0f28582a87a2200fbfeb81a",
+    ".llmnav/cache/graph-state.json": "2f66af20df12743ce394073434629274bd128e93297a96d6d30b8089c9e0eb8e",
+    ".llmnav/cache/graph.json": "116ba4ecb54f3b2fb26ca40ae421f57ce4fb6f4d6e3be24938a86b7b433b4fd5",
+    ".llmnav/cache/index.json": "b63a99964b1eabfed332834f287831b6bdc6be9ebe7ba528ac8ea44a389aaee2",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -361,7 +361,7 @@
       ],
       [
         "src/decisions.js",
-        "48cb970900f2d2dffb3201c21accd58ba1344dd0dc149bfafbce7f3881c3d1f7"
+        "eb8d1c3aa0fb5fb58eaa3058c3a95ba2fb419cf2a325e27fbcf9869094122d7a"
       ],
       [
         "src/declaration.js",
@@ -569,7 +569,7 @@
       ],
       [
         "src/verification.js",
-        "2207c0bc8ff585778729fa25cd094a7fd59f4d24509bc44854ca3a3b668a75fe"
+        "2c976ce5cc2d4065b3d54e2f96c172dc8b9125d690fb096aa3d247a0ec169a43"
       ],
       [
         "tests/abort-signal.test.js",
@@ -657,7 +657,7 @@
       ],
       [
         "tests/decisions.test.js",
-        "a91ea98360d3374b14ccb6ab6d78459c69257926dfe4a4771a1b19266b260ed6"
+        "01c7fe47c8eed31e79f0205dc3ea225928452edff197ff52058e94cc715d32a4"
       ],
       [
         "tests/declaration-structure.test.js",
@@ -963,6 +963,6 @@
   "searchCardSetHash": "f984df1d4f1427983e3cf9f728f035b7121708ebead6588e6990a12b206b8cdd",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "2ef759cf04f8cd70ec36c93077feb4e58e09756214c024653f253c6b7be9b009",
+  "sourceHash": "f8f88bda223e69bf72626812672f219dba5cc52ac9f340e5da956eb26eaf8a63",
   "specVersion": "1"
 }

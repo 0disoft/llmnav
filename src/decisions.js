@@ -22,7 +22,8 @@ import { resumeHandoff } from "./handoff.js";
 import { reviewMerge } from "./merge.js";
 import { reviewReuse } from "./reuse.js";
 import { atomicWrite, compareText, sha256, stableJson } from "./util.js";
-import { getVerification } from "./verification.js";
+import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
+import { inspectVerification } from "./verification.js";
 
 const directory = ".llmnav/local/revalidation/";
 const digest = value => sha256(stableJson(value));
@@ -44,10 +45,10 @@ function scope(items) {
   return result.sort((a, b) => compareText(decisionKey(a), decisionKey(b)));
 }
 
-async function replay(root, item, options) {
+async function replay(root, item, options, schedule) {
   const { kind, receipt } = item;
   if (kind === "verification") {
-    const result = await getVerification(root, receipt, { signal: options.signal });
+    const { receipt: record, ...result } = await inspectVerification(root, receipt, { signal: options.signal }, schedule);
     return { status: result.applicability === "matches" ? result.outcome : result.applicability, result };
   }
   if (kind === "combination") {
@@ -86,20 +87,34 @@ async function replay(root, item, options) {
   return { status: result.status, result };
 }
 
+// Share one file budget across receipts and their nested source and log reads.
+function verificationScheduler() {
+  let available = DEFAULT_IO_CONCURRENCY;
+  const pending = [];
+  return async read => {
+    if (available) available--;
+    else await new Promise(resolve => pending.push(resolve));
+    try { return await read(); }
+    finally {
+      if (pending.length) pending.shift()();
+      else available++;
+    }
+  };
+}
+
 async function run(root, items, options) {
-  const checks = [];
-  for (const item of items) {
-    throwIfAborted(options.signal);
+  const parallel = items.length > 1 && items.every(item => item.kind === "verification");
+  const schedule = parallel ? verificationScheduler() : undefined;
+  return mapWithConcurrency(items, parallel ? DEFAULT_IO_CONCURRENCY : 1, async item => {
     try {
-      const { status, result } = await replay(root, item, options);
-      checks.push({ ...item, status, digest: digest(result) });
+      const { status, result } = await replay(root, item, options, schedule);
+      return { ...item, status, digest: digest(result) };
     } catch (error) {
       throwIfAborted(options.signal);
       const status = error.reason === "stale" ? "stale" : "unknown";
-      checks.push({ ...item, status, digest: digest(status) });
+      return { ...item, status, digest: digest(status) };
     }
-  }
-  return checks;
+  }, { signal: options.signal });
 }
 
 export class RevalidationRecordError extends Error {}
