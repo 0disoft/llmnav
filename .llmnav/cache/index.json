@@ -2738,9 +2738,9 @@
         "runtime dispatch inference"
       ],
       "hashes": {
-        "body": "900576954bdcc6a9c343555491a2c917852fc0d00e2b5e9d640457e43db46c57",
+        "body": "dc6fd9ad43894bc074c60f5b560d49225bbca3602ca5a221f4af2625d1e81874",
         "semantic": "ce76a06283424c975a5df061ca3b0b998fa5a9527818092f05a83e2473cb6917",
-        "structure": "8f2b8ca3e85e3fbfa558624d5daee026ab94d308acbdacec969ca11f12c6af00"
+        "structure": "469262e5dff9cff00845b7c81faf710fe0d79ca87053c68849895273e326e368"
       },
       "id": "llmnav.structure.analyze",
       "imports": [
@@ -2750,6 +2750,7 @@
         "./adapters/rust.js",
         "./adapters/typescript.js",
         "./analysis-languages.js",
+        "./concurrency.js",
         "./config.js",
         "./graph-input.js",
         "./project.js",
@@ -5411,6 +5412,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "d389dfd5707e5ca42e8e02d25259c3fc5ea34ec230fcf6e6aceacad62221360d",
+  "sourceHash": "b62bc8ce2b7f89a8a64fc488fc41ea15a9153e09fda9999ec8cc0bd0eb28a974",
   "specVersion": "1"
 }

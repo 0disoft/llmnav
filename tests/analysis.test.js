@@ -419,3 +419,21 @@ test("Go type-checks local packages and separates methods and function-value sha
   context.after(() => rm(outside, { force: true }));
   await assert.rejects(analyzeGo(root, [outside]), /source symlink escapes repository/u);
 });
+
+test("final analysis rereads overlap within the I/O limit and verify every selected source", async t => {
+  const files = Object.fromEntries(Array.from({ length: 24 }, (_, i) => ["fee" + i + ".rs", "pub fn fee" + i + "() {}\n"]));
+  const root = await fixture(t, files);
+  const reads = [];
+  let active = 0, peak = 0;
+  const io = { readBytes: async (file, options) => {
+    reads.push(path.basename(file));
+    peak = Math.max(peak, ++active);
+    try { return await readFile(file, options); }
+    finally { active--; }
+  } };
+  const result = await analyzeProject(root, { language: "rust", io, ioConcurrency: 3 });
+  assert.deepEqual(reads.sort(), Object.keys(files).sort());
+  assert.ok(peak > 1 && peak <= 3, "concurrent source reads: " + peak);
+  assert.equal(active, 0);
+  assert.deepEqual(result, await analyzeProject(root, { language: "rust", ioConcurrency: 1 }));
+});

@@ -14,6 +14,7 @@ import path from "node:path";
 import { adapterEvidence, analysisFilePattern, analysisIdPrefix, explainEvidence } from "./analysis-languages.js";
 import { analyzePython } from "./adapters/python.js";
 import { analyzeRust } from "./adapters/rust.js";
+import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 import { throwIfAborted } from "./abort.js";
 import { analyzeTypeScript } from "./adapters/typescript.js";
 import { analyzeGo } from "./adapters/go.js";
@@ -48,11 +49,12 @@ export async function analyzeProject(root, options = {}) {
     if (Object.hasOwn(sourceHashes, file) && sourceHashes[file] !== hash) throw new Error(`Source changed during analysis: ${file}. Run analysis again.`);
     sourceHashes[file] = hash;
   }
-  for (const [file, hash] of Object.entries(sourceHashes)) {
-    await assertNoSymlinkTraversal(root, path.join(root, file), file);
-    const bytes = await readBytes(path.join(root, file), undefined, options);
+  await mapWithConcurrency(Object.entries(sourceHashes), options.ioConcurrency ?? DEFAULT_IO_CONCURRENCY, async ([file, hash]) => {
+    const absolute = path.join(root, file);
+    await assertNoSymlinkTraversal(root, absolute, file);
+    const bytes = await readBytes(absolute, undefined, options);
     if (sha256(bytes) !== hash && sha256(bytes.toString("utf8")) !== hash) throw new Error(`Source changed during analysis: ${file}. Run analysis again.`);
-  }
+  }, { signal: options.signal });
   const graph = connectDefinitions(project, raw, options.language, sourceHashes, options);
   normalizeGraphInput(graph);
   const cardIds = new Set(project.records.map(record => record.card.id));

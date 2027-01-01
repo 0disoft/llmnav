@@ -6749,6 +6749,20 @@
       "to": "llmnav/llmnav.support.abort"
     },
     {
+      "confidence": 0.85,
+      "from": "llmnav/llmnav.structure.analyze",
+      "id": "a34a5fc7dafcc99fceb66ab722d681624aa7d4a1a0291a36e9cb62baa649d948",
+      "kind": "imports",
+      "provenance": {
+        "generator": "llmnav",
+        "line": null,
+        "path": "src/analysis.js",
+        "source": "src/analysis.js",
+        "type": "local-import"
+      },
+      "to": "llmnav/llmnav.support.concurrency"
+    },
+    {
       "confidence": 1,
       "from": "llmnav/llmnav.structure.boundaries",
       "id": "fd91c860c59f885fe34e05a12f41996b17737082fe1559de06319219fe0fb750",
@@ -9617,9 +9631,9 @@
   ],
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "0d526e68dba877390651a21b1c8ae246e02df882078c5e41050a07dcf5133551",
+  "sourceHash": "b433d9492e09413d809554529d89601eef8642764d5c904debe8a79655abdc3f",
   "stats": {
-    "edgeCount": 522,
+    "edgeCount": 523,
     "importedIndexCount": 0,
     "nodeCount": 102,
     "unresolvedNodeCount": 0

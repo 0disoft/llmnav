@@ -4905,7 +4905,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "900576954bdcc6a9c343555491a2c917852fc0d00e2b5e9d640457e43db46c57",
+      "contentHash": "dc6fd9ad43894bc074c60f5b560d49225bbca3602ca5a221f4af2625d1e81874",
       "declarations": [
         null
       ],
@@ -4916,6 +4916,7 @@
         "./adapters/rust.js",
         "./adapters/typescript.js",
         "./analysis-languages.js",
+        "./concurrency.js",
         "./config.js",
         "./graph-input.js",
         "./project.js",
@@ -4925,7 +4926,7 @@
       ],
       "path": "src/analysis.js",
       "semanticBytes": 661,
-      "sourceBytes": 10310
+      "sourceBytes": 10508
     },
     {
       "blocks": [
@@ -12262,7 +12263,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "3a820fdfc96084d09c50bc7245cc908e71a3a0e146e222b42544607712b7e142",
+      "contentHash": "cccb52cfc8edbd2ecf629991851d558f2a2864983fd897108a6effb4428aff58",
       "declarations": [],
       "imports": [
         "../src/adapters/go.js",
@@ -12282,7 +12283,7 @@
       ],
       "path": "tests/analysis.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 31605
+      "sourceBytes": 32484
     },
     {
       "blocks": [],
