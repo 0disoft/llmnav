@@ -189,3 +189,41 @@ test("normalized evidence aliases cannot mask conflicting hashes in existing rec
   }
   assert.deepEqual(receipt.evidence, [{ path: "test.log", sha256: sha256("PASS\n") }]);
 });
+
+test("recording overlaps bounded evidence reads without duplicating aliases or reordering the receipt", async t => {
+  const root = await fixture(t);
+  const snapshot = await captureVerificationSnapshot(root, ["source.ts"], { completeInputs: true });
+  const logs = Array.from({ length: 16 }, (_, i) => i + ".log");
+  for (const file of logs) await writeFile(path.join(root, file), file);
+  const input = { snapshot, command: ["test"], outcome: "passed", evidence: [...logs, "./test.log", "test.log"] };
+  const open = fs.open;
+  const opened = [];
+  let active = 0, peak = 0;
+  const mock = t.mock.method(fs, "open", async (file, ...args) => {
+    if (!file.endsWith(".log")) return open(file, ...args);
+    opened.push(path.basename(file));
+    peak = Math.max(peak, ++active);
+    const handle = await open(file, ...args);
+    return {
+      stat: () => handle.stat(),
+      read: (...params) => handle.read(...params),
+      close: async () => { await handle.close(); active--; },
+    };
+  });
+  syncBuiltinESMExports();
+  try {
+    const { receipt } = await recordVerification(root, input);
+    assert.equal(active, 0);
+    assert.ok(peak > 1 && peak <= 8, "concurrent evidence reads: " + peak);
+    assert.deepEqual(opened.sort(), [...logs, "test.log"].sort());
+    assert.deepEqual(receipt.evidence, [
+      { path: "test.log", sha256: sha256("PASS\n") },
+      ...logs.sort().map(file => ({ path: file, sha256: sha256(file) })),
+    ]);
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
+  await assert.rejects(recordVerification(root, { ...input, evidence: ["z.log", "a.log"] }),
+    /Verification evidence is missing: a\.log/u);
+});

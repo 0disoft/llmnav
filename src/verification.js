@@ -51,14 +51,16 @@ export async function recordVerification(root, input, options = {}) {
   // Pin this run before evidence I/O yields to callers reusing the request.
   const snapshot = structuredClone(input.snapshot);
   const outcome = input.outcome;
-  const evidence = [];
-  for (const file of [...new Set(files)].sort()) {
+  const hashes = new Map();
+  const entries = await mapWithConcurrency([...new Set(files)].sort(), DEFAULT_IO_CONCURRENCY, async file => {
     const { relative } = await evidencePath(root, file);
-    if (evidence.some(item => item.path === relative)) continue;
-    const hash = await fingerprintFile(root, relative, options);
+    // Aliases share the in-flight read. Keep receipt order independent of I/O completion.
+    if (!hashes.has(relative)) hashes.set(relative, fingerprintFile(root, relative, options));
+    const hash = await hashes.get(relative);
     if (!hash) throw new Error(`Verification evidence is missing: ${relative}`);
-    evidence.push({ path: relative, sha256: hash });
-  }
+    return [relative, hash];
+  }, { signal: options.signal });
+  const evidence = [...new Map(entries)].map(([path, sha256]) => ({ path, sha256 }));
   const finishedAt = now(options);
   validateCompletion(snapshot, finishedAt);
   const receipt = { schemaVersion: 1, provenance: "caller-reported", snapshot, command, outcome,
