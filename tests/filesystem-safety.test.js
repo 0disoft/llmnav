@@ -4,6 +4,7 @@ import { syncBuiltinESMExports } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { captureVerificationSnapshot, recordVerification } from "../src/verification.js";
 import { fingerprintFile, readLocalRecordText, readReceiptText, saveLocalRecord } from "../src/evidence-files.js";
 import { persistStatHints } from "../src/incremental.js";
 import { generateProject } from "../src/generator.js";
@@ -445,4 +446,31 @@ test("formatter rejects a parent-directory junction swap before committing sourc
   );
   assert.deepEqual(await readdir(external), []);
   assert.match(await readFile(path.join(originalDirectory, "source.js"), "utf8"), /search=cache migration\|format race\nid=format\.race/u);
+});
+
+test("cancellation during verification staging leaves no published or temporary receipt", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-cancel-stage-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, "source.ts"), "export const value = 1;");
+  const snapshot = await captureVerificationSnapshot(root, ["source.ts"]);
+  const input = { snapshot, command: ["test"], outcome: "passed" };
+  const controller = new AbortController();
+  const reason = new Error("cancel during staging");
+  const original = fs.open;
+  const directory = path.join(root, ".llmnav/local/verifications");
+  const mock = t.mock.method(fs, "open", async (file, ...args) => {
+    const handle = await original(file, ...args);
+    if (path.dirname(file) === directory && args[0] === "wx") controller.abort(reason);
+    return handle;
+  });
+  syncBuiltinESMExports();
+  try {
+    await assert.rejects(recordVerification(root, input, { signal: controller.signal }), error => error === reason);
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
+  assert.deepEqual(await readdir(directory), []);
+  const saved = await recordVerification(root, input);
+  assert.deepEqual(await readdir(directory), [saved.id + ".json"]);
 });

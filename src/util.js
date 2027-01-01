@@ -199,6 +199,7 @@ export async function readJsonSafe(filePath, fallback = null, options = {}) {
 }
 
 export async function atomicWrite(root, filePath, content, options = {}) {
+  throwIfAborted(options.signal);
   const parent = path.dirname(filePath);
   const label = options.label ?? relativePosix(root, filePath);
   await assertNoSymlinkTraversal(root, filePath, label);
@@ -221,6 +222,7 @@ export async function atomicWrite(root, filePath, content, options = {}) {
       error.code = "LLMNAV_WRITE_CONFLICT";
       throw error;
     }
+    throwIfAborted(options.signal);
     await (options.io?.rename ?? rename)(temporaryPath, filePath);
   } catch (error) {
     // A failed write can still leave a partial temporary file (ENOSPC, EIO).

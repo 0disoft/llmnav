@@ -11889,7 +11889,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "825568a3d0926da21e49664bd9eb4da9af5c6672aec57f92815f74ba89182e62",
+      "contentHash": "5c8c39a5222b2029f23dfc5eb90cc4fe4d9b0522d6a0ab2c5838fe7ca7fce339",
       "declarations": [],
       "imports": [
         "./abort.js",
@@ -11904,7 +11904,7 @@
       ],
       "path": "src/util.js",
       "semanticBytes": 0,
-      "sourceBytes": 19143
+      "sourceBytes": 19213
     },
     {
       "blocks": [
@@ -12734,7 +12734,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "0d0920200502325a693f0a19ab79b9dd9bc2b26fa9a5011f9afa7eda7f455c76",
+      "contentHash": "05b3921f8fe7771493966ec302d1da6f7174391c6ed3a066532bc9467dda81f9",
       "declarations": [],
       "imports": [
         "../src/config.js",
@@ -12750,6 +12750,7 @@
         "../src/search.js",
         "../src/spec.js",
         "../src/util.js",
+        "../src/verification.js",
         "node:assert/strict",
         "node:fs/promises",
         "node:module",
@@ -12759,7 +12760,7 @@
       ],
       "path": "tests/filesystem-safety.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 23330
+      "sourceBytes": 24707
     },
     {
       "blocks": [],

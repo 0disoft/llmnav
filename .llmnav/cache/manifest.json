@@ -4,7 +4,7 @@
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
     ".llmnav/cache/cards.jsonl": "bd73f00a845f3adb2a5e8c134e203230a0f12bb0997df7642655acebfbc7da5a",
-    ".llmnav/cache/file-state.json": "6aaea11e2fa6d48141bd29e713ac0f3b9477c361bf1a6c12826908516f9a27fc",
+    ".llmnav/cache/file-state.json": "da144d4981cf81b3c9afb5f81c9a7ec07fc81078af1ef8ad7e0caa27b320c676",
     ".llmnav/cache/graph-state.json": "4f9aac9dbc099b3bc8a65002fefc67b75a90cb0bf2f4617e5eada884b98922ab",
     ".llmnav/cache/graph.json": "9417cbbacc33a5672692605980eafdead5e46ec38a6c9feded31610440ff37f3",
     ".llmnav/cache/index.json": "d419f6f498d7f89fbc4bcf170f4d84d15eb35174d9727405cc5d632228a0924a",
@@ -561,7 +561,7 @@
       ],
       [
         "src/util.js",
-        "825568a3d0926da21e49664bd9eb4da9af5c6672aec57f92815f74ba89182e62"
+        "5c8c39a5222b2029f23dfc5eb90cc4fe4d9b0522d6a0ab2c5838fe7ca7fce339"
       ],
       [
         "src/validator.js",
@@ -705,7 +705,7 @@
       ],
       [
         "tests/filesystem-safety.test.js",
-        "0d0920200502325a693f0a19ab79b9dd9bc2b26fa9a5011f9afa7eda7f455c76"
+        "05b3921f8fe7771493966ec302d1da6f7174391c6ed3a066532bc9467dda81f9"
       ],
       [
         "tests/git-history.test.js",
