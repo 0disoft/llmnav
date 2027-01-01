@@ -5,7 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { generateProject, resolveProjectRef, rememberSelection, recordVerification, recordHandoff,
+import { sha256, stableStringify } from "../src/util.js";
+import { getVerification, generateProject, resolveProjectRef, rememberSelection, recordVerification, recordHandoff,
   importHandoff, resumeHandoff, summarizeHandoff, findHandoffSummaries, buildDecisionIndex, executeAgentOperation } from "../src/index.js";
 
 async function fixture(t) {
@@ -51,6 +52,23 @@ test("missing step slots are rejected before writing an unreadable handoff", asy
   const { receipt } = await recordHandoff(root, [{ title: "First" }, steps[1]]);
   assert.deepEqual(await readdir(path.join(root, ".llmnav/local/handoffs")), [receipt + ".json"]);
   assert.deepEqual((await resumeHandoff(root, receipt)).steps.map(step => step.title), ["First", "Second"]);
+});
+
+test("handoff rejects verification completed before capture but accepts equal timestamps", async t => {
+  const { root, write, selection, ref, verify } = await fixture(t);
+  const original = await verify("rate.txt");
+  const directory = ".llmnav/local/verifications";
+  const row = JSON.parse(await readFile(path.join(root, directory, original + ".json"), "utf8"));
+  for (const offset of [0, -1]) {
+    const finishedAt = new Date(Date.parse(row.startedAt) + offset).toISOString();
+    const text = stableStringify({ ...row, finishedAt });
+    const verification = sha256(text);
+    await write(directory + "/" + verification + ".json", text);
+    const { receipt } = await recordHandoff(root, [{ title: "Fee", selection, ref, verification }]);
+    const [step] = (await resumeHandoff(root, receipt)).steps;
+    assert.equal(step.status, offset === 0 ? "complete" : "review");
+    if (offset < 0) await assert.rejects(getVerification(root, verification), /completion precedes/u);
+  }
 });
 
 test("handoff coverage survives a verification larger than the public detail budget", async t => {

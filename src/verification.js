@@ -59,7 +59,7 @@ export async function recordVerification(root, input, options = {}) {
     evidence.push({ path: relative, sha256: hash });
   }
   const finishedAt = now(options);
-  if (Date.parse(finishedAt) < Date.parse(snapshot.capturedAt)) throw new TypeError("Verification completion precedes its snapshot.");
+  validateCompletion(snapshot, finishedAt);
   const receipt = { schemaVersion: 1, provenance: "caller-reported", snapshot, command, outcome,
     startedAt: snapshot.capturedAt, finishedAt, evidence,
     recordingSourceMatch: await sourceMatch(root, snapshot.sourceHashes, options) };
@@ -116,10 +116,15 @@ async function sourceMatch(root, hashes, options) {
   const current = await mapWithConcurrency(files, 8, file => fingerprintFile(root, file, options), { signal: options.signal });
   return files.every((file, i) => current[i] === hashes[file]) ? "matches" : "stale";
 }
+function validateCompletion(snapshot, finishedAt) {
+  if (Date.parse(finishedAt) < Date.parse(snapshot.capturedAt)) throw new TypeError("Verification completion precedes its snapshot.");
+}
+
 export function validateVerificationRecord(receipt) {
   validateSnapshot(receipt.snapshot);
   verificationCommand(receipt.command);
   if (!supportsReceipt(receipt) || receipt.provenance !== "caller-reported" || !["passed", "failed", "unknown"].includes(receipt.outcome) || receipt.startedAt !== receipt.snapshot.capturedAt || typeof receipt.finishedAt !== "string" || receipt.finishedAt.length > 32 || !Number.isFinite(Date.parse(receipt.finishedAt)) || !["matches", "stale"].includes(receipt.recordingSourceMatch) || !Array.isArray(receipt.evidence) || receipt.evidence.length > 32 || receipt.evidence.some(item => typeof item.path !== "string" || !HASH.test(item.sha256))) throw new TypeError("Invalid verification receipt.");
+  validateCompletion(receipt.snapshot, receipt.finishedAt);
 }
 
 function validateSnapshot(snapshot) {

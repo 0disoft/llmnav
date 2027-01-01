@@ -12111,7 +12111,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "af34685f8d3885a73457a3b00f862e31c51cb79c29e425e6897d8a5a80b65cf1",
+      "contentHash": "0d609b1a161e17fde15ade0f4fe7a46f8382be82b9b7cfeaa7d89dd033aed06d",
       "declarations": [
         null
       ],
@@ -12124,7 +12124,7 @@
       ],
       "path": "src/verification.js",
       "semanticBytes": 588,
-      "sourceBytes": 10014
+      "sourceBytes": 10173
     },
     {
       "blocks": [],
@@ -12920,10 +12920,11 @@
     },
     {
       "blocks": [],
-      "contentHash": "7a7163e1139e53244a3eaded61f1b461762ee0b12d072328918d742a327b3ee0",
+      "contentHash": "b8dab85c5123757ec3e0a622c76acd8040b11644357e5e56d0b31980cbb6435c",
       "declarations": [],
       "imports": [
         "../src/index.js",
+        "../src/util.js",
         "node:assert/strict",
         "node:child_process",
         "node:fs/promises",
@@ -12934,7 +12935,7 @@
       ],
       "path": "tests/handoff.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 15867
+      "sourceBytes": 16932
     },
     {
       "blocks": [],
