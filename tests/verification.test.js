@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
+import fs, { mkdtemp, rm, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import test from "node:test";
@@ -69,6 +70,32 @@ test("concurrent lookups keep their original context and detail choice when shar
   assert.deepEqual(second.receipt.snapshot, snapshot);
   assert.equal(third.applicability, "unknown");
   assert.equal(third.receipt, undefined);
+});
+
+test("snapshot preflight overlaps path checks within the I/O bound and keeps sorted unique inputs", async t => {
+  const root = await fixture(t);
+  const files = Array.from({ length: 24 }, (_, i) => i + ".ts");
+  for (const file of files) await writeFile(path.join(root, file), file);
+  const seen = new Set();
+  const inspect = fs.lstat;
+  let active = 0, peak = 0;
+  const mock = t.mock.method(fs, "lstat", async (file, ...args) => {
+    if (seen.has(file)) return inspect(file, ...args);
+    seen.add(file);
+    peak = Math.max(peak, ++active);
+    try { return await inspect(file, ...args); }
+    finally { active--; }
+  });
+  syncBuiltinESMExports();
+  try {
+    const snapshot = await captureVerificationSnapshot(root, [...files, "./0.ts"]);
+    assert.ok(peak > 1 && peak <= 8, "concurrent first path checks: " + peak);
+    assert.deepEqual(Object.keys(snapshot.sourceHashes), [...files].sort());
+    for (const file of files) assert.equal(snapshot.sourceHashes[file], sha256(file));
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
 });
 
 test("snapshot scope stays bound to the original files, completeness and context during path checks", async t => {

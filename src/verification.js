@@ -13,7 +13,7 @@ import path from "node:path";
 import { mkdir } from "node:fs/promises";
 import { receiptDirectories, evidencePath, fingerprintFile, readReceiptText, supportsReceipt } from "./evidence-files.js";
 import { atomicWrite, sha256, stableStringify } from "./util.js";
-import { mapWithConcurrency } from "./concurrency.js";
+import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
 
 const DIRECTORY = receiptDirectories.verification;
 const HASH = /^[a-f0-9]{64}$/u;
@@ -25,10 +25,10 @@ export async function captureVerificationSnapshot(root, paths, options = {}) {
   if (options.completeInputs !== undefined && typeof options.completeInputs !== "boolean") throw new TypeError("completeInputs must be a boolean.");
   const completeInputs = options.completeInputs === true;
   const snapshotContext = context(options.context ?? {});
-  const normalized = [];
-  for (const file of [...paths]) normalized.push((await evidencePath(root, file)).relative);
+  const normalized = await mapWithConcurrency([...paths], DEFAULT_IO_CONCURRENCY,
+    async file => (await evidencePath(root, file)).relative, { signal: options.signal });
   const files = [...new Set(normalized)].sort();
-  const hashes = await mapWithConcurrency(files, 8, file => fingerprintFile(root, file, options), { signal: options.signal });
+  const hashes = await mapWithConcurrency(files, DEFAULT_IO_CONCURRENCY, file => fingerprintFile(root, file, options), { signal: options.signal });
   if (hashes.some(hash => hash === null)) throw new Error("Snapshot inputs must exist before verification.");
   return { schemaVersion: 1, capturedAt: now(options), scope: "explicit-files", completeInputs,
     sourceHashes: Object.fromEntries(files.map((file, i) => [file, hashes[i]])), environment: environment(), context: snapshotContext };
