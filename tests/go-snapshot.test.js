@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import fs from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -42,5 +44,37 @@ test("Go rejects consumed source changes before final rereads and preserves publ
       assert.equal(reads, 1, "Reject consumed-version mismatch before the final source reread");
     } finally { await writeFile(file, source); }
     assert.equal(await readFile(path.join(root, output), "utf8"), published);
+  }
+});
+
+test("Go build and temporary directory failures retain both causes", async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-go-failure-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, "main.go"), "package fixture\n");
+  await writeFile(path.join(root, "list"), 'process.stdout.write("{}");');
+  await writeFile(path.join(root, "build"), 'process.stderr.write("build failed"); process.exit(3);');
+  const options = { language: "go", goCommand: process.execPath };
+  await assert.rejects(analyzeProject(root, options), { exitCode: 3, message: /build failed/u });
+
+  const cleanup = Object.assign(new Error("cleanup failed"), { code: "EIO" });
+  const remove = fs.rm;
+  const mock = t.mock.method(fs, "rm", async (target, settings) => {
+    await remove(target, settings);
+    if (path.basename(target).startsWith("llmnav-go-analysis-")) throw cleanup;
+  });
+  syncBuiltinESMExports();
+  try {
+    await assert.rejects(analyzeProject(root, options), error => {
+      assert.ok(error instanceof AggregateError);
+      assert.equal(error.exitCode, 3);
+      assert.equal(error.cause.exitCode, 3);
+      assert.deepEqual(error.errors, [error.cause, cleanup]);
+      assert.match(error.message, /build failed/u);
+      assert.match(error.message, /cleanup failed/u);
+      return true;
+    });
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
   }
 });

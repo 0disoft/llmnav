@@ -3426,7 +3426,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "ad5ab413e492e865ef832ec2aefa0a0f705ec9d7e951d82b92aefd213a145fde",
+      "contentHash": "163f8dd3fd48a07a5156ec1c87613e31e6cf474344edf99f304c8dfb12f64d65",
       "declarations": [
         null
       ],
@@ -3439,7 +3439,7 @@
       ],
       "path": "src/adapters/go.js",
       "semanticBytes": 486,
-      "sourceBytes": 1969
+      "sourceBytes": 2396
     },
     {
       "blocks": [
@@ -12803,20 +12803,21 @@
     },
     {
       "blocks": [],
-      "contentHash": "80934118ab08d2d40427506da17d0f7698c96d80d0284c96fec5d70498d25695",
+      "contentHash": "a8797123d8b134d0866f2e29a779244152158ea28377af8e6f6c9432cc4e7370",
       "declarations": [],
       "imports": [
         "../src/analysis.js",
         "node:assert/strict",
         "node:child_process",
         "node:fs/promises",
+        "node:module",
         "node:os",
         "node:path",
         "node:test"
       ],
       "path": "tests/go-snapshot.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 2434
+      "sourceBytes": 3955
     },
     {
       "blocks": [],
