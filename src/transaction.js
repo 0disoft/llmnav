@@ -202,7 +202,7 @@ async function tryPublishGenerationLock(candidatePath, lockPath, runtime, linkIm
   try {
     return await publishGenerationLockGuarded(candidatePath, lockPath, runtime, linkImpl);
   } finally {
-    await removeWithRetry(`${lockPath}.guard`, { runtime });
+    await releaseMutationGuard(candidatePath, lockPath, runtime);
   }
 }
 
@@ -265,6 +265,37 @@ async function claimLockMutationGuard(candidatePath, lockPath, runtime) {
   return false;
 }
 
+async function releaseMutationGuard(candidatePath, lockPath, runtime) {
+  const guardPath = `${lockPath}.guard`;
+  let failure;
+  for (const delay of DEFAULT_RETRY_DELAYS) {
+    if (delay > 0) await runtime.sleep(delay);
+    try {
+      await rm(guardPath, { force: true });
+      return;
+    } catch (error) {
+      if (error.code !== "EIO" && !isRetryableRenameError(error)) throw error;
+      failure = error;
+    }
+    // A failed unlink may already have taken effect. Only retry our own hard link.
+    let owned = false;
+    try {
+      await retryFileOperation(async () => {
+        const owner = await lstat(candidatePath, { bigint: true });
+        const guard = await lstat(guardPath, { bigint: true }).catch(error => {
+          if (error.code !== "ENOENT") throw error;
+          return null;
+        });
+        owned = guard !== null && owner.dev === guard.dev && owner.ino === guard.ino;
+      }, { runtime, delays: LOCK_RELEASE_RETRY_DELAYS });
+      if (!owned) return;
+    } catch (error) {
+      throw new AggregateError([failure, error], "Failed to remove and verify the generation lock guard.", { cause: failure });
+    }
+  }
+  throw failure;
+}
+
 async function releaseOwnedLockGuarded(lock, force = false) {
   const runtime = lock.runtime ?? DEFAULT_RUNTIME;
   const candidatePath = `${lock.lockPath}.tmp-release-${runtime.pid}-${runtime.randomHex(8)}`;
@@ -283,7 +314,7 @@ async function releaseOwnedLockGuarded(lock, force = false) {
         else await removeOwnedLock(lock.lockPath, lock.ownerId, runtime);
         return;
       } finally {
-        await removeWithRetry(`${lock.lockPath}.guard`, { runtime });
+        await releaseMutationGuard(candidatePath, lock.lockPath, runtime);
       }
     }
     throw new Error("Timed out waiting to release the LLMNav generation lock mutation guard.");

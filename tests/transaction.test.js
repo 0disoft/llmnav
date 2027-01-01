@@ -89,6 +89,71 @@ test("a guard disappearing during a Windows read is retried without stealing own
   }
 });
 
+test("a transient guard removal failure during acquisition or release cannot strand a live lock", async context => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-guard-cleanup-"));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  const control = path.join(root, ".llmnav");
+  const guard = path.join(control, "generation.lock.guard");
+  const remove = fs.rm;
+  for (const phase of [1, 2]) {
+    let attempts = 0, calls = 0, busy = false;
+    const inspect = fs.lstat;
+    const statMock = context.mock.method(fs, "lstat", async (target, options) => {
+      if (target === guard && busy) {
+        busy = false;
+        throw Object.assign(new Error("guard briefly busy"), { code: "EBUSY" });
+      }
+      return inspect(target, options);
+    });
+    const mock = context.mock.method(fs, "rm", async (target, options) => {
+      if (target === guard && ++attempts === phase) {
+        busy = phase === 2;
+        throw Object.assign(new Error("guard removal failed"), { code: "EIO" });
+      }
+      return remove(target, options);
+    });
+    syncBuiltinESMExports();
+    try {
+      await withGenerationLock(root, () => { calls++; }, { delays: [0] });
+      assert.equal(calls, 1);
+      assert.equal(attempts, 3);
+      assert.equal(busy, false);
+    } finally {
+      statMock.mock.restore();
+      mock.mock.restore();
+      syncBuiltinESMExports();
+    }
+    assert.deepEqual(await readdir(control), []);
+    await releaseGenerationLock(await acquireGenerationLock(root, { delays: [0] }));
+  }
+});
+
+test("an ambiguous guard removal never deletes a subsequent owner's guard", async context => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-guard-replaced-"));
+  context.after(() => rm(root, { recursive: true, force: true }));
+  const guard = path.join(root, ".llmnav", "generation.lock.guard");
+  const lock = await acquireGenerationLock(root);
+  const next = JSON.stringify({ schemaVersion: 1, ownerId: "next", pid: process.pid });
+  const remove = fs.rm;
+  let replaced = false;
+  const mock = context.mock.method(fs, "rm", async (target, options) => {
+    await remove(target, options);
+    if (target === guard && !replaced) {
+      replaced = true;
+      await writeFile(guard, next, { flag: "wx" });
+      throw Object.assign(new Error("ambiguous removal"), { code: "EIO" });
+    }
+  });
+  syncBuiltinESMExports();
+  try {
+    await releaseGenerationLock(lock);
+    assert.equal(await readFile(guard, "utf8"), next);
+  } finally {
+    mock.mock.restore();
+    syncBuiltinESMExports();
+  }
+});
+
 test("a dead mutation guard requires explicit recovery and is never stolen", async (context) => {
   const root = await mkdtemp(path.join(os.tmpdir(), "llmnav-lock-guard-recovery-"));
   context.after(() => rm(root, { recursive: true, force: true }));
