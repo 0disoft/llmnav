@@ -895,7 +895,9 @@ function parseCliIntegerOption(args, name, fallback) {
   const value = getOption(args, name);
   if (value === undefined) return fallback;
   if (!/^-?\d+$/u.test(value)) throw usageError(`Option ${name} requires an integer.`);
-  return parseInteger(value, fallback);
+  const parsed = parseInteger(value, NaN);
+  if (!Number.isFinite(parsed)) throw usageError(`Option ${name} exceeds the numeric range.`);
+  return parsed;
 }
 
 function validateUsage(validate, value) {

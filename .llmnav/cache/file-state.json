@@ -5582,7 +5582,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d6807740401308356a39bc663ba70cf1c6be2c7caa658c2701156e0bb18e700a",
+      "contentHash": "75d1d1baf3be419b5ac57ecbc7bac5d4e36a3b829a4b69441c0e7e913a5f87d9",
       "declarations": [
         null
       ],
@@ -5631,7 +5631,7 @@
       ],
       "path": "src/cli.js",
       "semanticBytes": 508,
-      "sourceBytes": 52280
+      "sourceBytes": 52395
     },
     {
       "blocks": [
@@ -12338,7 +12338,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "b7ec0f252390e7a9239c0079feef7f7db965cabf98524b36f9c4f1998f9c3dfa",
+      "contentHash": "c8569aee880694abfc4300cf5ef187ae08c66fac57d007a9fa521b7f56f947ec",
       "declarations": [],
       "imports": [
         "../src/cli.js",
@@ -12353,7 +12353,7 @@
       ],
       "path": "tests/cli.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 11874
+      "sourceBytes": 12591
     },
     {
       "blocks": [],

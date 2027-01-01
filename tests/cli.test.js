@@ -132,6 +132,21 @@ test("rejects invalid integer and diagnostic format values", async () => {
   await assert.rejects(() => runCli(["check", "--format", "yaml"]), /Unknown diagnostic format/u);
 });
 
+test("overflowing integer options never silently select the default budget", () => {
+  const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
+  const run = (...args) => spawnSync(process.execPath, [cli, "verification", "a".repeat(64), ...args],
+    { cwd: os.tmpdir(), encoding: "utf8" });
+  const overflow = "9".repeat(310);
+  for (const args of [["--metadata-budget", overflow], ["--metadata-budget=-" + overflow]]) {
+    const result = run(...args);
+    assert.equal(result.status, 2);
+    assert.match(result.stderr, /--metadata-budget.*numeric range/u);
+    assert.equal(result.stdout, "");
+  }
+  assert.equal(run().status, 0);
+  assert.equal(run("--metadata-budget", "64000").status, 0);
+});
+
 test("prints provider-neutral tool schemas outside a repository", () => {
   const cli = fileURLToPath(new URL("../bin/llmnav.js", import.meta.url));
   const result = spawnSync(process.execPath, [cli, "tools", "--json"], {

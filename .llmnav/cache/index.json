@@ -395,7 +395,7 @@
         "index persistence format"
       ],
       "hashes": {
-        "body": "d6807740401308356a39bc663ba70cf1c6be2c7caa658c2701156e0bb18e700a",
+        "body": "75d1d1baf3be419b5ac57ecbc7bac5d4e36a3b829a4b69441c0e7e913a5f87d9",
         "semantic": "f4671d61fc8164fc24498faa91ba84f777e28a7f325750991908542867a69b6e",
         "structure": "97343bfd89f2e48cfc787691e10f53e7781534d00adaae1193987014a9739e59"
       },
@@ -5411,6 +5411,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "0bf8614dcf6da07cee95b275df3170fe962e19cb35c6df9931f9c560d806bd17",
+  "sourceHash": "fb922ab94b359e93794c472f3f355727dede4cab407323971147d868f5c3dd2d",
   "specVersion": "1"
 }
