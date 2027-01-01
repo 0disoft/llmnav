@@ -3,11 +3,11 @@
   "fileStateSchemaVersion": 1,
   "files": {
     ".llmnav/cache/agent-context.md": "dca03b15147ac8b30e3d4158791a6210e26d8e29253dad483e4223e8e753205e",
-    ".llmnav/cache/cards.jsonl": "ed18bfef64026057e8f3da0f0f98a591fc1e42e27b97c1c58ddccee23c8cdf37",
-    ".llmnav/cache/file-state.json": "bacd56de6ed9b165577f64e4c87852cdbe71fc14294380c4bf8db3c4182505b6",
-    ".llmnav/cache/graph-state.json": "2f66af20df12743ce394073434629274bd128e93297a96d6d30b8089c9e0eb8e",
-    ".llmnav/cache/graph.json": "116ba4ecb54f3b2fb26ca40ae421f57ce4fb6f4d6e3be24938a86b7b433b4fd5",
-    ".llmnav/cache/index.json": "e0adb4c1e95e2ebbcf9b33a78a7fabbbe3b4779116f0628d82bef21324c1b958",
+    ".llmnav/cache/cards.jsonl": "0ecc6d5b9c1d5f71bc383154ef32387a819267cd98c2ab0c480ce0f00ed8605c",
+    ".llmnav/cache/file-state.json": "d6b747a9cef3da6162d3b880fbc781e61ab4b45f3696e9ecacb8adf8e46b748d",
+    ".llmnav/cache/graph-state.json": "1b5191b3e3b456a58e4b8d7a4e1ce594a2e836b19475757b66d591e30a7d782f",
+    ".llmnav/cache/graph.json": "4e545efb965a8797d80c4e574e817aef1c02344af2dfd21bdbcae69ecacc8207",
+    ".llmnav/cache/index.json": "b8b7f094c4052e35b523a89841a91827504be59b93c8b08f8f225f4ba418251c",
     ".llmnav/cache/modules/example.auth.txt": "ae0aebf37a7f541ec0af5a36c1584452703b5b4fcafd6f397d0a7a402c3a76e1",
     ".llmnav/cache/modules/example.billing.txt": "957e2c984d5c121e598956c4f78525016505b1c97d6a94273866d92c4166fecd",
     ".llmnav/cache/modules/example.privacy.txt": "0948627bfa62f11088fbbf1aec835cab50c35d2d03f49eadefbddc221169e0b7",
@@ -297,11 +297,11 @@
       ],
       [
         "src/analysis-languages.js",
-        "05a9297acf997e2fd8e484ff81a3e245c29a088eac82b33ea15baf33ba5e8801"
+        "3d10f6dc6ea1a1e2d516839d32ed1a60451ead272166f997c3b88ec003a2987b"
       ],
       [
         "src/analysis.js",
-        "dc6fd9ad43894bc074c60f5b560d49225bbca3602ca5a221f4af2625d1e81874"
+        "24b3060dcca35b3a92f3ea79aa08fb00d3e2a6203af39222fe239aedddcda26b"
       ],
       [
         "src/audit.js",
@@ -369,7 +369,7 @@
       ],
       [
         "src/discovery.js",
-        "d82bbdd3957b6333d125148e5273b23f3a78a5e551c23e616dc5e56b760ba970"
+        "b63fdc478d07ff2f8e8070ac132e9c45608c1498c8bd100be0f63add7f9bc0e0"
       ],
       [
         "src/doctor.js",
@@ -421,7 +421,7 @@
       ],
       [
         "src/graph-input.js",
-        "f8482fd3ceb6ed8ee70cb63061d5c316c71f45093e37e25d5316e0ccf9dcc95f"
+        "4d836bc35102ae09ed92ba94c9d400be132fa031c2f02adf3326101d8a5744d9"
       ],
       [
         "src/graph.js",
@@ -521,7 +521,7 @@
       ],
       [
         "src/reuse.js",
-        "caec2ff123f775931908eb5d8fe532b116215719ee0658adddabfba218f4abd3"
+        "4d8e2a8490707eb5012af8a90b55dc863e6183d9b3a652637c7400fbf0ab9f48"
       ],
       [
         "src/runtime.js",
@@ -725,7 +725,7 @@
       ],
       [
         "tests/graph-input.test.js",
-        "be8e565c0f4daf1ac1cdc634a713529d288d9c2b7295a6be7d15df4bd2de28d6"
+        "2e9f0a0124287aed2d93cfa46fe2828c0bbec0e70c2933f882ab08cad9967de7"
       ],
       [
         "tests/graph-search.test.js",
@@ -963,6 +963,6 @@
   "searchCardSetHash": "f984df1d4f1427983e3cf9f728f035b7121708ebead6588e6990a12b206b8cdd",
   "searchIndexSchemaVersion": 2,
   "searchShardSchemaVersion": null,
-  "sourceHash": "97ffe465bac7237b686c10389caeeb7a1e24cc63fa025b4b07cb1ef6ca38e574",
+  "sourceHash": "9f48dc28c7178ed20d09fbe1982a277b1f8ed821431365548cbf73b0143def0d",
   "specVersion": "1"
 }

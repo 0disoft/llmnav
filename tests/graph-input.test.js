@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { adapterEvidence } from "../src/analysis-languages.js";
 import { assertCompilerInputFresh, loadGraphInputs, normalizeGraphInput } from "../src/graph-input.js";
 import { DEFAULT_CONFIG } from "../src/spec.js";
 import { sha256 } from "../src/util.js";
@@ -19,6 +20,17 @@ async function compilerFixture(context, count = 32) {
   }
   return { root, bytes, graph: { schemaVersion: 2, repositoryId: "fixture", sourceHashes, definitions: [], references: [] } };
 }
+
+test("freshness checks known languages even when the generator precision is unsupported", async context => {
+  const { root, graph } = await compilerFixture(context, 1);
+  graph.sourceHashes = {};
+  graph.generator = "llmnav-typescript-syntax@1;external";
+  assert.equal(adapterEvidence(graph.generator).language, null);
+  assert.equal(adapterEvidence(graph.generator).precision, "unknown");
+  await assert.rejects(assertCompilerInputFresh(root, graph, DEFAULT_CONFIG), /Compiler source set changed/u);
+  graph.generator = "llmnav-typescript@2;external";
+  await assertCompilerInputFresh(root, graph, DEFAULT_CONFIG);
+});
 
 test("compiler freshness reads overlap within the configured bound", { timeout: 5000 }, async context => {
   const { root, bytes, graph } = await compilerFixture(context);

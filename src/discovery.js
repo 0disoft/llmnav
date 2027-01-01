@@ -11,6 +11,7 @@ stability=architecture
 */
 
 import { throwIfAborted } from "./abort.js";
+import { identifyGenerator } from "./analysis-languages.js";
 import { createBoundedSelection } from "./bounded-selection.js";
 import { extractSourceDeclarations } from "./declaration.js";
 import { loadProjectGraphInputs } from "./graph-input.js";
@@ -49,10 +50,10 @@ export async function discoverProject(root, query, options = {}) {
     if (loaded.diagnostics.length) throw new Error(loaded.diagnostics.map(item => item.message).join("; "));
     compiled = new Map();
     for (const index of loaded.indexes) {
+      const syntax = identifyGenerator(index.generator).precision === "syntax";
       for (const definition of index.definitions) {
         if (definition.kind === "module") continue;
         const list = compiled.get(definition.path) ?? [];
-        const syntax = /^llmnav-(?:python|rust)-syntax@1;/u.test(index.generator ?? "");
         list.push({ ...definition, compiler: index.generator, syntax }); compiled.set(definition.path, list);
       }
     }

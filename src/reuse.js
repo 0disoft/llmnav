@@ -11,7 +11,7 @@ rel=workflow>llmnav.graph.generate
 stability=contract
 */
 
-import { adapterEvidence, compilerGenerator, explainEvidence } from "./analysis-languages.js";
+import { adapterEvidence, explainEvidence, identifyGenerator } from "./analysis-languages.js";
 import { findAttachedDeclaration } from "./declaration.js";
 import { receiptDirectories, evidencePath, readVersionedRecord, saveLocalRecord } from "./evidence-files.js";
 import { checkLiveSources, NavigationRefError, selectedId, validateRef } from "./navigation-ref.js";
@@ -78,7 +78,7 @@ export function graphFacts(snapshot, inputs, provider, target, explain = false) 
       if (!local) evidence.gaps.push("repository-mismatch");
       if (!covered) evidence.gaps.push("source-coverage");
     }
-    if (!local || !covered || !compilerGenerator.test(input.generator)) continue;
+    if (!local || !covered || (evidence?.precision ?? identifyGenerator(input.generator).precision) !== "compiler") continue;
     const bound = (card, key) => input.definitions.some(def => def.id === key && def.path === card.location.path &&
       def.line === card.location.declarationLine && card.location.symbol &&
       (def.symbol === card.location.symbol || def.symbol.endsWith("." + card.location.symbol)));

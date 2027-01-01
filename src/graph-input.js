@@ -10,7 +10,7 @@ stability=architecture
 */
 
 import path from "node:path";
-import { analysisFilePattern } from "./analysis-languages.js";
+import { analysisFilePattern, identifyGenerator } from "./analysis-languages.js";
 import { throwIfAborted } from "./abort.js";
 import { collectSourceFiles } from "./files.js";
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
@@ -200,7 +200,7 @@ export async function assertCompilerInputFresh(root, parsed, config, options = {
 }
 
 async function assertCompilerInputFreshSnapshot(root, parsed, config, options, sourceSnapshot) {
-  const adapter = parsed.generator?.match(/^llmnav-(typescript|javascript|go|python|rust)(?:-syntax)?@1;/u)?.[1];
+  const adapter = identifyGenerator(parsed.generator).language;
   if (adapter) {
     const extension = analysisFilePattern(adapter);
     const current = (await collectSourceFiles(root, config, [], options)).map(source => toPosix(path.relative(root, source)))

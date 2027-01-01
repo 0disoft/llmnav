@@ -11,7 +11,7 @@ stability=architecture
 */
 
 import path from "node:path";
-import { adapterEvidence, analysisFilePattern, analysisIdPrefix, explainEvidence } from "./analysis-languages.js";
+import { adapterEvidence, analysisFilePattern, analysisGenerator, analysisIdPrefix, explainEvidence } from "./analysis-languages.js";
 import { analyzePython } from "./adapters/python.js";
 import { analyzeRust } from "./adapters/rust.js";
 import { DEFAULT_IO_CONCURRENCY, mapWithConcurrency } from "./concurrency.js";
@@ -160,7 +160,7 @@ export function connectDefinitions(project, raw, language, sourceHashes, options
   for (const item of raw.references) add(item);
   definitions.sort((left, right) => compareText(left.id, right.id));
   const references = [...unique.values()].sort((left, right) => compareText(left.from, right.from) || compareText(left.to, right.to) || compareText(left.kind, right.kind) || compareText(left.path, right.path) || left.line - right.line);
-  return { schemaVersion: options.metadata === true ? 3 : 2, repositoryId: project.config.repositoryId, generator: `llmnav-${language}${raw.precision === "syntax" ? "-syntax" : ""}@1;${raw.compiler.name}@${raw.compiler.version}`,
+  return { schemaVersion: options.metadata === true ? 3 : 2, repositoryId: project.config.repositoryId, generator: analysisGenerator(language, raw),
     sourceHashes, definitions, references };
 }
 

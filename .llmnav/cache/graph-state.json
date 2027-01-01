@@ -11352,6 +11352,20 @@
         {
           "confidence": 0.85,
           "from": "llmnav/llmnav.search.discover",
+          "id": "9aa8f4a472ae42a8253b08f18ddb19b44bb8dcd365c8dbf3174e7cc3d0f9a021",
+          "kind": "imports",
+          "provenance": {
+            "generator": "llmnav",
+            "line": null,
+            "path": "src/discovery.js",
+            "source": "src/discovery.js",
+            "type": "local-import"
+          },
+          "to": "llmnav/llmnav.structure.capabilities"
+        },
+        {
+          "confidence": 0.85,
+          "from": "llmnav/llmnav.search.discover",
           "id": "3cc14fb28a45e942d8c79e86e182e85448bc4848d22f1cac0c98eaaf2624fc08",
           "kind": "imports",
           "provenance": {
@@ -11378,7 +11392,7 @@
           "to": "llmnav/llmnav.support.policy"
         }
       ],
-      "inputHash": "e5de64bd8c7cc1f9c13db827a52b3bacf9fa128b608841929b3855f58046ca49",
+      "inputHash": "47893e9d9cb14164704a87c745cdc800b6fe3237ce953223c6ab123369878401",
       "key": "card:llmnav/llmnav.search.discover",
       "nodes": [
         {
@@ -11450,6 +11464,15 @@
         {
           "definitions": [],
           "external": false,
+          "key": "llmnav/llmnav.structure.capabilities",
+          "location": null,
+          "repositoryId": "llmnav",
+          "role": null,
+          "semanticId": "llmnav.structure.capabilities"
+        },
+        {
+          "definitions": [],
+          "external": false,
           "key": "llmnav/llmnav.support.abort",
           "location": null,
           "repositoryId": "llmnav",
@@ -11466,7 +11489,7 @@
           "semanticId": "llmnav.support.policy"
         }
       ],
-      "outputHash": "9e736aa84e5f953816089e81906eb84e07ea45175fa4e7669c5738667639c079"
+      "outputHash": "ecd7fd4ec2ea1cd8bef635c189cd095fc9442585e66473e188feca84fab9276f"
     },
     {
       "edges": [

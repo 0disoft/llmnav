@@ -4788,14 +4788,14 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "05a9297acf997e2fd8e484ff81a3e245c29a088eac82b33ea15baf33ba5e8801",
+      "contentHash": "3d10f6dc6ea1a1e2d516839d32ed1a60451ead272166f997c3b88ec003a2987b",
       "declarations": [
         null
       ],
       "imports": [],
       "path": "src/analysis-languages.js",
       "semanticBytes": 585,
-      "sourceBytes": 2127
+      "sourceBytes": 2988
     },
     {
       "blocks": [
@@ -4905,7 +4905,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "dc6fd9ad43894bc074c60f5b560d49225bbca3602ca5a221f4af2625d1e81874",
+      "contentHash": "24b3060dcca35b3a92f3ea79aa08fb00d3e2a6203af39222fe239aedddcda26b",
       "declarations": [
         null
       ],
@@ -4926,7 +4926,7 @@
       ],
       "path": "src/analysis.js",
       "semanticBytes": 661,
-      "sourceBytes": 10508
+      "sourceBytes": 10446
     },
     {
       "blocks": [
@@ -6776,12 +6776,13 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "d82bbdd3957b6333d125148e5273b23f3a78a5e551c23e616dc5e56b760ba970",
+      "contentHash": "b63fdc478d07ff2f8e8070ac132e9c45608c1498c8bd100be0f63add7f9bc0e0",
       "declarations": [
         null
       ],
       "imports": [
         "./abort.js",
+        "./analysis-languages.js",
         "./bounded-selection.js",
         "./declaration.js",
         "./graph-input.js",
@@ -6792,7 +6793,7 @@
       ],
       "path": "src/discovery.js",
       "semanticBytes": 597,
-      "sourceBytes": 8837
+      "sourceBytes": 8889
     },
     {
       "blocks": [
@@ -8295,7 +8296,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "f8482fd3ceb6ed8ee70cb63061d5c316c71f45093e37e25d5316e0ccf9dcc95f",
+      "contentHash": "4d836bc35102ae09ed92ba94c9d400be132fa031c2f02adf3326101d8a5744d9",
       "declarations": [
         null
       ],
@@ -8312,7 +8313,7 @@
       ],
       "path": "src/graph-input.js",
       "semanticBytes": 525,
-      "sourceBytes": 11049
+      "sourceBytes": 11018
     },
     {
       "blocks": [
@@ -10987,7 +10988,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "caec2ff123f775931908eb5d8fe532b116215719ee0658adddabfba218f4abd3",
+      "contentHash": "4d8e2a8490707eb5012af8a90b55dc863e6183d9b3a652637c7400fbf0ab9f48",
       "declarations": [
         null
       ],
@@ -11005,7 +11006,7 @@
       ],
       "path": "src/reuse.js",
       "semanticBytes": 621,
-      "sourceBytes": 13583
+      "sourceBytes": 13627
     },
     {
       "blocks": [
@@ -12839,9 +12840,10 @@
     },
     {
       "blocks": [],
-      "contentHash": "be8e565c0f4daf1ac1cdc634a713529d288d9c2b7295a6be7d15df4bd2de28d6",
+      "contentHash": "2e9f0a0124287aed2d93cfa46fe2828c0bbec0e70c2933f882ab08cad9967de7",
       "declarations": [],
       "imports": [
+        "../src/analysis-languages.js",
         "../src/graph-input.js",
         "../src/spec.js",
         "../src/util.js",
@@ -12853,7 +12855,7 @@
       ],
       "path": "tests/graph-input.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 9440
+      "sourceBytes": 10127
     },
     {
       "blocks": [],

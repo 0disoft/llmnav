@@ -1247,7 +1247,7 @@
         "source mutation"
       ],
       "hashes": {
-        "body": "f8482fd3ceb6ed8ee70cb63061d5c316c71f45093e37e25d5316e0ccf9dcc95f",
+        "body": "4d836bc35102ae09ed92ba94c9d400be132fa031c2f02adf3326101d8a5744d9",
         "semantic": "fbf73eefe742fc4c906eefd0cea01f7a698e500b2cba3472b5642647af792373",
         "structure": "3619722ba008f8a5f27b47f6595341b531a014900d9d4d5a672b5bc3742e9b6f"
       },
@@ -2681,13 +2681,14 @@
         "semantic ID assignment"
       ],
       "hashes": {
-        "body": "d82bbdd3957b6333d125148e5273b23f3a78a5e551c23e616dc5e56b760ba970",
+        "body": "b63fdc478d07ff2f8e8070ac132e9c45608c1498c8bd100be0f63add7f9bc0e0",
         "semantic": "172ba02627952bedcf36390a976b34f698fd1f73db8c2f9398d21bcc26c5cae6",
-        "structure": "eaa0f93c90e7577b8a303ecdf52925aaaa07a1e8815416deb56215e4a1434325"
+        "structure": "6d3373f007c4438c37feb2438c3f84bcb5a40f50fde5c40af9d4d241b9372c88"
       },
       "id": "llmnav.search.discover",
       "imports": [
         "./abort.js",
+        "./analysis-languages.js",
         "./bounded-selection.js",
         "./declaration.js",
         "./graph-input.js",
@@ -2738,7 +2739,7 @@
         "runtime dispatch inference"
       ],
       "hashes": {
-        "body": "dc6fd9ad43894bc074c60f5b560d49225bbca3602ca5a221f4af2625d1e81874",
+        "body": "24b3060dcca35b3a92f3ea79aa08fb00d3e2a6203af39222fe239aedddcda26b",
         "semantic": "ce76a06283424c975a5df061ca3b0b998fa5a9527818092f05a83e2473cb6917",
         "structure": "469262e5dff9cff00845b7c81faf710fe0d79ca87053c68849895273e326e368"
       },
@@ -4042,7 +4043,7 @@
         "semantic equivalence proofs"
       ],
       "hashes": {
-        "body": "caec2ff123f775931908eb5d8fe532b116215719ee0658adddabfba218f4abd3",
+        "body": "4d8e2a8490707eb5012af8a90b55dc863e6183d9b3a652637c7400fbf0ab9f48",
         "semantic": "c9cf8363d4ef6156b800775a44225423e1c6b3680f1b36304b55036cfeb0ffb4",
         "structure": "b7a918d79b5d55cfcf1d18dc25ffb43d4026eeef2ae05a599b1e4627ac816433"
       },
@@ -5359,7 +5360,7 @@
         "reuse decisions"
       ],
       "hashes": {
-        "body": "05a9297acf997e2fd8e484ff81a3e245c29a088eac82b33ea15baf33ba5e8801",
+        "body": "3d10f6dc6ea1a1e2d516839d32ed1a60451ead272166f997c3b88ec003a2987b",
         "semantic": "b8d57eb7c1589e54a514d5c8052c5c3ee5a1ce2f3f4a7064df781fb71e5a095c",
         "structure": "89ddacf9f6d5913793d447808ccc26062af56fdb40193a67c86d379b46141b8c"
       },
@@ -5413,6 +5414,6 @@
   "generatedBy": "llmnav@1.29.0",
   "repositoryId": "llmnav",
   "schemaVersion": 1,
-  "sourceHash": "97ffe465bac7237b686c10389caeeb7a1e24cc63fa025b4b07cb1ef6ca38e574",
+  "sourceHash": "9f48dc28c7178ed20d09fbe1982a277b1f8ed821431365548cbf73b0143def0d",
   "specVersion": "1"
 }
