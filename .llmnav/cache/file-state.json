@@ -6657,7 +6657,7 @@
           "syntaxErrors": []
         }
       ],
-      "contentHash": "5ff3efa8d657767f644f06e88a2360f1bc8f65d64cee29d253fd6e1840185b9c",
+      "contentHash": "f3938ff4b385b7fc873d0ad5b104045622d30a82cef886838947c0612ab75738",
       "declarations": [
         null
       ],
@@ -6669,7 +6669,7 @@
       ],
       "path": "src/declaration.js",
       "semanticBytes": 507,
-      "sourceBytes": 22733
+      "sourceBytes": 22256
     },
     {
       "blocks": [
@@ -12546,7 +12546,7 @@
     },
     {
       "blocks": [],
-      "contentHash": "89f42b02e8308c52379266d2ddb25c3e248d3af62876c68842ddff2b8f80d529",
+      "contentHash": "66298718071b7f586cd71940299543b046d2da1ed32f724f1c7bcae0ed5f136d",
       "declarations": [],
       "imports": [
         "../src/boundaries.js",
@@ -12563,7 +12563,7 @@
       ],
       "path": "tests/declaration-structure.test.js",
       "semanticBytes": 0,
-      "sourceBytes": 17936
+      "sourceBytes": 18637
     },
     {
       "blocks": [],

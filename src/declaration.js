@@ -60,18 +60,14 @@ export function createDeclarationScanContext(source) {
 }
 
 export function findAttachedDeclaration(source, block, filePath, scanContext = createDeclarationScanContext(source)) {
-  return attach(source, block, filePath, scanContext);
+  if (block.scope !== "symbol") return null;
+  return attach(source, block, declarationSyntax(filePath), scanContext);
 }
 
-function attach(source, block, filePath, scanContext, range) {
-  if (block.scope !== "symbol") return null;
+function attach(source, block, { language, family, patterns }, scanContext, range) {
   const window = source.slice(block.end, block.end + DECLARATION_SCAN_POLICY.attachmentWindowCharacters);
   const skipped = skipTrivia(window);
   const candidate = window.slice(skipped);
-  const extension = path.extname(filePath).toLowerCase();
-  const family = languageFamily(extension);
-  const language = languageName(extension);
-  const patterns = DECLARATION_PATTERNS[family] ?? DECLARATION_PATTERNS.generic;
   const firstLines = normalizeNewlines(candidate).split("\n").slice(0, DECLARATION_SCAN_POLICY.signatureLines).join("\n");
   const collapsed = firstLines.replace(/\s+/gu, " ").trim();
 
@@ -104,17 +100,16 @@ function attach(source, block, filePath, scanContext, range) {
 // aggregate work budget as annotated declaration attachment. No source writes.
 export function extractSourceDeclarations(source, filePath, { bodyRanges = false } = {}) {
   const mask = buildLiteralMask(source, filePath);
-  const extension = path.extname(filePath).toLowerCase();
-  const patterns = DECLARATION_PATTERNS[languageFamily(extension)] ?? DECLARATION_PATTERNS.generic;
+  const syntax = declarationSyntax(filePath);
   const scanContext = createDeclarationScanContext(source);
   const declarations = [];
   for (const match of source.matchAll(/^[ \t]*(?=\S)/gmu)) {
     const offset = match.index + match[0].length;
     if (mask[offset] === 1) continue;
     const candidate = source.slice(offset, offset + DECLARATION_SCAN_POLICY.attachmentWindowCharacters);
-    if (!patterns.some(definition => definition.pattern.test(candidate))) continue;
+    if (!syntax.patterns.some(definition => definition.pattern.test(candidate))) continue;
     const range = bodyRanges ? {} : undefined;
-    const declaration = attach(source, { scope: "symbol", end: offset }, filePath, scanContext, range);
+    const declaration = attach(source, { scope: "symbol", end: offset }, syntax, scanContext, range);
     if (declaration) {
       const header = normalizeNewlines(source.slice(declaration.offset,
         Math.min(declaration.endOffset, declaration.offset + DECLARATION_SCAN_POLICY.attachmentWindowCharacters)))
@@ -245,14 +240,10 @@ function nextSignatureCharacter(value, offset) {
   return value[cursor] ?? "";
 }
 
-function languageFamily(extension) {
-  if ([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".svelte", ".astro", ".vue"].includes(extension)) {
-    return "javascript";
-  }
-  if (extension === ".go") return "go";
-  if (extension === ".rs") return "rust";
-  if (extension === ".py") return "python";
-  return "generic";
+function declarationSyntax(filePath) {
+  const language = languageName(path.extname(filePath).toLowerCase());
+  const family = language === "typescript" ? "javascript" : language;
+  return { language, family, patterns: DECLARATION_PATTERNS[family] };
 }
 
 function languageName(extension) {
@@ -465,23 +456,23 @@ function looksLikeRustCharacterLiteral(source, offset) {
 }
 
 export function extractImports(source, filePath) {
-  const extension = path.extname(filePath).toLowerCase();
+  const { family } = declarationSyntax(filePath);
   const results = new Set();
   const normalized = normalizeNewlines(source);
-  if ([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs", ".svelte", ".astro", ".vue"].includes(extension)) {
+  if (family === "javascript") {
     for (const specifier of staticModuleSpecifiers(normalized)) results.add(specifier);
     const isCodeAt = createJavaScriptCodeCursor(normalized);
     const dynamic = /\b(?:require|import)\s*\(\s*["']([^"']+)["']\s*\)/gu;
     for (const match of normalized.matchAll(dynamic)) {
       if (match[1] && isCodeAt(match.index ?? 0)) results.add(match[1]);
     }
-  } else if (extension === ".go") {
+  } else if (family === "go") {
     for (const match of normalized.matchAll(/^[ \t]*(?:import\s+)?(?:[A-Za-z_][\w]*\s+)?"([^"]+)"/gmu)) {
       results.add(match[1]);
     }
-  } else if (extension === ".rs") {
+  } else if (family === "rust") {
     for (const match of normalized.matchAll(/^\s*(?:use|mod)\s+([^;]+);/gmu)) results.add(match[1].trim());
-  } else if (extension === ".py") {
+  } else if (family === "python") {
     for (const match of normalized.matchAll(/^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gmu)) {
       results.add(match[1] ?? match[2]);
     }

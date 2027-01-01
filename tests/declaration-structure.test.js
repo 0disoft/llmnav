@@ -5,7 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import { detectBoundaries } from "../src/boundaries.js";
-import { createDeclarationScanContext, extractImports, findAttachedDeclaration } from "../src/declaration.js";
+import { createDeclarationScanContext, extractImports, extractSourceDeclarations, findAttachedDeclaration } from "../src/declaration.js";
 import { generateProject } from "../src/generator.js";
 import { initializeProject } from "../src/initializer.js";
 import { parseLlmnavBlocks } from "../src/parser.js";
@@ -324,4 +324,16 @@ test("MTS and CTS declarations and imports use the TypeScript parser", () => {
     assert.equal(declaration.language, "typescript", file);
     assert.deepEqual(extractImports(source, file), ["./value.mjs"], file);
   }
+});
+
+test("declaration discovery and import extraction agree on component and mixed-case extensions", () => {
+  const source = 'import "./dep";\nexport function load() { return 1; }\n';
+  for (const extension of ["js", "jsx", "mjs", "cjs", "svelte", "astro", "vue", "TSX"]) {
+    const file = `src/load.${extension}`;
+    const declarations = extractSourceDeclarations(source, file);
+    assert.deepEqual(declarations.map(item => [item.symbol, item.language]),
+      [["load", extension === "TSX" ? "typescript" : "javascript"]], file);
+    assert.deepEqual(extractImports(source, file), ["./dep"], file);
+  }
+  assert.deepEqual(extractImports(source, "src/load.txt"), []);
 });
